@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { ask, firstMessage, MORE, parseAnswer, SIMPLER, type History, type Selected } from "../lib/sidekick";
 import { spend } from "../lib/usage";
 import { t } from "../text";
-import { Arrow, Button } from "./parts";
+import { Arrow, Button, Close } from "./parts";
 import { askAbout, getLive, go, update, useLive, type Screen } from "./store";
 
 /** Where there is something to learn. Not in the starting test, and not where only settings and dates stand. */
@@ -121,7 +121,7 @@ function Panel({ about }: { about: Selected }) {
   const close = () => askAbout(null);
   return (
     <dialog class="card sheet ask-sheet" ref={box} aria-label={x.open} onCancel={(e) => { e.preventDefault(); close(); }} onClose={close} onClick={(e) => { if (e.target === e.currentTarget && e.clientY < e.currentTarget.getBoundingClientRect().top) close(); }}>
-      <header><p class="quote">{about.text}</p><button type="button" class="link" onClick={close}>{t().close}</button></header>
+      <header><p class="quote">{about.text}</p><Close onClick={close} /></header>
       {!apiKey ? <div class="turns"><p>{x.noKey}</p><Button onClick={() => { close(); go("settings"); }}>{x.toSettings}</Button></div> : <>
         <div class="turns" ref={body} aria-live="polite" aria-busy={busy} onTouchMove={() => { follow.current = false; }} onWheel={() => { follow.current = false; }}>{turns.map((turn, i) => <div class="turn" key={i}>
           {turn.said && <p class="said">{turn.said}</p>}

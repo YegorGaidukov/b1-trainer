@@ -20,8 +20,8 @@ The app is always light, also when the iPhone is in dark mode.
 | `--ground` | `#e9e9e7` | Behind everything |
 | `--ink` | `#0f0f0f` | Text |
 | `--soft` | `#595956` | Second line, translations, hints |
-| `--edge` | `#7b7b77` | Outline of fields and outlined buttons |
-| `--paper` | `#f8f8f6` | Fields, and Lesen on Today |
+| `--edge` | `#7b7b77` | Outline of outlined buttons and choices |
+| `--paper` | `#f8f8f6` | Panels, Lesen on Today, and the filled gap on a coloured card |
 | `--done` | `#dbdbd8` | Finished topics |
 | `--black` | `#161616` | Mistakes and alerts |
 | `--btn` | `#0f0f0f` | Main button |
@@ -54,8 +54,8 @@ Inter Tight, included with the app so that it works offline. 1rem is 18 px.
 |---|---|---|
 | `--small` | 0.92rem | Second lines, translations, small actions |
 | `--body` | 1rem | Explanations, rules, buttons |
-| `--lead` | 1.15rem | Introductions, German sentences, stories, answer fields |
-| `--title` | 1.5rem | Screen title, answers to choose from, list items |
+| `--lead` | 1.15rem | Introductions, German sentences, stories, the question to Claude |
+| `--title` | 1.5rem | Screen title, answers to choose from or to type, list items |
 | `--heading` | 1.95rem | Section headings, sentences with a gap, topics on Today |
 | `--big` | up to 2.7rem | The next topic, the word to translate, minutes, the word in the reading panel |
 | `--display` | up to 3.65rem | The one big word |
@@ -69,7 +69,7 @@ Inter Tight, included with the app so that it works offline. 1rem is 18 px.
 ## Space and shape
 
 - Text starts 24 px from the edge (`--side`). A card starts 8 px from the edge (`--gutter`) and has 16 px of padding, so text inside and outside a card lines up.
-- Corners: cards 26 px (`--r`), fields 16 px (`--r-field`), highlighted words 8 px (`--r-mark`), buttons fully round. ✓ No other corners.
+- Corners: cards 26 px (`--r`), choices in a form 16 px (`--r-field`), highlighted words 8 px (`--r-mark`), buttons fully round. ✓ No other corners.
 - Stacked cards overlap by one card corner. Cards lower on the screen lie on top.
 - Everything you can tap is at least 44 px high.
 - What you tap sits at the bottom of the screen, where the thumb is. What you read sits at the top. A field to type in is the exception: it follows the question, so the keyboard does not cover it.
@@ -96,7 +96,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `.card` with `lilac`, `pink`, `stone`, `black`, `der`, `die`, `das` or `plain` | The one card. The class also sets the right text colours inside |
 | `FitWord` | The one big word |
 | `Options` and `Option` | Answers to tap, all in one lilac card |
-| `AnswerField` | An answer to type, with ä ö ü ß |
+| `AnswerField` | An answer to type, with ä ö ü ß. No box inside the card: the text stands on the lilac, over a line. Fields in forms and panels are also only a line, never a white box |
 | `Outcome` | Result of an answer: lilac when right, black with the right answer when not |
 | `.word-card`, with `.tuck` after it | A word, before and after the answer. Before, it has no colour. After a mistake a black card comes out from under it, and the word keeps the colour of its gender |
 | `Articles` | der, die and das in their colours, above every noun that has a card |
@@ -110,7 +110,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `.link` | Small action in plain text, such as Listen or Report a mistake |
 | `.usage-bar` | In Settings, what Claude cost this month. Black for emails, grey for questions, no strong colour |
 | `Minutes` | How long something takes, as a thin number |
-| `Arrow`, `Check` | The icons, with a 1.5 line. Draw new ones the same way in a 24 by 24 box |
+| `Arrow`, `Check`, `Close` | The icons, with a 1.5 line. Draw new ones the same way in a 24 by 24 box |
 
 ## Words in the interface
 

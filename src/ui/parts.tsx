@@ -32,6 +32,7 @@ export function FitWord({ text, as: Tag = "span" }: { text: string; as?: "span" 
 const Icon = ({ d, size = 24 }: { d: string; size?: number }) => <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d={d} /></svg>;
 export const Arrow = ({ size }: { size?: number }) => <Icon size={size} d="M5 5l14 14M19 7v12H7" />;
 export const Check = ({ size }: { size?: number }) => <Icon size={size} d="M4 13l5 5L20 6" />;
+export const Close = ({ onClick }: { onClick: () => void }) => <button type="button" class="close" aria-label={t().close} onClick={onClick}><Icon size={26} d="M5 5l14 14M19 5L5 19" /></button>;
 export const Minutes = ({ n }: { n: number }) => <span class="min">{n}<small> {t().min}</small></span>;
 
 /** Two contents in one place. The space fits both, so nothing around them moves when one fades into the other. */
@@ -82,7 +83,7 @@ export function AnswerField({ value, onInput, onEnter, label, long }: { value: s
     onInput(value.slice(0, a) + ch + value.slice(b));
     requestAnimationFrame(() => { el.focus(); el.setSelectionRange(a + 1, a + 1); });
   };
-  const plain = { ref, lang: "de", "aria-label": label, value, autocomplete: "off", autocorrect: "off", autocapitalize: "off", spellcheck: false } as const;
+  const plain = { ref, lang: "de", "aria-label": label, placeholder: label, value, autocomplete: "off", autocorrect: "off", autocapitalize: "off", spellcheck: false } as const;
   return (
     <div class={`card lilac answer${long ? " long" : ""}`}>
       {long ? <textarea {...plain} class="field" rows={14} onInput={(e) => onInput(e.currentTarget.value)} />
@@ -131,7 +132,7 @@ export function Session({ title, lang, sub, done, total, stay, onClose, children
     <main class="session" data-stay={stay || undefined}>
       <header class="head bar">
         <div><h1 lang={lang}>{title}</h1>{line && <p class="sub">{line}</p>}</div>
-        <button type="button" class="close" aria-label={t().close} onClick={onClose}><Icon size={26} d="M5 5l14 14M19 5L5 19" /></button>
+        <Close onClick={onClose} />
       </header>
       {children}
     </main>
