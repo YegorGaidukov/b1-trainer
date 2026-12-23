@@ -1,5 +1,6 @@
 import type { ComponentChildren, ComponentProps } from "preact";
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
+import type { Verdict } from "../lib/answer";
 import { update } from "./store";
 
 /** A big word. Its size comes from the styles and gets smaller only when its longest part would not fit on one line. */
@@ -28,6 +29,34 @@ const Icon = ({ d, size = 24 }: { d: string; size?: number }) => <svg viewBox="0
 export const Arrow = ({ size }: { size?: number }) => <Icon size={size} d="M5 5l14 14M19 7v12H7" />;
 export const Check = ({ size }: { size?: number }) => <Icon size={size} d="M4 13l5 5L20 6" />;
 export const Minutes = ({ n }: { n: number }) => <span class="min">{n}<small> min</small></span>;
+
+/** Two contents in one place. The space fits both, so nothing around them moves when one fades into the other. */
+export const Swap = ({ on, front, back }: { on: boolean; front: ComponentChildren; back: ComponentChildren }) => (
+  <div class="swap"><div class={on ? "off" : ""}>{front}</div><div class={on ? "" : "off"}>{back}</div></div>
+);
+
+/** der, die and das, each in its colour. Once `it` is known, that one stays and its colour fills the card. This is what explains the colours. */
+export const Articles = ({ it }: { it?: string | null }) => (
+  <p class={`articles${it ? " known" : ""}`} lang="de">{["der", "die", "das"].map((a) => <span key={a} class={a === it ? `${a} it` : a} aria-hidden={a !== it}>{a}</span>)}</p>
+);
+
+/** The sentence of an exercise. The answer fades into the gap, and the lines are already long enough for it. */
+export const Gap = ({ before, after, answer, ok }: { before: string; after: string; answer: string; ok?: boolean }) => (
+  <Swap on={ok !== undefined}
+    front={<h2 class="gap" lang="de">{before}<span class="blank" role="img" aria-label="gap" />{after}</h2>}
+    back={<h2 class="gap" lang="de">{before}<b class={ok === false ? "fixed" : ""}>{answer}</b>{after}</h2>} />
+);
+
+/** What was answered to the exercise `id`. It is empty again as soon as the id changes, so the screen itself can stay. */
+export function useAnswer(id: string | number) {
+  const [last, set] = useState<{ id: string | number; text: string; verdict: Verdict | null }>({ id, text: "", verdict: null });
+  const now = last.id === id ? last : { id, text: "", verdict: null };
+  return {
+    text: now.text, verdict: now.verdict,
+    setText: (text: string) => set({ ...now, text }),
+    settle: (verdict: Verdict, text = now.text) => { if (!now.verdict) set({ id, text, verdict }); },
+  };
+}
 
 /** For VoiceOver: one region that is always there (in App) and whose text changes. */
 export const announce = (text: string) => { const el = document.getElementById("announce"); if (el) el.textContent = text; };

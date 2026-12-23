@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { loadStory, STORIES, type Story } from "../content/stories";
 import type { Sentence } from "../content/stories/parse";
-import { announce, Button, FitWord, Hear, Minutes, Report, Session } from "./parts";
+import { announce, Articles, Button, FitWord, Hear, Minutes, Report, Session } from "./parts";
 import { getLive, go, openStory, update, useLive } from "./store";
 
 export const minutes = (words: number) => Math.max(2, Math.round(words / 80));
@@ -92,9 +92,12 @@ export function StoryText() {
           <p class="small">Text by {story.author} ({story.years}), first published {story.published}, from <a href={story.source} target="_blank" rel="noreferrer">German Wikisource</a>, in the public domain. The spelling follows today’s rules. Meanings and translations were written with AI for this app.</p></>}
       </article>
       {word && <aside class={`card sheet ${gender ?? "plain"}`} ref={sheet} aria-label="Meaning">
-        <div lang="de">{gender && <span class="article">{gender}</span>}<FitWord text={gender ? head!.slice(4) : head!} /></div>
-        {plural && <p class="small">Plural: <span lang="de">{plural.trim()}</span></p>}
-        <p class="meaning">{word.meaning}</p>
+        <div key={`${tap!.p},${tap!.s},${tap!.g}`} class="appear">
+          {gender && <Articles it={gender} />}
+          <div lang="de"><FitWord text={gender ? head!.slice(4) : head!} /></div>
+          {plural && <p class="small">Plural: <span lang="de">{plural.trim()}</span></p>}
+          <p class="meaning">{word.meaning}</p>
+        </div>
         {whole && <p class="sheet-sentence">{sentence!.en}</p>}
         <div class="tools">
           <Hear text={whole ? sentence!.de : head!.split(/[,(]/)[0]} />

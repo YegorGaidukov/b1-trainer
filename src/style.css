@@ -14,6 +14,8 @@
   /* Shape and space: card corner, field corner, highlight corner, page edge, gap beside a card */
   --r: 26px; --r-field: 16px; --r-mark: 8px; --side: 24px; --gutter: 8px;
   --rule: color-mix(in srgb, var(--ink) 17%, transparent);
+  /* The one speed for things that change where they are */
+  --fade: 0.28s ease-out;
   color-scheme: only light; font-family: "Inter Tight Variable", system-ui, sans-serif; font-size: 18px; line-height: 1.4;
   -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 }
@@ -69,7 +71,7 @@ svg { display: block; flex: none; }
 .head h1 { font: inherit; letter-spacing: inherit; }
 .head .sub { color: var(--soft); word-spacing: 0.05em; }
 .head .link { padding-top: 1px; font-weight: 400; letter-spacing: 0; line-height: 1.4; }
-.bar { position: sticky; top: 0; z-index: 1; background: var(--ground); }
+.bar { position: sticky; top: 0; z-index: 2; background: var(--ground); }
 .close { flex: none; width: 44px; height: 44px; margin-right: -10px; display: grid; place-items: center; }
 
 .today { min-height: min(100dvh, 960px); display: flex; flex-direction: column; padding-bottom: calc(8px + max(0px, env(safe-area-inset-bottom) - 12px)); }
@@ -104,24 +106,35 @@ svg { display: block; flex: none; }
 .stack .done .line { margin: 0; display: flex; align-items: center; gap: 8px; color: inherit; }
 
 .session { min-height: 100dvh; display: flex; flex-direction: column; }
-.ask, .reveal, .why, .read, .answer, .settings section { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
+.ask, .why, .read, .answer, .settings section { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
 .ask { gap: 12px; padding: 32px var(--side) 28px; }
 .english { font-size: var(--big); letter-spacing: var(--tight); line-height: 1.05; overflow-wrap: break-word; }
 .gap { font-size: var(--heading); letter-spacing: var(--tight); line-height: 1.24; text-wrap: pretty; overflow-wrap: break-word; }
 .gap b { font-weight: 500; padding: 0 0.16em 0.04em; border-radius: var(--r-mark); background: var(--lilac); color: var(--on-colour); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.gap b.fixed { background: var(--black); color: var(--on-black); }
+.word-card .gap b { background: var(--paper); }
+.gap b.fixed, .word-card .gap b.fixed { background: var(--black); color: var(--on-black); }
 .blank { display: inline-block; width: 3.4em; height: 1em; margin: 0 2px; border-radius: var(--r-mark); background: var(--lilac); vertical-align: -0.16em; }
 .hint { font-size: var(--lead); color: var(--soft); }
 q { font-weight: 500; }
 
-.reveal { padding-bottom: 20px; }
-.word-card { min-height: clamp(210px, 39dvh, 330px); padding-bottom: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
-.word-card > :last-child { margin-top: auto; }
+/* A word keeps its size and place from the question to the answer. Only the colour of its article comes up behind it. */
+.word-card { position: relative; z-index: 1; min-height: clamp(210px, 31dvh, 250px); padding: 14px 16px 20px; display: grid; grid-template-columns: minmax(0, 1fr); }
+.word-card:not(.der, .die, .das, .plain) { background: transparent; }
+.word-card > div { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.word-card .hint { font-size: var(--body); }
+.word-card .fit.long { font-size: var(--big); }
+.swap { display: grid; grid-template-columns: minmax(0, 1fr); }
+.swap > * { grid-area: 1 / 1; }
+.off { opacity: 0; visibility: hidden; }
+.below { flex: 1; display: flex; flex-direction: column; }
 .result { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 30px; }
-.article { display: block; font-size: var(--display); font-weight: 300; letter-spacing: var(--tight); line-height: 0.98; }
-/* After a mistake the black card looks out from behind the word, so the word keeps the colour of its gender. */
-.tuck { border-radius: var(--r) var(--r) 0 0; padding-bottom: calc(16px + var(--r)); }
-.tuck + .word-card { margin-top: calc(-1 * var(--r)); }
+/* The key to the colours: three labels, until the colour of the right one fills the card. */
+.articles { display: flex; gap: 6px; margin-bottom: 10px; font-size: var(--title); letter-spacing: var(--snug); line-height: 1; }
+.articles span { padding: 5px 13px 8px; border-radius: 999px; color: var(--on-colour); }
+.articles.known span { background: transparent; opacity: 0.4; }
+.articles.known .it { opacity: 1; box-shadow: inset 0 0 0 1.5px currentColor; }
+/* After a mistake the black card comes out from under the word. */
+.tuck { margin-top: calc(-1 * var(--r)); border-radius: 0 0 var(--r) var(--r); padding-top: calc(12px + var(--r)); padding-bottom: 14px; }
 .about { padding: 22px var(--side) 0; display: grid; gap: 4px; }
 .about .meaning { font-size: var(--title); font-weight: 500; letter-spacing: var(--snug); line-height: 1.12; }
 .about .forms { color: var(--soft); }
@@ -201,8 +214,16 @@ details > :not(summary) { margin-bottom: 14px; }
 .story:has(+ .sheet) { padding-bottom: 60dvh; }
 .sheet { position: fixed; z-index: 2; inset: auto 8px calc(8px + max(0px, env(safe-area-inset-bottom) - 12px)); max-width: 544px; max-height: 60dvh; overflow-y: auto; margin: 0 auto; padding: 18px 16px 6px; box-shadow: 0 40px 0 var(--gutter) var(--ground); display: grid; gap: 6px; }
 @keyframes rise { from { transform: translateY(calc(100% + 40px)); } }
-@media (prefers-reduced-motion: no-preference) { .sheet { animation: rise 0.3s cubic-bezier(0.32, 0.72, 0, 1); } }
-.sheet .article, .sheet .fit { font-size: var(--big); }
+@keyframes appear { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .sheet { animation: rise 0.3s cubic-bezier(0.32, 0.72, 0, 1); }
+  .appear { animation: appear var(--fade); }
+  .word-card, .sheet, .articles span, .text [data-g], .btn { transition: background-color var(--fade), color var(--fade), opacity var(--fade), box-shadow var(--fade); }
+  .swap > *, .hint { transition: opacity var(--fade), visibility var(--fade); }
+}
+.sheet > .appear { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.sheet .articles { margin-bottom: 2px; }
+.sheet .fit { font-size: var(--big); }
 .sheet .fit.long { font-size: var(--heading); }
 .sheet .meaning { margin-top: 6px; font-size: var(--body); line-height: 1.3; }
 .sheet-sentence { margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--rule); }

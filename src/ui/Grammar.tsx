@@ -2,7 +2,7 @@ import { useMemo, useState } from "preact/hooks";
 import { TOPICS, type Exercise, type GrammarTopic } from "../content";
 import { checkAnswer, type Verdict } from "../lib/answer";
 import { grammarSession, mastery, nextTopic, shuffle } from "../lib/practice";
-import { announce, AnswerField, Button, FitWord, Option, Options, Outcome, Report, Session } from "./parts";
+import { announce, AnswerField, Button, FitWord, Gap, Option, Options, Outcome, Report, Session, useAnswer } from "./parts";
 import { getLive, go, log, update, useLive } from "./store";
 
 const NOTE = { article: "Look at the article.", capital: "Right. Mind the capital letter.", umlaut: "Right. Mind the ä, ö, ü or ß.", close: "Almost. Compare the spelling." };
@@ -63,33 +63,34 @@ export function Grammar() {
   const next = (ok: boolean) => { setScore(score + (ok ? 1 : 0)); setAt(at + 1); window.scrollTo(0, 0); };
   return (
     <Session title={topic.title} done={at} total={list.length} onClose={() => go("today")}>
-      <Question key={e.id} e={e} onAnswer={answered} onNext={next} rules={TOPICS.find((t) => t.id === e.topic)!} />
+      <Question e={e} onAnswer={answered} onNext={next} rules={TOPICS.find((t) => t.id === e.topic)!} />
     </Session>
   );
 }
 
 export function Question({ e, onAnswer, onNext, rules }: { e: Exercise; onAnswer: (ok: boolean) => void; onNext: (ok: boolean) => void; rules?: GrammarTopic }) {
-  const [text, setText] = useState("");
-  const [verdict, setVerdict] = useState<Verdict | null>(null);
+  const { text, verdict, setText, settle } = useAnswer(e.id);
   const options = useMemo(() => shuffle(e.options), [e]);
-  const settle = (v: Verdict) => { if (verdict) return; setVerdict(v); onAnswer(v.ok); announce(`${v.ok ? "Right" : "Not yet"}. ${e.answers[0]}. ${e.why}`); };
-  const check = () => { if (text.trim()) settle(checkAnswer(text, e.answers)); };
+  const answer = (v: Verdict, said?: string) => { if (verdict) return; settle(v, said); onAnswer(v.ok); announce(`${v.ok ? "Right" : "Not yet"}. ${e.answers[0]}. ${e.why}`); };
+  const check = () => { if (text.trim()) answer(checkAnswer(text, e.answers)); };
   return <>
-    <section class="ask">
-      <h2 class="gap" lang="de">{e.before}{verdict ? <b class={verdict.ok ? "" : "fixed"}>{verdict.ok && e.kind === "type" && !verdict.note ? text.trim() : e.answers[0]}</b> : <span class="blank" role="img" aria-label="gap" />}{e.after}</h2>
-      {e.hint && !verdict && <p class="hint" lang="de">{e.hint}</p>}
+    <section key={e.id} class="ask appear">
+      <Gap before={e.before} after={e.after} answer={verdict?.ok && e.kind === "type" && !verdict.note ? text.trim() : e.answers[0]} ok={verdict?.ok} />
+      {e.hint && <p class={`hint ${verdict ? "off" : ""}`} lang="de">{e.hint}</p>}
     </section>
-    {verdict ? <>
-      <Outcome ok={verdict.ok} note={verdict.note ? NOTE[verdict.note] : undefined} wrote={text.trim()} answer={e.answers[0]} why={e.why} />
-      <div class="aside">
-        {!verdict.ok && rules && <details><summary>See the rules again</summary><Rules topic={rules} /></details>}
-        <p class="tools"><Report id={e.id} /></p>
-      </div>
-    </> : e.kind === "choose"
-      ? <Options>{options.map((o) => <Option key={o} lang="de" text={o} onClick={() => { setText(o); settle({ ok: o === e.answers[0], note: null }); }} />)}</Options>
-      : <AnswerField value={text} onInput={setText} onEnter={check} label="The missing word" />}
-    {(verdict || e.kind === "type") && <div class="foot">{verdict
-      ? <Button forward autofocus onClick={() => onNext(verdict.ok)}>Next</Button>
-      : <><Button quiet onClick={() => settle({ ok: false, note: null })}>I don’t know</Button><Button disabled={!text.trim()} onClick={check}>Check</Button></>}</div>}
+    <div key={`${e.id}${!!verdict}`} class="below appear">
+      {verdict ? <>
+        <Outcome ok={verdict.ok} note={verdict.note ? NOTE[verdict.note] : undefined} wrote={text.trim()} answer={e.answers[0]} why={e.why} />
+        <div class="aside">
+          {!verdict.ok && rules && <details><summary>See the rules again</summary><Rules topic={rules} /></details>}
+          <p class="tools"><Report id={e.id} /></p>
+        </div>
+      </> : e.kind === "choose"
+        ? <Options>{options.map((o) => <Option key={o} lang="de" text={o} onClick={() => answer({ ok: o === e.answers[0], note: null }, o)} />)}</Options>
+        : <AnswerField value={text} onInput={setText} onEnter={check} label="The missing word" />}
+      {(verdict || e.kind === "type") && <div class="foot">{verdict
+        ? <Button forward autofocus onClick={() => onNext(verdict.ok)}>Next</Button>
+        : <><Button quiet onClick={() => answer({ ok: false, note: null })}>I don’t know</Button><Button disabled={!text.trim()} onClick={check}>Check</Button></>}</div>}
+    </div>
   </>;
 }

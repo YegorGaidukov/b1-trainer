@@ -40,7 +40,8 @@ Text on the colours below is always `--on-colour`.
 
 - Blue, orange and green are only for gender. Not for topics, links, success or errors.
 - A mistake is black, not red, because red is too close to the orange of die. A right answer is lilac with a check mark, not green, because green is das.
-- Before an answer, never show the colour of a word's gender. It gives the answer away.
+- Show what the colours of der, die and das mean wherever they are used. `Articles` puts the three labels above a noun, each in its colour. After the answer the right label stays and its colour fills the card. A coloured card without the labels looks like a random choice of colour.
+- Before an answer, show all three labels or none, never only the right one. It gives the answer away.
 - Colour is never the only sign. The article, the words "Right" or "Not yet", or a check mark says the same.
 - ✓ Colours are written only in the `:root` block. Everywhere else use a token.
 - ✓ Text has a contrast of at least 4.5 to 1 on every surface it is used on.
@@ -59,7 +60,7 @@ Inter Tight, included with the app so that it works offline. 1rem is 18 px.
 | `--big` | up to 2.7rem | The next topic, the English word to translate, minutes, the word in the reading panel |
 | `--display` | up to 3.65rem | The one big word |
 
-- Weights: 300 for articles and numbers, 400 for text, 500 for headings and names, 600 only for a word inside a sentence.
+- Weights: 300 for numbers, 400 for text and articles, 500 for headings and names, 600 only for a word inside a sentence.
 - Tracking gets tighter as text gets larger: `--near`, `--snug`, `--tight`. Text at `--small` and `--body` has none.
 - ✓ Sizes and tracking always come from a token.
 - German text has `lang="de"`, so that VoiceOver reads it correctly and long words break in the right place.
@@ -76,13 +77,15 @@ Inter Tight, included with the app so that it works offline. 1rem is 18 px.
 
 ## Motion
 
-Motion shows where you are going, and only that. It never plays on its own and never repeats.
+Motion shows where you are going or what has changed, and only that. It never plays on its own and never repeats.
 
 - A new screen slides in from the right over the old one. Going back slides it out to the right again. `Stack` does this for every screen in `App`, so a screen needs nothing of its own.
 - Swiping to the right anywhere on a screen does what its close button does. Give `Session` the property `stay` where leaving by accident would lose answers, as in the starting test.
-- The reading panel rises from the bottom when it opens. Tapping another word changes it without motion.
-- Nothing moves between two exercises. You see that change up to a hundred times a day.
-- One curve for everything, `cubic-bezier(0.32, 0.72, 0, 1)`, and at most 0.34 seconds. With "Reduce motion" on the iPhone, screens change at once.
+- The reading panel rises from the bottom when it opens. Tapping another word fades the new one in.
+- In an exercise nothing changes its place. The question stays where it is when the answer comes, and the next question starts in the same place. Give a card the space it needs after the answer from the beginning, with `Swap` or `Gap`.
+- What changes in its place fades, with `--fade` (0.28 seconds). New content has the class `appear`, and a `key` so that it is drawn again.
+- What moves across the screen uses one curve, `cubic-bezier(0.32, 0.72, 0, 1)`, and at most 0.34 seconds.
+- With "Reduce motion" on the iPhone, everything changes at once.
 
 ## Parts
 
@@ -95,7 +98,11 @@ Motion shows where you are going, and only that. It never plays on its own and n
 | `Options` and `Option` | Answers to tap, all in one lilac card |
 | `AnswerField` | An answer to type, with ä ö ü ß |
 | `Outcome` | Result of an answer: lilac when right, black with the right answer when not |
-| `.word-card`, with `.tuck` before it | A word after the answer. After a mistake a black card looks out from behind, and the word keeps the colour of its gender |
+| `.word-card`, with `.tuck` after it | A word, before and after the answer. Before, it has no colour. After a mistake a black card comes out from under it, and the word keeps the colour of its gender |
+| `Articles` | der, die and das in their colours, above every noun that has a card |
+| `Gap` | A sentence with a gap that the answer fades into |
+| `Swap` | Two contents in one place, with space for both |
+| `useAnswer` | What was typed or chosen, and whether it was right. Empty again for every new exercise |
 | `Button` | Main action, one per screen. `forward` adds the arrow and is for moving on. `quiet` is the second choice |
 | `.foot` | Bar at the bottom with the main button |
 | `.link` | Small action in plain text, such as Listen or Report a mistake |

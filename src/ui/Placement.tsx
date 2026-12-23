@@ -3,7 +3,7 @@ import { TOPICS, WORDS } from "../content";
 import { meanings, shuffle } from "../lib/practice";
 import { newCard, review } from "../lib/srs";
 import { Question, record } from "./Grammar";
-import { Button, FitWord, Option, Options, Session } from "./parts";
+import { Articles, Button, FitWord, Option, Options, Session } from "./parts";
 import { go, update } from "./store";
 
 export function Placement() {
@@ -38,7 +38,7 @@ export function Placement() {
   const e = items[step];
   if (e) return (
     <Session title="Starting test" done={step} total={total} stay onClose={leave}>
-      <Question key={e.id} e={e} onAnswer={(ok) => { record(e, ok); if (!ok) setWrong({ ...wrong, [e.topic]: (wrong[e.topic] ?? 0) + 1 }); }} onNext={() => advance()} />
+      <Question e={e} onAnswer={(ok) => { record(e, ok); if (!ok) setWrong({ ...wrong, [e.topic]: (wrong[e.topic] ?? 0) + 1 }); }} onNext={() => advance()} />
     </Session>
   );
   const { w, options } = words[step - items.length];
@@ -48,8 +48,11 @@ export function Placement() {
   };
   return (
     <Session title="Starting test" done={step} total={total} stay onClose={leave}>
-      <section class="ask"><div lang="de"><FitWord key={w.id} as="h2" text={w.gender ? w.bare : w.de} /></div><p class="hint">What does it mean?</p></section>
-      <Options>{options.map((o) => <Option key={w.id + o} text={o} onClick={() => pick(o === w.en)} />)}<button type="button" key={`${w.id}?`} class="unsure" onClick={() => pick(false)}>I don’t know</button></Options>
+      <section class="card word-card"><div key={w.id} class="appear">
+        <p class="hint">What does it mean?</p>
+        <div>{w.gender && <Articles />}<div lang="de"><FitWord as="h2" text={w.gender ? w.bare : w.de} /></div></div>
+      </div></section>
+      <div key={w.id} class="below appear"><Options>{options.map((o) => <Option key={o} text={o} onClick={() => pick(o === w.en)} />)}<button type="button" class="unsure" onClick={() => pick(false)}>I don’t know</button></Options></div>
     </Session>
   );
 }
