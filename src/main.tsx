@@ -11,6 +11,10 @@ z.config({ jitless: true });
 // The new version can still decline, see public/sw-takeover.js, so ask every time.
 const activate = registerSW({
   immediate: true,
+  // The iPhone often brings the app back from memory without loading it. The browser only looks for a new version when it loads.
+  onRegisteredSW: (_, registration) => {
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) registration?.update().catch(() => { /* offline: next time */ }); });
+  },
   onNeedRefresh: () => {
     const swap = () => { if (document.hidden && getLive().screen === "today" && !getLive().correcting) void activate(true); };
     document.addEventListener("visibilitychange", swap);
