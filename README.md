@@ -11,9 +11,11 @@ npm test         # logic and content checks
 npm run build    # writes dist/
 ```
 
-Words are in `src/content/words.txt`, grammar in `src/content/grammar.txt`, email tasks in `src/content/writing.ts`. Stories are in `src/content/stories/`: public-domain texts from German Wikisource with a meaning for every word and a translation of every sentence. The format is explained in `parse.ts`.
+Words are in `src/content/words.txt`, a second sentence for every verb in `verbs.txt`, grammar in `src/content/grammar.txt`, email tasks in `src/content/writing.ts`. Stories are in `src/content/stories/`: public-domain texts from German Wikisource with a meaning for every word and a translation of every sentence. The format is explained in `parse.ts`.
 
-The app speaks English and Russian. Every content file has its Russian next to it (`words.ru.txt`, `grammar.ru.txt`, `stories/*.ru.txt`), and the texts of the interface are in `src/text/`. If you add or change content, change the Russian too: `npm test` fails when something is missing.
+New words are three verbs to one other word. A verb has two cards: what it means (`w:`), and how it is used (`v:`), which asks for a sentence, the Perfekt and an irregular Präteritum. The number of new words for today is a suggestion: after it there is always another round (`moreWords` in `src/lib/plan.ts`). Many of the verbs were chosen with the German list of [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (OpenSubtitles, CC BY-SA 4.0). The sentences are our own.
+
+The app speaks English and Russian. Every content file has its Russian next to it (`words.ru.txt`, `verbs.ru.txt`, `grammar.ru.txt`, `stories/*.ru.txt`), and the texts of the interface are in `src/text/`. If you add or change content, change the Russian too: `npm test` fails when something is missing.
 
 How the app looks and why is in [DESIGN.md](DESIGN.md). Read it before changing or adding a screen.
 

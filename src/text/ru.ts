@@ -9,7 +9,7 @@ const words = (n: number) => plural(n, "слово", "слова", "слов");
 const days = (n: number) => plural(n, "день", "дня", "дней");
 const mistakes = (n: number) => plural(n, "ошибка", "ошибки", "ошибок");
 const points = (n: number) => plural(n, "балл", "балла", "баллов");
-const note = { article: "Проверь артикль.", capital: "Верно. Только пиши с большой буквы.", umlaut: "Верно. Только не забывай про ä, ö, ü и ß.", close: "Почти. Посмотри, как пишется." };
+const note = { article: "Проверь артикль.", capital: "Верно. Только пиши с большой буквы.", umlaut: "Верно. Только не забывай про ä, ö, ü и ß.", close: "Почти. Посмотри, как пишется.", whole: "Верно, но не хватает одной части." };
 
 /** Says «ты», talks the way people talk, and uses masculine forms for the learner. */
 export const ru: Texts = {
@@ -35,7 +35,7 @@ export const ru: Texts = {
 
   today: {
     title: "Сегодня",
-    words, fresh: (n) => plural(n, "новое", "новых", "новых"),
+    words: (n) => plural(n, "вопрос", "вопроса", "вопросов"), fresh: (n) => plural(n, "новый", "новых", "новых"),
     needKey: "Для проверки писем нужен ключ API. Добавь его в настройках.", exam: "Чтение и аудирование", doneNow: "Пока всё",
     countdown: (left) => left === null ? "Дата экзамена не указана" : left > 1 ? `До экзамена ${days(left)}` : left === 1 ? "Экзамен завтра" : left === 0 ? "Экзамен сегодня. Viel Erfolg!" : "Экзамен позади",
     register: (place, date, left) => `Запишись на экзамен${place && ` (${place})`}. Последний день: ${date}. ${left === 0 ? "Это сегодня." : `Есть ещё ${days(left)}.`}`,
@@ -50,7 +50,7 @@ export const ru: Texts = {
   words: {
     title: "Слова", note: { ...note, capital: "Верно. Только существительные пишутся с большой буквы." },
     end: (right, total) => `С первого раза: ${right} из ${total}. Остальные спрошу завтра.`,
-    none: "Повторять пока нечего. Новые слова будут завтра.",
+    none: "На сегодня слова кончились. Завтра повторим.", more: "Ещё",
     easy: "Слишком легко", next: "Дальше", plural: "Мн. число:",
     typeNoun: "Напиши на немецком, с der, die или das.", type: "Напиши на немецком.",
     fromText: "Из твоего письма", fromTextAsk: "Тут у тебя была ошибка. Как правильно?",

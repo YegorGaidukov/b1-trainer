@@ -1,0 +1,243 @@
+# How each verb is used: German | sentence with [gap] | English of the sentence
+# The gap is the part learners get wrong: the preposition, the form, or the case after the verb. Shown with the verb, but without its preposition.
+sich bewerben um | Er [bewirbt] sich um einen Studienplatz. | He is applying for a place at university.
+kündigen | Der Vermieter hat uns die Wohnung [gekündigt]. | The landlord has given us notice on the flat.
+einstellen | Im Sommer [stellt] das Hotel mehr Personal ein. | In summer the hotel hires more staff.
+verdienen | Letztes Jahr hat sie mehr [verdient]. | Last year she earned more.
+sich kümmern um | Wer kümmert sich [um] deine Katze? | Who is taking care of your cat?
+erledigen | Hast du alles [erledigt]? | Have you got everything done?
+vereinbaren | Wir haben ein Treffen für Montag [vereinbart]. | We have arranged a meeting for Monday.
+umziehen | Nächsten Monat [ziehen] wir nach Leipzig um. | Next month we are moving to Leipzig.
+einziehen | Die neuen Nachbarn sind gestern [eingezogen]. | The new neighbours moved in yesterday.
+mieten | Für den Umzug haben wir einen Transporter [gemietet]. | We rented a van for the move.
+vermieten | Sie hat ihr Zimmer an einen Studenten [vermietet]. | She has let her room to a student.
+renovieren | Vor dem Einzug haben wir alles [renoviert]. | Before moving in we renovated everything.
+sich beschweren über | Die Gäste beschweren sich [über] das Essen. | The guests are complaining about the food.
+reparieren | Mein Vater hat die Waschmaschine selbst [repariert]. | My father repaired the washing machine himself.
+sich erholen von | Er muss sich [von] der Operation erholen. | He has to recover from the operation.
+untersuchen | Der Arzt hat mich gründlich [untersucht]. | The doctor examined me thoroughly.
+abnehmen | Er [nimmt] ab, weil er viel Sport macht. | He is losing weight because he does a lot of sport.
+zunehmen | Im Winter [nimmt] sie immer ein bisschen zu. | In winter she always puts on a little weight.
+rauchen | Früher hat er sehr viel [geraucht]. | He used to smoke a lot.
+sich fühlen | Ich fühle [mich] heute nicht gut. | I do not feel well today.
+wehtun | Mir [tut] der Rücken weh. | My back hurts.
+ausfüllen | [Füllen] Sie bitte dieses Formular aus. | Please fill in this form.
+unterschreiben | Haben Sie den Vertrag schon [unterschrieben]? | Have you signed the contract yet?
+beantragen | Sie hat gestern ein Visum [beantragt]. | She applied for a visa yesterday.
+sich anmelden für | Ich habe mich [für] den Sprachkurs angemeldet. | I have registered for the language course.
+abholen | Ich [hole] dich um sechs vom Bahnhof ab. | I will pick you up from the station at six.
+verlängern | Ich habe meinen Pass [verlängert]. | I have had my passport extended.
+sich erkundigen nach | Sie erkundigt sich [nach] den Preisen. | She is asking about the prices.
+überweisen | Ich habe die Miete gestern [überwiesen]. | I transferred the rent yesterday.
+verpassen | Beeil dich, sonst [verpassen] wir den Zug! | Hurry up, or we will miss the train!
+umsteigen | Sie [steigen] in Köln um und fahren weiter nach Bonn. | You change in Cologne and travel on to Bonn.
+aussteigen | Wir sind an der falschen Haltestelle [ausgestiegen]. | We got off at the wrong stop.
+buchen | Ich habe den Flug im Internet [gebucht]. | I booked the flight online.
+ankommen | Der Zug [kommt] um neun Uhr in Wien an. | The train arrives in Vienna at nine.
+sich verspäten | Der Bus hat [sich] heute verspätet. | The bus was late today.
+reservieren | Wir haben einen Tisch für vier Personen [reserviert]. | We have reserved a table for four.
+bestehen | Sie hat die Prüfung mit einer guten Note [bestanden]. | She passed the exam with a good mark.
+durchfallen | Letztes Jahr ist er durch die Prüfung [durchgefallen]. | Last year he failed the exam.
+sich vorbereiten auf | Sie bereitet sich [auf] ein Gespräch vor. | She is preparing for an interview.
+wiederholen | Am Abend [wiederhole] ich die neuen Wörter. | In the evening I revise the new words.
+teilnehmen an | Er [nimmt] an einem Deutschkurs teil. | He is taking part in a German course.
+sich konzentrieren auf | Du musst dich [auf] deine Arbeit konzentrieren. | You have to concentrate on your work.
+erklären | Die Lehrerin hat uns die Regel [erklärt]. | The teacher explained the rule to us.
+sich gewöhnen an | Man gewöhnt sich schnell [an] das Wetter. | You quickly get used to the weather.
+umtauschen | Ich habe die Schuhe [umgetauscht], weil sie zu klein waren. | I exchanged the shoes because they were too small.
+bestellen | Zum Nachtisch [bestellt] sie immer ein Eis. | For dessert she always orders an ice cream.
+ausgeben | Er [gibt] zu viel Geld für Kleidung aus. | He spends too much money on clothes.
+sparen | Sie [spart] für eine neue Küche. | She is saving for a new kitchen.
+sich leisten | Eine so teure Wohnung kann ich [mir] nicht leisten. | I cannot afford such an expensive flat.
+vergleichen | Ich habe die Preise im Internet [verglichen]. | I compared the prices online.
+liefern | Das Sofa wird am Freitag [geliefert]. | The sofa is being delivered on Friday.
+reklamieren | Sie hat die kaputte Lampe im Geschäft [reklamiert]. | She complained to the shop about the broken lamp.
+sich freuen auf | Wir freuen uns schon sehr [auf] den Urlaub nächste Woche. | We are really looking forward to our holiday next week.
+sich ärgern über | Ich ärgere mich [über] den Lärm. | I am annoyed about the noise.
+sich streiten mit | Er hat sich [mit] seinem Bruder gestritten. | He argued with his brother.
+sich entscheiden für | Sie hat sich für das blaue Kleid [entschieden]. | She decided on the blue dress.
+sich entschuldigen für | Er hat sich [für] seinen Fehler entschuldigt. | He apologised for his mistake.
+sich verstehen mit | Sie hat sich schon immer gut mit ihrem Vater [verstanden]. | She has always got on well with her father.
+einladen | Sie [lädt] uns zum Essen ein. | She is inviting us for a meal.
+vertrauen | Sie vertraut [ihrem] Arzt. | She trusts her doctor. (ihr)
+vermissen | Er [vermisst] seine Familie sehr. | He misses his family very much.
+stattfinden | Der Kurs [findet] jeden Dienstag statt. | The course takes place every Tuesday.
+sich unterhalten über | Am liebsten [unterhält] er sich über Politik. | He likes talking about politics best.
+sich interessieren für | Interessierst du dich [für] Kunst? | Are you interested in art?
+sich verabreden mit | Heute bin ich nicht frei, ich habe mich [mit] Paul verabredet. | I am not free today, I have arranged to meet Paul.
+sich langweilen | Ohne Handy [langweilen] sich die Kinder. | Without a phone the children are bored.
+veröffentlichen | Nächstes Jahr [veröffentlicht] sie ihr erstes Buch. | Next year she is publishing her first book.
+ausleihen | Ich habe mir ein Fahrrad [ausgeliehen]. | I have borrowed a bike.
+gewinnen | Unsere Mannschaft [gewinnt] fast jedes Spiel. | Our team wins almost every match.
+schützen vor | Die Creme schützt die Haut [vor] der Sonne. | The cream protects the skin from the sun.
+verbieten | Der Arzt hat ihm den Alkohol [verboten]. | The doctor has forbidden him alcohol.
+erlauben | Meine Eltern haben [mir] die Reise erlaubt. | My parents allowed me to go on the trip.
+verbrauchen | Letztes Jahr haben wir weniger Wasser [verbraucht]. | Last year we used less water.
+wegwerfen | Er [wirft] nie etwas weg. | He never throws anything away.
+trennen | Hast du Papier und Plastik [getrennt]? | Have you separated paper and plastic?
+verbessern | Sie hat ihre Aussprache [verbessert]. | She has improved her pronunciation.
+verändern | Kinder [verändern] das ganze Leben. | Children change your whole life.
+sich engagieren für | Er engagiert sich [für] den Umweltschutz. | He is active for the protection of the environment.
+vorschlagen | Was hat sie [vorgeschlagen]? | What did she suggest?
+sich erinnern an | Erinnerst du dich [an] unseren ersten Tag? | Do you remember our first day?
+teilen | Sie hat ihr Brot mit mir [geteilt]. | She shared her bread with me.
+denken an | Ich denke oft [an] meine Großeltern. | I often think of my grandparents.
+warten auf | Auf wen hast du so lange [gewartet]? | Who did you wait for so long?
+sich melden bei | Er hat sich seit Wochen nicht [bei] mir gemeldet. | He has not been in touch with me for weeks.
+absagen | Leider muss ich das Treffen [absagen]. | Unfortunately I have to cancel the meeting.
+verschieben | Sie haben die Besprechung auf morgen [verschoben]. | They have postponed the meeting until tomorrow.
+empfehlen | Welches Restaurant [empfiehlst] du mir? | Which restaurant do you recommend to me?
+versprechen | Er [verspricht] immer viel und tut dann nichts. | He always promises a lot and then does nothing.
+versuchen | [Versuch] es noch einmal! | Try it once more! (du)
+vorhaben | Habt ihr am Samstag schon etwas [vor]? | Do you have any plans for Saturday yet?
+aufhören mit | Wann [hört] der Regen endlich auf? | When will the rain finally stop?
+sich beeilen | Beeil [dich], wir sind spät dran! | Hurry up, we are late!
+benutzen | Diesen Computer hat lange niemand [benutzt]. | Nobody has used this computer for a long time.
+bemerken | Niemand hat [bemerkt], dass ich weg war. | Nobody noticed that I was gone.
+bitten um | Sie bittet ihren Chef [um] mehr Geld. | She is asking her boss for more money.
+sich bedanken für | Hast du dich schon [für] das Geschenk bedankt? | Have you said thank you for the present yet?
+erreichen | Ich habe ihn gestern nicht [erreicht]. | I could not reach him yesterday.
+mitbringen | Er hat uns Kuchen [mitgebracht]. | He brought us cake.
+gefallen | Wie [gefällt] dir meine neue Wohnung? | How do you like my new flat?
+passieren | Was ist denn hier [passiert]? | What has happened here?
+sich verändern | Unsere Stadt hat [sich] stark verändert. | Our town has changed a lot.
+aufwachsen | Ihre Kinder [wachsen] mit zwei Sprachen auf. | Her children are growing up with two languages.
+abhängen von | Der Preis hängt [von] der Größe ab. | The price depends on the size.
+probieren | Ich habe schon viele deutsche Käsesorten [probiert]. | I have already tried many kinds of German cheese.
+schmecken | Wie [schmeckt] dir die Suppe? | How does the soup taste?
+aufräumen | Er [räumt] nie seinen Schreibtisch auf. | He never tidies his desk.
+putzen | Hast du dir schon die Zähne [geputzt]? | Have you brushed your teeth yet?
+regnen | Im November [regnet] es hier fast jeden Tag. | In November it rains here almost every day.
+einschlafen | Das Baby [schläft] nur im Auto ein. | The baby only falls asleep in the car.
+leiten | Früher hat er ein Hotel [geleitet]. | He used to run a hotel.
+unterstützen | Der Verein [unterstützt] Familien mit wenig Geld. | The club supports families with little money.
+übernehmen | Sie hat die Leitung des Projekts [übernommen]. | She has taken over the management of the project.
+entlassen | Wenn die Firma weniger verdient, [entlässt] der Chef Leute. | When the company earns less, the boss lays people off.
+sich beschäftigen mit | Er beschäftigt sich in der Freizeit [mit] alten Autos. | In his free time he is busy with old cars.
+organisieren | Wer hat den Ausflug [organisiert]? | Who organised the trip?
+ablehnen | Er [lehnt] jede Hilfe ab. | He turns down any help.
+annehmen | Ich [nehme] die Einladung gern an. | I am happy to accept the invitation.
+entwickeln | Zusammen haben wir eine gute Lösung [entwickelt]. | Together we developed a good solution.
+ausziehen | Wir [ziehen] Ende Juni aus. | We are moving out at the end of June.
+anmachen | Es ist kalt. Ich [mache] die Heizung an. | It is cold. I am switching the heating on.
+ausmachen | Vergiss nicht, das Licht [auszumachen]! | Do not forget to switch the light off!
+abschließen | Nächstes Jahr [schließt] sie ihre Ausbildung ab. | She is completing her training next year.
+streichen | Wir haben die Wände weiß [gestrichen]. | We painted the walls white.
+sich befinden | Die Toiletten [befinden] sich im ersten Stock. | The toilets are on the first floor.
+stören | Die laute Musik hat uns die ganze Nacht [gestört]. | The loud music bothered us all night.
+gehören | Das Auto gehört [meinem] Bruder. | The car belongs to my brother. (mein)
+leiden unter | Er leidet [unter] starken Kopfschmerzen. | He suffers from bad headaches.
+sich verletzen | Pass auf, dass du [dich] nicht verletzt! | Take care not to hurt yourself!
+hinfallen | Vorsicht, es ist glatt! Man [fällt] leicht hin. | Careful, it is slippery! It is easy to fall over.
+sich ausruhen | Nach der Arbeit [ruhe] ich mich eine Stunde aus. | After work I rest for an hour.
+sich bewegen | Ich bewege [mich] zu wenig. | I do not get enough exercise.
+verschreiben | Können Sie mir etwas gegen den Husten [verschreiben]? | Can you prescribe me something for the cough?
+sich ernähren von | Er ernährt sich fast nur [von] Nudeln. | He lives almost entirely on pasta.
+vermeiden | So hat sie einen Streit [vermieden]. | That way she avoided an argument.
+sterben an | Viele Menschen sterben [an] dieser Krankheit. | Many people die of this disease.
+bestätigen | Das Hotel hat unsere Buchung [bestätigt]. | The hotel has confirmed our booking.
+beantworten | Sie hat meine E-Mail noch nicht [beantwortet]. | She has not answered my email yet.
+informieren über | Die Webseite informiert [über] alle Kurse. | The website gives information about all the courses.
+erhalten | Jeder Teilnehmer [erhält] ein Zertifikat. | Every participant receives a certificate.
+ausdrucken | Ich habe die Fahrkarten schon [ausgedruckt]. | I have already printed the tickets out.
+anrufen | [Ruf] mich bitte heute Abend an! | Please call me this evening! (du)
+fragen nach | Jemand hat [nach] dir gefragt. | Someone was asking about you.
+erfahren | Ich habe es erst gestern [erfahren]. | I only found out yesterday.
+abfahren | Der Bus [fährt] um zehn nach acht ab. | The bus leaves at ten past eight.
+besichtigen | Wann kann ich die Wohnung [besichtigen]? | When can I view the flat?
+verlassen | Er [verlässt] das Büro immer als Letzter. | He is always the last to leave the office.
+sich verlaufen | Ich habe [mich] im Wald verlaufen. | I got lost in the forest.
+anhalten | Der Bus [hält] hier nicht an. | The bus does not stop here.
+landen | Wir [landen] in zwanzig Minuten in Berlin. | We are landing in Berlin in twenty minutes.
+mitnehmen | [Nimmst] du mich im Auto mit? | Will you give me a lift?
+zurückkommen | Sie ist erst um Mitternacht [zurückgekommen]. | She only came back at midnight.
+verbringen | Er [verbringt] zu viel Zeit am Handy. | He spends too much time on his phone.
+ausfallen | Wegen des Wetters [fallen] alle Flüge aus. | All flights are cancelled because of the weather.
+vergessen | Er [vergisst] immer seinen Schlüssel. | He always forgets his key.
+nachdenken über | Sie denkt [über] einen neuen Beruf nach. | She is thinking about a new career.
+aufpassen auf | Am Samstag passt Oma [auf] die Kinder auf. | Grandma is looking after the children on Saturday.
+zuhören | Hör [mir] bitte zu! | Please listen to me!
+anfangen mit | Sie hat [mit] einem Tanzkurs angefangen. | She has started a dance course.
+aufgeben | Er [gibt] nie auf. | He never gives up.
+beschreiben | In dem Buch hat sie ihre Kindheit [beschrieben]. | In the book she described her childhood.
+begründen | Er hat seine Entscheidung gut [begründet]. | He gave good reasons for his decision.
+aufschreiben | [Schreib] die Nummer bitte auf! | Please write the number down! (du)
+lösen | Sie hat die Aufgabe ganz allein [gelöst]. | She solved the task all by herself.
+antworten auf | Bitte antworten Sie bis Freitag [auf] diese E-Mail. | Please reply to this email by Friday.
+zusammenfassen | Am Ende hat sie alles [zusammengefasst]. | At the end she summarised everything.
+bezahlen | Wer hat das Essen [bezahlt]? | Who paid for the meal?
+anprobieren | Sie hat fünf Kleider [anprobiert]. | She tried on five dresses.
+anbieten | Man hat ihr eine Stelle in Köln [angeboten]. | She was offered a job in Cologne.
+sich lohnen | Ein Besuch im Museum [lohnt] sich immer. | A visit to the museum is always worth it.
+zurückgeben | Er hat mir das Geld nie [zurückgegeben]. | He never gave me the money back.
+leihen | Meine Schwester hat [mir] ihr Fahrrad geliehen. | My sister lent me her bike.
+steigen | Im Sommer [steigt] die Temperatur auf 35 Grad. | In summer the temperature rises to 35 degrees.
+sinken | Nachts [sinkt] die Temperatur unter null. | At night the temperature falls below zero.
+verlieren | Beim Spielen [verliert] er nicht gern. | He does not like losing at games.
+kennenlernen | Im Kurs [lernt] man viele nette Leute kennen. | You get to know many nice people on the course.
+sich treffen mit | Heute Abend [trifft] sie sich mit ihrer Chefin. | This evening she is meeting her boss.
+sich verlieben in | Er hat sich [in] seine Nachbarin verliebt. | He has fallen in love with his neighbour.
+sich trennen von | Sie hat sich [von] ihrem Freund getrennt. | She has split up with her boyfriend.
+sich wundern über | Alle wundern sich [über] das warme Wetter. | Everyone is surprised at the warm weather.
+lachen über | Alle haben [über] seinen Witz gelacht. | Everyone laughed about his joke.
+lügen | Glaub ihm nicht, er [lügt] oft. | Do not believe him, he often lies.
+helfen bei | Er [hilft] seinem Sohn bei den Hausaufgaben. | He helps his son with his homework.
+gratulieren zu | Ich gratuliere dir [zur] bestandenen Prüfung! | Congratulations on passing the exam! (zu + article)
+heiraten | Sie haben vor zehn Jahren [geheiratet]. | They got married ten years ago.
+überraschen | Wir wollen ihn an seinem Geburtstag [überraschen]. | We want to surprise him on his birthday.
+überzeugen von | Sie konnte den Chef [von] ihrer Idee überzeugen. | She was able to convince the boss of her idea.
+träumen von | Er träumt [von] einem Haus am See. | He dreams of a house by a lake.
+glauben an | Wir glauben [an] dich! | We believe in you!
+hoffen auf | Die Bauern hoffen [auf] Regen. | The farmers are hoping for rain.
+sich verlassen auf | Ich verlasse mich [auf] dich. | I am relying on you.
+sich vorstellen | Am ersten Tag [stellen] sich alle vor. | On the first day everyone introduces themselves.
+erziehen | Es ist nicht leicht, Kinder zu [erziehen]. | It is not easy to bring up children.
+aussehen | Früher hat das Haus ganz anders [ausgesehen]. | The house used to look completely different.
+erzählen von | Er hat uns [von] seiner Reise erzählt. | He told us about his trip.
+berichten über | Alle Zeitungen haben [über] das Spiel berichtet. | All the newspapers reported on the match.
+herunterladen | Hier kann man das Formular [herunterladen]. | You can download the form here.
+diskutieren über | Im Kurs diskutieren wir [über] aktuelle Themen. | On the course we discuss current topics.
+genießen | Er sitzt auf dem Balkon und [genießt] die Sonne. | He is sitting on the balcony and enjoying the sun.
+ausgehen | Früher sind wir jedes Wochenende [ausgegangen]. | We used to go out every weekend.
+mitmachen | Bei dem Spiel haben alle [mitgemacht]. | Everyone joined in the game.
+unterbrechen | Er [unterbricht] mich ständig. | He interrupts me all the time.
+behaupten | In dem Artikel wird [behauptet], dass Kaffee gesund ist. | The article claims that coffee is healthy.
+führen zu | Der Regen hat [zu] langen Staus geführt. | The rain led to long traffic jams.
+sorgen für | Die Polizei sorgt [für] Sicherheit. | The police provide security.
+entstehen | Durch den Sturm sind große Schäden [entstanden]. | The storm caused great damage.
+verhindern | Seine schnelle Reaktion hat Schlimmeres [verhindert]. | His quick reaction prevented something worse.
+verursachen | Autos [verursachen] viel Lärm. | Cars cause a lot of noise.
+zerstören | Wir dürfen die Natur nicht [zerstören]. | We must not destroy nature.
+gelten | Die Karten [gelten] nur am Wochenende. | The tickets are only valid at the weekend.
+beschließen | Gestern hat die Regierung ein neues Gesetz [beschlossen]. | Yesterday the government passed a new law.
+wachsen | In unserem Garten [wächst] ein Apfelbaum. | An apple tree grows in our garden.
+fördern | Das Projekt wird vom Staat [gefördert]. | The project is funded by the state.
+bestehen aus | Unser Team besteht [aus] fünf Personen. | Our team consists of five people.
+warnen vor | Im Radio warnen sie [vor] einem Sturm. | On the radio they are warning about a storm.
+bekommen | Zum Geburtstag [bekommt] sie immer Blumen. | She always gets flowers for her birthday.
+lassen | Er [lässt] sein Auto in der Werkstatt reparieren. | He is having his car repaired at the garage.
+behalten | Er [behält] alle alten Briefe. | He keeps all his old letters.
+erkennen | Am Telefon [erkenne] ich ihre Stimme sofort. | On the phone I recognise her voice straight away.
+verschwinden | Jeden Morgen [verschwindet] er für eine Stunde im Bad. | Every morning he disappears into the bathroom for an hour.
+gelingen | Es ist [ihm] gelungen, eine Wohnung zu finden. | He succeeded in finding a flat.
+scheinen | Er [scheint] müde zu sein. | He seems to be tired.
+erwarten | Wir [erwarten] heute Abend zehn Gäste. | We are expecting ten guests this evening.
+sich überlegen | Hast du [dir] schon überlegt, was du kochst? | Have you thought about what you will cook?
+achten auf | Beim Einkaufen achte ich [auf] die Preise. | When shopping I pay attention to the prices.
+beweisen | Die Polizei hat [bewiesen], dass er dort war. | The police proved that he was there.
+vermuten | Das habe ich schon lange [vermutet]. | I have suspected that for a long time.
+nennen | Sie haben ihren Sohn Emil [genannt]. | They named their son Emil.
+ziehen | Der Zahnarzt hat mir einen Zahn [gezogen]. | The dentist pulled out one of my teeth.
+fehlen | Gestern haben im Kurs drei Leute [gefehlt]. | Three people were missing from the course yesterday.
+klappen | Mit dem Visum hat alles [geklappt]. | Everything worked out with the visa.
+halten von | Ich halte nichts [von] dem Plan. | I do not think much of the plan.
+sich wünschen | Ich wünsche [mir] ein neues Fahrrad. | I would like a new bike as a present.
+aufstehen | Am Sonntag [steht] er nie vor zehn auf. | He never gets up before ten on Sundays.
+aufwachen | Das Baby [wacht] jede Nacht dreimal auf. | The baby wakes up three times every night.
+einkaufen | Ich [kaufe] meistens auf dem Markt ein. | I usually do my shopping at the market.
+sich anziehen | Er [zieht] sich schnell an und geht zur Arbeit. | He gets dressed quickly and goes to work.
+schneiden | Er hat das Brot in Scheiben [geschnitten]. | He cut the bread into slices.
+riechen nach | In der Küche riecht es [nach] Kaffee. | It smells of coffee in the kitchen.
+gießen | Sie hat die Milch in ein Glas [gegossen]. | She poured the milk into a glass.
+frieren | Gestern haben wir an der Haltestelle [gefroren]. | We were freezing at the bus stop yesterday.
+vorbeikommen | Gestern ist mein Bruder kurz [vorbeigekommen]. | My brother dropped by briefly yesterday.

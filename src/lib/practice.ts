@@ -1,6 +1,7 @@
 import type { Exercise, GrammarTopic, Word } from "../content";
 import type { WritingTask } from "../content/writing";
 import { tr } from "./lang";
+import { checkAnswer, type Verdict } from "./answer";
 import type { Correction, State } from "./types";
 
 /** Fisher-Yates. `random` can be fixed in tests. */
@@ -38,6 +39,26 @@ export function bringForward(s: State, c: Correction, topics: GrammarTopic[]): s
   delete s.topicsDone[top];
   s.topicOrder = [top, ...(s.topicOrder.length ? s.topicOrder : topics.map((t) => t.id)).filter((id) => id !== top)];
   return top;
+}
+
+/** The verb with sich but without its preposition, because the preposition is often what is asked. */
+export const verbOf = (w: Word) => w.de.split(" ").slice(0, w.de.startsWith("sich ") ? 2 : 1).join(" ");
+export const formsOf = (w: Word) => { const [past, perfect] = w.extra.split(", "); return { past, perfect }; };
+export function isIrregular(w: Word): boolean {
+  const [past, ...rest] = formsOf(w).past.split(" ").filter((x) => x !== "sich");
+  const stem = verbOf(w).replace("sich ", "").slice(rest.join("").length).replace(/(?<=e[lr])n$|en$/, "");
+  return past !== `${stem}te` && past !== `${stem}ete`;
+}
+/** Verbs whose forms sound wrong with "er". */
+const WITH_ES = new Set(["passieren", "regnen", "stattfinden", "wehtun", "gelingen", "gelten", "entstehen", "klappen", "sich lohnen", "ausfallen", "führen zu"]);
+export const personOf = (w: Word) => (WITH_ES.has(w.de) ? "es" : "er");
+/** A form of the verb. Typing "er" as well is fine. */
+export const checkForm = (w: Word, form: string, text: string): Verdict => checkAnswer(text.trim().replace(/^(er|sie|es)\s+/i, ""), [form]);
+
+/** A typed word. Without sich or the preposition it is right, but it comes back sooner. */
+export function checkWord(w: Word, text: string): Verdict {
+  const whole = checkAnswer(text, [w.de]);
+  return !whole.ok && checkAnswer(text, acceptedForms(w)).ok ? { ok: true, note: "whole" } : whole;
 }
 
 /** What counts as right when typing a word: the full entry, or a verb or adjective without its preposition. */

@@ -1,5 +1,5 @@
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-const note = { article: "Look at the article.", capital: "Right. Mind the capital letter.", umlaut: "Right. Mind the ä, ö, ü or ß.", close: "Almost. Compare the spelling." };
+const note = { article: "Look at the article.", capital: "Right. Mind the capital letter.", umlaut: "Right. Mind the ä, ö, ü or ß.", close: "Almost. Compare the spelling.", whole: "Right, but a part is missing." };
 
 /** Every text of the interface. German headings stay in the screens, because they are the same in every language. */
 export const en = {
@@ -26,7 +26,7 @@ export const en = {
 
   today: {
     title: "Today",
-    words: (n: number) => plural(n, "word"), fresh: (n: number) => `${n} new`,
+    words: (n: number) => plural(n, "question"), fresh: (n: number) => `${n} new`,
     needKey: "Corrections need your API key. Add it in Settings.", exam: "Reading and listening", doneNow: "Done for now",
     countdown: (left: number | null) => left === null ? "No exam date yet" : left > 1 ? `${left} days until the exam` : left === 1 ? "The exam is tomorrow" : left === 0 ? "The exam is today. Viel Erfolg!" : "The exam is over",
     register: (place: string, date: string, left: number) => `Register${place && ` at ${place}`} by ${date}. ${left === 0 ? "That is today." : `${plural(left, "day")} left.`}`,
@@ -41,7 +41,7 @@ export const en = {
   words: {
     title: "Words", note: { ...note, capital: "Right. Nouns start with a capital letter." },
     end: (right: number, total: number) => `${right} of ${total} right the first time. The others come back tomorrow.`,
-    none: "No words are due right now. New ones come tomorrow.",
+    none: "You have seen every word today. They come back tomorrow.", more: "Keep going",
     easy: "Too easy", next: "Next word", plural: "Plural:",
     typeNoun: "Type the German word with der, die or das.", type: "Type the German word.",
     fromText: "From your text", fromTextAsk: "You got this wrong in an email. What belongs in the gap?",

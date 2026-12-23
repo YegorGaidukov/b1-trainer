@@ -1,4 +1,4 @@
-export type AnswerNote = null | "article" | "capital" | "umlaut" | "close";
+export type AnswerNote = null | "article" | "capital" | "umlaut" | "close" | "whole";
 export interface Verdict { ok: boolean; note: AnswerNote }
 
 const clean = (s: string) =>

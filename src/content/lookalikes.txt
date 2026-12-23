@@ -1,8 +1,8 @@
 # Words that are easy to mix up, one group per line. New ones from the same group are introduced days apart.
 die Miete; der Mieter; der Vermieter; mieten; vermieten
-umziehen; einziehen
+umziehen; einziehen; ausziehen
 der Umzug; der Aufzug; der Ausflug
-abnehmen; zunehmen; teilnehmen an
+abnehmen; zunehmen; teilnehmen an; annehmen
 teilen; teilnehmen an
 umsteigen; aussteigen
 der Vorteil; der Nachteil
@@ -37,3 +37,23 @@ das Geschenk; der Geschmack
 durchfallen; gefallen; falls
 die Nachricht; der Unterricht
 sich anmelden für; sich melden bei
+verlassen; sich verlassen auf; sich verlaufen
+verlieren; sich verlieben in
+anmachen; ausmachen
+bestehen; bestehen aus; entstehen
+erhalten; behalten; sich unterhalten über
+leihen; ausleihen
+abschließen; beschließen
+steigen; sinken
+erkennen; kennenlernen; nennen
+erfahren; die Erfahrung; abfahren
+beantworten; antworten auf
+behaupten; behalten
+sich vorstellen; vorschlagen
+aufgeben; ausgeben; zurückgeben
+ablehnen; annehmen
+vermeiden; vermieten; vermuten
+aufstehen; aufwachen
+verhindern; verursachen
+ausfallen; durchfallen; hinfallen
+mitnehmen; mitbringen; mitmachen

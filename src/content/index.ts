@@ -2,13 +2,17 @@ import wordsRaw from "./words.txt?raw";
 import grammarRaw from "./grammar.txt?raw";
 import wordsRu from "./words.ru.txt?raw";
 import grammarRu from "./grammar.ru.txt?raw";
+import verbsRaw from "./verbs.txt?raw";
+import verbsRu from "./verbs.ru.txt?raw";
 import groupsRaw from "./lookalikes.txt?raw";
-import { learningOrder, parseGroups } from "./order";
+import { learningOrder, parseGroups, withUses } from "./order";
 import type { Both } from "../lib/lang";
 import type { Topic } from "../lib/types";
 
 export type Gender = "der" | "die" | "das";
 export interface Word { id: string; theme: string; de: string; gender: Gender | null; bare: string; kind: "noun" | "verb" | "other"; extra: string; meaning: Both; before: string; gap: string; after: string; sentenceMeaning: Both }
+/** A second sentence for a verb. Its gap is what learners get wrong: the preposition, the form or the case. */
+export interface Use { before: string; gap: string; after: string; meaning: Both }
 export interface Exercise { id: string; topic: string; kind: "choose" | "type"; before: string; after: string; hint: Both | null; answers: string[]; options: string[]; why: Both }
 export interface GrammarTopic { id: Topic; title: Both; purpose: Both; rules: Both[]; examples: { de: string; meaning: Both }[]; exercises: Exercise[] }
 
@@ -17,6 +21,8 @@ const quotes = (en: string, ru: string): Both => ({ en: en.replace(/"([^"]*)"/g,
 const lines = (raw: string) => raw.split(/\r?\n/).filter((l) => l.trim() && !/^#(?!# )/.test(l));
 const cells = (line: string) => line.split("|").map((c) => c.trim());
 const fail = (what: string, line: string): never => { throw new Error(`${what}: ${line}`); };
+
+const gapIn = (sentence: string, line: string) => { const m = /^([^[]*)\[([^\]]+)\]([^[]*)$/.exec(sentence) ?? fail("sentence needs one [gap]", line); return { before: m[1], gap: m[2], after: m[3] }; };
 
 /** Word lists and their Russian, which is found by the German word. */
 export function parseWords(raw: string, ruRaw: string): Word[] {
@@ -30,15 +36,26 @@ export function parseWords(raw: string, ruRaw: string): Word[] {
     const [de, extra, en, sentence, sentenceEn] = c;
     const ru = russian.get(de) ?? fail("no Russian for", de);
     if (ru.length !== 2 || !ru[0] || !ru[1]) fail("Russian needs 3 cells", de);
-    const m = /^([^[]*)\[([^\]]+)\]([^[]*)$/.exec(sentence) ?? fail("sentence needs one [gap]", line);
     const art = /^(der|die|das) (.+)$/.exec(de);
     out.push({
       id: `w:${de}`, theme, de, gender: (art?.[1] as Gender) ?? null, bare: art?.[2] ?? de,
       kind: art ? "noun" : /, (hat|ist) /.test(extra) ? "verb" : "other",
-      extra: extra === "-" ? "" : extra, meaning: { en, ru: ru[0] }, before: m[1], gap: m[2], after: m[3], sentenceMeaning: { en: sentenceEn, ru: ru[1] },
+      extra: extra === "-" ? "" : extra, meaning: { en, ru: ru[0] }, ...gapIn(sentence, line), sentenceMeaning: { en: sentenceEn, ru: ru[1] },
     });
   }
   if (russian.size !== out.length) fail("Russian for words that are not in the list", `${russian.size}, not ${out.length}`);
+  return out;
+}
+
+/** The sentences that show how verbs are used, by the id of the verb. */
+export function parseUses(raw: string, ruRaw: string): Map<string, Use> {
+  const russian = new Map(lines(ruRaw).map((l) => cells(l) as [string, string]));
+  const out = new Map(lines(raw).map((line) => {
+    const [de, sentence, en] = cells(line);
+    if (!en) fail("verb needs 3 cells", line);
+    return [`w:${de}`, { ...gapIn(sentence, line), meaning: { en, ru: russian.get(de) ?? fail("no Russian for", de) } }] as const;
+  }));
+  if (russian.size !== out.size) fail("Russian for verbs that are not in the list", `${russian.size}, not ${out.size}`);
   return out;
 }
 
@@ -80,7 +97,12 @@ export function parseGrammar(raw: string, ruRaw: string): GrammarTopic[] {
 
 export const WORDS = parseWords(wordsRaw, wordsRu);
 export const TOPICS = parseGrammar(grammarRaw, grammarRu);
+export const USES = parseUses(verbsRaw, verbsRu);
 export const wordById = new Map(WORDS.map((w) => [w.id, w]));
 export const exerciseById = new Map(TOPICS.flatMap((t) => t.exercises).map((e) => [e.id, e]));
 /** Ids of all words in the order in which new ones are introduced. */
-export const LEARNING_ORDER = learningOrder(WORDS, parseGroups(groupsRaw)).map((de) => `w:${de}`);
+export const LEARNING_ORDER = learningOrder(WORDS.map((w) => ({ ...w, verb: w.kind === "verb" })), parseGroups(groupsRaw)).map((de) => `w:${de}`);
+/** A verb has two cards: "w:" asks what it means, "v:" how it is used. The second one follows a few words after the first. */
+export const CARD_ORDER = withUses(LEARNING_ORDER, (id) => USES.has(id));
+export const isUse = (card: string) => card.startsWith("v:");
+export const wordOf = (card: string) => wordById.get(card.replace(/^v:/, "w:"));

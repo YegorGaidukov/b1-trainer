@@ -1,8 +1,8 @@
 import { useMemo, useState } from "preact/hooks";
-import { LEARNING_ORDER, WORDS, wordById } from "../content";
+import { CARD_ORDER, isUse, USES, WORDS, wordOf } from "../content";
 import { checkAnswer, type Verdict } from "../lib/answer";
-import { stageOf, wordQueue, type Stage } from "../lib/plan";
-import { acceptedForms, meanings } from "../lib/practice";
+import { moreWords, stageOf, useStageOf, wordQueue, type Stage } from "../lib/plan";
+import { checkForm, checkWord, formsOf, isIrregular, meanings, personOf, verbOf } from "../lib/practice";
 import { newCard, review } from "../lib/srs";
 import type { Grade, MistakeCard } from "../lib/types";
 import { announce, AnswerField, ArticleRule, Articles, Button, Check, FitWord, Gap, Hear, Option, Options, Outcome, Report, Session, Swap, useAnswer } from "./parts";
@@ -10,18 +10,28 @@ import { tr } from "../lib/lang";
 import { t } from "../text";
 import { getLive, go, log, update } from "./store";
 
+/** Today's plan first. After that there is always another round. */
+const nextRound = () => {
+  const s = getLive().state, now = new Date(), plan = wordQueue(s, CARD_ORDER, now);
+  return plan.length ? plan : moreWords(s, CARD_ORDER, now);
+};
+
 export function Words() {
-  const [queue, setQueue] = useState(() => wordQueue(getLive().state, LEARNING_ORDER, new Date()));
+  const [queue, setQueue] = useState(nextRound);
   const [at, setAt] = useState(0);
   const [right, setRight] = useState(0);
   const total = useMemo(() => new Set(queue.map((q) => q.id)).size, [queue]);
   const item = queue[at];
 
+  const again = item ? [] : nextRound();
   if (!item) return (
     <Session title={t().words.title} onClose={() => go("today")}>
       <section class="card lilac end"><FitWord as="h2" text={queue.length ? "Geschafft" : "Alles klar"} />
         <p class="lead">{queue.length ? t().words.end(right, total) : t().words.none}</p></section>
-      <div class="foot"><Button onClick={() => go("today")}>{t().backToToday}</Button></div>
+      <div class="foot">{again.length > 0 ? <>
+        <Button quiet onClick={() => go("today")}>{t().today.title}</Button>
+        <Button forward onClick={() => { setQueue(again); setAt(0); setRight(0); window.scrollTo(0, 0); }}>{t().words.more}</Button>
+      </> : <Button onClick={() => go("today")}>{t().backToToday}</Button>}</div>
     </Session>
   );
 
@@ -40,26 +50,40 @@ export function Words() {
     window.scrollTo(0, 0);
   };
   // No key: the card stays on the screen and only what is on it changes.
-  return <Card id={at} item={item.id} stage={first ? stageOf(getLive().state.cards[item.id]?.reps ?? 0) : "type"} progress={[at, queue.length]} onDone={done} />;
+  const w = wordOf(item.id), reps = getLive().state.cards[item.id]?.reps ?? 0;
+  // A repeat asks the same form again. Its first answer has already been counted.
+  const stage = w && isUse(item.id) ? useStageOf(first ? reps : reps - 1, isIrregular(w)) : first ? stageOf(reps) : "type";
+  return <Card id={at} item={item.id} stage={stage} progress={[at, queue.length]} onDone={done} />;
 }
 
 const gradeOf = (v: Verdict): Grade => (!v.ok ? "again" : v.note ? "hard" : "good");
-function Buttons({ verdict, onDone }: { verdict: Verdict; onDone: (g: Grade) => void }) {
+/** `known`: a right answer already counts as easy, so there is nothing to choose. */
+function Buttons({ verdict, known, onDone }: { verdict: Verdict; known?: boolean; onDone: (g: Grade) => void }) {
+  if (known && verdict.ok) return <div class="foot"><Button forward autofocus onClick={() => onDone("easy")}>{t().words.next}</Button></div>;
   return <div class="foot">{verdict.ok && !verdict.note && <Button quiet onClick={() => onDone("easy")}>{t().words.easy}</Button>}<Button forward autofocus onClick={() => onDone(gradeOf(verdict))}>{t().words.next}</Button></div>;
 }
 
 const tell = (v: Verdict, answer: string) => announce(`${v.ok ? t().right : t().notYet}. ${answer}`);
 
 function Card({ id, item, stage, progress, onDone }: { id: number; item: string; stage: Stage; progress: [number, number]; onDone: (g: Grade) => void }) {
-  const w = wordById.get(item);
+  const w = wordOf(item);
   const { text, verdict, setText, settle } = useAnswer(id);
   const options = useMemo(() => (w && stage === "choose" ? meanings(w, WORDS) : []), [id]);
   if (!w) return <MistakeGap id={id} card={getLive().state.mistakes[item]} progress={progress} onDone={onDone} />;
 
+  // The sentence or form with the gap to fill. Choosing and typing have none.
+  const own = { before: w.before, gap: w.gap, after: w.after, meaning: w.sentenceMeaning };
+  const form = (gap: string) => ({ before: `${personOf(w)} `, gap, after: "", meaning: null });
+  const asked = stage === "sentence" ? own : stage === "use" ? USES.get(w.id)! : stage === "perfect" ? form(formsOf(w).perfect) : stage === "past" ? form(formsOf(w).past) : null;
+  const example = stage === "use" ? USES.get(w.id)! : own;
+
   const answer = (v: Verdict, said?: string) => { settle(v, said); tell(v, `${w.de}, ${tr(w.meaning)}`); };
-  const check = () => { if (text.trim() && !verdict) answer(checkAnswer(text, stage === "sentence" ? [w.gap] : acceptedForms(w))); };
+  const check = () => { if (text.trim() && !verdict) answer(asked ? stage === "use" || stage === "sentence" ? checkAnswer(text, [asked.gap]) : checkForm(w, asked.gap, text) : checkWord(w, text)); };
   const big = <div lang="de"><FitWord as="h2" text={w.gender ? w.bare : w.de} /></div>;
-  const hint = stage === "choose" ? t().whatMeans : stage === "sentence" ? tr(w.sentenceMeaning) : w.kind === "noun" ? t().words.typeNoun : t().words.type;
+  const hint = stage === "choose" ? t().whatMeans : stage === "sentence" ? tr(w.sentenceMeaning)
+    : stage === "use" ? <><b lang="de">{verbOf(w)}</b><br />{tr(example.meaning)}</>
+    : asked ? <><b lang="de">{verbOf(w)}</b><br /><span lang="de">{stage === "perfect" ? "Perfekt" : "Präteritum"}</span></>
+    : w.kind === "noun" ? t().words.typeNoun : t().words.type;
   return (
     <Session title={t().words.title} done={progress[0]} total={progress[1]} onClose={() => go("today")}>
       <section class={`card word-card ${verdict ? w.gender ?? "plain" : ""}`}>
@@ -69,21 +93,21 @@ function Card({ id, item, stage, progress, onDone }: { id: number; item: string;
             {w.gender && <Articles it={verdict && w.gender} />}
             {stage === "choose" ? big
               : stage === "type" ? <Swap on={!!verdict} front={<div class="prompt"><FitWord as="h2" text={tr(w.meaning)} /></div>} back={big} />
-              : <Gap before={w.before} after={w.after} answer={w.gap} ok={verdict?.ok} />}
+              : <Gap before={asked!.before} after={asked!.after} answer={asked!.gap} ok={verdict?.ok} />}
           </div>
         </div>
       </section>
       <div key={`${id}${!!verdict}`} class="below appear">{verdict ? <>
         {!verdict.ok && <p class="card black tuck">{verdict.note ? t().words.note[verdict.note] : `${t().notYet}.`}{stage !== "choose" && text.trim() && <> {t().youWrote} <q lang="de">{text}</q></>}</p>}
         <div class="about">
-          <p class="meaning">{stage === "sentence" && <><span lang="de">{w.de}</span><br /></>}{tr(w.meaning)}</p>
+          <p class="meaning">{asked && <><span lang="de">{w.de}</span><br /></>}{tr(w.meaning)}</p>
           {w.extra && <p class="forms">{w.kind === "noun" && `${t().words.plural} `}<span lang="de">{w.extra}</span></p>}
           <ArticleRule word={w} />
-          {stage !== "sentence" && <p class="sentence" lang="de">{w.before}<b>{w.gap}</b>{w.after}</p>}
-          <p class="small">{tr(w.sentenceMeaning)}</p>
-          <p class="tools"><Hear text={`${w.de}. ${w.before}${w.gap}${w.after}`} /><Report id={w.id} /></p>
+          {!asked?.meaning && <p class="sentence" lang="de">{example.before}<b>{example.gap}</b>{example.after}</p>}
+          <p class="small">{tr(example.meaning)}</p>
+          <p class="tools"><Hear text={`${w.de}. ${example.before}${example.gap}${example.after}`} /><Report id={item} /></p>
         </div>
-        <Buttons verdict={verdict} onDone={onDone} />
+        <Buttons verdict={verdict} known={stage === "choose" && w.kind === "noun"} onDone={onDone} />
       </> : stage === "choose" ? <Options>{options.map((o) => <Option key={o} text={o} onClick={() => answer({ ok: o === tr(w.meaning), note: null }, o)} />)}</Options>
         : <TypeIt text={text} setText={setText} check={check} skip={() => answer({ ok: false, note: null })} />}</div>
     </Session>

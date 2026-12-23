@@ -1,4 +1,4 @@
-import { LEARNING_ORDER, TOPICS } from "../content";
+import { CARD_ORDER, TOPICS } from "../content";
 import { STORIES } from "../content/stories";
 import { TASKS } from "../content/writing";
 import { daysBetween, niceDate } from "../lib/dates";
@@ -15,7 +15,7 @@ import { currentTask } from "./Writing";
 export function Today() {
   const { state: s, today, apiKey } = useLive(), x = t().today;
   const day = s.days[today] ?? emptyDay();
-  const queue = wordQueue(s, LEARNING_ORDER, new Date());
+  const queue = wordQueue(s, CARD_ORDER, new Date());
   const topic = nextTopic(s, TOPICS);
   const task = currentTask(s);
   const { examDate, registerBy, registered, place } = s.settings;

@@ -1,4 +1,4 @@
-import { addDays, dayKey, daysBetween } from "./dates";
+import { addDays, dayKey, daysBetween, startOf } from "./dates";
 import { isDue } from "./srs";
 import type { State } from "./types";
 
@@ -17,6 +17,7 @@ export function newWordsToday(o: { unseen: number; today: string; examDate: stri
 
 export interface QueueItem { id: string; isNew: boolean }
 
+/** What the plan suggests for today. It is not a limit: `moreWords` goes on from there. */
 export function wordQueue(s: State, wordIds: string[], now: Date): QueueItem[] {
   const known = new Set([...wordIds, ...Object.keys(s.mistakes)]);
   const allDue = Object.entries(s.cards)
@@ -36,5 +37,18 @@ export function wordQueue(s: State, wordIds: string[], now: Date): QueueItem[] {
   ];
 }
 
-export type Stage = "choose" | "type" | "sentence";
+/** One more round after the plan, as often as the learner likes: what is due, then new words, then the shakiest ones not seen today. */
+export function moreWords(s: State, ids: string[], now: Date): QueueItem[] {
+  const known = new Set([...ids, ...Object.keys(s.mistakes)]), size = NEW_PER_DAY[s.settings.minutes];
+  const seen = Object.entries(s.cards).filter(([id]) => known.has(id));
+  const due = seen.filter(([, c]) => isDue(c, now)).sort((a, b) => a[1].due - b[1].due).map(([id]) => ({ id, isNew: false }));
+  const round = [...due, ...ids.filter((id) => !s.cards[id]).map((id) => ({ id, isNew: true }))].slice(0, size);
+  if (round.length) return round;
+  const midnight = startOf(dayKey(now));
+  return seen.filter(([, c]) => c.last !== null && c.last < midnight).sort((a, b) => a[1].stability - b[1].stability).slice(0, size).map(([id]) => ({ id, isNew: false }));
+}
+
+export type Stage = "choose" | "type" | "sentence" | "use" | "perfect" | "past";
 export const stageOf = (reps: number): Stage => (reps === 0 ? "choose" : reps % 2 ? "type" : "sentence");
+/** The other card of a verb: in a sentence, then its Perfekt, then its Präteritum if that is irregular. */
+export const useStageOf = (reps: number, irregular: boolean): Stage => (["use", "perfect", irregular ? "past" : "use"] as const)[reps % 3];
