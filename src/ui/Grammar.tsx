@@ -21,13 +21,18 @@ export function Rules({ topic }: { topic: GrammarTopic }) {
   </>;
 }
 
+/** A session that was left halfway, so that a swipe by accident loses nothing. Kept until the app is closed or the day ends. */
+let paused: { topic: GrammarTopic; list: Exercise[]; at: number; score: number; day: string } | null = null;
+
 export function Grammar() {
-  const { state } = useLive();
-  const [topic, setTopic] = useState(() => nextTopic(getLive().state, TOPICS));
+  const { state, today } = useLive();
+  if (paused?.day !== today) paused = null;
+  const [topic, setTopic] = useState(() => paused?.topic ?? nextTopic(getLive().state, TOPICS));
   const [list, setList] = useState<Exercise[] | null>(null);
   const [at, setAt] = useState(0);
   const [score, setScore] = useState(0);
 
+  const left = paused?.topic === topic && paused.at > 0 ? paused : null;
   if (!list) return (
     <Session title="Grammar" onClose={() => go("today")}>
       <article class="read">
@@ -37,7 +42,7 @@ export function Grammar() {
           <ul class="list">{TOPICS.map((t) => <li key={t.id}><button type="button" aria-current={t === topic} onClick={() => { setTopic(t); window.scrollTo(0, 0); }}><span>{t.title}</span><span class="small">{Math.round(mastery(state, t) * t.exercises.length)} of {t.exercises.length} right</span></button></li>)}</ul>
         </details>
       </article>
-      <div class="foot"><Button forward onClick={() => { setList(grammarSession(getLive().state, topic, TOPICS)); setAt(0); setScore(0); window.scrollTo(0, 0); }}>Start 20 exercises</Button></div>
+      <div class="foot"><Button forward onClick={() => { if (!left) paused = { topic, list: grammarSession(getLive().state, topic, TOPICS), at: 0, score: 0, day: today }; setList(paused!.list); setAt(paused!.at); setScore(paused!.score); window.scrollTo(0, 0); }}>{left ? `Continue with exercise ${left.at + 1}` : "Start 20 exercises"}</Button></div>
     </Session>
   );
 
@@ -49,14 +54,16 @@ export function Grammar() {
       <div class="foot"><Button onClick={() => go("today")}>Back to today</Button></div>
     </Session>
   );
-  const next = (ok: boolean) => {
-    const total = score + (ok ? 1 : 0);
-    if (at === list.length - 1 && total >= list.length * 0.8) update((s) => { s.topicsDone[topic.id] = Date.now(); });
-    setScore(total); setAt(at + 1); window.scrollTo(0, 0);
+  const answered = (ok: boolean) => {
+    const total = score + (ok ? 1 : 0), last = at === list.length - 1;
+    record(e, ok);
+    update((s) => { log(s, { grammar: 1 }); if (last && total >= list.length * 0.8) s.topicsDone[topic.id] = Date.now(); });
+    paused = last ? null : { topic, list, at: at + 1, score: total, day: today };
   };
+  const next = (ok: boolean) => { setScore(score + (ok ? 1 : 0)); setAt(at + 1); window.scrollTo(0, 0); };
   return (
     <Session title={topic.title} done={at} total={list.length} onClose={() => go("today")}>
-      <Question key={e.id} e={e} onAnswer={(ok) => { record(e, ok); update((s) => log(s, { grammar: 1 })); }} onNext={next} rules={TOPICS.find((t) => t.id === e.topic)!} />
+      <Question key={e.id} e={e} onAnswer={answered} onNext={next} rules={TOPICS.find((t) => t.id === e.topic)!} />
     </Session>
   );
 }

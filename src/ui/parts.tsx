@@ -85,10 +85,11 @@ export const Outcome = ({ ok, note, wrote, answer, why }: { ok: boolean; note?: 
   </section>
 );
 
-export function Session({ title, lang, sub, done, total, onClose, children }: { title: string; lang?: string; sub?: string; done?: number; total?: number; onClose: () => void; children: ComponentChildren }) {
+/** `stay` turns off swiping back, for screens where leaving by accident would lose answers. */
+export function Session({ title, lang, sub, done, total, stay, onClose, children }: { title: string; lang?: string; sub?: string; done?: number; total?: number; stay?: boolean; onClose: () => void; children: ComponentChildren }) {
   const line = total ? `${(done ?? 0) + 1} of ${total}` : sub;
   return (
-    <main class="session">
+    <main class="session" data-stay={stay || undefined}>
       <header class="head bar">
         <div><h1 lang={lang}>{title}</h1>{line && <p class="sub">{line}</p>}</div>
         <button type="button" class="close" aria-label="Close" onClick={onClose}><Icon size={26} d="M5 5l14 14M19 5L5 19" /></button>

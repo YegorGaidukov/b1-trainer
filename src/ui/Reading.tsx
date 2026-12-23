@@ -2,14 +2,12 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { loadStory, STORIES, type Story } from "../content/stories";
 import type { Sentence } from "../content/stories/parse";
 import { announce, Button, FitWord, Hear, Minutes, Report, Session } from "./parts";
-import { getLive, go, update, useLive } from "./store";
+import { getLive, go, openStory, update, useLive } from "./store";
 
 export const minutes = (words: number) => Math.max(2, Math.round(words / 80));
 
 export function Reading() {
   const { state } = useLive();
-  const [open, setOpen] = useState<Story | null>(null);
-  if (open) return <Text story={open} onClose={() => { setOpen(null); window.scrollTo(0, 0); }} />;
   return (
     <Session title="Reading" onClose={() => go("today")}>
       <article class="read">
@@ -17,7 +15,7 @@ export function Reading() {
         <p>Tap any word to see what it means there. Everything works offline.</p>
         <ul class="stories">{STORIES.map((s) => {
           const r = state.reading?.[s.id];
-          return <li key={s.id}><button type="button" onClick={() => { window.scrollTo(0, 0); setOpen(s); }}>
+          return <li key={s.id}><button type="button" onClick={() => openStory(s.id)}>
             <b lang="de">{s.title}</b><Minutes n={minutes(s.words)} />
             <span>{s.author}, {s.published}</span>
             <span class="small">{s.about}</span>
@@ -29,7 +27,8 @@ export function Reading() {
   );
 }
 
-function Text({ story, onClose }: { story: Story; onClose: () => void }) {
+export function StoryText() {
+  const [story] = useState<Story>(() => STORIES.find((s) => s.id === getLive().story)!);
   const [text, setText] = useState<Sentence[][] | null>(null);
   const [failed, setFailed] = useState(false);
   const [tap, setTap] = useState<{ p: number; s: number; g: number } | null>(null);
@@ -63,7 +62,7 @@ function Text({ story, onClose }: { story: Story; onClose: () => void }) {
   useEffect(() => {
     const el = body.current?.querySelector(".tapped");
     if (!el || !sheet.current) return;
-    const over = el.getBoundingClientRect().bottom + 24 - sheet.current.getBoundingClientRect().top;
+    const over = el.getBoundingClientRect().bottom + 24 - sheet.current.offsetTop;
     if (over > 0) window.scrollBy({ top: over, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [tap, whole]);
 
@@ -84,12 +83,12 @@ function Text({ story, onClose }: { story: Story; onClose: () => void }) {
   const gender = word && !word.lemma.includes("(plural)") ? word.lemma.match(/^(der|die|das) \S/)?.[1] : undefined;
 
   return (
-    <Session title={story.title} lang="de" sub={`${story.author.split(" ").at(-1)}, ${story.published}`} onClose={() => { savePlace.current(); onClose(); }}>
+    <Session title={story.title} lang="de" sub={`${story.author.split(" ").at(-1)}, ${story.published}`} onClose={() => { savePlace.current(); go("reading"); }}>
       <article class="read story">
         {failed ? <p>This story is not on your phone yet. Connect to the internet and open it again.</p>
           : text && <div class="text" lang="de" ref={body} onClick={onTap}>{text.map((p, i) => <p key={i}>{p.map((s, j) => <span key={j}>{s.parts.map((x, k) =>
             x.g === null ? x.text : <span key={k} data-g={`${i},${j},${x.g}`} class={tap && tap.p === i && tap.s === j && tap.g === x.g ? `tapped ${gender ?? ""}` : undefined}>{x.text}</span>)} </span>)}</p>)}</div>}
-        {text && <><Button onClick={() => { update((s) => { (s.reading ??= {})[story.id] = { at: 0, done: true }; }); onClose(); }}>I have read it</Button>
+        {text && <><Button onClick={() => { update((s) => { (s.reading ??= {})[story.id] = { at: 0, done: true }; }); go("reading"); }}>I have read it</Button>
           <p class="small">Text by {story.author} ({story.years}), first published {story.published}, from <a href={story.source} target="_blank" rel="noreferrer">German Wikisource</a>, in the public domain. The spelling follows today’s rules. Meanings and translations were written with AI for this app.</p></>}
       </article>
       {word && <aside class={`card sheet ${gender ?? "plain"}`} ref={sheet} aria-label="Meaning">

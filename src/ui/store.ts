@@ -10,10 +10,10 @@ import { emptyDay, emptyState } from "../lib/state";
 import { loadKey, loadState, saveKey, saveState } from "../lib/store";
 import type { DayLog, State } from "../lib/types";
 
-export type Screen = "today" | "settings" | "words" | "grammar" | "writing" | "exam" | "reading" | "placement";
-interface Live { ready: boolean; broken: boolean; state: State; apiKey: string; screen: Screen; today: string; correcting: string | null; problem: string | null; saveFailed: boolean }
+export type Screen = "today" | "settings" | "words" | "grammar" | "writing" | "exam" | "reading" | "story" | "placement";
+interface Live { ready: boolean; broken: boolean; state: State; apiKey: string; screen: Screen; story: string | null; today: string; correcting: string | null; problem: string | null; saveFailed: boolean }
 
-let live: Live = { ready: false, broken: false, state: emptyState(), apiKey: "", screen: "today", today: dayKey(new Date()), correcting: null, problem: null, saveFailed: false };
+let live: Live = { ready: false, broken: false, state: emptyState(), apiKey: "", screen: "today", story: null, today: dayKey(new Date()), correcting: null, problem: null, saveFailed: false };
 const listeners = new Set<() => void>();
 const set = (patch: Partial<Live>) => { live = { ...live, ...patch }; listeners.forEach((f) => f()); };
 
@@ -45,7 +45,8 @@ export const log = (s: State, part: Partial<DayLog>) => {
   for (const [k, v] of Object.entries(part)) day[k as keyof DayLog] += v;
 };
 export const replaceState = (s: State) => { set({ state: s }); return persist(); };
-export const go = (screen: Screen) => { set({ screen, problem: null }); window.scrollTo(0, 0); };
+export const go = (screen: Screen) => set({ screen, problem: null });
+export const openStory = (id: string) => set({ screen: "story", story: id });
 export const setKey = async (k: string) => { await saveKey(k); set({ apiKey: k.trim() }); };
 
 export async function start() {

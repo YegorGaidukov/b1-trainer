@@ -6,7 +6,7 @@
   --der: #78b0f5; --die: #ff7340; --das: #8fcf9c; --lilac: #bdb0f8;
   /* Pale colours: topics */
   --pale-lilac: #dad4f2; --pink: #f1cfc8; --stone: #cfc6b9;
-  /* Text on the coloured and on the black cards, the same in light and dark */
+  /* Text on the coloured and on the black cards */
   --on-colour: #0f0f0f; --on-colour-soft: #2f2f2c; --on-black: #ffffff; --on-black-soft: #c9c9c5;
   /* Type: seven sizes, three trackings */
   --small: 0.92rem; --body: 1rem; --lead: 1.15rem; --title: 1.5rem; --heading: 1.95rem; --big: min(2.7rem, 12.4vw); --display: min(3.65rem, 16.8vw);
@@ -14,19 +14,20 @@
   /* Shape and space: card corner, field corner, highlight corner, page edge, gap beside a card */
   --r: 26px; --r-field: 16px; --r-mark: 8px; --side: 24px; --gutter: 8px;
   --rule: color-mix(in srgb, var(--ink) 17%, transparent);
-  color-scheme: light dark; font-family: "Inter Tight Variable", system-ui, sans-serif; font-size: 18px; line-height: 1.4;
+  color-scheme: only light; font-family: "Inter Tight Variable", system-ui, sans-serif; font-size: 18px; line-height: 1.4;
   -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ground: #121211; --ink: #f3f3f1; --soft: #a8a8a3; --edge: #8a8a85;
-    --paper: #2b2b29; --paper-ink: #f3f3f1; --done: #1f1f1e; --black: #333330; --btn: #f3f3f1; --btn-text: #0f0f0f;
-  }
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: var(--ground); color: var(--ink); }
 body { overflow-x: hidden; }
 #app { max-width: 560px; margin: 0 auto; }
+
+/* Screens. Only while one moves over another, see Stack.tsx, are they fixed boxes. */
+.layer { touch-action: pan-y pinch-zoom; }
+.under, .over { position: fixed; inset: 0; width: 100%; max-width: 560px; margin: 0 auto; overflow: hidden; background: var(--ground); pointer-events: none; will-change: transform; }
+.under > .scroll, .over > .scroll { height: 100%; overflow: hidden; }
+.dim { position: absolute; z-index: 3; inset: 0; background: var(--ink); }
+
 button, input, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
 button { background: none; border: 0; text-align: left; cursor: pointer; touch-action: manipulation; }
 :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
@@ -48,7 +49,6 @@ svg { display: block; flex: none; }
 
 /* Cards. One per screen for the main thing, except on Today, where every topic has its own. */
 .card { margin: 0 var(--gutter); padding: 18px 16px; border-radius: var(--r); background: var(--paper); color: var(--paper-ink); }
-/* Text on a coloured card is always dark, also in dark mode. */
 .lilac, .der, .die, .das, .plain, .pink, .stone, .stack .next, .stack .words, .stack .grammar, .stack .writing, .stack .exam { --ink: var(--on-colour); --soft: var(--on-colour-soft); --btn: var(--on-colour); --btn-text: var(--on-black); --rule: color-mix(in srgb, var(--on-colour) 24%, transparent); color: var(--ink); }
 .lilac { background: var(--lilac); } .der { background: var(--der); } .die { background: var(--die); } .das { background: var(--das); }
 .plain, .stone { background: var(--stone); } .pink { background: var(--pink); }
@@ -200,6 +200,8 @@ details > :not(summary) { margin-bottom: 14px; }
 .story { padding-bottom: 60px; }
 .story:has(+ .sheet) { padding-bottom: 60dvh; }
 .sheet { position: fixed; z-index: 2; inset: auto 8px calc(8px + max(0px, env(safe-area-inset-bottom) - 12px)); max-width: 544px; max-height: 60dvh; overflow-y: auto; margin: 0 auto; padding: 18px 16px 6px; box-shadow: 0 40px 0 var(--gutter) var(--ground); display: grid; gap: 6px; }
+@keyframes rise { from { transform: translateY(calc(100% + 40px)); } }
+@media (prefers-reduced-motion: no-preference) { .sheet { animation: rise 0.3s cubic-bezier(0.32, 0.72, 0, 1); } }
 .sheet .article, .sheet .fit { font-size: var(--big); }
 .sheet .fit.long { font-size: var(--heading); }
 .sheet .meaning { margin-top: 6px; font-size: var(--body); line-height: 1.3; }

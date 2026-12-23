@@ -13,18 +13,20 @@ Main device: iPhone 16, opened from the home screen. That is 393 pt wide and abo
 
 ## Colour
 
-| Token | Light | Dark | Use |
-|---|---|---|---|
-| `--ground` | `#e9e9e7` | `#121211` | Behind everything |
-| `--ink` | `#0f0f0f` | `#f3f3f1` | Text |
-| `--soft` | `#595956` | `#a8a8a3` | Second line, translations, hints |
-| `--edge` | `#7b7b77` | `#8a8a85` | Outline of fields and outlined buttons |
-| `--paper` | `#f8f8f6` | `#2b2b29` | Fields, and Lesen on Today |
-| `--done` | `#dbdbd8` | `#1f1f1e` | Finished topics |
-| `--black` | `#161616` | `#333330` | Mistakes and alerts |
-| `--btn` | `#0f0f0f` | `#f3f3f1` | Main button |
+The app is always light, also when the iPhone is in dark mode.
 
-The colours below are the same in light and dark. Text on them is always `--on-colour`, also in dark mode.
+| Token | Value | Use |
+|---|---|---|
+| `--ground` | `#e9e9e7` | Behind everything |
+| `--ink` | `#0f0f0f` | Text |
+| `--soft` | `#595956` | Second line, translations, hints |
+| `--edge` | `#7b7b77` | Outline of fields and outlined buttons |
+| `--paper` | `#f8f8f6` | Fields, and Lesen on Today |
+| `--done` | `#dbdbd8` | Finished topics |
+| `--black` | `#161616` | Mistakes and alerts |
+| `--btn` | `#0f0f0f` | Main button |
+
+Text on the colours below is always `--on-colour`.
 
 | Token | Value | Means |
 |---|---|---|
@@ -40,8 +42,8 @@ The colours below are the same in light and dark. Text on them is always `--on-c
 - A mistake is black, not red, because red is too close to the orange of die. A right answer is lilac with a check mark, not green, because green is das.
 - Before an answer, never show the colour of a word's gender. It gives the answer away.
 - Colour is never the only sign. The article, the words "Right" or "Not yet", or a check mark says the same.
-- ✓ Colours are written only in the two `:root` blocks. Everywhere else use a token.
-- ✓ Text has a contrast of at least 4.5 to 1 on every surface it is used on, in light and dark.
+- ✓ Colours are written only in the `:root` block. Everywhere else use a token.
+- ✓ Text has a contrast of at least 4.5 to 1 on every surface it is used on.
 
 ## Type
 
@@ -72,10 +74,21 @@ Inter Tight, included with the app so that it works offline. 1rem is 18 px.
 - What you tap sits at the bottom of the screen, where the thumb is. What you read sits at the top. A field to type in is the exception: it follows the question, so the keyboard does not cover it.
 - Keep `env(safe-area-inset-bottom)` free below anything fixed to the bottom.
 
+## Motion
+
+Motion shows where you are going, and only that. It never plays on its own and never repeats.
+
+- A new screen slides in from the right over the old one. Going back slides it out to the right again. `Stack` does this for every screen in `App`, so a screen needs nothing of its own.
+- Swiping to the right anywhere on a screen does what its close button does. Give `Session` the property `stay` where leaving by accident would lose answers, as in the starting test.
+- The reading panel rises from the bottom when it opens. Tapping another word changes it without motion.
+- Nothing moves between two exercises. You see that change up to a hundred times a day.
+- One curve for everything, `cubic-bezier(0.32, 0.72, 0, 1)`, and at most 0.34 seconds. With "Reduce motion" on the iPhone, screens change at once.
+
 ## Parts
 
 | Part | Use |
 |---|---|
+| `Stack` | Shows the screens and moves them, see Motion |
 | `Session` | Frame of every screen except Today and the first setup: title, grey second line, close button |
 | `.card` with `lilac`, `pink`, `stone`, `black`, `der`, `die`, `das` or `plain` | The one card. The class also sets the right text colours inside |
 | `FitWord` | The one big word |
@@ -100,5 +113,5 @@ Inter Tight, included with the app so that it works offline. 1rem is 18 px.
 1. Start with `Session` and decide what the one card is. If nothing needs to stand out, use no card, as in Settings.
 2. Use lilac if the learner has to do something there. Otherwise use the colour of the topic, or no colour.
 3. Use existing parts and tokens. If a value is missing, first try the nearest one. If you do need a new one, add it to `:root` and to this file.
-4. Look at it in light and dark at 393 by 793, with the longest German word, and at 320 px.
+4. Look at it at 393 by 793, with the longest German word, and at 320 px.
 5. Run `npm test`.

@@ -37,7 +37,7 @@ export function Placement() {
   };
   const e = items[step];
   if (e) return (
-    <Session title="Starting test" done={step} total={total} onClose={leave}>
+    <Session title="Starting test" done={step} total={total} stay onClose={leave}>
       <Question key={e.id} e={e} onAnswer={(ok) => { record(e, ok); if (!ok) setWrong({ ...wrong, [e.topic]: (wrong[e.topic] ?? 0) + 1 }); }} onNext={() => advance()} />
     </Session>
   );
@@ -47,7 +47,7 @@ export function Placement() {
     advance();
   };
   return (
-    <Session title="Starting test" done={step} total={total} onClose={leave}>
+    <Session title="Starting test" done={step} total={total} stay onClose={leave}>
       <section class="ask"><div lang="de"><FitWord key={w.id} as="h2" text={w.gender ? w.bare : w.de} /></div><p class="hint">What does it mean?</p></section>
       <Options>{options.map((o) => <Option key={w.id + o} text={o} onClick={() => pick(o === w.en)} />)}<button type="button" key={`${w.id}?`} class="unsure" onClick={() => pick(false)}>I don’t know</button></Options>
     </Session>
