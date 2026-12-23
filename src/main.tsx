@@ -8,10 +8,11 @@ import { getLive, start } from "./ui/store";
 
 z.config({ jitless: true });
 // A new version waits until the app is in the background on the Today screen, so it never interrupts an exercise.
+// The new version can still decline, see public/sw-takeover.js, so ask every time.
 const activate = registerSW({
   immediate: true,
   onNeedRefresh: () => {
-    const swap = () => { if (document.hidden && getLive().screen === "today" && !getLive().correcting) { document.removeEventListener("visibilitychange", swap); void activate(true); } };
+    const swap = () => { if (document.hidden && getLive().screen === "today" && !getLive().correcting) void activate(true); };
     document.addEventListener("visibilitychange", swap);
   },
 });

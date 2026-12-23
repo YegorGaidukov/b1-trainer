@@ -11,7 +11,7 @@ export default defineConfig({
     { name: "csp", apply: "build", transformIndexHtml: () => [{ tag: "meta", attrs: { "http-equiv": "Content-Security-Policy", content: CSP }, injectTo: "head-prepend" }] },
     VitePWA({
       registerType: "prompt", injectRegister: null,
-      workbox: { globPatterns: ["**/*.{js,css,html,svg,png,woff2}"], cleanupOutdatedCaches: true },
+      workbox: { globPatterns: ["**/*.{js,css,html,svg,png,woff2}"], cleanupOutdatedCaches: true, globIgnores: ["sw-takeover.js"], importScripts: ["sw-takeover.js"] },
       manifest: {
         name: "B1 Trainer", short_name: "B1", description: "Daily practice for the German B1 exam", lang: "en",
         display: "standalone", start_url: "./", scope: "./", background_color: "#ffd51f", theme_color: "#ffd51f",
