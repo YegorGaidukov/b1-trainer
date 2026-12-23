@@ -12,9 +12,9 @@ export function Setup() {
     go("placement");
   };
   return (
-    <main class="page yellow">
-      <FitWord as="h1" text="Los geht’s" />
-      <p class="lead">Words, grammar and writing for the B1 exam, a little every day. Tell the app about your exam and it plans the rest.</p>
+    <main class="page">
+      <div class="card lilac"><FitWord as="h1" text="Los geht’s" />
+      <p class="lead">Words, grammar and writing for the B1 exam, a little every day. Tell the app about your exam and it plans the rest.</p></div>
       <form onSubmit={(e) => { e.preventDefault(); begin(); }}>
         <label>Exam date<input type="date" min={today} value={exam} onInput={(e) => setExam(e.currentTarget.value)} /></label>
         <label>Where<input value={place} autocomplete="off" onInput={(e) => setPlace(e.currentTarget.value)} /></label>
@@ -23,7 +23,7 @@ export function Setup() {
           <div class="choice">{([60, 90, 120] as const).map((m) => <label key={m}><input type="radio" name="m" checked={minutes === m} onChange={() => setMinutes(m)} /><span>{m} min</span></label>)}</div>
         </fieldset>
         <p class="small">No date yet? Leave it empty and add it later in Settings.</p>
-        <Button type="submit">Start</Button>
+        <Button forward type="submit">Start</Button>
       </form>
     </main>
   );

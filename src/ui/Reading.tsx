@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "preact/hooks";
 import { loadStory, STORIES, type Story } from "../content/stories";
 import type { Sentence } from "../content/stories/parse";
-import { announce, Button, FitWord, Hear, Report, Session } from "./parts";
+import { announce, Button, FitWord, Hear, Minutes, Report, Session } from "./parts";
 import { getLive, go, update, useLive } from "./store";
 
-const minutes = (words: number) => Math.max(2, Math.round(words / 80));
+export const minutes = (words: number) => Math.max(2, Math.round(words / 80));
 
 export function Reading() {
   const { state } = useLive();
@@ -18,10 +18,10 @@ export function Reading() {
         <ul class="stories">{STORIES.map((s) => {
           const r = state.reading?.[s.id];
           return <li key={s.id}><button type="button" onClick={() => { window.scrollTo(0, 0); setOpen(s); }}>
-            <b lang="de">{s.title}</b>
+            <b lang="de">{s.title}</b><Minutes n={minutes(s.words)} />
             <span>{s.author}, {s.published}</span>
             <span class="small">{s.about}</span>
-            <span class="small facts">{r?.done ? "Read" : r ? "Started" : `${minutes(s.words)} min`}, level {s.level}</span>
+            <span class="small">{r?.done ? "Read, level" : r ? "Started, level" : "Level"} {s.level}</span>
           </button></li>;
         })}</ul>
       </article>
@@ -84,19 +84,17 @@ function Text({ story, onClose }: { story: Story; onClose: () => void }) {
   const gender = word && !word.lemma.includes("(plural)") ? word.lemma.match(/^(der|die|das) \S/)?.[1] : undefined;
 
   return (
-    <Session title={story.title} onClose={() => { savePlace.current(); onClose(); }}>
+    <Session title={story.title} lang="de" sub={`${story.author.split(" ").at(-1)}, ${story.published}`} onClose={() => { savePlace.current(); onClose(); }}>
       <article class="read story">
-        <header lang="de"><FitWord as="h1" text={story.title} size={64} max={84} weight={850} /></header>
-        <p class="small">{story.author} ({story.years}), first published {story.published}</p>
         {failed ? <p>This story is not on your phone yet. Connect to the internet and open it again.</p>
           : text && <div class="text" lang="de" ref={body} onClick={onTap}>{text.map((p, i) => <p key={i}>{p.map((s, j) => <span key={j}>{s.parts.map((x, k) =>
-            x.g === null ? x.text : <span key={k} data-g={`${i},${j},${x.g}`} class={tap && tap.p === i && tap.s === j && tap.g === x.g ? "tapped" : undefined}>{x.text}</span>)} </span>)}</p>)}</div>}
+            x.g === null ? x.text : <span key={k} data-g={`${i},${j},${x.g}`} class={tap && tap.p === i && tap.s === j && tap.g === x.g ? `tapped ${gender ?? ""}` : undefined}>{x.text}</span>)} </span>)}</p>)}</div>}
         {text && <><Button onClick={() => { update((s) => { (s.reading ??= {})[story.id] = { at: 0, done: true }; }); onClose(); }}>I have read it</Button>
-          <p class="small">Text: <a href={story.source} target="_blank" rel="noreferrer">German Wikisource</a>, in the public domain. The spelling follows today’s rules. Meanings and translations were written with AI for this app.</p></>}
+          <p class="small">Text by {story.author} ({story.years}), first published {story.published}, from <a href={story.source} target="_blank" rel="noreferrer">German Wikisource</a>, in the public domain. The spelling follows today’s rules. Meanings and translations were written with AI for this app.</p></>}
       </article>
-      {word && <aside class={`sheet ${gender ?? "plain"}`} ref={sheet} aria-label="Meaning">
-        <p class="sheet-word" lang="de">{head}</p>
-        {plural && <p class="small">plural: <span lang="de">{plural.trim()}</span></p>}
+      {word && <aside class={`card sheet ${gender ?? "plain"}`} ref={sheet} aria-label="Meaning">
+        <div lang="de">{gender && <span class="article">{gender}</span>}<FitWord text={gender ? head!.slice(4) : head!} /></div>
+        {plural && <p class="small">Plural: <span lang="de">{plural.trim()}</span></p>}
         <p class="meaning">{word.meaning}</p>
         {whole && <p class="sheet-sentence">{sentence!.en}</p>}
         <div class="tools">

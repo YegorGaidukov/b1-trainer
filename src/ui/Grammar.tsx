@@ -2,7 +2,7 @@ import { useMemo, useState } from "preact/hooks";
 import { TOPICS, type Exercise, type GrammarTopic } from "../content";
 import { checkAnswer, type Verdict } from "../lib/answer";
 import { grammarSession, mastery, nextTopic, shuffle } from "../lib/practice";
-import { announce, AnswerField, Button, FitWord, Report, Session } from "./parts";
+import { announce, AnswerField, Button, FitWord, Option, Options, Outcome, Report, Session } from "./parts";
 import { getLive, go, log, update, useLive } from "./store";
 
 const NOTE = { article: "Look at the article.", capital: "Right. Mind the capital letter.", umlaut: "Right. Mind the ä, ö, ü or ß.", close: "Almost. Compare the spelling." };
@@ -31,20 +31,20 @@ export function Grammar() {
   if (!list) return (
     <Session title="Grammar" onClose={() => go("today")}>
       <article class="read">
-        <h2>{topic.title}</h2><p class="lead">{topic.purpose}</p>
+        <div class="card lilac"><h2>{topic.title}</h2><p class="lead">{topic.purpose}</p></div>
         <Rules topic={topic} />
         <details><summary>Choose another topic</summary>
           <ul class="list">{TOPICS.map((t) => <li key={t.id}><button type="button" aria-current={t === topic} onClick={() => { setTopic(t); window.scrollTo(0, 0); }}><span>{t.title}</span><span class="small">{Math.round(mastery(state, t) * t.exercises.length)} of {t.exercises.length} right</span></button></li>)}</ul>
         </details>
       </article>
-      <div class="foot"><Button onClick={() => { setList(grammarSession(getLive().state, topic, TOPICS)); setAt(0); setScore(0); window.scrollTo(0, 0); }}>Start 20 exercises</Button></div>
+      <div class="foot"><Button forward onClick={() => { setList(grammarSession(getLive().state, topic, TOPICS)); setAt(0); setScore(0); window.scrollTo(0, 0); }}>Start 20 exercises</Button></div>
     </Session>
   );
 
   const e = list[at];
   if (!e) return (
     <Session title="Grammar" onClose={() => go("today")}>
-      <section class="end"><FitWord as="h2" text={score >= list.length * 0.8 ? "Sehr gut" : "Weiter so"} />
+      <section class="card lilac end"><FitWord as="h2" text={score >= list.length * 0.8 ? "Sehr gut" : "Weiter so"} />
         <p class="lead">{score} of {list.length} right. {score >= list.length * 0.8 ? "Next time you get a new topic." : "This topic comes back next time, with the ones you missed first."}</p></section>
       <div class="foot"><Button onClick={() => go("today")}>Back to today</Button></div>
     </Session>
@@ -69,20 +69,20 @@ export function Question({ e, onAnswer, onNext, rules }: { e: Exercise; onAnswer
   const check = () => { if (text.trim()) settle(checkAnswer(text, e.answers)); };
   return <>
     <section class="ask">
-      <h2 class="gap" lang="de">{e.before}{verdict ? <b class={verdict.ok ? "ok" : "fixed"}>{verdict.ok && e.kind === "type" && !verdict.note ? text.trim() : e.answers[0]}</b> : <span class="blank" role="img" aria-label="gap" />}{e.after}</h2>
+      <h2 class="gap" lang="de">{e.before}{verdict ? <b class={verdict.ok ? "" : "fixed"}>{verdict.ok && e.kind === "type" && !verdict.note ? text.trim() : e.answers[0]}</b> : <span class="blank" role="img" aria-label="gap" />}{e.after}</h2>
       {e.hint && !verdict && <p class="hint" lang="de">{e.hint}</p>}
     </section>
-    {verdict ? <section class="why">
-      <p class="result">{verdict.ok ? (verdict.note ? NOTE[verdict.note] : "Right") : <>Not yet.{text && <> You wrote: <q lang="de">{text}</q></>}</>}</p>
-      <p>{e.why}</p>
-      {!verdict.ok && rules && <details><summary>See the rules again</summary><Rules topic={rules} /></details>}
-      <p class="tools"><Report id={e.id} /></p>
-    </section>
-      : e.kind === "choose"
-        ? <div class="options" lang="de">{options.map((o) => <button type="button" key={o} onClick={() => { setText(o); settle({ ok: o === e.answers[0], note: null }); }}>{o}</button>)}</div>
-        : <AnswerField value={text} onInput={setText} onEnter={check} label="The missing word" />}
+    {verdict ? <>
+      <Outcome ok={verdict.ok} note={verdict.note ? NOTE[verdict.note] : undefined} wrote={text.trim()} answer={e.answers[0]} why={e.why} />
+      <div class="aside">
+        {!verdict.ok && rules && <details><summary>See the rules again</summary><Rules topic={rules} /></details>}
+        <p class="tools"><Report id={e.id} /></p>
+      </div>
+    </> : e.kind === "choose"
+      ? <Options>{options.map((o) => <Option key={o} lang="de" text={o} onClick={() => { setText(o); settle({ ok: o === e.answers[0], note: null }); }} />)}</Options>
+      : <AnswerField value={text} onInput={setText} onEnter={check} label="The missing word" />}
     {(verdict || e.kind === "type") && <div class="foot">{verdict
-      ? <Button autofocus onClick={() => onNext(verdict.ok)}>Next</Button>
+      ? <Button forward autofocus onClick={() => onNext(verdict.ok)}>Next</Button>
       : <><Button quiet onClick={() => settle({ ok: false, note: null })}>I don’t know</Button><Button disabled={!text.trim()} onClick={check}>Check</Button></>}</div>}
   </>;
 }

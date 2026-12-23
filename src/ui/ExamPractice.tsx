@@ -1,5 +1,5 @@
 import { emptyDay } from "../lib/state";
-import { Button, Session } from "./parts";
+import { Arrow, Button, Session } from "./parts";
 import { go, log, update, useLive } from "./store";
 
 const LINKS = [
@@ -16,7 +16,7 @@ export function ExamPractice() {
       <article class="read">
         <h2>Reading and listening</h2>
         <p class="lead">Together they are half of your points. Do 20 minutes with one of these, then tick it off here.</p>
-        <ul class="links">{LINKS.map((l) => <li key={l.href}><a href={l.href} target="_blank" rel="noreferrer">{l.name}</a><p>{l.text}</p></li>)}</ul>
+        <ul class="card stone links">{LINKS.map((l) => <li key={l.href}><a href={l.href} target="_blank" rel="noreferrer"><span>{l.name} <Arrow size={26} /></span><span>{l.text}</span></a></li>)}</ul>
         <h3>How the exam works</h3>
         <ul class="rules">
           <li>Reading and grammar: 90 minutes, 105 points.</li><li>Listening: about 30 minutes, 75 points.</li><li>Writing one email: 30 minutes, 45 points.</li><li>Speaking with a partner: about 15 minutes after 20 minutes to prepare, 75 points.</li>

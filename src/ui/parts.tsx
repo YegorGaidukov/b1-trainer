@@ -2,44 +2,38 @@ import type { ComponentChildren, ComponentProps } from "preact";
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
 import { update } from "./store";
 
-/** Sets a word across the whole width by changing the width of its letters, and its size only when that is not enough. */
-export function FitWord({ text, size = 84, max = 120, weight = 800, as: Tag = "span" }: { text: string; size?: number; max?: number; weight?: number; as?: "span" | "h1" | "h2" }) {
+/** A big word. Its size comes from the styles and gets smaller only when its longest part would not fit on one line. */
+export function FitWord({ text, as: Tag = "span" }: { text: string; as?: "span" | "h1" | "h2" }) {
   const box = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     const el = box.current!, inner = el.firstElementChild as HTMLElement;
     let alive = true;
-    const measure = (wdth: number) => { inner.style.fontVariationSettings = `"wdth" ${wdth}`; return inner.getBoundingClientRect().width; };
     const fit = () => {
       if (!alive || !el.clientWidth) return;
-      const W = el.clientWidth - 1;
-      inner.style.fontSize = "100px";
-      const steps = [62, 80, 100, 125].map((w) => [w, measure(w) / 100] as const);
-      const narrow = steps[0][1] * size, wide = steps[3][1] * size;
-      let wdth = 62, px = size;
-      if (narrow >= W) px = (W / steps[0][1]);
-      else if (wide <= W) { wdth = 125; px = Math.min(max, W / steps[3][1]); }
-      else for (let i = 0; i < 3; i++) {
-        const a = steps[i][1] * size, b = steps[i + 1][1] * size;
-        if (W >= a && W <= b) wdth = steps[i][0] + ((W - a) / (b - a)) * (steps[i + 1][0] - steps[i][0]);
-      }
-      inner.style.fontSize = `${px}px`;
-      const got = measure(wdth);
-      if (got > W) inner.style.fontSize = `${(px * W) / got}px`;
+      inner.style.fontSize = "100px"; inner.style.width = "min-content";
+      const longest = inner.getBoundingClientRect().width;
+      inner.style.width = "";
+      inner.style.fontSize = `${Math.min(parseFloat(getComputedStyle(el).fontSize), ((el.clientWidth - 2) / longest) * 100)}px`;
     };
     fit();
-    void document.fonts.load(`${weight} 40px "Archivo Variable"`).then(fit);
+    void document.fonts.load('500 40px "Inter Tight Variable"').then(fit);
     const ro = new ResizeObserver(fit);
     ro.observe(el);
     return () => { alive = false; ro.disconnect(); };
-  }, [text, size, max, weight]);
-  return <Tag class="fit" ref={box as never}><span style={{ fontWeight: weight }}>{text}</span></Tag>;
+  }, [text]);
+  return <Tag class={text.length > 16 ? "fit long" : "fit"} ref={box as never}><span>{text}</span></Tag>;
 }
+
+const Icon = ({ d, size = 24 }: { d: string; size?: number }) => <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d={d} /></svg>;
+export const Arrow = ({ size }: { size?: number }) => <Icon size={size} d="M5 5l14 14M19 7v12H7" />;
+export const Check = ({ size }: { size?: number }) => <Icon size={size} d="M4 13l5 5L20 6" />;
+export const Minutes = ({ n }: { n: number }) => <span class="min">{n}<small> min</small></span>;
 
 /** For VoiceOver: one region that is always there (in App) and whose text changes. */
 export const announce = (text: string) => { const el = document.getElementById("announce"); if (el) el.textContent = text; };
 
-export const Button = ({ quiet, ...p }: ComponentProps<"button"> & { quiet?: boolean }) =>
-  <button type="button" {...p} class={quiet ? "btn quiet" : "btn"} />;
+export const Button = ({ quiet, forward, children, ...p }: ComponentProps<"button"> & { quiet?: boolean; forward?: boolean }) =>
+  <button type="button" {...p} class={quiet ? "btn quiet" : forward ? "btn go" : "btn"}>{children}{forward && <Arrow />}</button>;
 
 /** A field the phone may not correct: every answer has to be the learner's own. */
 export function AnswerField({ value, onInput, onEnter, label, long }: { value: string; onInput: (v: string) => void; onEnter?: () => void; label: string; long?: boolean }) {
@@ -51,7 +45,7 @@ export function AnswerField({ value, onInput, onEnter, label, long }: { value: s
   };
   const plain = { ref, lang: "de", "aria-label": label, value, autocomplete: "off", autocorrect: "off", autocapitalize: "off", spellcheck: false } as const;
   return (
-    <div class={long ? "answer long" : "answer"}>
+    <div class={`card lilac answer${long ? " long" : ""}`}>
       {long ? <textarea {...plain} class="field" rows={14} onInput={(e) => onInput(e.currentTarget.value)} />
         : <input {...plain} class="field" autofocus enterkeyhint="go" onInput={(e) => onInput(e.currentTarget.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); onEnter?.(); } }} />}
       <div class="keys">
@@ -78,14 +72,26 @@ export function Report({ id }: { id: string }) {
     : <button type="button" class="link" onClick={() => { update((s) => { s.reports.push({ id, at: Date.now() }); }); setSent(true); }}>Report a mistake</button>;
 }
 
-export function Session({ title, done, total, onClose, children }: { title: string; done?: number; total?: number; onClose: () => void; children: ComponentChildren }) {
+/** The answers to choose from, together in one card. */
+export const Options = ({ children }: { children: ComponentChildren }) => <div class="card lilac options">{children}</div>;
+export const Option = ({ text, lang, onClick }: { text: string; lang?: string; onClick: () => void }) => <button type="button" lang={lang} onClick={onClick}>{text}<Arrow size={26} /></button>;
+
+/** What came of an answer: lilac when it was right, black with the right answer when it was not. */
+export const Outcome = ({ ok, note, wrote, answer, why }: { ok: boolean; note?: string; wrote: string; answer: string; why: string }) => (
+  <section class={`card why ${ok ? "lilac" : "black"}`}>
+    <p class="result"><span>{ok ? note ?? "Right" : <>Not yet.{wrote && <> You wrote: <q lang="de">{wrote}</q></>}</>}</span>{ok && <Check size={28} />}</p>
+    {!ok && <p class="right-answer" lang="de">{answer}</p>}
+    <p>{why}</p>
+  </section>
+);
+
+export function Session({ title, lang, sub, done, total, onClose, children }: { title: string; lang?: string; sub?: string; done?: number; total?: number; onClose: () => void; children: ComponentChildren }) {
+  const line = total ? `${(done ?? 0) + 1} of ${total}` : sub;
   return (
     <main class="session">
-      <header class="bar">
-        <button type="button" class="close" aria-label="Close" onClick={onClose}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.5" /></svg></button>
-        <span class="bar-title">{title}</span>
-        {total ? <span class="small count">{done} of {total}</span> : null}
-        {total ? <div class="track" role="progressbar" aria-valuenow={done} aria-valuemin={0} aria-valuemax={total} aria-label={title}><i style={{ transform: `scaleX(${(done ?? 0) / total})` }} /></div> : null}
+      <header class="head bar">
+        <div><h1 lang={lang}>{title}</h1>{line && <p class="sub">{line}</p>}</div>
+        <button type="button" class="close" aria-label="Close" onClick={onClose}><Icon size={26} d="M5 5l14 14M19 5L5 19" /></button>
       </header>
       {children}
     </main>

@@ -3,7 +3,7 @@ import { TOPICS, WORDS } from "../content";
 import { meanings, shuffle } from "../lib/practice";
 import { newCard, review } from "../lib/srs";
 import { Question, record } from "./Grammar";
-import { Button, FitWord, Session } from "./parts";
+import { Button, FitWord, Option, Options, Session } from "./parts";
 import { go, update } from "./store";
 
 export function Placement() {
@@ -17,16 +17,16 @@ export function Placement() {
 
   if (step < 0) return (
     <Session title="Starting test" onClose={leave}>
-      <section class="end"><FitWord as="h2" text="Wo stehst du?" /><p class="lead">16 grammar questions and 30 words, about 15 minutes. The app then starts with the topics you need most and leaves out words you already know.</p><p>Guessing hides what you need to learn, so say when you don’t know.</p></section>
-      <div class="foot"><Button quiet onClick={leave}>Skip it</Button><Button onClick={() => setStep(0)}>Start the test</Button></div>
+      <section class="card lilac end"><FitWord as="h2" text="Wo stehst du?" /><div><p class="lead">16 grammar questions and 30 words, about 15 minutes. The app then starts with the topics you need most and leaves out words you already know.</p><p>Guessing hides what you need to learn, so say when you don’t know.</p></div></section>
+      <div class="foot"><Button quiet onClick={leave}>Skip it</Button><Button forward onClick={() => setStep(0)}>Start the test</Button></div>
     </Session>
   );
   if (step >= total) {
     const weakest = TOPICS.filter((t) => wrong[t.id]).sort((a, b) => wrong[b.id] - wrong[a.id]);
     return (
       <Session title="Starting test" onClose={() => go("today")}>
-        <section class="end"><FitWord as="h2" text="Los geht’s" /><p class="lead">You knew {known} of 30 words and got {items.length - Object.values(wrong).reduce((a, b) => a + b, 0)} of 16 grammar questions right.</p>
-          {weakest.length > 0 && <><p>You start with:</p><ul class="rules">{weakest.slice(0, 3).map((t) => <li key={t.id}>{t.title}</li>)}</ul></>}</section>
+        <section class="card lilac end"><FitWord as="h2" text="Los geht’s" /><div><p class="lead">You knew {known} of 30 words and got {items.length - Object.values(wrong).reduce((a, b) => a + b, 0)} of 16 grammar questions right.</p>
+          {weakest.length > 0 && <><p>You start with:</p><ul class="rules">{weakest.slice(0, 3).map((t) => <li key={t.id}>{t.title}</li>)}</ul></>}</div></section>
         <div class="foot"><Button onClick={() => go("today")}>Go to today</Button></div>
       </Session>
     );
@@ -47,9 +47,9 @@ export function Placement() {
     advance();
   };
   return (
-    <div class="flood yellow"><Session title="Starting test" done={step} total={total} onClose={leave}>
-      <section class="ask"><div lang="de"><FitWord key={w.id} as="h2" text={w.gender ? w.bare : w.de} max={132} /></div><p class="small">What does it mean?</p></section>
-      <div class="options">{options.map((o) => <button type="button" key={w.id + o} onClick={() => pick(o === w.en)}>{o}</button>)}<button type="button" key={`${w.id}?`} class="unsure" onClick={() => pick(false)}>I don’t know</button></div>
-    </Session></div>
+    <Session title="Starting test" done={step} total={total} onClose={leave}>
+      <section class="ask"><div lang="de"><FitWord key={w.id} as="h2" text={w.gender ? w.bare : w.de} /></div><p class="hint">What does it mean?</p></section>
+      <Options>{options.map((o) => <Option key={w.id + o} text={o} onClick={() => pick(o === w.en)} />)}<button type="button" key={`${w.id}?`} class="unsure" onClick={() => pick(false)}>I don’t know</button></Options>
+    </Session>
   );
 }

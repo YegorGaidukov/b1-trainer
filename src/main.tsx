@@ -1,7 +1,7 @@
 import { render } from "preact";
 import { z } from "zod";
 import { registerSW } from "virtual:pwa-register";
-import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/inter-tight/wght.css";
 import "./style.css";
 import { App } from "./ui/App";
 import { getLive, start } from "./ui/store";

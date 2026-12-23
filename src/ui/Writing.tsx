@@ -5,7 +5,7 @@ import { forClaudeApp } from "../lib/claude";
 import { usesWord, wordsForTask } from "../lib/practice";
 import { writingScore, WRITING_MAX } from "../lib/score";
 import type { Correction, State, TextEntry, Version } from "../lib/types";
-import { announce, AnswerField, Button, FitWord, Session } from "./parts";
+import { announce, AnswerField, Button, Check, FitWord, Session } from "./parts";
 import { archive, correct, getLive, go, log, update, useLive } from "./store";
 
 const LIMIT = 30 * 60_000;
@@ -51,13 +51,13 @@ export function Writing() {
           <ul class="list">{TASKS.map((t) => <li key={t.id}><button type="button" aria-current={t.id === id} onClick={() => { const e = state.texts[t.id]; setId(t.id); setEditing(!!(e && (e.draft || e.startedAt))); top(); }}><span lang="de">{t.title}</span><span class="small">{state.texts[t.id]?.versions.length ? "Written" : t.register === "informal" ? "To a friend" : "Formal"}</span></button></li>)}</ul>
         </details>
       </article>
-      <div class="foot"><Button quiet onClick={() => begin(false)}>No timer</Button><Button onClick={() => begin(true)}>Start, 30 min</Button></div>
+      <div class="foot"><Button quiet onClick={() => begin(false)}>No timer</Button><Button forward onClick={() => begin(true)}>Start, 30 min</Button></div>
     </Session>
   );
 }
 
 const Brief = ({ task }: { task: WritingTask }) => <>
-  <blockquote lang="de">{task.incoming}</blockquote>
+  <blockquote class="card pink message" lang="de">{task.incoming}</blockquote>
   <ol class="points" lang="de">{task.points.map((p) => <li key={p}>{p}</li>)}</ol>
 </>;
 
@@ -66,7 +66,7 @@ function Recent({ ids, text }: { ids: string[]; text?: string }) {
   const words = ids.flatMap((id) => wordById.get(id) ?? []);
   if (!words.length) return null;
   return <section class="recent"><h3>Try to use these new words</h3>
-    <ul>{words.map((w) => { const used = !!text && usesWord(w, text); return <li key={w.id} class={used ? "used" : ""}><b lang="de">{w.de}</b><span class="small">{used ? "used" : w.en}</span></li>; })}</ul></section>;
+    <ul>{words.map((w) => { const used = !!text && usesWord(w, text); return <li key={w.id} class={used ? "used" : ""}><b lang="de">{w.de}</b><span class="small">{used ? <>used <Check size={20} /></> : w.en}</span></li>; })}</ul></section>;
 }
 
 function Editor({ task, entry, onSend }: { task: WritingTask; entry: TextEntry; onSend: () => void }) {
@@ -82,7 +82,7 @@ function Editor({ task, entry, onSend }: { task: WritingTask; entry: TextEntry; 
         {previous && <details open><summary>What to change</summary><Corrections c={previous} hideAnswers /></details>}
         <ol class="points tight" lang="de">{task.points.map((p) => <li key={p}>{p}</li>)}</ol>
         <Recent ids={entry.words ?? []} text={entry.draft} />
-        <details><summary>Read the message again</summary><blockquote lang="de">{task.incoming}</blockquote></details>
+        <details><summary>Read the message again</summary><blockquote class="message" lang="de">{task.incoming}</blockquote></details>
         <AnswerField long label="Your email in German" value={entry.draft} onInput={(v) => update((s) => { s.texts[task.id].draft = v; })} />
       </article>
       <div class="foot"><Button disabled={words < 20} onClick={onSend}>Send for correction</Button></div>
@@ -104,8 +104,8 @@ const MARK = { A: "very good", B: "good", C: "needs work", D: "no points" };
 function Marks({ c, task }: { c: Correction; task: WritingTask }) {
   const score = writingScore(c.marks);
   return <>
-    <FitWord as="h2" text={`${score} von ${WRITING_MAX}`} />
-    <p class="lead">{c.marks.task === "D" ? "The text does not answer the task, so in the exam it would get no points." : score >= WRITING_MAX * 0.6 ? "In the exam this would reach the 60 percent line of 27 points." : "In the exam this would stay under the 60 percent line of 27 points."}</p>
+    <div class="card lilac"><FitWord as="h2" text={`${score} von ${WRITING_MAX}`} />
+    <p class="lead">{c.marks.task === "D" ? "The text does not answer the task, so in the exam it would get no points." : score >= WRITING_MAX * 0.6 ? "In the exam this would reach the 60 percent line of 27 points." : "In the exam this would stay under the 60 percent line of 27 points."}</p></div>
     <dl class="marks"><dt>Task</dt><dd>{MARK[c.marks.task]}</dd><dt>Style and links</dt><dd>{MARK[c.marks.communication]}</dd><dt>Accuracy</dt><dd>{MARK[c.marks.accuracy]}</dd></dl>
     {c.points.some((p) => !p.covered) && <><h3>Missing points</h3><ul class="rules">{c.points.map((p, i) => p.covered ? null : <li key={i}><span lang="de">{task.points[i]}</span> {p.comment}</li>)}</ul></>}
     {c.top.length > 0 && <><h3>Work on this first</h3><ol class="points">{c.top.map((t) => <li key={t}>{t}</li>)}</ol></>}
@@ -128,7 +128,7 @@ function Result({ task, entry, onRewrite, onAgain }: { task: WritingTask; entry:
           {second && before && <p>First version: {writingScore(before.marks)} points, {before.corrections.length} mistakes. Now: {writingScore(c.marks)} points, {c.corrections.length} mistakes.</p>}
           <h3>{c.corrections.length ? `Mistakes (${c.corrections.length})` : "Mistakes"}</h3><Corrections c={c} />
           {!second && c.corrections.length > 0 && <p class="small">These come back as gaps in your word practice.</p>}
-        </> : busy ? <><FitWord as="h2" text="Moment" /><p class="lead">Claude is reading your text. This takes up to a minute. You can leave this screen.</p></>
+        </> : busy ? <div class="card lilac"><FitWord as="h2" text="Moment" /><p class="lead">Claude is reading your text. This takes up to a minute. You can leave this screen.</p></div>
           : <>
             <h2>Not corrected yet</h2>
             <p>{problem ?? (entry.waiting ? "Your text is saved. It will be corrected when you are online." : "Your text is saved.")}</p>

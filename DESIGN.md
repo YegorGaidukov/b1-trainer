@@ -1,0 +1,104 @@
+# Design system
+
+How B1 Trainer looks, and the rules for adding to it. The values live in `:root` at the top of [`src/style.css`](src/style.css), the shared parts in [`src/ui/parts.tsx`](src/ui/parts.tsx). `tests/design.test.ts` checks the rules marked ✓, so `npm test` fails when one is broken.
+
+Main device: iPhone 16, opened from the home screen. That is 393 pt wide and about 793 pt high, with 34 pt at the bottom for the home bar. It must not break at 320 px.
+
+## Principles
+
+1. **One card per screen.** The card holds the thing you act on or came to see. Everything else is plain text on the ground, separated by space or a thin line. The only screen with several cards is Today, because there every topic is a choice.
+2. **Colour has a meaning.** A strong colour says der, die, das or "your turn". Never use one as decoration.
+3. **One big word.** Each screen has one thing in a large size. What stands beside it is small.
+4. **Nothing decorative.** No shadows, gradients, tilts, borders around cards, emoji or illustrations.
+
+## Colour
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--ground` | `#e9e9e7` | `#121211` | Behind everything |
+| `--ink` | `#0f0f0f` | `#f3f3f1` | Text |
+| `--soft` | `#595956` | `#a8a8a3` | Second line, translations, hints |
+| `--edge` | `#7b7b77` | `#8a8a85` | Outline of fields and outlined buttons |
+| `--paper` | `#f8f8f6` | `#2b2b29` | Fields, and Lesen on Today |
+| `--done` | `#dbdbd8` | `#1f1f1e` | Finished topics |
+| `--black` | `#161616` | `#333330` | Mistakes and alerts |
+| `--btn` | `#0f0f0f` | `#f3f3f1` | Main button |
+
+The colours below are the same in light and dark. Text on them is always `--on-colour`, also in dark mode.
+
+| Token | Value | Means |
+|---|---|---|
+| `--der` | `#78b0f5` | A der word |
+| `--die` | `#ff7340` | A die word |
+| `--das` | `#8fcf9c` | A das word |
+| `--lilac` | `#bdb0f8` | Your turn: the next task, the place to answer, a right answer |
+| `--pale-lilac` | `#dad4f2` | Grammatik, when it is not next |
+| `--pink` | `#f1cfc8` | Schreiben |
+| `--stone` | `#cfc6b9` | Prüfung, and words without an article |
+
+- Blue, orange and green are only for gender. Not for topics, links, success or errors.
+- A mistake is black, not red, because red is too close to the orange of die. A right answer is lilac with a check mark, not green, because green is das.
+- Before an answer, never show the colour of a word's gender. It gives the answer away.
+- Colour is never the only sign. The article, the words "Right" or "Not yet", or a check mark says the same.
+- ✓ Colours are written only in the two `:root` blocks. Everywhere else use a token.
+- ✓ Text has a contrast of at least 4.5 to 1 on every surface it is used on, in light and dark.
+
+## Type
+
+Inter Tight, included with the app so that it works offline. 1rem is 18 px.
+
+| Token | Size | Use |
+|---|---|---|
+| `--small` | 0.92rem | Second lines, translations, small actions |
+| `--body` | 1rem | Explanations, rules, buttons |
+| `--lead` | 1.15rem | Introductions, German sentences, stories, answer fields |
+| `--title` | 1.5rem | Screen title, answers to choose from, list items |
+| `--heading` | 1.95rem | Section headings, sentences with a gap, topics on Today |
+| `--big` | up to 2.7rem | The next topic, the English word to translate, minutes, the word in the reading panel |
+| `--display` | up to 3.65rem | The one big word |
+
+- Weights: 300 for articles and numbers, 400 for text, 500 for headings and names, 600 only for a word inside a sentence.
+- Tracking gets tighter as text gets larger: `--near`, `--snug`, `--tight`. Text at `--small` and `--body` has none.
+- ✓ Sizes and tracking always come from a token.
+- German text has `lang="de"`, so that VoiceOver reads it correctly and long words break in the right place.
+- For a big word use `<FitWord>`. It makes a word smaller only when it would not fit ("Vorstellungsgespräch").
+
+## Space and shape
+
+- Text starts 24 px from the edge (`--side`). A card starts 8 px from the edge (`--gutter`) and has 16 px of padding, so text inside and outside a card lines up.
+- Corners: cards 26 px (`--r`), fields 16 px (`--r-field`), highlighted words 8 px (`--r-mark`), buttons fully round. ✓ No other corners.
+- Stacked cards overlap by one card corner. Cards lower on the screen lie on top.
+- Everything you can tap is at least 44 px high.
+- What you tap sits at the bottom of the screen, where the thumb is. What you read sits at the top. A field to type in is the exception: it follows the question, so the keyboard does not cover it.
+- Keep `env(safe-area-inset-bottom)` free below anything fixed to the bottom.
+
+## Parts
+
+| Part | Use |
+|---|---|
+| `Session` | Frame of every screen except Today and the first setup: title, grey second line, close button |
+| `.card` with `lilac`, `pink`, `stone`, `black`, `der`, `die`, `das` or `plain` | The one card. The class also sets the right text colours inside |
+| `FitWord` | The one big word |
+| `Options` and `Option` | Answers to tap, all in one lilac card |
+| `AnswerField` | An answer to type, with ä ö ü ß |
+| `Outcome` | Result of an answer: lilac when right, black with the right answer when not |
+| `.word-card`, with `.tuck` before it | A word after the answer. After a mistake a black card looks out from behind, and the word keeps the colour of its gender |
+| `Button` | Main action, one per screen. `forward` adds the arrow and is for moving on. `quiet` is the second choice |
+| `.foot` | Bar at the bottom with the main button |
+| `.link` | Small action in plain text, such as Listen or Report a mistake |
+| `Minutes` | How long something takes, as a thin number |
+| `Arrow`, `Check` | The icons, with a 1.5 line. Draw new ones the same way in a 24 by 24 box |
+
+## Words in the interface
+
+- Topics are named in German (Wörter, Grammatik, Schreiben, Prüfung, Lesen). Instructions and buttons are in simple English.
+- A button says what happens: "Start 20 exercises", "Check", "Next word".
+- After a mistake: "Not yet", then what was written, the right answer and one sentence why. No "Wrong", no exclamation marks.
+
+## Adding a screen
+
+1. Start with `Session` and decide what the one card is. If nothing needs to stand out, use no card, as in Settings.
+2. Use lilac if the learner has to do something there. Otherwise use the colour of the topic, or no colour.
+3. Use existing parts and tokens. If a value is missing, first try the nearest one. If you do need a new one, add it to `:root` and to this file.
+4. Look at it in light and dark at 393 by 793, with the longest German word, and at 320 px.
+5. Run `npm test`.
