@@ -9,7 +9,7 @@ export const en = {
 
   right: "Right", notYet: "Not yet", youWrote: "You wrote:", dontKnow: "I don’t know", check: "Check", next: "Next",
   gap: "gap", answerInGerman: "Your answer in German", whatMeans: "What does it mean?",
-  settings: "Settings", close: "Close", listen: "Listen", min: "min", backToToday: "Back to today", doneToday: "Done for today",
+  settings: "Settings", close: "Close", listen: "Listen", stop: "Stop", noSound: "The phone did not start speaking. Try again, or choose another German voice, see Settings.", min: "min", backToToday: "Back to today", doneToday: "Done for today",
   of: (at: number, total: number) => `${at} of ${total}`,
   report: "Report a mistake", reported: "Noted. It is in Settings.",
   examDate: "Exam date", pickDate: "Choose a date", place: "Where", placeHint: "City or school", registerBy: "Last day to register", timePerDay: "Time per day", language: "Language",
@@ -144,7 +144,7 @@ export const en = {
     load: "Load a saved copy", badCopy: "This file is not a copy from this app, or it is damaged. Your progress has not changed.",
     incoming: (words: number, emails: number) => `This copy has ${plural(words, "word")} and ${plural(emails, "email")}. It replaces everything on this iPhone.`,
     replace: "Replace my progress", keep: "Keep what I have", loaded: "The copy is loaded.",
-    voice: "German voice", voiceHow: "Listen once. If it sounds unclear, download a better German voice on your iPhone: Settings, Accessibility, Read & Speak, Voices.", sample: "Play a sample",
+    voice: "German voice", voiceHow: "Listen once. If you hear nothing, turn off silent mode and turn up the volume. If it sounds unclear, download a better German voice on your iPhone: Settings, Accessibility, Read & Speak, Voices.", sample: "Play a sample",
     placement: "Starting test", placementAgain: "Take it again", placementTake: "Take the starting test",
     reports: "Reported mistakes", copyList: "Copy the list",
   },

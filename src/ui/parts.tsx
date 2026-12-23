@@ -1,6 +1,7 @@
 import type { ComponentChildren, ComponentProps } from "preact";
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { Verdict } from "../lib/answer";
+import { say, stopSaying, type Sound } from "../lib/speech";
 import type { Word } from "../content";
 import { articleRule } from "../lib/article";
 import { tr } from "../lib/lang";
@@ -102,16 +103,15 @@ export function AnswerField({ value, onInput, onEnter, label, long }: { value: s
   );
 }
 
-let german: SpeechSynthesisVoice | undefined;
-export function say(text: string) {
-  const s = window.speechSynthesis;
-  if (!s) return;
-  german ??= s.getVoices().filter((v) => v.lang.startsWith("de")).sort((a, b) => Number(/premium|enhanced|anna|petra/i.test(b.name)) - Number(/premium|enhanced|anna|petra/i.test(a.name)))[0];
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "de-DE"; u.rate = 0.92; if (german) u.voice = german;
-  s.cancel(); s.speak(u);
+/** Reads German aloud. While it speaks the button stops it, so a learner who hears nothing knows that it is the phone. */
+export function Hear({ text, label, quiet }: { text: string; label?: string; quiet?: boolean }) {
+  const [sound, setSound] = useState<Sound>("off");
+  const on = sound === "on";
+  return <>
+    <button type="button" class={quiet ? "btn quiet" : "link"} onClick={() => (on ? stopSaying() : say(text, setSound))}><Swap on={on} front={label ?? t().listen} back={t().stop} /></button>
+    {sound === "failed" && <span class="small" role="status">{t().noSound}</span>}
+  </>;
 }
-export const Hear = ({ text }: { text: string }) => ("speechSynthesis" in window ? <button type="button" class="link" onClick={() => say(text)}>{t().listen}</button> : null);
 
 export function Report({ id }: { id: string }) {
   const [sent, setSent] = useState(false);
