@@ -1,0 +1,333 @@
+P
+D Vor dem Gesetz steht ein Türhüter.
+E Before the law stands a doorkeeper.
+G Gesetz = das Gesetz, die Gesetze | law
+G steht = stehen, stand, gestanden | to stand
+G Türhüter = der Türhüter, die Türhüter | doorkeeper
+D Zu diesem Türhüter kommt ein Mann vom Lande und bittet um Eintritt in das Gesetz.
+E To this doorkeeper comes a man from the country, and he asks for entry into the law.
+G kommt = kommen | to come
+G Mann+vom+Lande = der Mann vom Lande | man from the country (old dative ending -e)
+G bittet+um = bitten um (+ Akk.) | to ask for
+G Eintritt = der Eintritt, die Eintritte | entry, admission
+D Aber der Türhüter sagt, dass er ihm jetzt den Eintritt nicht gewähren könne.
+E But the doorkeeper says that he cannot grant him entry now.
+G sagt = sagen | to say
+G gewähren = gewähren | to grant, allow
+G könne = können | can (subjunctive: reported speech)
+P
+D Der Mann überlegt und fragt dann, ob er also später werde eintreten dürfen.
+E The man thinks it over and then asks whether he will be allowed to enter later, then.
+G Mann = der Mann, die Männer | man
+G überlegt = überlegen | to think it over
+G fragt = fragen | to ask
+G also = also | so, then (not: also)
+G später = spät | later
+G werde = werden | will (future; subjunctive: reported speech)
+G eintreten = eintreten | to enter
+G dürfen = dürfen | to be allowed to
+D „Es ist möglich“, sagt der Türhüter, „jetzt aber nicht.“
+E "It is possible," says the doorkeeper, "but not now."
+G möglich = möglich | possible
+P
+D Da das Tor zum Gesetz offen steht wie immer und der Türhüter beiseitetritt, bückt sich der Mann, um durch das Tor in das Innere zu sehen.
+E Since the gate to the law stands open as always and the doorkeeper steps aside, the man bends down to look through the gate into the interior.
+G da = da | since, because
+G Tor = das Tor, die Tore | gate
+G offen+steht = offen stehen | to stand open, be open
+G wie+immer = wie immer | as always
+G beiseitetritt = beiseitetreten | to step aside
+G bückt+sich = sich bücken | to bend down
+G um+zu = um … zu | in order to
+G Innere = das Innere | the inside, interior
+G sehen = sehen | to see, look
+D Als der Türhüter das merkt, lacht er und sagt: „Wenn es dich so lockt, versuche es doch, trotz meines Verbotes hineinzugehen.
+E When the doorkeeper notices this, he laughs and says, "If it tempts you so much, go ahead and try to get in despite my ban.
+G als = als | when
+G das#1 = das | this, that (what the man is doing)
+G merkt = merken | to notice
+G lacht = lachen | to laugh
+G es#2 = es | it (points ahead to: hineinzugehen)
+G so = so | so much
+G lockt = locken | to tempt, attract
+G versuche = versuchen | to try (command: try!)
+G doch#1 = doch | (makes the command a challenge: go ahead)
+G trotz = trotz (+ Gen.) | despite
+G meines = mein | my
+G Verbotes = das Verbot, die Verbote | ban, prohibition
+G hineinzugehen = hineingehen | to go in (with zu in the middle)
+P
+D Merke aber: Ich bin mächtig.
+E But take note: I am powerful.
+G merke = merken | to take note, remember (command)
+G mächtig = mächtig | powerful
+D Und ich bin nur der unterste Türhüter.
+E And I am only the lowest doorkeeper.
+G unterste = der unterste | lowest
+D Von Saal zu Saal stehen aber Türhüter, einer mächtiger als der andere.
+E But from hall to hall there stand doorkeepers, each more powerful than the last.
+G von+Saal+zu+Saal = von Saal zu Saal | from hall to hall (der Saal, Säle)
+G stehen = stehen | to stand
+G Türhüter#1 = der Türhüter, die Türhüter | doorkeepers (plural)
+G einer#1 = einer | one (of them)
+G mächtiger = mächtig | more powerful
+G als#1 = als | than
+G andere = der andere | the other, the next
+D Schon den Anblick des Dritten kann nicht einmal ich mehr ertragen.“
+E Even the mere sight of the third is more than I myself can bear."
+G schon#1 = schon | even just, the mere
+G Anblick = der Anblick, die Anblicke | sight
+G Dritten = der Dritte | the third (doorkeeper)
+G kann = können | can
+G nicht+einmal = nicht einmal | not even
+G mehr = mehr | any more (with nicht)
+G ertragen = ertragen | to bear, stand
+P
+D Solche Schwierigkeiten hat der Mann vom Lande nicht erwartet; das Gesetz soll doch jedem und immer zugänglich sein, denkt er,
+E The man from the country has not expected such difficulties; the law, after all, should be open to everyone and at all times, he thinks,
+G solche = solcher | such
+G Schwierigkeiten = die Schwierigkeit, die Schwierigkeiten | difficulty
+G hat+erwartet = erwarten | to expect (here: has expected)
+G Mann+vom+Lande = der Mann vom Lande | man from the country (old dative ending -e)
+G soll = sollen | should, is supposed to
+G doch#1 = doch | after all, surely
+G jedem = jeder | (to) everyone
+G zugänglich = zugänglich | accessible, open
+G immer#1 = immer | at all times, always
+G sein#1 = sein | to be
+G denkt = denken | to think
+D aber als er jetzt den Türhüter in seinem Pelzmantel genauer ansieht, seine große Spitznase, den langen, dünnen, schwarzen tartarischen Bart, entschließt er sich doch lieber zu warten, bis er die Erlaubnis zum Eintritt bekommt.
+E but as he now looks more closely at the doorkeeper in his fur coat, at his big pointed nose, the long, thin, black Tartar beard, he decides that he would rather wait until he gets permission to enter.
+G Pelzmantel = der Pelzmantel, die Pelzmäntel | fur coat
+G genauer = genau | more closely
+G ansieht = ansehen | to look at
+G große = groß | big
+G Spitznase = die Spitznase, die Spitznasen | pointed nose
+G langen = lang | long
+G dünnen = dünn | thin
+G schwarzen = schwarz | black
+G tartarischen = tatarisch | Tartar (old form, today: tatarisch)
+G Bart = der Bart, die Bärte | beard
+G entschließt+sich = sich entschließen | to decide
+G doch#1 = doch | after all (he changes his mind)
+G lieber = lieber | rather, preferably
+G warten = warten | to wait
+G Erlaubnis = die Erlaubnis, die Erlaubnisse | permission
+G bekommt = bekommen | to get, receive
+P
+D Der Türhüter gibt ihm einen Schemel und lässt ihn seitwärts von der Tür sich niedersetzen.
+E The doorkeeper gives him a stool and lets him sit down to one side of the door.
+G gibt = geben | to give
+G Schemel = der Schemel, die Schemel | stool
+G lässt = lassen | to let, allow
+G seitwärts+von = seitwärts von | to one side of
+G Tür = die Tür, die Türen | door
+G sich+niedersetzen = sich niedersetzen | to sit down (formal, today: sich hinsetzen)
+D Dort sitzt er Tage und Jahre.
+E There he sits for days and years.
+G dort = dort | there
+G sitzt = sitzen | to sit
+G Tage = der Tag, die Tage | day (plural)
+G Jahre = das Jahr, die Jahre | year (plural)
+D Er macht viele Versuche, eingelassen zu werden, und ermüdet den Türhüter durch seine Bitten.
+E He makes many attempts to be let in and wearies the doorkeeper with his requests.
+G macht = machen | to make
+G viele = viel | many
+G Versuche = der Versuch, die Versuche | attempt
+G eingelassen+zu+werden = einlassen | to let in (passive: to be let in)
+G ermüdet = ermüden | to tire out
+G Bitten = die Bitte, die Bitten | request
+P
+D Der Türhüter stellt öfters kleine Verhöre mit ihm an, fragt ihn über seine Heimat aus und nach vielem andern, es sind aber teilnahmslose Fragen, wie sie große Herren stellen,
+E The doorkeeper often holds little interrogations with him, questions him about his home and about many other things, but they are indifferent questions, such as great lords ask,
+G stellt+an = anstellen | to carry out, conduct
+G öfters = öfters | quite often, every so often
+G kleine = klein | little, small
+G Verhöre = das Verhör, die Verhöre | interrogation
+G fragt+aus = ausfragen | to question closely
+G Heimat = die Heimat, die Heimaten | home, native place
+G nach#1 = nach | about (fragen nach = to ask about)
+G vielem+andern = vieles andere | many other things
+G es+sind = es sind | they are (es only fills the first place)
+G teilnahmslose = teilnahmslos | indifferent, without interest
+G Fragen = die Frage, die Fragen | question
+G wie#1 = wie | such as, of the kind that
+G sie#1 = sie | them (the questions; object)
+G große = groß | great, important
+G Herren = der Herr, die Herren | gentleman, lord
+G stellen = (eine Frage) stellen | to ask (a question)
+D und zum Schlusse sagt er ihm immer wieder, dass er ihn noch nicht einlassen könne.
+E and at the end he tells him again and again that he cannot let him in yet.
+G zum+Schlusse = zum Schluss | at the end, finally (old dative ending -e)
+G immer+wieder = immer wieder | again and again
+G noch+nicht = noch nicht | not yet
+G einlassen = einlassen | to let in
+P
+D Der Mann, der sich für seine Reise mit vielem ausgerüstet hat, verwendet alles, und sei es noch so wertvoll, um den Türhüter zu bestechen.
+E The man, who has equipped himself with many things for his journey, uses everything, however valuable it may be, to bribe the doorkeeper.
+G der#2 = der | who
+G sich+ausgerüstet+hat = sich ausrüsten | to equip oneself (here: has equipped)
+G Reise = die Reise, die Reisen | journey
+G vielem = vieles | many things
+G verwendet = verwenden | to use
+G alles = alles | everything
+G sei+es+noch+so = sei es noch so … | however … it may be (subjunctive)
+G wertvoll = wertvoll | valuable
+G um+zu = um … zu | in order to
+G bestechen = bestechen | to bribe
+D Dieser nimmt zwar alles an, aber sagt dabei: „Ich nehme es nur an, damit du nicht glaubst, etwas versäumt zu haben.“
+E The doorkeeper does accept everything, but says as he does so, "I am only accepting it so that you do not think you have left anything undone."
+G dieser#1 = dieser | he, the latter (the doorkeeper)
+G nimmt+an = annehmen | to accept
+G zwar = zwar | it is true, admittedly (aber follows)
+G dabei = dabei | while doing so
+G nehme+an = annehmen | to accept
+G glaubst = glauben | to believe, think
+G etwas = etwas | something, anything
+G versäumt+zu+haben = versäumen | to miss, fail to do (here: to have missed)
+P
+D Während der vielen Jahre beobachtet der Mann den Türhüter fast ununterbrochen.
+E During the many years the man watches the doorkeeper almost without a break.
+G während = während (+ Gen.) | during
+G vielen = viel | many
+G beobachtet = beobachten | to watch, observe
+G fast = fast | almost
+G ununterbrochen = ununterbrochen | without a break, constantly
+D Er vergisst die andern Türhüter und dieser erste scheint ihm das einzige Hindernis für den Eintritt in das Gesetz.
+E He forgets the other doorkeepers, and this first one seems to him the only obstacle to entering the law.
+G vergisst = vergessen | to forget
+G andern = der andere | other
+G Türhüter#1 = der Türhüter, die Türhüter | doorkeepers (plural)
+G erste = der erste | first (here: first one)
+G scheint = scheinen | to seem
+G einzige = einzig | only, single
+G Hindernis = das Hindernis, die Hindernisse | obstacle
+D Er verflucht den unglücklichen Zufall, in den ersten Jahren rücksichtslos und laut, später, als er alt wird, brummt er nur noch vor sich hin.
+E He curses the unhappy chance, in the first years recklessly and loudly; later, when he grows old, he only mutters to himself.
+G verflucht = verfluchen | to curse
+G unglücklichen = unglücklich | unhappy, unfortunate
+G Zufall = der Zufall, die Zufälle | chance, coincidence
+G ersten = der erste | first
+G Jahren = das Jahr, die Jahre | year (dative plural)
+G rücksichtslos = rücksichtslos | recklessly, without restraint
+G laut = laut | loud(ly)
+G alt = alt | old
+G wird = werden | to become, grow
+G brummt+vor+sich+hin = vor sich hin brummen | to mutter, grumble to oneself
+G nur+noch = nur noch | only, nothing more than (now)
+P
+D Er wird kindisch und da er in dem jahrelangen Studium des Türhüters auch die Flöhe in seinem Pelzkragen erkannt hat, bittet er auch die Flöhe ihm zu helfen und den Türhüter umzustimmen.
+E He becomes childish, and since in his years of studying the doorkeeper he has come to know even the fleas in his fur collar, he asks the fleas too to help him and to change the doorkeeper's mind.
+G kindisch = kindisch | childish
+G jahrelangen = jahrelang | lasting for years
+G Studium = das Studium, die Studien | study (here: close watching)
+G Türhüters = der Türhüter, die Türhüter | of the doorkeeper
+G auch#1 = auch | even
+G Flöhe = der Floh, die Flöhe | flea
+G Pelzkragen = der Pelzkragen, die Pelzkragen | fur collar
+G erkannt+hat = erkennen, erkannte, erkannt | to recognise, make out (here: has recognised)
+G bittet = bitten | to ask, beg
+G helfen = helfen (+ Dat.) | to help
+G umzustimmen = umstimmen | to change someone's mind (with zu in the middle)
+D Schließlich wird sein Augenlicht schwach und er weiß nicht, ob es um ihn wirklich dunkler wird oder ob ihn nur seine Augen täuschen.
+E Finally his eyesight grows weak, and he does not know whether it is really getting darker around him or whether only his eyes are deceiving him.
+G schließlich = schließlich | finally, in the end
+G Augenlicht = das Augenlicht | eyesight
+G schwach = schwach | weak
+G weiß = wissen | to know
+G wirklich = wirklich | really
+G dunkler = dunkel | darker
+G Augen = das Auge, die Augen | eye
+G täuschen = täuschen | to deceive
+D Wohl aber erkennt er jetzt im Dunkel einen Glanz, der unverlöschlich aus der Türe des Gesetzes bricht.
+E Yet he does now make out in the darkness a radiance that breaks inextinguishably from the door of the law.
+G wohl+aber = wohl aber | but he does (contrast to: er weiß nicht)
+G erkennt = erkennen | to make out, recognise
+G Dunkel = das Dunkel | darkness
+G Glanz = der Glanz | radiance, glow
+G der#1 = der | which (der Glanz)
+G unverlöschlich = unverlöschlich | inextinguishably (literary: it never goes out)
+G Türe = die Tür, die Türen | door (older form of: die Tür)
+G Gesetzes = das Gesetz, die Gesetze | of the law
+G bricht = brechen | to break, burst out
+P
+D Nun lebt er nicht mehr lange.
+E Now he does not have much longer to live.
+G lebt = leben | to live
+G nicht+mehr+lange = nicht mehr lange | not much longer
+D Vor seinem Tode sammeln sich in seinem Kopfe alle Erfahrungen der ganzen Zeit zu einer Frage, die er bisher an den Türhüter noch nicht gestellt hat.
+E Before his death, all the experiences of the whole time gather in his head into one question, which he has not yet put to the doorkeeper.
+G Tode = der Tod, die Tode | death (old dative ending -e)
+G sammeln+sich = sich sammeln | to gather, come together
+G Kopfe = der Kopf, die Köpfe | head (old dative ending -e)
+G alle = alle | all
+G Erfahrungen = die Erfahrung, die Erfahrungen | experience
+G der#1 = die | of the (die Zeit)
+G ganzen = ganz | whole
+G Zeit = die Zeit, die Zeiten | time
+G zu#1 = zu | into (they become one question)
+G einer#1 = eine | one, a
+G Frage = die Frage, die Fragen | question
+G die#1 = die | which (the question)
+G bisher = bisher | so far, until now
+G noch+nicht = noch nicht | not yet
+G gestellt+hat = (eine Frage) stellen | to ask (here: has asked)
+D Er winkt ihm zu, da er seinen erstarrenden Körper nicht mehr aufrichten kann.
+E He beckons to him, since he can no longer raise his stiffening body.
+G winkt+zu = zuwinken (+ Dat.) | to wave to, beckon
+G erstarrenden = erstarrend (erstarren) | stiffening, growing stiff
+G Körper = der Körper, die Körper | body
+G nicht+mehr = nicht mehr | no longer
+G aufrichten = aufrichten | to raise, straighten up
+D Der Türhüter muss sich tief zu ihm hinunterneigen, denn der Größenunterschied hat sich sehr zu Ungunsten des Mannes verändert.
+E The doorkeeper has to bend down low to him, for the difference in height has changed greatly to the man's disadvantage.
+G muss = müssen | must, have to
+G sich#1+hinunterneigen = sich hinunterneigen | to bend down
+G tief = tief | deep, low
+G Größenunterschied = der Größenunterschied, die Größenunterschiede | difference in size
+G hat+sich#2+verändert = sich verändern | to change (here: has changed)
+G sehr#1 = sehr | greatly, very much
+G zu#2+Ungunsten = zu Ungunsten (+ Gen.) | to the disadvantage of
+G Mannes = der Mann, die Männer | of the man
+P
+D „Was willst du denn jetzt noch wissen?“, fragt der Türhüter, „du bist unersättlich.“
+E "What is it you still want to know now?" asks the doorkeeper. "You are insatiable."
+G willst = wollen | (you) want
+G denn#1 = denn | (makes the question livelier, a little impatient)
+G noch#1 = noch | still, else
+G wissen = wissen | to know
+G unersättlich = unersättlich | insatiable, never satisfied
+D „Alle streben doch nach dem Gesetz“, sagt der Mann, „wieso kommt es, dass in den vielen Jahren niemand außer mir Einlass verlangt hat?“
+E "But everyone strives for the law," says the man. "How is it that in all these years no one except me has asked to be let in?"
+G alle = alle | everyone
+G streben+nach = streben nach (+ Dat.) | to strive for
+G doch#1 = doch | after all, as we both know
+G wieso+kommt+es = wieso kommt es, dass … | how is it that …
+G niemand = niemand | nobody
+G außer = außer (+ Dat.) | except
+G mir#1 = ich | me
+G Einlass = der Einlass | admission, being let in
+G verlangt+hat = verlangen | to demand, ask for (here: has asked for)
+P
+D Der Türhüter erkennt, dass der Mann schon an seinem Ende ist, und, um sein vergehendes Gehör noch zu erreichen, brüllt er ihn an:
+E The doorkeeper realises that the man is already at his end, and, to reach his fading hearing while he still can, he roars at him:
+G erkennt = erkennen | to realise
+G Ende = das Ende, die Enden | end
+G um+zu = um … zu | in order to
+G vergehendes = vergehend (vergehen) | fading
+G Gehör = das Gehör | hearing
+G noch#1 = noch | still (before it is gone)
+G erreichen = erreichen | to reach
+G brüllt+an#2 = anbrüllen | to roar at, shout at
+D „Hier konnte niemand sonst Einlass erhalten, denn dieser Eingang war nur für dich bestimmt.
+E "No one else could be admitted here, because this entrance was meant only for you.
+G konnte = können, konnte, gekonnt | could
+G niemand+sonst = niemand sonst | nobody else
+G erhalten = erhalten | to get, receive
+G Eingang = der Eingang, die Eingänge | entrance
+G war+bestimmt = bestimmt sein für | to be meant for (past)
+D Ich gehe jetzt und schließe ihn.“
+E I am going now, and I will close it."
+G gehe = gehen | to go
+G schließe = schließen | to close
+G ihn = er | it (der Eingang)

@@ -11,4 +11,6 @@ npm test         # logic and content checks
 npm run build    # writes dist/
 ```
 
-Words are in `src/content/words.txt`, grammar in `src/content/grammar.txt`, email tasks in `src/content/writing.ts`. Tasks are original and written in the style of the exam. This project is not connected to telc.
+Words are in `src/content/words.txt`, grammar in `src/content/grammar.txt`, email tasks in `src/content/writing.ts`. Stories are in `src/content/stories/`: public-domain texts from German Wikisource with a meaning for every word and a translation of every sentence. The format is explained in `parse.ts`.
+
+Tasks are original and written in the style of the exam. This project is not connected to telc.

@@ -30,6 +30,8 @@ export interface State {
   placement: "todo" | "done" | "skipped";
   texts: Record<string, TextEntry>;
   days: Record<string, DayLog>;
+  /** Per story: the paragraph reached. Missing in copies saved before stories existed. */
+  reading?: Record<string, { at: number; done: boolean }>;
   reports: { id: string; at: number }[];
   spent: number;
   lastBackup: number | null;

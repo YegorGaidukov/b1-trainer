@@ -10,7 +10,7 @@ import { emptyDay, emptyState } from "../lib/state";
 import { loadKey, loadState, saveKey, saveState } from "../lib/store";
 import type { DayLog, State } from "../lib/types";
 
-export type Screen = "today" | "settings" | "words" | "grammar" | "writing" | "exam" | "placement";
+export type Screen = "today" | "settings" | "words" | "grammar" | "writing" | "exam" | "reading" | "placement";
 interface Live { ready: boolean; broken: boolean; state: State; apiKey: string; screen: Screen; today: string; correcting: string | null; problem: string | null; saveFailed: boolean }
 
 let live: Live = { ready: false, broken: false, state: emptyState(), apiKey: "", screen: "today", today: dayKey(new Date()), correcting: null, problem: null, saveFailed: false };

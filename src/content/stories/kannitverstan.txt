@@ -1,0 +1,488 @@
+P
+D Der Mensch hat wohl täglich Gelegenheit, in Emmendingen und Gundelfingen, so gut als in Amsterdam Betrachtungen über den Unbestand aller irdischen Dinge anzustellen, wenn er will,
+E A person probably has the chance every day, in Emmendingen and Gundelfingen just as well as in Amsterdam, to reflect on how nothing on earth lasts, if he wants to,
+G Mensch = der Mensch, die Menschen | human being, person (here: people in general)
+G wohl = wohl | probably, no doubt
+G täglich = täglich | daily, every day
+G Gelegenheit = die Gelegenheit, die Gelegenheiten | chance, opportunity
+G Emmendingen = Emmendingen | small town in south-west Germany
+G Gundelfingen = Gundelfingen | small town in south-west Germany
+G so+gut+als = so gut wie | just as well as (old "als", today: wie)
+G Amsterdam = Amsterdam | Amsterdam
+G Betrachtungen+anzustellen = Betrachtungen anstellen | to reflect, to think deeply (about something)
+G über#1 = über | about, on
+G Unbestand = der Unbestand | impermanence (old word, today: die Unbeständigkeit)
+G aller = all | of all
+G irdischen = irdisch | earthly, of this world
+G Dinge = das Ding, die Dinge | thing
+G will = wollen | (he) wants to
+D und zufrieden zu werden mit seinem Schicksal, wenn auch nicht viel gebratene Tauben für ihn in der Luft herumfliegen.
+E and to become content with his fate, even if not many roast pigeons are flying around in the air for him.
+G zufrieden+werden = zufrieden werden | to become content, satisfied
+G Schicksal = das Schicksal, die Schicksale | fate, lot in life
+G wenn+auch = wenn auch | even if, although
+G viel = viel | many (today: viele)
+G gebratene = gebraten (from: braten) | roasted
+G Tauben = die Taube, die Tauben | pigeon (roast pigeons in the air: luck without work)
+G Luft = die Luft | air
+G herumfliegen = herumfliegen | to fly around
+D Aber auf dem seltsamsten Umweg kam ein deutscher Handwerksbursche in Amsterdam durch den Irrtum zur Wahrheit und zu ihrer Erkenntnis.
+E But by the strangest roundabout way, a German journeyman in Amsterdam came through error to the truth, and to understanding it.
+G auf#1 = auf | by, on (a way)
+G seltsamsten = seltsam | strange (here: strangest)
+G Umweg = der Umweg, die Umwege | detour, roundabout way
+G kam = kommen, kam, gekommen | to come (past)
+G deutscher = deutsch | German
+G Handwerksbursche = der Handwerksbursche, die Handwerksburschen | travelling journeyman (old word, today: der Handwerksgeselle)
+G Irrtum = der Irrtum, die Irrtümer | error, mistake
+G Wahrheit = die Wahrheit, die Wahrheiten | truth
+G ihrer#1 = ihr | its (of the truth)
+G Erkenntnis = die Erkenntnis, die Erkenntnisse | recognition, understanding
+P
+D Denn als er in diese große und reiche Handelsstadt, voll prächtiger Häuser, wogender Schiffe und geschäftiger Menschen, gekommen war,
+E For when he had come into this large and rich trading city, full of splendid houses, rocking ships and busy people,
+G denn#1 = denn | for, because
+G als = als | when (once, in the past)
+G große = groß | big, large
+G reiche = reich | rich
+G Handelsstadt = die Handelsstadt, die Handelsstädte | trading city
+G voll = voll | full of
+G prächtiger = prächtig | splendid, magnificent
+G Häuser = das Haus, die Häuser | house
+G wogender = wogend (from: wogen) | rocking on the waves
+G Schiffe = das Schiff, die Schiffe | ship
+G geschäftiger = geschäftig | busy, bustling
+G Menschen = der Mensch, die Menschen | person (plural: people)
+G gekommen+war = kommen | to come (here: had come)
+D fiel ihm sogleich ein großes und schönes Haus in die Augen, wie er auf seiner ganzen Wanderschaft von Duttlingen bis nach Amsterdam noch keines erlebt hatte.
+E a large and beautiful house at once caught his eye, such as he had never yet met with on his whole journey from Duttlingen to Amsterdam.
+G fiel+in+die+Augen = in die Augen fallen | to catch the eye (fiel: past of fallen)
+G sogleich = sogleich | at once (old-fashioned, today: sofort)
+G großes = groß | big, large
+G schönes = schön | beautiful
+G Haus = das Haus, die Häuser | house
+G wie#1 = wie | such as, of a kind that
+G ganzen = ganz | whole, entire
+G Wanderschaft = die Wanderschaft | a journeyman's travels from town to town
+G Duttlingen = Duttlingen | town in south-west Germany (today: Tuttlingen)
+G bis+nach = bis nach | as far as, all the way to
+G noch+keines = noch keiner | not one yet, never one before
+G erlebt+hatte = erleben | to experience (here: had come across)
+D Lange betrachtete er mit Verwunderung dies kostbare Gebäude, die 6 Kamine auf dem Dach, die schönen Gesimse und die hohen Fenster, größer als an des Vaters Haus daheim die Tür.
+E For a long time he looked in wonder at this costly building, the 6 chimneys on the roof, the beautiful ledges and the high windows, larger than the door on his father's house at home.
+G Lange = lange | for a long time
+G betrachtete = betrachten | to look at (closely)
+G Verwunderung = die Verwunderung | amazement, wonder
+G dies = dieser | this (today: dieses)
+G kostbare = kostbar | costly, precious
+G Gebäude = das Gebäude, die Gebäude | building
+G 6 = sechs | six
+G Kamine = der Kamin, die Kamine | chimney
+G Dach = das Dach, die Dächer | roof
+G schönen = schön | beautiful
+G Gesimse = das Gesims, die Gesimse | ledge, stone moulding on a wall
+G hohen = hoch | high, tall
+G Fenster = das Fenster, die Fenster | window
+G größer = groß | big (here: bigger)
+G als#1 = als | than
+G Vaters = der Vater, die Väter | father (here: father's)
+G daheim = daheim | at home (today also: zu Hause)
+G Tür = die Tür, die Türen | door
+P
+D Endlich konnte er sich nicht entbrechen, einen Vorübergehenden anzureden.
+E Finally he could not help speaking to a man who was passing by.
+G Endlich = endlich | finally, at last
+G konnte+sich+nicht+entbrechen = sich nicht entbrechen können | could not help doing (old, today: nicht umhinkönnen)
+G Vorübergehenden = der Vorübergehende, die Vorübergehenden | passer-by (today also: der Passant)
+G anzureden = anreden | to speak to, address
+D „Guter Freund“, redete er ihn an, „könnt ihr mir nicht sagen, wie der Herr heißt, dem dieses wunderschöne Haus gehört mit den Fenstern voll Tulipanen, Sternenblumen und Levkojen?“
+E "Good friend," he addressed him, "can you not tell me the name of the gentleman who owns this wonderful house with the windows full of tulips, starflowers and stocks?"
+G Guter = gut | good
+G Freund = der Freund, die Freunde | friend
+G redete+an = anreden | to speak to, address
+G könnt = können | can
+G ihr = ihr | you (old polite form to one person, today: Sie)
+G sagen = sagen | to say, tell
+G wie+heißt = heißen | to be called (here: what ... is called)
+G Herr = der Herr, die Herren | gentleman
+G dem#1 = der | to whom
+G wunderschöne = wunderschön | wonderful, very beautiful
+G gehört = gehören | to belong to
+G Fenstern = das Fenster, die Fenster | window
+G Tulipanen = die Tulipane, die Tulipanen | tulip (old word, today: die Tulpe)
+G Sternenblumen = die Sternenblume, die Sternenblumen | starflower, a star-shaped garden flower (old word)
+G Levkojen = die Levkoje, die Levkojen | stock (a sweet-smelling garden flower)
+D Der Mann aber, der vermutlich etwas Wichtigeres zu tun hatte, und zum Unglück gerade so viel von der deutschen Sprache verstand, als der Fragende von der holländischen, nämlich nichts, sagte kurz und schnauzig: „Kannitverstan“; und schnurrte vorüber.
+E But the man, who probably had something more important to do, and who unfortunately understood just as much of the German language as the questioner did of the Dutch, namely nothing, said curtly and gruffly: "Kannitverstan," and hurried past.
+G Mann = der Mann, die Männer | man
+G der#2 = der | who
+G vermutlich = vermutlich | probably, presumably
+G etwas = etwas | something
+G Wichtigeres = wichtig | important (here: more important)
+G zu+tun+hatte = zu tun haben | to have to do (here: had to do)
+G zum+Unglück = zum Unglück | unfortunately (today: unglücklicherweise)
+G gerade+so+viel+als = gerade so viel wie | just as much as (old "als", today: wie)
+G deutschen = deutsch | German
+G Sprache = die Sprache, die Sprachen | language
+G verstand = verstehen, verstand, verstanden | to understand (past)
+G Fragende = der Fragende, die Fragenden | the person asking
+G holländischen = holländisch | Dutch
+G nämlich = nämlich | namely, that is
+G sagte = sagen | to say (past)
+G kurz = kurz | short (here: curtly)
+G schnauzig = schnauzig | gruff, rude (rare word, today: barsch)
+G Kannitverstan = Kannitverstan | Dutch "kan niet verstaan": (I) cannot understand
+G schnurrte+vorüber = vorüberschnurren | to rush past (old use; schnurren: to whirr, purr)
+P
+D Dies war ein holländisches Wort, oder drei, wenn mans recht betrachtet, und heißt auf Deutsch so viel, als: „Ich kann euch nicht verstehn.“
+E This was a Dutch word, or three, if you look at it properly, and in German it means as much as: "I cannot understand you."
+G Dies = dies | this
+G holländisches = holländisch | Dutch
+G Wort = das Wort, die Wörter | word
+G drei = drei | three
+G mans = man es | one ... it (short for: man es)
+G recht = recht | properly, rightly
+G betrachtet = betrachten | to look at, consider
+G heißt = heißen | to mean
+G auf+Deutsch = auf Deutsch | in German
+G so+viel+als = so viel wie | as much as (old "als", today: wie)
+G kann = können | can
+G euch = ihr | you (old polite form to one person, today: Sie)
+G verstehn = verstehen | to understand (short form)
+D Aber der gute Fremdling glaubte, es sei der Name des Mannes, nach dem er gefragt hatte.
+E But the good stranger believed it was the name of the man he had asked about.
+G gute = gut | good
+G Fremdling = der Fremdling, die Fremdlinge | stranger (old word, today: der Fremde)
+G glaubte = glauben | to believe (past)
+G sei = sein | was (subjunctive: reported thought)
+G Name = der Name, die Namen | name
+G Mannes = der Mann, die Männer | man (here: of the man)
+G nach+gefragt+hatte = fragen nach | to ask about (here: had asked about)
+G dem#1 = der | whom
+D „Das muss ein grundreicher Mann sein, der Herr Kannitverstan“, dachte er, und ging weiter.
+E "That must be an extremely rich man, this Mr Kannitverstan," he thought, and walked on.
+G das#1 = das | that
+G muss = müssen | must (a strong guess)
+G grundreicher = grundreich | extremely rich (old word, today: steinreich)
+G sein#1 = sein | to be
+G Herr = der Herr, die Herren | Mr
+G Kannitverstan = Kannitverstan | what he takes to be the man's name
+G dachte = denken, dachte, gedacht | to think (past)
+G ging+weiter = weitergehen | to go on, walk on (past)
+P
+D Gass aus Gass ein kam er endlich an den Meerbusen, der da heißt: Het Ey, oder auf Deutsch: das Ypsilon.
+E Up one street and down the next, he came at last to the bay that is called Het Ey, or in German: the Ypsilon.
+G Gass+aus+Gass+ein = Gass aus, Gass ein | up and down the streets (Gass: die Gasse, -n)
+G an#1 = an | to (the edge of)
+G Meerbusen = der Meerbusen, die Meerbusen | bay (old word, today: die Bucht)
+G der#1 = der | which
+G da#1 = da | (old filler after "der", no meaning of its own)
+G heißt = heißen | to be called
+G Het+Ey = Het Ey | the IJ, the water by Amsterdam's harbour (Dutch het: the)
+G auf+Deutsch = auf Deutsch | in German
+G Ypsilon = das Ypsilon, die Ypsilons | (the letter) Y
+D Da stand nun Schiff an Schiff, und Mastbaum an Mastbaum;
+E There stood ship beside ship, and mast beside mast;
+G Da = da | there
+G stand = stehen, stand, gestanden | to stand (past)
+G nun#1 = nun | now (moves the story on)
+G Schiff+an+Schiff = Schiff an Schiff | ship beside ship (das Schiff, -e)
+G Mastbaum+an+Mastbaum = Mastbaum an Mastbaum | mast beside mast (old word, today: der Mast)
+D und er wusste anfänglich nicht, wie er es mit seinen zwei einzigen Augen durchfechten werde, alle diese Merkwürdigkeiten genug zu sehen und zu betrachten,
+E and at first he did not know how, with only his two eyes, he would manage to see and look at all these remarkable things enough,
+G wusste = wissen, wusste, gewusst | to know (past)
+G anfänglich = anfänglich | at first (today: anfangs, am Anfang)
+G es+durchfechten = es durchfechten | to fight one's way through, manage it (old use)
+G zwei = zwei | two
+G einzigen = einzig | only, single
+G Augen = das Auge, die Augen | eye
+G werde = werden | would (subjunctive: reported question)
+G alle = all | all
+G Merkwürdigkeiten = die Merkwürdigkeit, die Merkwürdigkeiten | remarkable sight (old sense, today: die Sehenswürdigkeit)
+G genug = genug | enough
+G sehen = sehen | to see
+G betrachten = betrachten | to look at (closely)
+D bis endlich ein großes Schiff seine Aufmerksamkeit an sich zog, das vor kurzem aus Ostindien angelangt war, und jetzt eben ausgeladen wurde.
+E until at last a large ship drew his attention, which had recently arrived from the East Indies and was just now being unloaded.
+G Schiff = das Schiff, die Schiffe | ship
+G Aufmerksamkeit+an+sich+zog = die Aufmerksamkeit an sich ziehen | to attract attention (zog: past of ziehen)
+G das#1 = das | which
+G vor+kurzem = vor kurzem | recently, a short time ago
+G aus#1 = aus | from
+G Ostindien = Ostindien | the East Indies (old name for south and south-east Asia)
+G angelangt+war = anlangen | had arrived (old-fashioned, today: ankommen)
+G jetzt+eben = jetzt eben | just now, at that moment
+G ausgeladen+wurde = ausladen | was being unloaded (passive)
+D Schon standen ganze Reihen von Kisten und Ballen auf- und nebeneinander am Lande.
+E Whole rows of crates and bales were already standing on top of and next to one another on the shore.
+G standen = stehen, stand, gestanden | to stand (past)
+G ganze = ganz | whole
+G Reihen = die Reihe, die Reihen | row
+G Kisten = die Kiste, die Kisten | crate, box
+G Ballen = der Ballen, die Ballen | bale (goods tied up in cloth)
+G auf#1 = aufeinander | on top of each other (short for: aufeinander)
+G nebeneinander = nebeneinander | next to each other
+G am+Lande = am Land | on the shore (old ending -e)
+D Noch immer wurden mehrere herausgewälzt, und Fässer voll Zucker und Kaffee, voll Reis und Pfeffer, und salveni Mausdreck darunter.
+E More and more were still being rolled out, and barrels full of sugar and coffee, full of rice and pepper, and, pardon the expression, mouse droppings among them.
+G Noch+immer = noch immer | still
+G wurden+herausgewälzt = herauswälzen | to roll out (passive: were being rolled out)
+G mehrere = mehrere | more of them (old sense; today: several)
+G Fässer = das Fass, die Fässer | barrel
+G Zucker = der Zucker | sugar
+G Kaffee = der Kaffee | coffee
+G Reis = der Reis | rice
+G Pfeffer = der Pfeffer | pepper
+G salveni = salveni | pardon the expression (old, from Latin; today: mit Verlaub)
+G Mausdreck = der Mausdreck | mouse droppings
+G darunter = darunter | among them, in between
+P
+D Als er aber lange zugesehn hatte, fragte er endlich einen, der eben eine Kiste auf der Achsel heraustrug, wie der glückliche Mann heiße, dem das Meer alle diese Waren an das Land bringe.
+E But when he had watched for a long time, he finally asked a man who was just carrying out a crate on his shoulder what the lucky man was called to whom the sea brought all these goods ashore.
+G zugesehn+hatte = zusehen | to watch (here: had watched; short for: zugesehen)
+G fragte = fragen | to ask (past)
+G einen#1 = einer | someone, one man
+G der#1 = der | who
+G eben = eben | just then, at that moment
+G Kiste = die Kiste, die Kisten | crate, box
+G Achsel = die Achsel, die Achseln | shoulder (old sense, today: die Schulter; Achsel: armpit)
+G heraustrug = heraustragen | to carry out (past)
+G wie+heiße = heißen | what ... was called (subjunctive: reported question)
+G glückliche = glücklich | lucky, happy
+G dem#1 = der | to whom
+G Meer = das Meer, die Meere | sea
+G Waren = die Ware, die Waren | goods
+G an#1 = an | to, onto
+G Land = das Land | land, shore
+G bringe = bringen | brought (subjunctive: reported question)
+D „Kannitverstan“, war die Antwort.
+E "Kannitverstan," was the answer.
+G Kannitverstan#1 = Kannitverstan | Dutch: (I) cannot understand
+G Antwort = die Antwort, die Antworten | answer
+D Da dachte er: „Haha, schauts da heraus?
+E Then he thought: "Aha, so that's where it comes from!
+G Da#1 = da | then, at that point
+G Haha = haha | aha! (here: he thinks he understands)
+G schauts+da+heraus = da schaut es heraus | that's where it comes from (southern; schauts: schaut es)
+D Kein Wunder, wem das Meer solche Reichtümer an das Land schwemmt, der hat gut solche Häuser in die Welt stellen, und solcherlei Tulipanen vor die Fenster in vergoldeten Scherben.“
+E No wonder: if the sea washes such riches ashore for a man, it is easy for him to put such houses into the world, and tulips like that in front of the windows in gilded pots."
+G Kein+Wunder = kein Wunder | no wonder
+G wem = wer | to whom, for whom (whoever ..., he ...)
+G solche = solch | such
+G Reichtümer = der Reichtum, die Reichtümer | riches, wealth
+G an#1 = an | to, onto
+G schwemmt = schwemmen | to wash (ashore)
+G der#1 = der | he, that man
+G hat+gut+stellen = gut + infinitive + haben | can easily put (as in: du hast gut reden)
+G Welt = die Welt, die Welten | world
+G solcherlei = solcherlei | such, of that kind (old-fashioned, today: solche)
+G vergoldeten = vergoldet | gilded, covered with gold
+G Scherben = der Scherben, die Scherben | flowerpot (southern, today: der Blumentopf)
+P
+D Jetzt ging er wieder zurück, und stellte eine recht traurige Betrachtung bei sich selbst an, was er für ein armer Mensch sei unter so viel reichen Leuten in der Welt.
+E Now he went back again, and made a rather sad reflection to himself on what a poor man he was among so many rich people in the world.
+G ging+zurück = zurückgehen | to go back (past)
+G stellte+Betrachtung+an = eine Betrachtung anstellen | to reflect, to think deeply (past)
+G recht = recht | rather, quite
+G traurige = traurig | sad
+G bei+sich+selbst = bei sich selbst | to himself, in his own mind
+G was+für+ein = was für ein | what a, what kind of
+G armer = arm | poor
+G Mensch = der Mensch, die Menschen | person, human being
+G sei = sein | was (subjunctive: reported thought)
+G so = so | so
+G viel = viel | many (today: viele)
+G reichen = reich | rich
+G Leuten = die Leute (plural) | people
+D Aber als er eben dachte: „Wenn ichs doch nur auch einmal so gut bekäme, wie dieser Herr Kannitverstan es hat“, kam er um eine Ecke, und erblickte einen großen Leichenzug.
+E But just as he was thinking: "If only I too could have it as good some day as this Mr Kannitverstan has it," he came round a corner and caught sight of a great funeral procession.
+G Wenn+doch+nur = wenn doch nur | if only (a wish)
+G ichs = ich es | I ... it (short for: ich es)
+G einmal = einmal | one day, some time
+G gut+bekäme = es gut bekommen | to get a good life (subjunctive: a wish)
+G so+wie = so ... wie | as ... as
+G Ecke = die Ecke, die Ecken | corner
+G erblickte = erblicken | to catch sight of (past)
+G großen = groß | big, large
+G Leichenzug = der Leichenzug, die Leichenzüge | funeral procession
+D Vier schwarz vermummte Pferde zogen einen ebenfalls schwarz überzogenen Leichenwagen langsam und traurig, als ob sie wüssten, dass sie einen Toten in seine Ruhe führten.
+E Four horses wrapped in black were pulling a hearse, also covered in black, slowly and sadly, as if they knew that they were taking a dead man to his rest.
+G Vier = vier | four
+G schwarz = schwarz | black (here: in black)
+G vermummte = vermummt | wrapped up, covered from head to foot
+G Pferde = das Pferd, die Pferde | horse
+G zogen = ziehen, zog, gezogen | to pull (past)
+G ebenfalls = ebenfalls | also, likewise
+G überzogenen = überzogen (from: überziehen) | covered
+G Leichenwagen = der Leichenwagen, die Leichenwagen | hearse, funeral carriage
+G langsam = langsam | slowly
+G traurig = traurig | sadly
+G als+ob = als ob | as if
+G sie = sie | they
+G wüssten = wissen | knew (subjunctive after "als ob")
+G Toten = der Tote, die Toten | dead man
+G Ruhe = die Ruhe | rest, peace
+G führten = führen | to lead, take (past)
+D Ein langer Zug von Freunden und Bekannten des Verstorbenen folgte nach, Paar und Paar, verhüllt in schwarze Mäntel, und stumm.
+E A long procession of friends and acquaintances of the dead man followed behind, two by two, wrapped in black cloaks, and silent.
+G langer = lang | long
+G Zug = der Zug, die Züge | procession (also: train)
+G Freunden = der Freund, die Freunde | friend
+G Bekannten = der Bekannte, die Bekannten | acquaintance
+G Verstorbenen = der Verstorbene, die Verstorbenen | the dead man, the deceased
+G folgte+nach = nachfolgen | to follow behind (past)
+G Paar+und#2+Paar = Paar und Paar | two by two (old, today: paarweise)
+G verhüllt = verhüllt (from: verhüllen) | wrapped, covered
+G schwarze = schwarz | black
+G Mäntel = der Mantel, die Mäntel | coat, cloak
+G stumm = stumm | silent
+D In der Ferne läutete ein einsames Glöcklein.
+E In the distance a lonely little bell was ringing.
+G In+der+Ferne = in der Ferne | in the distance
+G läutete = läuten | to ring (past)
+G einsames = einsam | lonely
+G Glöcklein = das Glöcklein, die Glöcklein | little bell (from: die Glocke)
+P
+D Jetzt ergriff unsern Fremdling ein wehmütiges Gefühl, das an keinem guten Menschen vorübergeht, wenn er eine Leiche sieht, und blieb mit dem Hut in den Händen andächtig stehen, bis alles vorüber war.
+E Now a sorrowful feeling came over our stranger, one that passes no good person by when he sees a dead body, and he stood there reverently with his hat in his hands until everything had passed.
+G ergriff = ergreifen, ergriff, ergriffen | to seize, come over (of a feeling; past)
+G unsern = unser | our
+G wehmütiges = wehmütig | sorrowful, wistful
+G Gefühl = das Gefühl, die Gefühle | feeling
+G das#1 = das | which
+G an+vorübergeht = vorübergehen an | to pass by (without touching)
+G guten = gut | good
+G Menschen = der Mensch, die Menschen | person
+G Leiche = die Leiche, die Leichen | dead body
+G sieht = sehen | to see
+G blieb+stehen = stehen bleiben | to stop, remain standing (past; "er" is left out)
+G Hut = der Hut, die Hüte | hat
+G Händen = die Hand, die Hände | hand
+G andächtig = andächtig | reverently, with quiet respect
+G alles = alles | everything
+G vorüber+war = vorüber sein | to be over, to have passed (past)
+D Doch machte er sich an den Letzten vom Zug, der eben in der Stille ausrechnete, was er an seiner Baumwolle gewinnen könnte, wenn der Zentner um 10 Gulden aufschlüge, ergriff ihn sachte am Mantel, und bat ihn treuherzig um Exküse.
+E But he went up to the last man in the procession, who was just quietly working out what he could make on his cotton if the hundredweight went up by 10 guilders, took him gently by the coat, and innocently begged his pardon.
+G Doch = doch | but, however
+G machte+sich+an = sich machen an | to go up to, approach (past)
+G Letzten = der Letzte, die Letzten | the last man
+G der#1 = der | who
+G in+der#2+Stille = in der Stille | quietly, to himself
+G ausrechnete = ausrechnen | to work out, calculate (past)
+G an+gewinnen = gewinnen an | to make a profit on
+G Baumwolle = die Baumwolle | cotton
+G könnte = können | could (subjunctive)
+G Zentner = der Zentner, die Zentner | hundredweight (about 50 kilos)
+G um#1 = um | by (an amount)
+G 10 = zehn | ten
+G Gulden = der Gulden, die Gulden | guilder (old coin)
+G aufschlüge = aufschlagen | to go up in price (subjunctive: if it went up)
+G ergriff = ergreifen, ergriff, ergriffen | to take hold of (past)
+G sachte = sachte | gently
+G am#1 = an dem | by the
+G Mantel = der Mantel, die Mäntel | coat, cloak
+G bat+um#2 = bitten um, bat, gebeten | to ask for (past)
+G treuherzig = treuherzig | trustingly, innocently
+G Exküse = die Exküse, die Exküsen | pardon (old word, today: die Entschuldigung)
+P
+D „Das muss wohl auch ein guter Freund von euch gewesen sein“, sagte er, „dem das Glöcklein läutet, dass ihr so betrübt und nachdenklich mitgeht.“
+E "That must have been a good friend of yours too," he said, "the man for whom the little bell is ringing, since you are walking along so sad and thoughtful."
+G das#1 = das | that
+G gewesen+sein = sein | to have been
+G dem#1 = der | for whom
+G läutet = läuten | to ring
+G dass = dass | that (here: seeing that, since)
+G betrübt = betrübt | sad, sorrowful
+G nachdenklich = nachdenklich | thoughtful
+G mitgeht = mitgehen | to go along, walk with
+D „Kannitverstan!“ war die Antwort.
+E "Kannitverstan!" was the answer.
+G Kannitverstan#1 = Kannitverstan | Dutch: (I) cannot understand
+D Da fielen unserm guten Duttlinger ein paar große Tränen aus den Augen, und es ward ihm auf einmal schwer und wieder leicht ums Herz.
+E Then a few big tears fell from our good Duttlinger's eyes, and all at once his heart grew heavy and then light again.
+G Da = da | then, at that point
+G fielen = fallen, fiel, gefallen | to fall (past)
+G unserm = unser | (to) our
+G Duttlinger = der Duttlinger, die Duttlinger | man from Duttlingen
+G ein+paar = ein paar | a few
+G Tränen = die Träne, die Tränen | tear
+G es+ward+ums+Herz = mir wird ... ums Herz | his heart became ... (ward: old, today: wurde)
+G auf+einmal = auf einmal | suddenly, all at once
+G schwer = schwer | heavy
+G leicht = leicht | light
+D „Armer Kannitverstan“, rief er aus, „was hast du nun von allem deinem Reichtum?
+E "Poor Kannitverstan," he cried, "what do you get now from all your wealth?
+G rief+aus = ausrufen, rief aus, ausgerufen | to cry out (past)
+G was+hast+von = etwas haben von | to get out of, benefit from
+G allem = all | all
+G Reichtum = der Reichtum, die Reichtümer | wealth, riches
+D Was ich einst von meiner Armut auch bekomme: ein Totenkleid und ein Leintuch, und von allen deinen schönen Blumen vielleicht einen Rosmarin auf die kalte Brust, oder eine Raute.“
+E What I too will one day get from my poverty: a burial robe and a linen sheet, and of all your beautiful flowers perhaps a sprig of rosemary on your cold breast, or some rue."
+G einst = einst | one day (in the future)
+G Armut = die Armut | poverty
+G bekomme = bekommen | to get
+G Totenkleid = das Totenkleid, die Totenkleider | burial robe, shroud
+G Leintuch = das Leintuch, die Leintücher | linen sheet (southern, today: das Betttuch)
+G allen = all | all
+G Blumen = die Blume, die Blumen | flower
+G vielleicht = vielleicht | perhaps
+G Rosmarin = der Rosmarin | rosemary (here: a sprig of it, a custom at burials)
+G kalte = kalt | cold
+G Brust = die Brust, die Brüste | breast, chest
+G Raute = die Raute, die Rauten | rue (a bitter garden herb)
+P
+D Mit diesen Gedanken begleitete er die Leiche, als wenn er dazugehörte, bis ans Grab,
+E With these thoughts he accompanied the body to the grave as if he belonged there,
+G Gedanken = der Gedanke, die Gedanken | thought
+G begleitete = begleiten | to accompany, go with (past)
+G als+wenn = als wenn | as if
+G dazugehörte = dazugehören | to belong, be one of the group (subjunctive)
+G bis+ans = bis an | right up to (ans: an das)
+G Grab = das Grab, die Gräber | grave
+D sah den vermeinten Herrn Kannitverstan hinabsenken in seine Ruhestätte, und ward von der holländischen Leichenpredigt, von der er kein Wort verstand, mehr gerührt, als von mancher deutschen, auf die er nicht achtgab.
+E saw the supposed Mr Kannitverstan lowered into his resting place, and was more moved by the Dutch funeral sermon, of which he understood not a word, than by many a German one to which he paid no attention.
+G sah = sehen, sah, gesehen | to see (past)
+G vermeinten = vermeint | supposed (old word, today: vermeintlich)
+G Herrn = der Herr, die Herren | Mr
+G hinabsenken = hinabsenken | to lower down (here: being lowered)
+G Ruhestätte = die Ruhestätte, die Ruhestätten | resting place, grave
+G ward+gerührt = rühren | was moved, touched (passive; ward: old, today: wurde)
+G von#1 = von | by
+G Leichenpredigt = die Leichenpredigt, die Leichenpredigten | funeral sermon (old word, today: die Trauerrede)
+G der#2 = die | which
+G mehr = mehr | more
+G als#1 = als | than
+G von#3 = von | by
+G mancher = mancher | many a, some
+G auf+achtgab = achtgeben auf | to pay attention to (past)
+G die#1 = die | which
+P
+D Endlich ging er leichten Herzens mit den andern wieder fort, verzehrte in einer Herberge, wo man Deutsch verstand, mit gutem Appetit ein Stück Limburger Käse,
+E At last he went away again with the others with a light heart, and in an inn where people understood German he ate a piece of Limburger cheese with a good appetite,
+G ging+fort = fortgehen | to go away (past)
+G leichten+Herzens = leichten Herzens | with a light heart (das Herz, -en; genitive)
+G andern = der andere, die anderen | the others
+G verzehrte = verzehren | to eat up, consume (past)
+G Herberge = die Herberge, die Herbergen | inn (old sense, today: das Gasthaus)
+G Deutsch = das Deutsch | German (the language)
+G gutem = gut | good
+G Appetit = der Appetit | appetite
+G Stück = das Stück, die Stücke | piece
+G Limburger+Käse = der Limburger Käse | Limburger, a strong-smelling soft cheese
+D und, wenn es ihm wieder einmal schwerfallen wollte, dass so viele Leute in der Welt so reich seien, und er so arm,
+E and whenever it was about to weigh on him once again that so many people in the world were so rich, and he so poor,
+G wenn = wenn | whenever
+G wieder+einmal = wieder einmal | once again
+G schwerfallen+wollte = schwerfallen wollen | was about to be hard for him (to accept)
+G dass = dass | that
+G viele = viel | many
+G Leute = die Leute (plural) | people
+G reich = reich | rich
+G seien = sein | were (subjunctive: reported thought)
+G arm = arm | poor
+D so dachte er nur an den Herrn Kannitverstan in Amsterdam, an sein großes Haus, an sein reiches Schiff, und an sein enges Grab.
+E he only thought of Mr Kannitverstan in Amsterdam, of his big house, of his rich ship, and of his narrow grave.
+G so = so | then (starts the main clause, no English word needed)
+G an = an (denken an) | of (to think of)
+G reiches = reich | rich (here: richly loaded)
+G enges = eng | narrow

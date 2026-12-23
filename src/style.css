@@ -125,6 +125,24 @@ blockquote { white-space: pre-line; padding: 16px; background: var(--wash); bord
 .fixes s { color: var(--wrong); text-decoration-thickness: 2px; }
 .fixes b { color: var(--right); font-weight: 800; }
 .letter { white-space: pre-line; }
+.extra { display: flex; align-items: baseline; gap: 12px; min-height: 48px; margin: 0 20px; padding: 10px 0; border-top: 2px solid currentColor; font-size: 0.95rem; }
+.extra b { font-size: 1.25rem; font-weight: 850; }
+.stories { list-style: none; }
+.stories button { width: 100%; padding: 18px 0; display: grid; gap: 4px; border-top: 1px solid var(--rule); }
+.stories b { font-size: 1.45rem; font-weight: 800; line-height: 1.15; text-wrap: balance; }
+.stories .facts { color: inherit; font-weight: 650; margin-top: 4px; }
+.text { font-size: 1.28rem; line-height: 1.62; display: grid; gap: 1.1em; }
+.text p { hyphens: auto; overflow-wrap: break-word; scroll-margin-top: 80px; }
+.text [data-g] { cursor: pointer; border-radius: 3px; }
+.text .tapped { background: var(--yellow); color: var(--ink); box-shadow: 0 0 0 3px var(--yellow); }
+.story { padding-bottom: 60px; }
+.story:has(+ .sheet) { padding-bottom: 60dvh; }
+.sheet { position: fixed; z-index: 2; inset: auto 0 0; max-width: 560px; max-height: 60dvh; overflow-y: auto; margin: 0 auto; padding: 18px 20px calc(8px + env(safe-area-inset-bottom)); display: grid; gap: 6px; }
+.sheet-word { font-size: 1.7rem; font-weight: 850; line-height: 1.1; overflow-wrap: anywhere; }
+.sheet .meaning { font-size: 1.2rem; font-weight: 500; line-height: 1.3; }
+.sheet-sentence { margin-top: 6px; padding-top: 10px; border-top: 1px solid color-mix(in srgb, currentColor 40%, transparent); }
+.sheet .small { color: inherit; }
+.sheet-close { margin-left: auto; }
 .settings section { display: grid; gap: 14px; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
 .settings section:last-child { border: 0; }
 .tick { display: flex; align-items: center; gap: 12px; min-height: 44px; }

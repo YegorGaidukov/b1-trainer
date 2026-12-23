@@ -31,6 +31,7 @@ const stateSchema = z.object({
   placement: z.enum(["todo", "done", "skipped"]),
   texts: z.record(z.string(), z.object({ taskId: z.string(), draft: z.string(), startedAt: num.nullable(), versions: z.array(z.object({ text: z.string(), at: num, correction: correction.nullable() })), waiting: z.boolean(), words: z.array(z.string()).optional() })),
   days: z.record(z.string(), z.object({ words: num, newWords: num, grammar: num, writing: num, exam: num })),
+  reading: z.record(z.string(), z.object({ at: num, done: z.boolean() })).optional(),
   reports: z.array(z.object({ id: z.string(), at: num })),
   spent: num,
   lastBackup: num.nullable(),

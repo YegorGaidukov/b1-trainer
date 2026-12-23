@@ -1,0 +1,181 @@
+P
+D Es war einmal ein kleines Mädchen, dem war Vater und Mutter gestorben,
+E Once upon a time there was a little girl whose father and mother had died,
+G es+war+einmal = es war einmal | once upon a time there was
+G kleines = klein | little, small
+G Mädchen = das Mädchen, die Mädchen | girl
+G dem#1 = das | whose (literally: to whom; the girl)
+G war+gestorben = sterben, starb, gestorben | to die (here: had died)
+G Vater = der Vater, die Väter | father
+G Mutter = die Mutter, die Mütter | mother
+D und es war so arm, dass es kein Kämmerchen mehr hatte, darin zu wohnen, und kein Bettchen mehr, darin zu schlafen,
+E and she was so poor that she no longer had a little room to live in, nor a little bed to sleep in,
+G es = es | she (das Mädchen is neuter)
+G so = so | so
+G arm = arm | poor
+G kein#1+mehr#1 = kein … mehr | no … any more
+G kein#2+mehr#2 = kein … mehr | no … any more
+G Kämmerchen = das Kämmerchen, die Kämmerchen | little room (from: die Kammer)
+G darin = darin | in it
+G wohnen = wohnen | to live, have a home
+G Bettchen = das Bettchen, die Bettchen | little bed (from: das Bett)
+G schlafen = schlafen | to sleep
+D und endlich gar nichts mehr als die Kleider auf dem Leib und ein Stückchen Brot in der Hand, das ihm ein mitleidiges Herz geschenkt hatte.
+E and in the end nothing at all but the clothes on her body and a little piece of bread in her hand, which some kind heart had given her.
+G endlich = endlich | in the end, finally
+G gar+nichts+mehr+als = gar nichts mehr als | nothing left at all except
+G Kleider = das Kleid, die Kleider | clothes (plural)
+G Leib = der Leib, die Leiber | body (old-fashioned, today: der Körper)
+G Stückchen = das Stückchen, die Stückchen | little piece (from: das Stück)
+G Brot = das Brot, die Brote | bread
+G Hand = die Hand, die Hände | hand
+G das#1 = das | which (the piece of bread)
+G ihm = es | (to) her (the girl)
+G mitleidiges = mitleidig | full of pity, compassionate
+G Herz = das Herz, die Herzen | heart (here: a kind person)
+G geschenkt+hatte = schenken | to give as a present (here: had given)
+P
+D Es war aber gut und fromm.
+E But she was good and devout.
+G gut = gut | good
+G fromm = fromm | devout, pious
+D Und weil es so von aller Welt verlassen war, ging es im Vertrauen auf den lieben Gott hinaus ins Feld.
+E And because she was so abandoned by all the world, she went out into the fields, trusting in the good Lord.
+G von+aller+Welt = von aller Welt | by everybody (literally: by all the world)
+G verlassen+war = verlassen, verließ, verlassen | to abandon (here: was abandoned)
+G ging+hinaus = hinausgehen, ging hinaus, hinausgegangen | to go out
+G Vertrauen+auf = das Vertrauen auf (+ Akk.) | trust in
+G lieben+Gott = der liebe Gott | the good Lord, God
+G Feld = das Feld, die Felder | field, open country
+P
+D Da begegnete ihm ein armer Mann, der sprach: „Ach, gib mir etwas zu essen, ich bin so hungerig.“
+E Then she met a poor man, who said, "Oh, give me something to eat, I am so hungry."
+G da = da | then
+G begegnete = begegnen (+ Dat.) | to meet by chance (past)
+G ihm = es | her (the girl; begegnen takes the dative)
+G armer = arm | poor
+G Mann = der Mann, die Männer | man
+G der#1 = der | who, he (the man)
+G sprach = sprechen, sprach, gesprochen | to speak, say
+G ach = ach | oh
+G gib = geben, gab, gegeben | to give (command: give!)
+G etwas+zu+essen = etwas zu essen | something to eat
+G hungerig = hungrig | hungry (old form, today: hungrig)
+D Es reichte ihm das ganze Stückchen Brot und sagte: „Gott segne dirs“, und ging weiter.
+E She handed him the whole piece of bread and said, "God bless it for you," and went on.
+G reichte = reichen | to hand, pass (past)
+G ihm = er | (to) him (the poor man)
+G ganze = ganz | whole
+G sagte = sagen | to say (past)
+G Gott = der Gott | God
+G segne = segnen | to bless (subjunctive: may God bless)
+G dirs = dir es | it for you (short for: dir es)
+G ging+weiter = weitergehen, ging weiter, weitergegangen | to go on, walk on
+P
+D Da kam ein Kind, das jammerte und sprach: „Es friert mich so an meinem Kopfe, schenk mir etwas, womit ich ihn bedecken kann.“
+E Then came a child who was wailing and said, "My head is so cold, give me something I can cover it with."
+G kam = kommen, kam, gekommen | to come (past)
+G Kind = das Kind, die Kinder | child
+G das#1 = das | who (the child)
+G jammerte = jammern | to wail, moan (past)
+G es+friert+mich = es friert mich | I am cold (old-fashioned, today: ich friere)
+G so#1 = so | so much
+G Kopfe = der Kopf, die Köpfe | head (old dative ending -e)
+G schenk = schenken | to give as a present (command: give!)
+G etwas = etwas | something
+G womit = womit | with which
+G ihn = er | it (der Kopf)
+G bedecken = bedecken | to cover
+G kann = können | can
+D Da tat es seine Mütze ab und gab sie ihm.
+E Then she took off her cap and gave it to the child.
+G tat+ab = abtun, tat ab, abgetan | to take off (old use, today: abnehmen)
+G seine = sein | her (the girl's)
+G Mütze = die Mütze, die Mützen | cap
+G gab = geben, gab, gegeben | to give (past)
+G sie = sie | it (die Mütze)
+G ihm = es | (to) him or her (the child)
+P
+D Und als es noch eine Weile gegangen war, kam wieder ein Kind und hatte kein Leibchen an und fror: da gab es ihm seins:
+E And when she had walked on for a while, another child came and had no bodice on and was freezing: so she gave it hers:
+G als = als | when
+G noch+eine+Weile = noch eine Weile | for a while longer
+G gegangen+war = gehen, ging, gegangen | to go, walk (here: had walked)
+G wieder+ein = wieder ein | another (literally: again a)
+G hatte+an = anhaben, hatte an, angehabt | to wear, have on
+G Leibchen = das Leibchen, die Leibchen | bodice, sleeveless top (old word)
+G fror = frieren, fror, gefroren | to be cold, freeze (past)
+G seins = seiner, seine, seins | hers (her own bodice)
+D und noch weiter, da bat eins um ein Röcklein, das gab es auch von sich hin.
+E and still further on, one asked for a little skirt, and she gave that away too.
+G noch+weiter = noch weiter | still further on
+G bat+um = bitten um (+ Akk.), bat, gebeten | to ask for
+G eins = eins | one (another child)
+G Röcklein = das Röcklein, die Röcklein | little skirt or dress (from: der Rock)
+G das#1 = das | that, it (the skirt)
+G gab+hin = hingeben, gab hin, hingegeben | to give away
+G von+sich = von sich | away from herself
+P
+D Endlich gelangte es in einen Wald, und es war schon dunkel geworden, da kam noch eins und bat um ein Hemdlein,
+E At last she reached a forest, and it had already grown dark; then yet another one came and asked for a little shirt,
+G endlich = endlich | at last, finally
+G gelangte = gelangen | to reach, get to (past)
+G Wald = der Wald, die Wälder | forest
+G es#2 = es | it (as in "it is dark")
+G war+geworden = werden, wurde, geworden | to become (here: had become)
+G dunkel = dunkel | dark
+G noch+eins = noch eins | yet another one (child)
+G bat+um = bitten um (+ Akk.), bat, gebeten | to ask for
+G Hemdlein = das Hemdlein, die Hemdlein | little shirt (from: das Hemd)
+D und das fromme Mädchen dachte: „Es ist dunkle Nacht, da sieht dich niemand, du kannst wohl dein Hemd weggeben“,
+E and the devout girl thought, "It is dark night, no one will see you, you can surely give your shirt away,"
+G fromme = fromm | devout, pious
+G dachte = denken, dachte, gedacht | to think (past)
+G es#1 = es | it (as in "it is night")
+G dunkle = dunkel | dark
+G Nacht = die Nacht, die Nächte | night
+G da#1 = da | so, in that case
+G sieht = sehen, sah, gesehen | to see
+G niemand = niemand | nobody
+G kannst = können | (you) can
+G wohl = wohl | surely, I suppose (softens the sentence)
+G Hemd = das Hemd, die Hemden | shirt (here: undershirt)
+G weggeben = weggeben | to give away
+D und zog das Hemd ab und gab es auch noch hin.
+E and she pulled off the shirt and gave that away as well.
+G zog+ab = abziehen, zog ab, abgezogen | to pull off (today: ausziehen)
+G es#1 = es | it (das Hemd)
+G auch+noch = auch noch | as well, on top of that
+G gab+hin = hingeben, gab hin, hingegeben | to give away
+P
+D Und wie es so stand und gar nichts mehr hatte, fielen auf einmal die Sterne vom Himmel, und waren lauter harte blanke Taler:
+E And as she stood there like that and had nothing left at all, suddenly the stars fell from the sky, and they were nothing but hard, shiny thalers:
+G wie#1 = wie | as, while (today mostly: als)
+G so#1 = so | like that
+G stand = stehen, stand, gestanden | to stand (past)
+G gar+nichts+mehr = gar nichts mehr | nothing at all any more
+G fielen = fallen, fiel, gefallen | to fall (past)
+G auf+einmal = auf einmal | suddenly, all at once
+G Sterne = der Stern, die Sterne | star
+G Himmel = der Himmel, die Himmel | sky, heaven
+G lauter = lauter | nothing but (never changes its ending)
+G harte = hart | hard
+G blanke = blank | shiny
+G Taler = der Taler, die Taler | thaler (old silver coin)
+D und ob es gleich sein Hemdlein weggegeben, so hatte es ein neues an, und das war vom allerfeinsten Linnen.
+E and although she had given away her little shirt, she had a new one on, and it was of the very finest linen.
+G ob+gleich = obgleich | although (old: split in two, today: obwohl)
+G sein = sein | her (the girl's)
+G weggegeben = weggeben, gab weg, weggegeben | had given away (hatte is left out)
+G so#1 = so | (starts the main clause, not translated)
+G hatte+an = anhaben, hatte an, angehabt | to wear, have on
+G neues = neu | new (here: a new one)
+G das#1 = das | that, it (the new shirt)
+G allerfeinsten = allerfeinst | the very finest (aller- makes it stronger)
+G Linnen = das Linnen, die Linnen | linen (old word, today: das Leinen)
+D Da sammelte es sich die Taler hinein und war reich für sein Lebtag.
+E Then she gathered the thalers into it and was rich for the rest of her life.
+G sammelte+hinein = hineinsammeln | to gather into it (into the shirt; past)
+G sich = sich | for herself
+G reich = reich | rich
+G für+sein+Lebtag = sein Lebtag | all her life (old phrase, today: ihr Leben lang)

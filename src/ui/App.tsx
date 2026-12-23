@@ -1,6 +1,7 @@
 import { ExamPractice } from "./ExamPractice";
 import { Grammar } from "./Grammar";
 import { Placement } from "./Placement";
+import { Reading } from "./Reading";
 import { Settings } from "./Settings";
 import { Setup } from "./Setup";
 import { useLive } from "./store";
@@ -8,7 +9,7 @@ import { Today } from "./Today";
 import { Words } from "./Words";
 import { Writing } from "./Writing";
 
-const SCREENS = { today: Today, words: Words, grammar: Grammar, writing: Writing, exam: ExamPractice, settings: Settings, placement: Placement };
+const SCREENS = { today: Today, words: Words, grammar: Grammar, writing: Writing, exam: ExamPractice, reading: Reading, settings: Settings, placement: Placement };
 
 export function App() {
   const l = useLive();

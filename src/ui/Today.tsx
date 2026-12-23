@@ -1,4 +1,5 @@
 import { LEARNING_ORDER, TOPICS } from "../content";
+import { STORIES } from "../content/stories";
 import { TASKS } from "../content/writing";
 import { daysBetween, niceDate } from "../lib/dates";
 import { wordQueue } from "../lib/plan";
@@ -30,6 +31,9 @@ export function Today() {
   const next = steps.findIndex((x) => !x.done);
   const backupDue = s.settings.startedOn! !== today && daysBetween(s.settings.startedOn!, today) >= 7 && (!s.lastBackup || Date.now() - s.lastBackup > 7 * 86_400_000);
 
+  const reading = s.reading ?? {};
+  const story = STORIES.find((x) => reading[x.id] && !reading[x.id].done) ?? STORIES.find((x) => !reading[x.id]);
+
   const notes = [regLeft !== null, s.placement === "todo", backupDue].filter(Boolean).length;
 
   return (
@@ -56,6 +60,7 @@ export function Today() {
         ))}
       </ol>
       {!apiKey && steps[next]?.screen === "writing" && <p class="small">Corrections need your API key. Add it in Settings.</p>}
+      <button type="button" class="extra" onClick={() => go("reading")}><b lang="de">Lesen</b><span>{!story ? "Short stories" : <>{reading[story.id] ? "Continue" : "A short story"}: <span lang="de">{story.title}</span></>}</span></button>
       <div class="foot">{next < 0 ? <p class="lead">Done for today. Bis morgen!</p> : <Button onClick={() => go(steps[next].screen)}>{["Start with words", "Start grammar", "Start writing", "Start exam practice"][next]}</Button>}</div>
     </main>
   );

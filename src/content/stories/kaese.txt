@@ -1,0 +1,974 @@
+P
+D Wenn abends wirklich einmal Gesellschaft ist, bekommen die Kinder vorher zu essen.
+E When there really is company one evening, the children are given their food beforehand.
+G abends = abends | in the evening
+G wirklich = wirklich | really
+G einmal = einmal | for once
+G Gesellschaft = die Gesellschaft, die Gesellschaften | company, guests
+G bekommen+zu+essen = zu essen bekommen | to be given something to eat
+G Kinder = das Kind, die Kinder | child
+G vorher = vorher | beforehand
+D Kinder brauchen nicht alles zu hören, was Erwachsene sprechen, und es schickt sich auch nicht, und billiger ist es auch.
+E Children do not need to hear everything that grown-ups say, and it is not proper either, and it is cheaper too.
+G brauchen+nicht+zu = nicht zu ... brauchen | not to need to
+G alles = alles | everything
+G hören = hören | to hear
+G was#1 = was | that (after "alles")
+G Erwachsene = der Erwachsene, die Erwachsenen | grown-up, adult
+G sprechen = sprechen | to speak, to say
+G es#1+schickt+sich+nicht#2 = es schickt sich nicht | it is not proper, not good manners
+G auch#1 = auch | (with nicht:) either
+G billiger = billig | cheaper
+D Es gibt belegte Brote; Mama nascht ein bisschen mit, Papa ist noch nicht da.
+E There are open sandwiches; Mama nibbles a little with them, Papa is not home yet.
+G es+gibt = es gibt | there is, there are
+G belegte+Brote = das belegte Brot, die belegten Brote | open sandwich
+G Mama = die Mama, die Mamas | mum
+G nascht+mit = mitnaschen | to nibble along with the others
+G ein+bisschen = ein bisschen | a little
+G Papa = der Papa, die Papas | dad
+G noch+nicht = noch nicht | not yet
+G ist+da = da sein | to be there, to be home
+P
+D „Mama, Sonja hat gesagt, sie kann schon rauchen – sie kann doch noch gar nicht rauchen!“
+E “Mama, Sonja said she can smoke already – but she can't smoke yet at all!”
+G Sonja = Sonja | (girl's name)
+G hat+gesagt = sagen | to say (here: said)
+G sie = sie | she
+G kann = können | can
+G rauchen = rauchen | to smoke
+G doch = doch | (adds emphasis: but, you know)
+G noch+gar+nicht = noch gar nicht | not yet at all
+P
+D „Du sollst bei Tisch nicht reden.“
+E “You are not supposed to talk at the table.”
+G sollst = sollen | should, are supposed to
+G bei+Tisch = bei Tisch | at the table, during the meal
+G reden = reden | to talk
+P
+D „Mama, guck mal die Löcher in dem Käse!“
+E “Mama, look at the holes in the cheese!”
+G guck = gucken | (command) look!
+G mal = mal | (makes it casual: just)
+G Löcher = das Loch, die Löcher | hole
+G Käse = der Käse, die Käse | cheese
+P
+D Zwei Kinderstimmen, gleichzeitig: „Tobby ist aber dumm! Im Käse sind doch immer Löcher!“
+E Two children's voices, at the same time: “Tobby really is stupid! There are always holes in cheese!”
+G zwei = zwei | two
+G Kinderstimmen = die Kinderstimme, die Kinderstimmen | child's voice
+G gleichzeitig = gleichzeitig | at the same time
+G Tobby = Tobby | (boy's name)
+G aber#1 = aber | (shows surprise: really)
+G dumm = dumm | stupid
+P
+D Eine weinerliche Jungenstimme: „Na ja – aber warum? Mama! Wo kommen die Löcher im Käse her?“
+E A tearful boy's voice: “Well, yes – but why? Mama! Where do the holes in cheese come from?”
+G weinerliche = weinerlich | tearful, whining
+G Jungenstimme = die Jungenstimme, die Jungenstimmen | boy's voice
+G na+ja = na ja | well, all right
+G wo+kommen+her = herkommen | to come from (wo ... her: where from)
+P
+D „Du sollst bei Tisch nicht reden!“
+E “You are not supposed to talk at the table!”
+G bei+Tisch = bei Tisch | at the table, during the meal
+P
+D „Ich möcht aber doch wissen, wo die Löcher im Käse herkommen!“
+E “But I do want to know where the holes in cheese come from!”
+G möcht = mögen (ich möchte) | would like (spoken for: möchte)
+G wissen = wissen | to know
+G wo+herkommen = herkommen | to come from (wo ... her: where from)
+P
+D Pause. Mama: „Die Löcher ... also ein Käse hat immer Löcher, da haben die Mädchen ganz recht! ... ein Käse hat eben immer Löcher.“
+E Pause. Mama: “The holes ... well, a cheese always has holes, the girls are quite right about that! ... a cheese simply always has holes.”
+G Pause = die Pause, die Pausen | pause
+G also = also | well, so
+G da+haben+recht = recht haben | to be right (da: about that)
+G Mädchen = das Mädchen, die Mädchen | girl
+G ganz = ganz | quite, completely
+G eben = eben | simply (that is how it is)
+P
+D „Mama! Aber dieser Käse hat doch keine Löcher! Warum hat der keine Löcher? Warum hat der Löcher?“
+E “Mama! But this cheese doesn't have any holes! Why does that one have no holes? Why does that one have holes?”
+G der#1 = der | that one, this one
+G der#2 = der | that one, this one
+P
+D „Jetzt schweig und iss.
+E “Now be quiet and eat.
+G schweig = schweigen | (command) be quiet!
+G iss = essen | (command) eat!
+D Ich hab dir schon hundertmal gesagt, du sollst bei Tisch nicht reden! Iss!“
+E I have told you a hundred times already that you are not to talk at the table! Eat!”
+G hab+gesagt = sagen | to say, to tell (here: have told)
+G hundertmal = hundertmal | a hundred times
+G bei+Tisch = bei Tisch | at the table, during the meal
+P
+D „Bwww –! Ich möcht aber wissen, wo die Löcher im Käse ... aua, schubs doch nicht immer ...!“
+E “Boo-hoo –! But I want to know where the holes in cheese ... ow, stop shoving me all the time ...!”
+G Bwww = bwww | (sound of crying)
+G aua = aua | ow!
+G schubs = schubsen | (command) push, shove
+G doch#1 = doch | (makes the command more urgent)
+D Geschrei. Eintritt Papa.
+E Screaming. Enter Papa.
+G Geschrei = das Geschrei (no plural) | shouting, screaming
+G Eintritt = der Eintritt, die Eintritte | entrance (as in a play: enter ...)
+P
+D „Was ist denn hier los? Gun Ahmt!“
+E “What's going on here? 'Evening!”
+G was+ist+los = was ist los? | what is going on?
+G denn = denn | (makes the question livelier)
+G gun+Ahmt = guten Abend | good evening (mumbled)
+P
+D „Ach, der Junge ist wieder ungezogen!“
+E “Oh, the boy is being naughty again!”
+G ach = ach | oh
+G Junge = der Junge, die Jungen | boy
+G ungezogen = ungezogen | naughty, badly behaved
+P
+D „Ich bin gahnich ungezogen! Ich will nur wissen, wo die Löcher im Käse herkommen.
+E “I'm not naughty at all! I only want to know where the holes in cheese come from.
+G gahnich = gar nicht | not at all (mumbled)
+G will = wollen | want(s) to
+G wo+herkommen = herkommen | to come from (wo ... her: where from)
+D Der Käse da hat Löcher, und der hat keine –!“
+E That cheese there has holes, and this one has none –!”
+G da = da | there
+G der#2 = der | that one, this one
+G keine#1 = kein | none
+P
+D Papa: „Na, deswegen brauchst du doch nicht so zu brüllen! Mama wird dir das erklären!“
+E Papa: “Well, there's no need to bawl like that because of it! Mama will explain it to you!”
+G na = na | well
+G deswegen = deswegen | because of that
+G brauchst+nicht+zu = nicht zu ... brauchen | not to need to
+G so = so | so, like that
+G brüllen = brüllen | to yell, to bawl
+G wird+erklären = erklären | to explain (here: will explain)
+G das#1 = das | that, it
+P
+D Mama: „Jetzt gib du dem Jungen noch recht! Bei Tisch hat er zu essen und nicht zu reden!“
+E Mama: “That's right, go and take the boy's side as well! At the table he has to eat and not talk!”
+G gib+recht = jemandem recht geben | to say that somebody is right
+G Jungen = der Junge, die Jungen | boy
+G noch#1 = noch | on top of that
+G bei+Tisch = bei Tisch | at the table, during the meal
+G hat+zu+essen = haben + zu + infinitive | to have to (here: has to eat)
+G zu+reden = haben + zu + infinitive | (hat ... zu reden:) has to talk
+P
+D Papa: „Wenn ein Kind was fragt, kann man ihm das schließlich erklären! Finde ich.“
+E Papa: “When a child asks something, one can after all explain it to him! That's what I think.”
+G Kind = das Kind, die Kinder | child
+G was#1 = etwas | something (spoken short form)
+G fragt = fragen | to ask
+G das#1 = das | that, it
+G schließlich = schließlich | after all
+G erklären = erklären | to explain
+G finde = finden | to find, to think
+P
+D Mama: „Toujours en présence des enfants! Wenn ich es für richtig finde, ihm das zu erklären, werde ich ihm das schon erklären. Nu iss!“
+E Mama: “Toujours en présence des enfants! If I think it right to explain that to him, I shall explain it to him all right. Now eat!”
+G Toujours+en+présence+des+enfants = (French) | always in front of the children!
+G finde+für+richtig = etwas für richtig finden | to think something is right
+G das#1 = das | that, it
+G das#2 = das | that, it
+G zu#1+erklären#1 = erklären | to explain
+G werde+erklären#2 = erklären | to explain (here: will explain)
+G schon#1 = schon | (gives assurance: all right, don't worry)
+G nu = nun | now (dialect)
+P
+D „Papa, wo doch aber die Löcher im Käse herkommen, möcht ich doch aber wissen!“
+E “Papa, but where the holes in cheese come from, that's what I want to know!”
+G wo+herkommen = herkommen | to come from (wo ... her: where from)
+P
+D Papa: „Also, die Löcher im Käse, das ist bei der Fabrikation;
+E Papa: “Well, the holes in cheese, that's from the manufacturing;
+G das#1 = das | that
+G bei = bei | at, during
+G der#1 = die | (during) the
+G Fabrikation = die Fabrikation, die Fabrikationen | manufacturing, production
+D Käse macht man aus Butter und aus Milch, da wird er gegoren, und da wird er feucht;
+E cheese is made from butter and from milk, then it is fermented, and then it gets damp;
+G macht = machen | to make
+G Butter = die Butter (no plural) | butter
+G Milch = die Milch (no plural) | milk
+G aus = aus | from, out of
+G da#1 = da | then
+G da#2 = da | then
+G wird#1+gegoren = gären, gor, gegoren | to ferment (here: is fermented)
+G wird = werden | to become, to get
+G feucht = feucht | damp
+D in der Schweiz machen sie das sehr schön –
+E in Switzerland they do that very nicely –
+G der#1 = die | the
+G Schweiz = die Schweiz | Switzerland
+G machen = machen | to do, to make
+G sie#1 = sie | they
+G das#1 = das | that, it
+G schön = schön | nice(ly), beautiful(ly)
+D wenn du groß bist, darfst du auch mal mit in die Schweiz, da sind so hohe Berge, da liegt ewiger Schnee darauf – das ist schön, was?“
+E when you're big, you can come along to Switzerland some time too, there are such high mountains there, with everlasting snow lying on them – that's nice, isn't it?”
+G groß = groß | big, grown-up
+G darfst = dürfen | may, are allowed to
+G mal#1 = mal | some time
+G mit#1 = mit | along (short for: mitfahren)
+G so#1 = so | such
+G hohe = hoch | high
+G Berge = der Berg, die Berge | mountain
+G liegt+darauf = darauf liegen | to lie on them
+G ewiger = ewig | everlasting
+G Schnee = der Schnee (no plural) | snow
+G das#1 = das | that
+G was#1 = was | isn't it? (at the end of a sentence)
+P
+D „Ja. Aber Papa, wo kommen denn die Löcher im Käse her?“
+E “Yes. But Papa, where do the holes in cheese come from?”
+G wo+kommen+her = herkommen | to come from (wo ... her: where from)
+P
+D „Ich habs dir doch eben erklärt; die kommen, wenn man ihn herstellt, wenn man ihn macht.“
+E “I've just explained it to you; they come when you produce it, when you make it.”
+G habs+erklärt = erklären | to explain (habs = habe es: have ... it)
+G doch#1 = doch | (as you should know)
+G eben#1 = eben | just now
+G die#1 = die | they, those
+G kommen = kommen | to come
+G herstellt = herstellen | to produce, to make
+P
+D „Ja, aber ... wie kommen denn die da rein, die Löcher?“
+E “Yes, but ... how do they get in there, those holes?”
+G wie = wie | how
+G kommen+rein = reinkommen (hereinkommen) | to get in
+G die#1 = die | they, those
+P
+D „Junge, jetzt löcher mich nicht mit deinen Löchern und geh zu Bett! Marsch! Es ist spät!“
+E “Boy, now stop drilling me with your holes and go to bed! Off you go! It's late!”
+G löcher#1 = löchern | to pester with questions (joke with: das Loch)
+G Löchern = das Loch, die Löcher | hole
+G geh+zu+Bett = zu Bett gehen | to go to bed
+G Marsch = marsch! | off you go! quick march!
+G spät = spät | late
+P
+D „Nein! Papa! Noch nicht! Erklär mir doch erst, wie die Löcher im Käse ...“
+E “No! Papa! Not yet! First explain to me how the holes in cheese ...”
+G noch+nicht = noch nicht | not yet
+G erklär = erklären | (command) explain!
+G doch#1 = doch | (makes the request more urgent)
+G erst = erst | first
+D Bumm. Katzenkopf. Ungeheuerliches Gebrüll. Klingel.
+E Bang. A clip round the ear. Monstrous bawling. Doorbell.
+G Bumm = bumm | bang!
+G Katzenkopf = der Katzenkopf, die Katzenköpfe | light slap on the head (old, spoken)
+G ungeheuerliches = ungeheuerlich | monstrous
+G Gebrüll = das Gebrüll (no plural) | yelling, bawling
+G Klingel = die Klingel, die Klingeln | doorbell
+P
+D Onkel Adolf. „Guten Abend! Guten Abend, Margot – ’n Ahmt – na, wie gehts? Was machen die Kinder? Tobby, was schreist du denn so?“
+E Uncle Adolf. “Good evening! Good evening, Margot – 'evening – well, how are you? How are the children? Tobby, what are you screaming like that for?”
+G Onkel = der Onkel, die Onkel | uncle
+G Adolf = Adolf | (man's name)
+G guten#1+Abend#1 = guten Abend | good evening
+G guten#2+Abend#2 = guten Abend | good evening
+G Margot = Margot | (woman's name: Mama)
+G n+Ahmt = guten Abend | good evening (mumbled)
+G wie+gehts = wie geht es? | how are you?
+G was#1+machen = was machen ...? | how are ... doing?
+G was#2 = was | why (spoken)
+G schreist = schreien | to scream, to shout
+P
+D „Ich will wissen ...“
+E “I want to know ...”
+P
+D „Sei still ...!“
+E “Be quiet ...!”
+G sei = sein | (command) be!
+G still = still | quiet
+P
+D „Er will wissen ...“
+E “He wants to know ...”
+P
+D „Also jetzt bring den Jungen ins Bett und lass mich mit den Dummheiten in Ruhe!
+E “Now put the boy to bed and leave me in peace with this nonsense!
+G bring+ins+Bett = ins Bett bringen | to put to bed
+G den = der, die (plural) | the
+G lass+in+Ruhe = in Ruhe lassen | to leave in peace
+G Dummheiten = die Dummheit, die Dummheiten | nonsense, silly thing
+D Komm, Adolf, wir gehen so lange ins Herrenzimmer; hier wird gedeckt!“
+E Come on, Adolf, we'll go into the study in the meantime; they're laying the table here!”
+G Komm = kommen | (command) come!
+G gehen = gehen | to go
+G so+lange = so lange | in the meantime
+G Herrenzimmer = das Herrenzimmer, die Herrenzimmer | study, smoking room (old word)
+G wird+gedeckt = (den Tisch) decken | to lay the table (here: is being laid)
+P
+D Onkel Adolf: „Gute Nacht! Gute Nacht! Alter Schreihals! Nu hör doch bloß mal ...! Was hat er denn?“
+E Uncle Adolf: “Good night! Good night! You old bawler! Just listen to that ...! What's the matter with him?”
+G gute#1+Nacht#1 = gute Nacht | good night
+G gute#2+Nacht#2 = gute Nacht | good night
+G alter = alt | old
+G Schreihals = der Schreihals, die Schreihälse | bawler, noisy child
+G hör = hören | (command) listen!
+G bloß = bloß | just
+G was+hat = was hat er? | what is the matter with him?
+P
+D „Margot wird mit ihm nicht fertig – er will wissen, wo die Löcher im Käse herkommen, und sie hats ihm nicht erklärt.“
+E “Margot can't cope with him – he wants to know where the holes in cheese come from, and she hasn't explained it to him.”
+G wird+mit+fertig = mit jemandem fertigwerden | to cope with somebody
+G wo+herkommen = herkommen | to come from (wo ... her: where from)
+G hats+erklärt = erklären | to explain (hats = hat es: has ... it)
+P
+D „Hast dus ihm denn erklärt?“
+E “Did you explain it to him?”
+G hast+erklärt = erklären | to explain (here: have explained)
+G dus = du es | you ... it (spoken short form)
+P
+D „Natürlich hab ichs ihm erklärt.“
+E “Of course I explained it to him.”
+G natürlich = natürlich | of course
+G hab+erklärt = erklären | to explain (here: have explained)
+G ichs = ich es | I ... it (spoken short form)
+P
+D „Danke, ich rauch jetzt nicht – sage mal, weißt du denn, wo die Löcher herkommen?“
+E “Thanks, I won't smoke just now – tell me, do you know where the holes come from?”
+G danke = danke | thank you (here: no, thank you)
+G rauch = rauchen | to smoke (spoken for: rauche)
+G sage+mal = sag mal | tell me
+G weißt = wissen | to know
+G wo+herkommen = herkommen | to come from (wo ... her: where from)
+P
+D „Na, das ist aber eine komische Frage! Natürlich weiß ich, wo die Löcher im Käse herkommen!
+E “Well, that's a funny question! Of course I know where the holes in cheese come from!
+G das#1 = das | that
+G aber#1 = aber | (shows surprise: really)
+G komische = komisch | funny, strange
+G Frage = die Frage, die Fragen | question
+G weiß = wissen | to know
+G wo+herkommen = herkommen | to come from (wo ... her: where from)
+D Die entstehen bei der Fabrikation durch die Feuchtigkeit ... das ist doch ganz einfach!“
+E They form during manufacturing because of the damp ... it's quite simple!”
+G die#1 = die | they, those
+G entstehen = entstehen | to form, to come about
+G der#1 = die | (during) the
+G durch = durch | through, because of
+G Feuchtigkeit = die Feuchtigkeit (no plural) | damp, moisture
+G das#1 = das | that
+G einfach = einfach | simple
+P
+D „Na, mein Lieber ... da hast du dem Jungen aber ein schönes Zeugs erklärt! Das ist doch überhaupt keine Erklärung!“
+E “Well, my dear fellow ... that's fine rubbish you've explained to the boy! That's no explanation at all!”
+G da#1 = da | so, there (picks up what was just said)
+G Lieber = lieb | (mein Lieber:) my dear fellow
+G hast+erklärt = erklären | to explain (here: have explained)
+G aber#1 = aber | (adds emphasis: really)
+G schönes = schön | fine (meant ironically)
+G Zeugs = das Zeugs (no plural) | stuff, rubbish (spoken)
+G das#1 = das | that
+G überhaupt+keine = überhaupt kein | no ... at all
+G Erklärung = die Erklärung, die Erklärungen | explanation
+P
+D „Na, nimm mirs nicht übel – du bist aber komisch! Kannst du mir denn erklären, wo die Löcher im Käse herkommen?“
+E “Well, no offence – but you're a funny one! Can you explain to me, then, where the holes in cheese come from?”
+G nimm+mirs+übel = jemandem etwas übel nehmen | to be offended (nicht ...: no offence; mirs = mir es)
+G aber#1 = aber | (adds emphasis: really)
+G komisch = komisch | funny, strange
+G kannst = können | can
+G wo+herkommen = herkommen | to come from (wo ... her: where from)
+P
+D „Gott sei Dank kann ich das.“
+E “Thank God, I can.”
+G Gott+sei+Dank = Gott sei Dank | thank God
+G das#1 = das | that
+P
+D „Also bitte.“
+E “Go ahead, then.”
+G bitte = bitte | please (here: go ahead)
+P
+D „Also, die Löcher im Käse entstehen durch das sogenannte Kasein, was in dem Käse drin ist.“
+E “Well, the holes in cheese are formed by the so-called casein that is in the cheese.”
+G sogenannte = sogenannt | so-called
+G Kasein = das Kasein, die Kaseine | casein (protein in milk)
+G was#1 = was | which, that (spoken for: das)
+G in+drin = in ... drin | inside
+P
+D „Das ist doch Quatsch.“
+E “That's rubbish.”
+G das#1 = das | that
+G Quatsch = der Quatsch (no plural) | nonsense, rubbish
+P
+D „Das ist kein Quatsch.“
+E “It is not rubbish.”
+G das#1 = das | that
+P
+D „Das ist wohl Quatsch; denn mit dem Kasein hat das überhaupt nichts zu ... gun Ahmt, Martha, gun Ahmt, Oskar ... bitte, nehmt Platz. Wie gehts? ... überhaupt nichts zu tun!“
+E “It is too rubbish; because it has nothing whatever to ... 'evening, Martha, 'evening, Oskar ... please, have a seat. How are you? ... nothing whatever to do with casein!”
+G das#1 = das | that
+G wohl = wohl | (stressed, says no to a "no": it is so!)
+G denn#1 = denn | because
+G das#2 = das | that, it
+G mit+hat+nichts#1+zu#1 = nichts zu tun haben mit | to have nothing to do with
+G überhaupt = überhaupt | (with nichts:) at all
+G gun#1+Ahmt#1 = guten Abend | good evening (mumbled)
+G Martha = Martha | (woman's name)
+G gun#2+Ahmt#2 = guten Abend | good evening (mumbled)
+G Oskar = Oskar | (man's name)
+G bitte = bitte | please
+G nehmt+Platz = Platz nehmen | to take a seat
+G wie+gehts = wie geht es? | how are you?
+G nichts#2+zu#2+tun = nichts zu tun haben mit | to have nothing to do with
+P
+D „Was streitet ihr euch denn da rum?“
+E “What are you two squabbling about there?”
+G was#1 = was | why, what about (spoken)
+G streitet+euch+rum = sich herumstreiten | to squabble
+G ihr = ihr | you (several people)
+G da = da | there
+P
+D Papa: „Nu bitt ich dich um alles in der Welt; Oskar! du hast doch studiert und bist Rechtsanwalt: haben die Löcher im Käse irgendetwas mit Kasein zu tun?“
+E Papa: “Now I ask you, for heaven's sake; Oskar! you've been to university and you're a lawyer: do the holes in cheese have anything to do with casein?”
+G bitt = bitten | to ask, to beg (spoken for: bitte)
+G um+alles+in+der+Welt = um alles in der Welt | for heaven's sake
+G hast+studiert = studieren | to study at university (here: have studied)
+G Rechtsanwalt = der Rechtsanwalt, die Rechtsanwälte | lawyer
+G irgendetwas = irgendetwas | anything
+G haben+mit+zu+tun = zu tun haben mit | to have to do with
+P
+D Oskar: „Nein. Die Käse im Löcher ... ich wollte sagen: die Löcher im Käse rühren daher ...
+E Oskar: “No. The cheeses in hole ... I meant to say: the holes in cheese result from ...
+G wollte+sagen = sagen wollen | to mean to say
+G rühren+daher = daher rühren | to result from this
+D also die kommen daher, dass sich der Käse durch die Wärme bei der Gärung zu schnell ausdehnt!“
+E well, they come from the fact that the cheese expands too fast because of the heat during fermentation!”
+G die#1 = die | they, those
+G kommen+daher = daher kommen, dass | to come from the fact that
+G sich+ausdehnt = sich ausdehnen | to expand
+G Wärme = die Wärme (no plural) | warmth, heat
+G der#2 = die | (during) the
+G Gärung = die Gärung, die Gärungen | fermentation
+G zu#1 = zu | too
+G schnell = schnell | fast
+P
+D Hohngelächter der plötzlich verbündeten reisigen Helden Papa und Onkel Adolf.
+E Scornful laughter from the suddenly allied, battle-ready heroes Papa and Uncle Adolf.
+G Hohngelächter = das Hohngelächter (no plural) | scornful laughter
+G der#1 = die (plural) | of the
+G plötzlich = plötzlich | suddenly
+G verbündeten = verbündet | allied
+G reisigen = reisig | armed, ready for battle (old word, a joke here)
+G Helden = der Held, die Helden | hero
+D „Haha! Hahaha! Na, das ist eine ulkige Erklärung! Der Käse dehnt sich aus! Hast du das gehört? Haha ...!“
+E “Haha! Hahaha! Well, that's a comical explanation! The cheese expands! Did you hear that? Haha ...!”
+G Haha = haha | (laughter)
+G Hahaha = hahaha | (laughter)
+G das = das | that
+G ulkige = ulkig | funny, comical
+G dehnt+sich+aus = sich ausdehnen | to expand
+G hast+gehört = hören | to hear (here: have heard)
+P
+D Eintritt Onkel Sigismund, Tante Jenny, Dr. Guggenheimer und Direktor Flackeland.
+E Enter Uncle Sigismund, Aunt Jenny, Dr. Guggenheimer and Director Flackeland.
+G Sigismund = Sigismund | (man's name)
+G Tante = die Tante, die Tanten | aunt
+G Jenny = Jenny | (woman's name)
+G Dr = der Doktor, die Doktoren | Dr. (title)
+G Guggenheimer = Guggenheimer | (surname)
+G Direktor = der Direktor, die Direktoren | director, manager
+G Flackeland = Flackeland | (surname)
+D Großes „Guten Abend! Guten Abend! – ... gehts? ... unterhalten uns gerade ... sogar riesig komisch ... ausgerechnet Löcher im Käse! ... es wird gleich gegessen ... also bitte, dann erkläre du –!“
+E A great round of “Good evening! Good evening! – ... are you? ... just talking about ... hugely funny, in fact ... holes in cheese, of all things! ... we'll be eating in a moment ... all right then, you explain it –!”
+G großes = groß | big, great
+G guten#1+Abend#1 = guten Abend | good evening
+G guten#2+Abend#2 = guten Abend | good evening
+G gehts = wie geht es? | (how) are you? (only half heard)
+G unterhalten+uns = sich unterhalten | to talk, to chat (here: we are talking)
+G gerade = gerade | just now
+G sogar = sogar | even, in fact
+G riesig = riesig | hugely
+G ausgerechnet = ausgerechnet | of all things
+G es+wird+gegessen = essen | to eat (here: people will eat, dinner is served)
+G gleich = gleich | in a moment
+G bitte = bitte | please (here: go ahead)
+G erkläre = erklären | (command) explain!
+P
+D Onkel Sigismund: „Also – die Löcher im Käse kommen daher, dass sich der Käse bei der Gärung vor Kälte zusammenzieht!“
+E Uncle Sigismund: “Well – the holes in cheese come from the fact that the cheese contracts with cold during fermentation!”
+G kommen+daher = daher kommen, dass | to come from the fact that
+G sich+zusammenzieht = sich zusammenziehen | to contract, to shrink
+G der#2 = die | (during) the
+G vor+Kälte = vor Kälte | with cold, because of the cold
+D Anschwellendes Rhabarber, Rumor, dann großer Ausbruch mit voll besetztem Orchester:
+E A swelling “rhubarb, rhubarb”, a commotion, then a great outburst with full orchestra:
+G anschwellendes = anschwellend | swelling, getting louder
+G Rhabarber = der Rhabarber | rhubarb (actors mutter this word to sound like a crowd)
+G Rumor = der Rumor (no plural) | noise, commotion (old word)
+G großer = groß | big, great
+G Ausbruch = der Ausbruch, die Ausbrüche | outburst
+G voll+besetztem = voll besetzt | with every place filled, full
+G Orchester = das Orchester, die Orchester | orchestra
+D „Haha! Vor Kälte! Hast du schon mal kalten Käse gegessen? Gut, dass Sie keinen Käse machen, Herr Apolant! Vor Kälte! Hähä!“
+E “Haha! With cold! Have you ever eaten cold cheese? A good thing that you don't make cheese, Herr Apolant! With cold! Heehee!”
+G vor#1+Kälte#1 = vor Kälte | with cold, because of the cold
+G hast+gegessen = essen, aß, gegessen | to eat (here: have eaten)
+G schon+mal = schon mal | ever, at some time before
+G kalten = kalt | cold
+G gut = gut | good
+G Sie#1 = Sie | you (formal)
+G Herr = der Herr, die Herren | Mr
+G Apolant = Apolant | (surname: Uncle Sigismund)
+G vor#2+Kälte#2 = vor Kälte | with cold, because of the cold
+G Hähä = hähä | (mocking laughter)
+D Onkel Sigismund beleidigt ab in die Ecke.
+E Uncle Sigismund, offended, off into the corner.
+G beleidigt = beleidigt | offended
+G ab = ab | off (as in a play: exit)
+G Ecke = die Ecke, die Ecken | corner
+P
+D Dr. Guggenheimer: „Bevor man diese Frage entscheiden kann, müssen Sie mir erst mal sagen, um welchen Käse es sich überhaupt handelt.
+E Dr. Guggenheimer: “Before one can decide this question, you must first tell me what cheese we are actually dealing with.
+G bevor = bevor | before
+G entscheiden = entscheiden | to decide
+G müssen = müssen | must, have to
+G Sie = Sie | you (formal)
+G erst+mal = erst mal | first of all
+G sagen = sagen | to say, to tell
+G um+es+sich+handelt = es handelt sich um | it is about, we are dealing with
+G welchen = welcher | which
+G überhaupt = überhaupt | actually, in the first place
+D Das kommt nämlich auf den Käse an!“
+E It depends on the cheese, you see!”
+G kommt+auf+an = auf etwas ankommen | to depend on something
+G nämlich = nämlich | you see (gives a reason)
+G den = der | the
+P
+D Mama: „Um Emmentaler! Wir haben ihn gestern gekauft ...
+E Mama: “With Emmental! We bought it yesterday ...
+G um = um | about (short for: es handelt sich um)
+G Emmentaler = der Emmentaler, die Emmentaler | Emmental, Swiss cheese with big holes
+G haben+gekauft = kaufen | to buy (here: have bought)
+G gestern = gestern | yesterday
+D Martha, ich kauf jetzt immer bei Danzel, mit Mischewski bin ich nicht mehr so zufrieden, er hat uns neulich Rosinen nach oben geschickt, die waren ganz ...“
+E Martha, I always buy at Danzel's now, I'm not so happy with Mischewski any more, the other day he sent us up some raisins that were quite ...”
+G kauf = kaufen | to buy (spoken for: kaufe)
+G bei = bei | at (the shop of)
+G Danzel = Danzel | (name of a shop)
+G mit+zufrieden = zufrieden mit | satisfied with
+G Mischewski = Mischewski | (name of a shop)
+G nicht+mehr = nicht mehr | not any more
+G so#1 = so | so, that much
+G hat+geschickt = schicken | to send (here: sent)
+G neulich = neulich | the other day
+G Rosinen = die Rosine, die Rosinen | raisin
+G nach+oben = nach oben | up (to the flat)
+G die#1 = die | they, which
+P
+D Dr. Guggenheimer: „Also, wenn es Emmentaler war, dann ist die Sache ganz einfach.
+E Dr. Guggenheimer: “Well, if it was Emmental, then the matter is quite simple.
+G Sache = die Sache, die Sachen | matter, thing
+D Emmentaler hat Löcher, weil er ein Hartkäse ist. Alle Hartkäse haben Löcher.“
+E Emmental has holes because it is a hard cheese. All hard cheeses have holes.”
+G Hartkäse = der Hartkäse, die Hartkäse | hard cheese
+G alle = alle | all
+P
+D Direktor Flackeland: „Meine Herren, da muss wohl wieder mal ein Mann des praktischen Lebens kommen ... die Herren sind ja größtenteils Akademiker ...“ (Niemand widerspricht.)
+E Director Flackeland: “Gentlemen, I suppose a man of practical life will have to step in once again ... you gentlemen are mostly university men, after all ...” (Nobody contradicts.)
+G meine+Herren#1 = meine Herren | gentlemen
+G Herren = der Herr, die Herren | gentleman
+G da#1 = da | here, in this case
+G muss = müssen | must, has to
+G wohl = wohl | probably, I suppose
+G wieder+mal = wieder mal | once again
+G Mann = der Mann, die Männer | man
+G praktischen = praktisch | practical
+G Lebens = das Leben | (of) life
+G ja = ja | (as we all know: after all)
+G größtenteils = größtenteils | mostly
+G Akademiker = der Akademiker, die Akademiker | person with a university degree
+G niemand = niemand | nobody
+G widerspricht = widersprechen | to contradict
+D „Also, die Löcher im Käse sind Zerfallsprodukte beim Gärungsprozess. Ja.
+E “Well, the holes in cheese are products of decay in the process of fermentation. Yes.
+G Zerfallsprodukte = das Zerfallsprodukt, die Zerfallsprodukte | product of decay
+G Gärungsprozess = der Gärungsprozess, die Gärungsprozesse | process of fermentation
+G ja#1 = ja | yes
+D Der ... der Käse zerfällt, eben ... weil der Käse ...“
+E The ... the cheese decomposes, just ... because the cheese ...”
+G zerfällt = zerfallen | to decompose, to fall apart
+G eben = eben | just, simply
+P
+D Alle Daumen sind nach unten gerichtet, das Volk steht auf, der Sturm bricht los.
+E All thumbs are turned down, the people rise up, the storm breaks loose.
+G Daumen = der Daumen, die Daumen | thumb
+G sind+gerichtet = richten | to point, to turn (here: are turned)
+G nach+unten = nach unten | downwards
+G das#1 = das | the
+G Volk = das Volk | the people
+G steht+auf = aufstehen | to stand up, to rise
+G Sturm = der Sturm, die Stürme | storm
+G bricht+los = losbrechen | to break loose
+D „Pö! Das weiß ich auch! Mit chemischen Formeln ist die Sache nicht gemacht!“
+E “Pooh! I know that too! Chemical formulas alone won't do the job!”
+G Pö = pö | pooh! (scornful)
+G chemischen = chemisch | chemical
+G Formeln = die Formel, die Formeln | formula
+G ist+gemacht = (mit etwas) gemacht sein | to be done, to be settled (by something)
+D Eine hohe Stimme: „Habt ihr denn kein Lexikon –?“
+E A high voice: “Don't you have an encyclopedia –?”
+G hohe = hoch | high
+G Stimme = die Stimme, die Stimmen | voice
+G habt = haben | (you) have
+G Lexikon = das Lexikon, die Lexika | encyclopedia
+P
+D Sturm auf die Bibliothek.
+E The library is stormed.
+G Sturm+auf = der Sturm auf etwas | rush to, attack on something
+G Bibliothek = die Bibliothek, die Bibliotheken | library
+D Heyse, Schiller, Goethe, Bölsche, Thomas Mann, ein altes Poesiealbum – wo ist denn ... richtig!
+E Heyse, Schiller, Goethe, Bölsche, Thomas Mann, an old autograph album – now where is ... there it is!
+G Heyse = Paul Heyse | (German writer, 1830 to 1914)
+G Schiller = Friedrich Schiller | (German poet, 1759 to 1805)
+G Goethe = Johann Wolfgang von Goethe | (German poet, 1749 to 1832)
+G Bölsche = Wilhelm Bölsche | (writer of popular science books, 1861 to 1939)
+G Thomas+Mann = Thomas Mann | (German novelist, 1875 to 1955)
+G altes = alt | old
+G Poesiealbum = das Poesiealbum, die Poesiealben | album in which friends write verses
+G richtig = richtig | right, correct (here: ah yes, there!)
+P
+D GROBKALK BIS KERBTIERE
+E COARSE LIMESTONE TO INSECTS
+G Grobkalk = der Grobkalk (no plural) | coarse limestone (first word in this volume)
+G bis = bis | to
+G Kerbtiere = das Kerbtier, die Kerbtiere | insect (old word; last word in this volume)
+P
+D Kanzel, Kapital, Kapitalertragssteuer, Karbatsche, Kartätsche, Karwoche, Käse –!
+E Pulpit, capital, tax on investment income, leather whip, canister shot, Holy Week, cheese –!
+G Kanzel = die Kanzel, die Kanzeln | pulpit
+G Kapital = das Kapital (plural rare) | capital, money
+G Kapitalertragssteuer = die Kapitalertragssteuer, die Kapitalertragssteuern | tax on income from capital
+G Karbatsche = die Karbatsche, die Karbatschen | leather whip (old word)
+G Kartätsche = die Kartätsche, die Kartätschen | canister shot for cannons (old word)
+G Karwoche = die Karwoche, die Karwochen | Holy Week, the week before Easter
+D „Lass mich mal! Geh mal weg! Pardon! Also:“
+E “Let me have a look! Get out of the way! Pardon me! Well:”
+G lass = lassen | (command) let!
+G geh+weg = weggehen | (command) go away! move!
+G Pardon = Pardon! | excuse me!
+P
+D „Die blasige Beschaffenheit mancher Käsesorten rührt her von einer Kohlensäureentwicklung aus dem Zucker der eingeschlossenen Molke.“
+E “The bubbly texture of some kinds of cheese results from the formation of carbonic acid out of the sugar in the enclosed whey.”
+G blasige = blasig | bubbly, full of bubbles
+G Beschaffenheit = die Beschaffenheit (no plural) | texture, condition
+G mancher = mancher | of some
+G Käsesorten = die Käsesorte, die Käsesorten | kind of cheese
+G rührt+her+von = herrühren von | to result from
+G Kohlensäureentwicklung = die Kohlensäureentwicklung | formation of carbonic acid (gas)
+G Zucker = der Zucker (no plural) | sugar
+G der#1 = die | of the
+G eingeschlossenen = eingeschlossen | enclosed, trapped
+G Molke = die Molke (no plural) | whey, the liquid part of milk
+P
+D Alle, unisono: „Hast es. Was hab ich gesagt?“
+E All, in unison: “There you have it. What did I say?”
+G alle = alle | everybody, all
+G unisono = unisono | in unison
+G hast+es = da hast du es | there you have it (spoken short form)
+G hab+gesagt = sagen | to say (here: have said)
+P
+D ... „eingeschlossenen Molke und ist ... wo geht denn das weiter? Margot, hast du hier eine Seite aus dem Lexikon rausgeschnitten?
+E ... “enclosed whey and is ... now where does this go on? Margot, did you cut a page out of the encyclopedia here?
+G geht+weiter = weitergehen | to go on, to continue
+G hast+rausgeschnitten = rausschneiden (herausschneiden), schnitt raus, rausgeschnitten | to cut out (here: have cut out)
+G Seite = die Seite, die Seiten | page
+D Na, das ist doch unerhört – wer war hier am Bücherschrank? Sind die Kinder ...? Warum schließt du denn den Bücherschrank nicht ab?“
+E Well, that's outrageous – who has been at the bookcase? Have the children ...? Why don't you lock the bookcase?”
+G unerhört = unerhört | outrageous
+G Bücherschrank = der Bücherschrank, die Bücherschränke | bookcase
+G sind = sein | have (helper verb; sentence not finished)
+G schließt+ab = abschließen | to lock
+P
+D „Warum schließt du den Bücherschrank nicht ab ist gut – hundertmal hab ich dir gesagt, schließ du ihn ab –“
+E “‘Why don't you lock the bookcase’ is a good one – a hundred times I've told you, you lock it –”
+G schließt+ab#1 = abschließen | to lock
+G ist+gut = ... ist gut | that is a good one! (ironic)
+G hab+gesagt = sagen | to say, to tell (here: have told)
+G schließ+ab#2 = abschließen | (command) lock!
+P
+D „Nu lasst doch mal: also wie war das? Ihre Erklärung war falsch. Meine Erklärung war richtig.“
+E “Now leave it, will you: so how was that? Your explanation was wrong. My explanation was right.”
+G lasst = lassen | (command) leave it!
+G doch#1 = doch | (makes the command more urgent)
+G Ihre = Ihr | your (formal)
+G falsch = falsch | wrong
+G richtig = richtig | right, correct
+P
+D „Sie haben gesagt, der Käse kühlt sich ab!“
+E “You said the cheese cools down!”
+G haben+gesagt = sagen | to say (here: have said)
+G kühlt+sich+ab = sich abkühlen | to cool down
+P
+D „Sie haben gesagt, der Käse kühlt sich ab – ich hab gesagt, dass sich der Käse erhitzt!“
+E “You said the cheese cools down – I said that the cheese heats up!”
+G haben+gesagt#1 = sagen | to say (here: have said)
+G kühlt+sich#1+ab = sich abkühlen | to cool down
+G hab+gesagt#2 = sagen | to say (here: have said)
+G sich#2+erhitzt = sich erhitzen | to heat up
+P
+D „Na also, dann haben Sie doch nichts von der kohlensauren Zuckermolke gesagt, wie da drin steht!“
+E “There you are, then you didn't say anything about the carbonated sugar whey, as it says in there!”
+G na+also = na also | there you are!
+G haben+gesagt = sagen | to say (here: have said)
+G von = von | about
+G der#1 = die | the
+G kohlensauren = kohlensauer | carbonated
+G Zuckermolke = die Zuckermolke | sugar whey (he garbles the encyclopedia text)
+G wie#1 = wie | as
+G drin+steht = drinstehen | to be written in there
+P
+D „Was du gesagt hast, war überhaupt Blödsinn!“
+E “What you said was complete nonsense!”
+G gesagt+hast = sagen | to say (here: have said)
+G überhaupt = überhaupt | altogether, anyway
+G Blödsinn = der Blödsinn (no plural) | nonsense
+P
+D „Was verstehst du von Käse? Du kannst ja nicht mal Bolles Ziegenkäse von einem alten Holländer unterscheiden!“
+E “What do you know about cheese? You can't even tell Bolle's goat's cheese from an old Dutch one!”
+G verstehst+von#1 = etwas verstehen von | to know something about
+G nicht+mal = nicht (ein)mal | not even
+G Bolles = Bolle | Bolle's (a big Berlin dairy firm)
+G Ziegenkäse = der Ziegenkäse, die Ziegenkäse | goat's cheese
+G alten = alt | old, aged
+G Holländer = der Holländer, die Holländer | Dutch cheese (also: Dutchman)
+G von#2+unterscheiden = unterscheiden von | to tell apart from
+P
+D „Ich hab vielleicht mehr alten Holländer in meinem Leben gegessen wie du!“
+E “I've probably eaten more old Dutch cheese in my life than you!”
+G hab+gegessen = essen, aß, gegessen | to eat (here: have eaten)
+G vielleicht = vielleicht | perhaps
+G mehr = mehr | more
+G Leben = das Leben | life
+G wie#1 = wie | than (spoken; correct is: als)
+P
+D „Spuck nicht, wenn du mit mir sprichst!“
+E “Don't spit when you talk to me!”
+G Spuck = spucken | (command) spit
+G sprichst = sprechen | to speak, to talk
+D Nun reden alle mit einem Mal.
+E Now they all talk at once.
+G mit+einem+Mal = mit einem Mal | all at once
+P
+D Man hört:
+E One hears:
+G hört = hören | to hear
+P
+D „Betrag dich gefälligst anständig, wenn du bei mir zu Gast bist ...!“
+E “Kindly behave yourself properly when you're a guest in my house ...!”
+G betrag+dich = sich betragen | to behave
+G gefälligst = gefälligst | kindly! (angry)
+G anständig = anständig | properly, decently
+G bei+zu+Gast+bist = bei jemandem zu Gast sein | to be a guest at somebody's house
+P
+D „saurige Beschaffenheit der Muckerzolke ...“
+E “sourish texture of the whugar shey ...”
+G saurige = (säuerlich) | sourish (half heard, not a real word)
+G der#1 = die | of the
+G Muckerzolke = (Zuckermolke) | sugar whey, with the first letters swapped by mistake
+P
+D „mir überhaupt keine Vorschriften zu machen!“ ...
+E “no right at all to tell me what to do!” ...
+G überhaupt+keine = überhaupt kein | no ... at all
+G Vorschriften+zu+machen = jemandem Vorschriften machen | to tell somebody what to do
+P
+D „Bei Schweizer Käse – ja! Bei Emmentaler Käse – nein! ...“
+E “With Swiss cheese – yes! With Emmental cheese – no! ...”
+G bei = bei | with, in the case of
+G Schweizer = Schweizer | Swiss
+G Emmentaler = Emmentaler | Emmental (from the valley Emmental)
+G ja#1 = ja | yes
+P
+D „Du bist hier nicht bei dir zu Hause! hier sind anständige Leute ...“
+E “You're not in your own home here! there are decent people here ...”
+G bei+dir+zu+Hause = bei dir zu Hause | in your own home
+G sind = sein | are
+G anständige = anständig | decent
+G Leute = die Leute (plural) | people
+P
+D „Wo denn –?“
+E “Where, then –?”
+P
+D „Das nimmst du zurück! Das nimmst du sofort zurück! Ich lasse nicht in meinem Hause meine Gäste beleidigen – ich lasse in meinem Hause meine Gäste nicht beleidigen! Du gehst mir sofort aus dem Haus!“
+E “You take that back! You take that back at once! I will not in my house have my guests insulted – I will in my house not have my guests insulted! You leave my house at once!”
+G nimmst#1+zurück#1 = zurücknehmen | to take back
+G nimmst#2+zurück#2 = zurücknehmen | to take back
+G sofort = sofort | at once
+G lasse#1+beleidigen#1 = beleidigen lassen | to let (somebody) be insulted
+G lasse#2+beleidigen#2 = beleidigen lassen | to let (somebody) be insulted
+G Hause = das Haus, die Häuser | house (old dative ending -e)
+G Gäste = der Gast, die Gäste | guest
+G gehst = gehen | to go (here a command: you go!)
+G mir#1 = ich | (adds: I want this!)
+G Haus = das Haus, die Häuser | house
+P
+D „Ich bin froh, wenn ich raus bin – deinen Fraß brauche ich nicht!“
+E “I'll be glad when I'm out – I don't need your pigswill!”
+G froh = froh | glad
+G raus = raus (heraus, hinaus) | out
+G Fraß = der Fraß (no plural) | awful food (rude)
+G brauche = brauchen | to need
+P
+D „Du betrittst mir nicht mehr meine Schwelle!“
+E “You'll never cross my threshold again!”
+G betrittst = betreten | to step on, to enter
+G mir#1 = ich | (adds: I want this!)
+G nicht+mehr = nicht mehr | not any more
+G Schwelle = die Schwelle, die Schwellen | threshold, doorstep
+P
+D „Meine Herren, aber das ist doch ...!“
+E “Gentlemen, but this is really ...!”
+G meine+Herren = meine Herren | gentlemen
+P
+D „Sie halten überhaupt den Mund – Sie gehören nicht zur Familie! ...“
+E “You just keep your mouth shut – you're not one of the family! ...”
+G halten+den+Mund = den Mund halten | to keep one's mouth shut
+G überhaupt = überhaupt | altogether, anyway
+G gehören+zur = gehören zu | to belong to
+G Familie = die Familie, die Familien | family
+P
+D „Na, das hab ich noch nicht gefrühstückt!“
+E “Well, I've never been served that for breakfast before!”
+G noch+nicht = noch nicht | not yet, never before
+G hab+gefrühstückt = frühstücken | to have breakfast (joke phrase: I never heard such a thing)
+P
+D „Ich als Kaufmann ...!“
+E “I, as a businessman ...!”
+G als = als | as
+G Kaufmann = der Kaufmann, die Kaufleute | businessman, merchant
+P
+D „Nu hören Sie doch mal zu: Wir hatten im Kriege einen Käse –“
+E “Now just listen, will you: in the war we had a cheese –”
+G hören+zu = zuhören | to listen
+G doch#1 = doch | (makes the request more urgent)
+G Kriege = der Krieg, die Kriege | war (old dative ending -e)
+P
+D „Das war keine Versöhnung! Es ist mir ganz egal, und wenn du platzt: Ihr habt uns betrogen, und wenn ich mal sterbe, betrittst du nicht mein Haus!“
+E “That was no reconciliation! I don't care in the least, even if you burst: you people cheated us, and when I die one day, you won't set foot in my house!”
+G Versöhnung = die Versöhnung, die Versöhnungen | reconciliation, making peace
+G es+ist+mir+egal = es ist mir egal | I don't care
+G und#1+wenn#1 = und wenn | even if
+G platzt = platzen | to burst (here: with rage)
+G ihr = ihr | you (several people)
+G habt+betrogen = betrügen, betrog, betrogen | to cheat (here: have cheated)
+G mal#1 = mal | one day
+G sterbe = sterben | to die
+P
+D „Erbschleicher!“
+E “Legacy hunter!”
+G Erbschleicher = der Erbschleicher, die Erbschleicher | person who flatters the old to inherit their money
+P
+D „Hast du das –!“
+E “Did you –!”
+G hast = haben | have (helper verb; sentence not finished)
+P
+D „Und ich sag es ganz laut, damit es alle hören: Erbschleicher! So! Und nu geh hin und verklag mich!“
+E “And I'll say it out loud so that everybody hears it: legacy hunter! There! And now go and sue me!”
+G sag = sagen | to say (spoken for: sage)
+G laut = laut | loud, out loud
+G so#1 = so | there! that's that!
+G geh+hin = hingehen | (command) go there!
+G verklag = verklagen | (command) sue, take to court
+P
+D „Lümmel! Ein ganz fauler Lümmel, kein Wunder bei dem Vater!“
+E “Lout! A thoroughly lazy lout, no wonder with that father!”
+G Lümmel = der Lümmel, die Lümmel | lout, rude fellow
+G ganz#1 = ganz | thoroughly
+G fauler = faul | lazy, no good
+G Wunder = das Wunder, die Wunder | wonder, miracle
+G bei = bei | with
+G dem#1 = der | (with) that
+G Vater = der Vater, die Väter | father
+P
+D „Und deine? Wer ist denn deine? Wo hast du denn deine Frau her?“
+E “And yours? Who is yours, then? Where did you get your wife from?”
+G deine#1 = dein | yours (he means: your wife)
+G deine#2 = dein | yours (he means: your wife)
+G wo+hast+her = etwas herhaben | to have got something from (wo ... her: where from)
+G Frau = die Frau, die Frauen | wife
+P
+D „Raus! Lümmel!“
+E “Out! Lout!”
+P
+D „Wo ist mein Hut? In so einem Hause muss man ja auf seine Sachen aufpassen!“
+E “Where is my hat? In a house like this you really have to watch your things!”
+G Hut = der Hut, die Hüte | hat
+G so+einem = so ein | such a, a ... like this
+G ja#1 = ja | (adds emphasis: really)
+G auf+aufpassen = aufpassen auf | to look after, to watch
+G seine = sein | one's (belongs to: man)
+G Sachen = die Sache, die Sachen | thing
+P
+D „Das wird noch ein juristisches Nachspiel haben! Lümmel! ...“
+E “This will have legal consequences! Lout! ...”
+G wird+haben = haben | to have (here: will have)
+G noch#1 = noch | still, some day soon
+G juristisches = juristisch | legal
+G Nachspiel = das Nachspiel, die Nachspiele | consequences (word for word: epilogue)
+P
+D „Sie mir auch –!“
+E “And you can kiss mine too –!”
+G Sie+mir+auch = Sie mir auch | the same to you! (rude, cut short; mir: Berlin for mich)
+P
+D In der Türöffnung erscheint Emma, aus Gumbinnen, und spricht: „Jnädjie Frau, es is anjerichtet –!“
+E In the doorway appears Emma, from Gumbinnen, and speaks: “Madam, dinner is served –!”
+G der#1 = die | the
+G Türöffnung = die Türöffnung, die Türöffnungen | doorway
+G erscheint = erscheinen | to appear
+G Emma = Emma | (woman's name: the maid)
+G Gumbinnen = Gumbinnen | (town in East Prussia, today Gusev in Russia)
+G spricht = sprechen | to speak
+G Jnädjie+Frau = gnädige Frau | madam (dialect, g spoken as j)
+G es+is+anjerichtet = es ist angerichtet | dinner is served (dialect, g spoken as j)
+P
+D 4 Privatbeleidigungsklagen. 2 umgestoßene Testamente. 1 aufgelöster Soziusvertrag.
+E 4 private actions for insult. 2 overturned wills. 1 dissolved partnership agreement.
+G 4 = vier | four
+G Privatbeleidigungsklagen = die Privatbeleidigungsklage, die Privatbeleidigungsklagen | private lawsuit because of an insult
+G 2 = zwei | two
+G umgestoßene = umstoßen, stieß um, umgestoßen | overturned, no longer valid
+G Testamente = das Testament, die Testamente | will (for after one's death)
+G 1 = ein | one
+G aufgelöster = auflösen | dissolved, ended
+G Soziusvertrag = der Soziusvertrag, die Soziusverträge | partnership agreement (business)
+D 3 gekündigte Hypotheken. 3 Klagen um bewegliche Vermögensobjekte: ein gemeinsames Theaterabonnement, einen Schaukelstuhl, ein elektrisch heizbares Bidet. 1 Räumungsklage des Wirts.
+E 3 mortgages called in. 3 lawsuits over movable assets: a shared theatre subscription, a rocking chair, an electrically heated bidet. 1 action for eviction by the landlord.
+G 3 = drei | three
+G gekündigte = kündigen | cancelled, called in
+G Hypotheken = die Hypothek, die Hypotheken | mortgage
+G Klagen = die Klage, die Klagen | lawsuit
+G um = um | about, over
+G bewegliche = beweglich | movable
+G Vermögensobjekte = das Vermögensobjekt, die Vermögensobjekte | asset, thing of value
+G gemeinsames = gemeinsam | shared, joint
+G Theaterabonnement = das Theaterabonnement, die Theaterabonnements | theatre subscription
+G Schaukelstuhl = der Schaukelstuhl, die Schaukelstühle | rocking chair
+G elektrisch = elektrisch | electrically
+G heizbares = heizbar | that can be heated
+G Bidet = das Bidet, die Bidets | bidet
+G Räumungsklage = die Räumungsklage, die Räumungsklagen | lawsuit to make a tenant move out
+G Wirts = der Wirt, die Wirte | landlord (today: der Vermieter)
+P
+D Auf dem Schauplatz bleiben zurück ein trauriger Emmentaler und ein kleiner Junge, der die dicken Arme zum Himmel hebt und, den Kosmos anklagend, weithinhallend ruft:
+E Left behind on the scene are a sad Emmental and a little boy who raises his chubby arms to heaven and, accusing the cosmos, calls out in a voice that echoes far and wide:
+G Schauplatz = der Schauplatz, die Schauplätze | scene (of the action)
+G bleiben+zurück = zurückbleiben | to stay behind, to be left behind
+G trauriger = traurig | sad
+G Emmentaler = der Emmentaler, die Emmentaler | Emmental, Swiss cheese with big holes
+G kleiner = klein | little, small
+G der#1 = der | who
+G dicken = dick | fat, chubby
+G Arme = der Arm, die Arme | arm
+G Himmel = der Himmel | sky, heaven
+G hebt = heben | to raise, to lift
+G Kosmos = der Kosmos (no plural) | cosmos, universe
+G anklagend = anklagen | accusing
+G weithinhallend = weithin hallend | echoing far and wide
+G ruft = rufen | to call out
+P
+D „Mama! Wo kommen die Löcher im Käse her –?“
+E “Mama! Where do the holes in cheese come from –?”
+G wo+kommen+her = herkommen | to come from (wo ... her: where from)
