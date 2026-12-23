@@ -1,0 +1,45 @@
+import { z } from "zod";
+import type { DayLog, State } from "./types";
+
+export const emptyState = (): State => ({
+  v: 1,
+  settings: { examDate: null, place: "", registerBy: null, registered: false, minutes: 90, startedOn: null },
+  cards: {}, mistakes: {}, exercises: {}, topicsDone: {}, topicOrder: [], placement: "todo",
+  texts: {}, days: {}, reports: [], spent: 0, lastBackup: null,
+});
+
+export const emptyDay = (): DayLog => ({ words: 0, newWords: 0, grammar: 0, writing: 0, exam: 0 });
+
+const mark = z.enum(["A", "B", "C", "D"]);
+const topic = z.enum(["word-order", "connectors", "perfect", "cases", "adjectives", "verb-prepositions", "relative", "zu-infinitive", "konjunktiv", "passive", "vocabulary", "spelling", "register", "other"]);
+const num = z.number();
+const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable();
+const correction = z.object({
+  marks: z.object({ task: mark, communication: mark, accuracy: mark }),
+  points: z.array(z.object({ covered: z.boolean(), comment: z.string() })),
+  corrections: z.array(z.object({ original: z.string(), sentence: z.string(), answer: z.string(), reason: z.string(), topic })),
+  top: z.array(z.string()), corrected: z.string(),
+});
+const stateSchema = z.object({
+  v: z.literal(1),
+  settings: z.object({ examDate: date, place: z.string(), registerBy: date, registered: z.boolean(), minutes: z.union([z.literal(60), z.literal(90), z.literal(120)]), startedOn: date }),
+  cards: z.record(z.string(), z.object({ due: num, stability: num, difficulty: num, reps: num, lapses: num, state: num, steps: num, last: num.nullable() })),
+  mistakes: z.record(z.string(), z.object({ id: z.string(), before: z.string(), answer: z.string(), after: z.string(), reason: z.string(), topic })),
+  exercises: z.record(z.string(), z.object({ right: num, wrong: num, last: num })),
+  topicsDone: z.record(z.string(), num),
+  topicOrder: z.array(z.string()),
+  placement: z.enum(["todo", "done", "skipped"]),
+  texts: z.record(z.string(), z.object({ taskId: z.string(), draft: z.string(), startedAt: num.nullable(), versions: z.array(z.object({ text: z.string(), at: num, correction: correction.nullable() })), waiting: z.boolean(), words: z.array(z.string()).optional() })),
+  days: z.record(z.string(), z.object({ words: num, newWords: num, grammar: num, writing: num, exam: num })),
+  reports: z.array(z.object({ id: z.string(), at: num })),
+  spent: num,
+  lastBackup: num.nullable(),
+});
+
+/** Unknown fields (an API key above all) are dropped, because only the schema's fields are written. */
+export const exportBackup = (s: State): string => JSON.stringify({ app: "b1-trainer", v: 1, state: stateSchema.parse(s) });
+
+export function parseBackup(text: string): State {
+  const file = z.object({ app: z.literal("b1-trainer"), v: z.literal(1), state: stateSchema }).parse(JSON.parse(text));
+  return file.state;
+}

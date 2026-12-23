@@ -1,0 +1,14 @@
+# B1 Trainer
+
+A small home-screen app for the telc Deutsch B1 exam: words, grammar and corrected emails, a little every day.
+
+It is a static website. Progress stays on the device in IndexedDB. Emails are corrected by the Claude API with a key each user enters in Settings. The key is stored only on that device and is never part of a saved copy.
+
+```
+npm install
+npm run dev      # local development
+npm test         # logic and content checks
+npm run build    # writes dist/
+```
+
+Words are in `src/content/words.txt`, grammar in `src/content/grammar.txt`, email tasks in `src/content/writing.ts`. Tasks are original and written in the style of the exam. This project is not connected to telc.

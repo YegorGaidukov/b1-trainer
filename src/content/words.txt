@@ -1,0 +1,316 @@
+# id-less pipe format: German | extra | English | sentence with [gap] | English of the sentence
+# extra: plural for nouns, "past, perfect" for verbs, empty for the rest. Theme lines start with ##
+## Work
+die Bewerbung | die Bewerbungen | application (for a job) | Ich habe gestern meine [Bewerbung] abgeschickt. | I sent off my application yesterday.
+die Stelle | die Stellen | job, position | Meine Schwester hat eine neue [Stelle] gefunden. | My sister has found a new job.
+der Lebenslauf | die Lebensläufe | CV | Bitte schicken Sie uns auch Ihren [Lebenslauf]. | Please send us your CV as well.
+das Vorstellungsgespräch | die Vorstellungsgespräche | job interview | Morgen habe ich ein [Vorstellungsgespräch] bei einer Bank. | Tomorrow I have a job interview at a bank.
+die Erfahrung | die Erfahrungen | experience | Sie hat viel [Erfahrung] mit Kindern. | She has a lot of experience with children.
+der Kollege | die Kollegen | colleague (man) | Ein [Kollege] hat mir bei dem Problem geholfen. | A colleague helped me with the problem.
+der Vertrag | die Verträge | contract | Lesen Sie den [Vertrag], bevor Sie unterschreiben. | Read the contract before you sign.
+das Gehalt | die Gehälter | salary | Mit meinem [Gehalt] bin ich zufrieden. | I am happy with my salary.
+die Ausbildung | die Ausbildungen | vocational training | Er macht eine [Ausbildung] als Koch. | He is training as a cook.
+der Betrieb | die Betriebe | company, business | In unserem [Betrieb] arbeiten dreißig Leute. | Thirty people work in our company.
+die Schicht | die Schichten | shift | Meine [Schicht] beginnt um sechs Uhr morgens. | My shift starts at six in the morning.
+der Feierabend | die Feierabende | end of the working day | Nach [Feierabend] gehe ich noch einkaufen. | After work I am going shopping.
+die Aufgabe | die Aufgaben | task | Diese [Aufgabe] ist nicht so einfach. | This task is not that easy.
+die Besprechung | die Besprechungen | meeting | Die [Besprechung] beginnt um neun Uhr. | The meeting starts at nine.
+sich bewerben um | bewarb sich, hat sich beworben | to apply for | Er hat sich um die Stelle [beworben]. | He applied for the job.
+kündigen | kündigte, hat gekündigt | to resign, to give notice | Sie hat gestern ihren Job [gekündigt]. | She quit her job yesterday.
+einstellen | stellte ein, hat eingestellt | to hire | Die Firma hat zwei neue Leute [eingestellt]. | The company has hired two new people.
+verdienen | verdiente, hat verdient | to earn | Als Student [verdient] er nicht viel. | As a student he does not earn much.
+sich kümmern um | kümmerte sich, hat sich gekümmert | to take care of | Können Sie sich um die Gäste [kümmern]? | Can you take care of the guests?
+erledigen | erledigte, hat erledigt | to get done | Ich muss heute noch viel [erledigen]. | I still have to get a lot done today.
+vereinbaren | vereinbarte, hat vereinbart | to arrange, to agree on | Ich möchte einen Termin [vereinbaren]. | I would like to arrange an appointment.
+arbeitslos | | unemployed | Nach der Kündigung war er drei Monate [arbeitslos]. | After losing his job he was unemployed for three months.
+selbstständig | | self-employed, independent | Sie arbeitet jetzt [selbstständig] und hat keinen Chef mehr. | She is self-employed now and no longer has a boss.
+zuverlässig | | reliable | Wir suchen eine [zuverlässige] Person für das Büro. | We are looking for a reliable person for the office.
+pünktlich | | on time | Der Bus war heute endlich einmal [pünktlich]. | The bus was finally on time today.
+## Home
+die Miete | die Mieten | rent | Die [Miete] ist in dieser Stadt sehr hoch. | The rent is very high in this city.
+der Vermieter | die Vermieter | landlord | Unser [Vermieter] lässt die Heizung reparieren. | Our landlord is having the heating repaired.
+der Mieter | die Mieter | tenant | Der neue [Mieter] zieht im Mai ein. | The new tenant is moving in in May.
+die Nebenkosten | - | extra costs, utilities | Die Wohnung kostet 600 Euro, dazu kommen die [Nebenkosten]. | The flat costs 600 euros, plus utilities.
+die Kaution | die Kautionen | deposit | Die [Kaution] bekommen Sie beim Auszug zurück. | You get the deposit back when you move out.
+die Heizung | die Heizungen | heating | Die [Heizung] funktioniert seit gestern nicht. | The heating has not worked since yesterday.
+der Nachbar | die Nachbarn | neighbour (man) | Mein [Nachbar] spielt jeden Abend Klavier. | My neighbour plays the piano every evening.
+der Umzug | die Umzüge | move (to a new home) | Freunde haben uns beim [Umzug] geholfen. | Friends helped us with the move.
+das Möbelstück | die Möbelstücke | piece of furniture | Dieses alte [Möbelstück] gehörte meiner Oma. | This old piece of furniture belonged to my grandma.
+der Aufzug | die Aufzüge | lift | Der [Aufzug] ist kaputt, wir müssen laufen. | The lift is broken, we have to walk.
+das Erdgeschoss | die Erdgeschosse | ground floor | Die Wohnung liegt im [Erdgeschoss]. | The flat is on the ground floor.
+der Stock | - | floor, storey | Wir wohnen im dritten [Stock]. | We live on the third floor.
+der Müll | - | rubbish | Kannst du bitte den [Müll] rausbringen? | Can you take the rubbish out, please?
+der Lärm | - | noise | Bei diesem [Lärm] kann ich nicht schlafen. | I cannot sleep with this noise.
+umziehen | zog um, ist umgezogen | to move home | Im Sommer sind wir nach Bremen [umgezogen]. | We moved to Bremen in the summer.
+einziehen | zog ein, ist eingezogen | to move in | Wann können wir in die Wohnung [einziehen]? | When can we move into the flat?
+mieten | mietete, hat gemietet | to rent (as a tenant) | Für das Wochenende haben wir ein Auto [gemietet]. | We rented a car for the weekend.
+vermieten | vermietete, hat vermietet | to rent out | Sie [vermietet] ein Zimmer an Studenten. | She rents out a room to students.
+renovieren | renovierte, hat renoviert | to renovate | Wir müssen das Bad [renovieren]. | We have to renovate the bathroom.
+sich beschweren über | beschwerte sich, hat sich beschwert | to complain about | Die Nachbarn haben sich über die Musik [beschwert]. | The neighbours complained about the music.
+reparieren | reparierte, hat repariert | to repair | Der Techniker hat die Waschmaschine [repariert]. | The technician repaired the washing machine.
+gemütlich | | cosy | Euer Wohnzimmer ist wirklich [gemütlich]. | Your living room is really cosy.
+möbliert | | furnished | Ich suche ein [möbliertes] Zimmer für drei Monate. | I am looking for a furnished room for three months.
+ruhig | | quiet, calm | Die Wohnung liegt in einer [ruhigen] Straße. | The flat is in a quiet street.
+## Health
+die Krankenversicherung | die Krankenversicherungen | health insurance | Die [Krankenversicherung] bezahlt die Behandlung. | The health insurance pays for the treatment.
+das Rezept | die Rezepte | prescription; recipe | Für dieses Medikament brauchen Sie ein [Rezept]. | You need a prescription for this medicine.
+die Praxis | die Praxen | doctor's practice | Die [Praxis] ist am Mittwochnachmittag geschlossen. | The practice is closed on Wednesday afternoon.
+die Untersuchung | die Untersuchungen | examination, check-up | Die [Untersuchung] dauert nur zehn Minuten. | The examination takes only ten minutes.
+die Erkältung | die Erkältungen | cold | Wegen einer [Erkältung] bleibt sie heute zu Hause. | She is staying at home today because of a cold.
+das Medikament | die Medikamente | medicine | Nehmen Sie das [Medikament] nach dem Essen. | Take the medicine after meals.
+der Schmerz | die Schmerzen | pain | Der [Schmerz] ist seit heute Morgen stärker. | The pain has been stronger since this morning.
+die Verletzung | die Verletzungen | injury | Nach der [Verletzung] durfte er nicht spielen. | After the injury he was not allowed to play.
+die Gesundheit | - | health | Bewegung ist gut für die [Gesundheit]. | Exercise is good for your health.
+die Ernährung | - | diet, nutrition | Eine gesunde [Ernährung] ist wichtig. | A healthy diet is important.
+sich erholen von | erholte sich, hat sich erholt | to recover from, to rest | Im Urlaub habe ich mich gut [erholt]. | I had a good rest on holiday.
+untersuchen | untersuchte, hat untersucht | to examine | Die Ärztin hat mein Knie [untersucht]. | The doctor examined my knee.
+abnehmen | nahm ab, hat abgenommen | to lose weight | Er hat fünf Kilo [abgenommen]. | He has lost five kilos.
+zunehmen | nahm zu, hat zugenommen | to gain weight, to increase | Im Winter habe ich ein bisschen [zugenommen]. | I put on a bit of weight in winter.
+rauchen | rauchte, hat geraucht | to smoke | In diesem Gebäude darf man nicht [rauchen]. | You are not allowed to smoke in this building.
+sich fühlen | fühlte sich, hat sich gefühlt | to feel | Heute [fühle] ich mich viel besser. | I feel much better today.
+wehtun | tat weh, hat wehgetan | to hurt | Mein Rücken hat gestern sehr [wehgetan]. | My back hurt a lot yesterday.
+gesund | | healthy | Obst und Gemüse sind [gesund]. | Fruit and vegetables are healthy.
+müde | | tired | Nach der Arbeit bin ich oft [müde]. | I am often tired after work.
+schwanger | | pregnant | Meine Kollegin ist im sechsten Monat [schwanger]. | My colleague is in her sixth month of pregnancy.
+## Offices and services
+der Antrag | die Anträge | application (official) | Sie müssen den [Antrag] persönlich abgeben. | You have to hand in the application in person.
+das Formular | die Formulare | form | Füllen Sie bitte dieses [Formular] aus. | Please fill in this form.
+die Behörde | die Behörden | public authority | Die [Behörde] hat meinen Brief noch nicht beantwortet. | The authority has not answered my letter yet.
+die Unterschrift | die Unterschriften | signature | Auf dem Formular fehlt Ihre [Unterschrift]. | Your signature is missing on the form.
+der Ausweis | die Ausweise | ID card | Haben Sie Ihren [Ausweis] dabei? | Do you have your ID with you?
+die Frist | die Fristen | deadline | Die [Frist] endet am 15. Januar. | The deadline is 15 January.
+die Gebühr | die Gebühren | fee | Für die Prüfung muss man eine [Gebühr] bezahlen. | You have to pay a fee for the exam.
+die Bescheinigung | die Bescheinigungen | certificate, written confirmation | Ich brauche eine [Bescheinigung] für meinen Arbeitgeber. | I need a certificate for my employer.
+der Termin | die Termine | appointment | Ich muss den [Termin] leider absagen. | Unfortunately I have to cancel the appointment.
+die Auskunft | die Auskünfte | information | Können Sie mir eine [Auskunft] geben? | Can you give me some information?
+der Schalter | die Schalter | counter; switch | Gehen Sie bitte zum [Schalter] drei. | Please go to counter three.
+das Konto | die Konten | account | Das Geld ist schon auf meinem [Konto]. | The money is already in my account.
+die Rechnung | die Rechnungen | bill, invoice | Diese [Rechnung] habe ich schon bezahlt. | I have already paid this bill.
+ausfüllen | füllte aus, hat ausgefüllt | to fill in | Hast du das Formular schon [ausgefüllt]? | Have you filled in the form yet?
+unterschreiben | unterschrieb, hat unterschrieben | to sign | Bitte [unterschreiben] Sie hier unten. | Please sign down here.
+beantragen | beantragte, hat beantragt | to apply for (officially) | Ich möchte einen neuen Pass [beantragen]. | I would like to apply for a new passport.
+sich anmelden für | meldete sich an, hat sich angemeldet | to register for | Ich habe mich für die Prüfung [angemeldet]. | I have registered for the exam.
+abholen | holte ab, hat abgeholt | to pick up | Sie können das Paket morgen [abholen]. | You can pick up the parcel tomorrow.
+verlängern | verlängerte, hat verlängert | to extend, to renew | Ich muss meinen Ausweis [verlängern] lassen. | I have to get my ID renewed.
+sich erkundigen nach | erkundigte sich, hat sich erkundigt | to ask about | Ich möchte mich nach den Preisen [erkundigen]. | I would like to ask about the prices.
+überweisen | überwies, hat überwiesen | to transfer (money) | Ich habe die Miete schon [überwiesen]. | I have already transferred the rent.
+gültig | | valid | Die Fahrkarte ist bis Mitternacht [gültig]. | The ticket is valid until midnight.
+schriftlich | | in writing | Sie bekommen die Antwort [schriftlich]. | You will get the answer in writing.
+notwendig | | necessary | Eine Anmeldung ist nicht [notwendig]. | Registration is not necessary.
+zuständig für | | responsible for | Wer ist für die Anmeldung [zuständig]? | Who is responsible for registration?
+## Travel and transport
+die Verspätung | die Verspätungen | delay | Der Zug hat zwanzig Minuten [Verspätung]. | The train is twenty minutes late.
+die Fahrkarte | die Fahrkarten | ticket | Man kann die [Fahrkarte] auch online kaufen. | You can also buy the ticket online.
+die Verbindung | die Verbindungen | connection | Gibt es eine direkte [Verbindung] nach Hamburg? | Is there a direct connection to Hamburg?
+das Gleis | die Gleise | platform, track | Der Zug fährt heute von [Gleis] acht. | The train leaves from platform eight today.
+der Flughafen | die Flughäfen | airport | Wir treffen uns direkt am [Flughafen]. | We are meeting right at the airport.
+das Gepäck | - | luggage | Mein [Gepäck] ist noch im Hotel. | My luggage is still at the hotel.
+die Unterkunft | die Unterkünfte | accommodation | Wir suchen eine günstige [Unterkunft] am Meer. | We are looking for cheap accommodation by the sea.
+die Umleitung | die Umleitungen | diversion | Wegen der Baustelle gibt es eine [Umleitung]. | There is a diversion because of the roadworks.
+der Stau | die Staus | traffic jam | Auf der Autobahn war ein langer [Stau]. | There was a long traffic jam on the motorway.
+der Ausflug | die Ausflüge | trip, outing | Am Sonntag machen wir einen [Ausflug] in den Wald. | On Sunday we are going on a trip to the forest.
+die Reise | die Reisen | journey, trip | Die [Reise] nach Italien war wunderschön. | The trip to Italy was wonderful.
+das Ziel | die Ziele | destination; goal | Mein [Ziel] ist es, die Prüfung zu bestehen. | My goal is to pass the exam.
+verpassen | verpasste, hat verpasst | to miss (a bus, a chance) | Ich habe den letzten Bus [verpasst]. | I missed the last bus.
+umsteigen | stieg um, ist umgestiegen | to change (trains) | In Leipzig müssen Sie [umsteigen]. | You have to change in Leipzig.
+aussteigen | stieg aus, ist ausgestiegen | to get off | An der nächsten Haltestelle müssen wir [aussteigen]. | We have to get off at the next stop.
+buchen | buchte, hat gebucht | to book | Wir haben das Hotel im Internet [gebucht]. | We booked the hotel on the internet.
+ankommen | kam an, ist angekommen | to arrive | Wir sind gestern spät [angekommen]. | We arrived late yesterday.
+sich verspäten | verspätete sich, hat sich verspätet | to be late | Entschuldigung, ich habe mich [verspätet]. | Sorry, I am late.
+reservieren | reservierte, hat reserviert | to reserve | Ich habe einen Tisch für vier Personen [reserviert]. | I have reserved a table for four.
+unterwegs | | on the way, out and about | Ich bin schon [unterwegs] und komme gleich. | I am already on my way and will be there soon.
+günstig | | cheap, good value | Dieses Hotel ist [günstig] und liegt zentral. | This hotel is good value and central.
+## Learning
+die Prüfung | die Prüfungen | exam | Vor der [Prüfung] bin ich immer nervös. | I am always nervous before the exam.
+das Ergebnis | die Ergebnisse | result | Das [Ergebnis] kommt in sechs Wochen. | The result comes in six weeks.
+die Kenntnisse | - | knowledge, skills | Für die Stelle braucht man gute [Kenntnisse] in Deutsch. | You need a good knowledge of German for the job.
+der Fehler | die Fehler | mistake | Aus jedem [Fehler] kann man etwas lernen. | You can learn something from every mistake.
+das Studium | die Studien | studies (at university) | Nach dem [Studium] möchte sie im Ausland arbeiten. | After her studies she wants to work abroad.
+das Zeugnis | die Zeugnisse | report, certificate | Bitte bringen Sie Ihr [Zeugnis] mit. | Please bring your certificate with you.
+der Unterricht | - | lessons, teaching | Der [Unterricht] fällt heute aus. | There are no lessons today.
+die Fremdsprache | die Fremdsprachen | foreign language | Welche [Fremdsprache] hast du in der Schule gelernt? | Which foreign language did you learn at school?
+die Bedeutung | die Bedeutungen | meaning; importance | Ich kenne die [Bedeutung] dieses Wortes nicht. | I do not know the meaning of this word.
+der Vorteil | die Vorteile | advantage | Ein großer [Vorteil] ist der kurze Weg zur Arbeit. | One big advantage is the short way to work.
+der Nachteil | die Nachteile | disadvantage | Der einzige [Nachteil] ist der Preis. | The only disadvantage is the price.
+der Grund | die Gründe | reason | Gibt es einen [Grund] für die Verspätung? | Is there a reason for the delay?
+bestehen | bestand, hat bestanden | to pass (an exam) | Sie hat die Prüfung beim ersten Mal [bestanden]. | She passed the exam first time.
+durchfallen | fiel durch, ist durchgefallen | to fail (an exam) | Wer nichts lernt, kann bei der Prüfung [durchfallen]. | If you do not study, you can fail the exam.
+sich vorbereiten auf | bereitete sich vor, hat sich vorbereitet | to prepare for | Ich muss mich auf die Prüfung [vorbereiten]. | I have to prepare for the exam.
+wiederholen | wiederholte, hat wiederholt | to repeat, to revise | Können Sie den Satz bitte [wiederholen]? | Can you repeat the sentence, please?
+teilnehmen an | nahm teil, hat teilgenommen | to take part in | Zehn Personen haben an dem Kurs [teilgenommen]. | Ten people took part in the course.
+sich konzentrieren auf | konzentrierte sich, hat sich konzentriert | to concentrate on | Bei der Musik kann ich mich nicht [konzentrieren]. | I cannot concentrate with that music on.
+erklären | erklärte, hat erklärt | to explain | Der Lehrer hat uns die Regel [erklärt]. | The teacher explained the rule to us.
+sich gewöhnen an | gewöhnte sich, hat sich gewöhnt | to get used to | Ich habe mich an das Wetter [gewöhnt]. | I have got used to the weather.
+schwierig | | difficult | Die zweite Aufgabe war sehr [schwierig]. | The second task was very difficult.
+fleißig | | hard-working | Sie lernt [fleißig] für die Prüfung. | She is studying hard for the exam.
+aufmerksam | | attentive | Bitte lesen Sie den Text [aufmerksam]. | Please read the text attentively.
+## Shopping and money
+das Angebot | die Angebote | offer | Dieses [Angebot] gilt nur bis Samstag. | This offer is only valid until Saturday.
+der Kunde | die Kunden | customer | Der [Kunde] möchte sein Geld zurück. | The customer wants his money back.
+die Qualität | die Qualitäten | quality | Die [Qualität] ist gut, aber der Preis ist hoch. | The quality is good, but the price is high.
+der Rabatt | die Rabatte | discount | Studenten bekommen zehn Prozent [Rabatt]. | Students get a ten per cent discount.
+die Quittung | die Quittungen | receipt | Ohne [Quittung] können wir das nicht umtauschen. | We cannot exchange this without a receipt.
+die Bestellung | die Bestellungen | order | Ihre [Bestellung] ist heute angekommen. | Your order arrived today.
+die Lieferung | die Lieferungen | delivery | Die [Lieferung] dauert drei bis fünf Tage. | Delivery takes three to five days.
+das Schaufenster | die Schaufenster | shop window | Die Jacke im [Schaufenster] gefällt mir. | I like the jacket in the shop window.
+die Größe | die Größen | size | Haben Sie das Hemd auch in [Größe] M? | Do you have the shirt in size M too?
+umtauschen | tauschte um, hat umgetauscht | to exchange | Ich möchte diese Schuhe gern [umtauschen]. | I would like to exchange these shoes.
+bestellen | bestellte, hat bestellt | to order | Ich habe das Buch im Internet [bestellt]. | I ordered the book online.
+ausgeben | gab aus, hat ausgegeben | to spend (money) | Für Kleidung [gebe] ich nicht viel Geld aus. | I do not spend much money on clothes.
+sparen | sparte, hat gespart | to save (money) | Wir [sparen] für ein neues Auto. | We are saving for a new car.
+sich leisten | leistete sich, hat sich geleistet | to afford | So eine teure Uhr kann ich mir nicht [leisten]. | I cannot afford such an expensive watch.
+vergleichen | verglich, hat verglichen | to compare | Vor dem Kauf sollte man die Preise [vergleichen]. | You should compare prices before buying.
+liefern | lieferte, hat geliefert | to deliver | Können Sie den Schrank nach Hause [liefern]? | Can you deliver the wardrobe to my home?
+reklamieren | reklamierte, hat reklamiert | to complain about (goods) | Sie hat das kaputte Radio [reklamiert]. | She made a complaint about the broken radio.
+kostenlos | | free of charge | Der Eintritt ist für Kinder [kostenlos]. | Entry is free for children.
+gebraucht | | second-hand | Ich habe mir ein [gebrauchtes] Fahrrad gekauft. | I bought myself a second-hand bike.
+kaputt | | broken | Mein Handy ist seit gestern [kaputt]. | My phone has been broken since yesterday.
+## People and feelings
+die Beziehung | die Beziehungen | relationship | Sie hat eine gute [Beziehung] zu ihren Eltern. | She has a good relationship with her parents.
+der Verwandte | die Verwandten | relative (man) | Ein [Verwandter] von mir lebt in Kanada. | A relative of mine lives in Canada.
+die Einladung | die Einladungen | invitation | Vielen Dank für die [Einladung] zu deiner Party! | Many thanks for the invitation to your party!
+das Geschenk | die Geschenke | present | Ich suche ein [Geschenk] für meine Freundin. | I am looking for a present for my friend.
+die Hochzeit | die Hochzeiten | wedding | Zu ihrer [Hochzeit] kommen hundert Gäste. | A hundred guests are coming to their wedding.
+der Streit | die Streite | argument, quarrel | Nach dem [Streit] haben sie nicht mehr gesprochen. | After the argument they stopped talking.
+die Meinung | die Meinungen | opinion | Meiner [Meinung] nach ist das zu teuer. | In my opinion that is too expensive.
+die Überraschung | die Überraschungen | surprise | Das Fest soll eine [Überraschung] sein. | The party is supposed to be a surprise.
+das Verständnis | - | understanding | Ich danke Ihnen für Ihr [Verständnis]. | Thank you for your understanding.
+die Entscheidung | die Entscheidungen | decision | Das war eine schwere [Entscheidung]. | That was a hard decision.
+sich freuen auf | freute sich, hat sich gefreut | to look forward to | Ich [freue] mich auf deinen Besuch. | I am looking forward to your visit.
+sich ärgern über | ärgerte sich, hat sich geärgert | to be annoyed about | Er hat sich über den Brief [geärgert]. | He was annoyed about the letter.
+sich streiten mit | stritt sich, hat sich gestritten | to argue with | Als Kind habe ich mich oft mit meinem Bruder [gestritten]. | As a child I often argued with my brother.
+sich entscheiden für | entschied sich, hat sich entschieden | to decide on | Wir haben uns für das blaue Sofa [entschieden]. | We decided on the blue sofa.
+sich entschuldigen für | entschuldigte sich, hat sich entschuldigt | to apologise for | Ich möchte mich für den Fehler [entschuldigen]. | I would like to apologise for the mistake.
+sich verstehen mit | verstand sich, hat sich verstanden | to get on with | Ich [verstehe] mich gut mit meinen Kollegen. | I get on well with my colleagues.
+einladen | lud ein, hat eingeladen | to invite | Sie hat uns zum Essen [eingeladen]. | She invited us for a meal.
+vertrauen | vertraute, hat vertraut | to trust | Du kannst mir [vertrauen]. | You can trust me.
+vermissen | vermisste, hat vermisst | to miss (someone) | Ich [vermisse] meine Familie sehr. | I miss my family a lot.
+enttäuscht | | disappointed | Ich bin sehr [enttäuscht] von diesem Hotel. | I am very disappointed with this hotel.
+stolz auf | | proud of | Meine Eltern sind [stolz] auf mich. | My parents are proud of me.
+neugierig | | curious | Kinder sind von Natur aus [neugierig]. | Children are curious by nature.
+höflich | | polite | Der Verkäufer war freundlich und [höflich]. | The shop assistant was friendly and polite.
+ledig | | single, unmarried | Sind Sie verheiratet oder [ledig]? | Are you married or single?
+## Media and free time
+die Nachricht | die Nachrichten | message, news | Hast du meine [Nachricht] bekommen? | Did you get my message?
+die Sendung | die Sendungen | programme (TV, radio) | Diese [Sendung] sehe ich jede Woche. | I watch this programme every week.
+die Werbung | die Werbungen | advertising | Im Fernsehen kommt zu viel [Werbung]. | There is too much advertising on TV.
+die Zeitschrift | die Zeitschriften | magazine | In der [Zeitschrift] steht ein Artikel über Dresden. | There is an article about Dresden in the magazine.
+der Artikel | die Artikel | article | Ich habe einen interessanten [Artikel] gelesen. | I read an interesting article.
+der Verein | die Vereine | club, association | Er spielt in einem [Verein] Fußball. | He plays football in a club.
+die Veranstaltung | die Veranstaltungen | event | Die [Veranstaltung] findet im Rathaus statt. | The event takes place in the town hall.
+die Ausstellung | die Ausstellungen | exhibition | Die [Ausstellung] ist noch bis März geöffnet. | The exhibition is open until March.
+der Eintritt | die Eintritte | entry, admission | Der [Eintritt] kostet acht Euro. | Admission costs eight euros.
+die Mannschaft | die Mannschaften | team | Unsere [Mannschaft] hat gestern gewonnen. | Our team won yesterday.
+das Mitglied | die Mitglieder | member | Seit einem Jahr bin ich [Mitglied] im Sportverein. | I have been a member of the sports club for a year.
+stattfinden | fand statt, hat stattgefunden | to take place | Das Konzert hat im Park [stattgefunden]. | The concert took place in the park.
+sich unterhalten über | unterhielt sich, hat sich unterhalten | to talk about | Wir haben uns lange über Filme [unterhalten]. | We talked about films for a long time.
+sich interessieren für | interessierte sich, hat sich interessiert | to be interested in | Ich [interessiere] mich für Geschichte. | I am interested in history.
+sich verabreden mit | verabredete sich, hat sich verabredet | to arrange to meet | Ich habe mich mit einer Freundin [verabredet]. | I have arranged to meet a friend.
+sich langweilen | langweilte sich, hat sich gelangweilt | to be bored | Bei dem Film habe ich mich [gelangweilt]. | I was bored during the film.
+veröffentlichen | veröffentlichte, hat veröffentlicht | to publish | Die Zeitung hat meinen Brief [veröffentlicht]. | The newspaper published my letter.
+ausleihen | lieh aus, hat ausgeliehen | to borrow | In der Bibliothek kann man auch Filme [ausleihen]. | You can borrow films from the library too.
+gewinnen | gewann, hat gewonnen | to win | Sie hat eine Reise nach Wien [gewonnen]. | She won a trip to Vienna.
+spannend | | exciting | Das Buch war von Anfang an [spannend]. | The book was exciting from the start.
+berühmt | | famous | Wien ist für seine Musik [berühmt]. | Vienna is famous for its music.
+bekannt | | well-known | Dieses Lied ist in ganz Europa [bekannt]. | This song is well known all over Europe.
+## Environment and society
+die Umwelt | - | environment | Radfahren ist gut für die [Umwelt]. | Cycling is good for the environment.
+die Verschmutzung | die Verschmutzungen | pollution | Die [Verschmutzung] der Flüsse ist ein großes Problem. | The pollution of rivers is a big problem.
+der Strom | - | electricity | Nachts ist der [Strom] billiger. | Electricity is cheaper at night.
+die Energie | die Energien | energy | Mit neuen Fenstern spart man viel [Energie]. | New windows save a lot of energy.
+der Verkehr | - | traffic | Morgens ist der [Verkehr] in der Stadt schrecklich. | Traffic in the city is terrible in the morning.
+die Gesellschaft | die Gesellschaften | society | In unserer [Gesellschaft] leben immer mehr alte Menschen. | More and more old people live in our society.
+die Regierung | die Regierungen | government | Die [Regierung] plant ein neues Gesetz. | The government is planning a new law.
+das Gesetz | die Gesetze | law | Das neue [Gesetz] gilt ab Januar. | The new law applies from January.
+der Bürger | die Bürger | citizen | Jeder [Bürger] hat Rechte und Pflichten. | Every citizen has rights and duties.
+die Wahl | die Wahlen | election; choice | Bei der [Wahl] haben viele junge Leute ihre Stimme abgegeben. | Many young people voted in the election.
+die Zukunft | - | future | Viele Menschen machen sich Sorgen um die [Zukunft]. | Many people worry about the future.
+der Unterschied | die Unterschiede | difference | Was ist der [Unterschied] zwischen den beiden Kursen? | What is the difference between the two courses?
+die Entwicklung | die Entwicklungen | development | Diese [Entwicklung] gefällt mir nicht. | I do not like this development.
+schützen vor | schützte, hat geschützt | to protect from | Eine Mütze [schützt] dich vor der Kälte. | A hat protects you from the cold.
+verbieten | verbot, hat verboten | to forbid | Meine Eltern haben mir das Rauchen [verboten]. | My parents forbade me to smoke.
+erlauben | erlaubte, hat erlaubt | to allow | Hunde sind hier nicht [erlaubt]. | Dogs are not allowed here.
+verbrauchen | verbrauchte, hat verbraucht | to consume, to use up | Der alte Kühlschrank [verbraucht] zu viel Strom. | The old fridge uses too much electricity.
+wegwerfen | warf weg, hat weggeworfen | to throw away | Alte Batterien darf man nicht einfach [wegwerfen]. | You must not simply throw old batteries away.
+trennen | trennte, hat getrennt | to separate | In Deutschland [trennt] man den Müll. | In Germany people separate their rubbish.
+verbessern | verbesserte, hat verbessert | to improve | Ich möchte mein Deutsch [verbessern]. | I want to improve my German.
+verändern | veränderte, hat verändert | to change | Das Internet hat unser Leben [verändert]. | The internet has changed our lives.
+sich engagieren für | engagierte sich, hat sich engagiert | to be active for, to volunteer for | Sie [engagiert] sich für alte Menschen. | She volunteers for old people.
+umweltfreundlich | | environmentally friendly | Dieses Waschmittel ist [umweltfreundlich]. | This washing powder is environmentally friendly.
+öffentlich | | public | Ich benutze lieber [öffentliche] Verkehrsmittel. | I prefer to use public transport.
+gefährlich | | dangerous | Schnelles Fahren ist [gefährlich]. | Driving fast is dangerous.
+## Words that connect and shape a text
+außerdem | | besides, in addition | Die Wohnung ist zu klein. [Außerdem] ist sie sehr teuer. | The flat is too small. Besides, it is very expensive.
+trotzdem | | nevertheless | Es regnet. [Trotzdem] gehen wir spazieren. | It is raining. We are going for a walk anyway.
+deshalb | | that is why | Ich war krank. [Deshalb] konnte ich nicht kommen. | I was ill. That is why I could not come.
+obwohl | | although | Er geht zur Arbeit, [obwohl] er krank ist. | He goes to work although he is ill.
+damit | | so that | Ich schreibe es auf, [damit] ich es nicht vergesse. | I am writing it down so that I do not forget it.
+während | | during; while | [Während] der Fahrt darf man nicht telefonieren. | You must not use the phone during the journey.
+bevor | | before | Ruf mich bitte an, [bevor] du losfährst. | Please call me before you leave.
+nachdem | | after | [Nachdem] wir gegessen hatten, gingen wir ins Kino. | After we had eaten, we went to the cinema.
+seitdem | | since then, since | [Seitdem] ich hier wohne, fahre ich Rad. | Since I have lived here, I have been cycling.
+sobald | | as soon as | Ich melde mich, [sobald] ich etwas weiß. | I will get in touch as soon as I know something.
+falls | | in case, if | [Falls] du Hilfe brauchst, ruf mich an. | If you need help, call me.
+sondern | | but (rather) | Er kommt nicht heute, [sondern] morgen. | He is not coming today but tomorrow.
+wegen | | because of | [Wegen] des Regens fällt das Fest aus. | The party is cancelled because of the rain.
+trotz | | despite | [Trotz] der Kälte ging er ohne Jacke raus. | Despite the cold he went out without a jacket.
+statt | | instead of | [Statt] eines Autos kaufe ich ein Fahrrad. | Instead of a car I am buying a bike.
+zuerst | | first | [Zuerst] müssen wir die Fahrkarten kaufen. | First we have to buy the tickets.
+schließlich | | finally; after all | Wir haben lange gesucht und das Haus [schließlich] gefunden. | We searched for a long time and finally found the house.
+inzwischen | | in the meantime, by now | [Inzwischen] spreche ich schon ganz gut Deutsch. | By now I speak German quite well.
+eigentlich | | actually | [Eigentlich] wollte ich heute zu Hause bleiben. | Actually I wanted to stay at home today.
+wahrscheinlich | | probably | Morgen wird es [wahrscheinlich] schneien. | It will probably snow tomorrow.
+leider | | unfortunately | Ich kann am Samstag [leider] nicht kommen. | Unfortunately I cannot come on Saturday.
+hoffentlich | | hopefully | [Hoffentlich] wird das Wetter am Wochenende besser. | Hopefully the weather will be better at the weekend.
+übrigens | | by the way | [Übrigens] habe ich gestern deine Schwester getroffen. | By the way, I met your sister yesterday.
+mindestens | | at least | Man muss [mindestens] achtzehn Jahre alt sein. | You have to be at least eighteen years old.
+ungefähr | | about, roughly | Der Weg dauert [ungefähr] zehn Minuten. | The walk takes about ten minutes.
+ziemlich | | quite, rather | Der Film war [ziemlich] lang. | The film was rather long.
+unbedingt | | definitely, absolutely | Diesen Film musst du [unbedingt] sehen. | You absolutely have to see this film.
+## Useful verbs
+vorschlagen | schlug vor, hat vorgeschlagen | to suggest | Ich [schlage] vor, dass wir uns am Freitag treffen. | I suggest that we meet on Friday.
+sich erinnern an | erinnerte sich, hat sich erinnert | to remember | Ich kann mich nicht an seinen Namen [erinnern]. | I cannot remember his name.
+teilen | teilte, hat geteilt | to share | Wir [teilen] uns die Kosten für das Benzin. | We share the cost of the petrol.
+denken an | dachte, hat gedacht | to think of | Hast du an die Blumen [gedacht]? | Did you remember the flowers?
+warten auf | wartete, hat gewartet | to wait for | Ich [warte] seit einer Stunde auf den Bus. | I have been waiting for the bus for an hour.
+sich melden bei | meldete sich, hat sich gemeldet | to get in touch with | Bitte [melden] Sie sich bei mir, wenn Sie Fragen haben. | Please get in touch with me if you have questions.
+absagen | sagte ab, hat abgesagt | to cancel | Der Arzt hat meinen Termin [abgesagt]. | The doctor cancelled my appointment.
+verschieben | verschob, hat verschoben | to postpone | Können wir das Treffen auf Montag [verschieben]? | Can we postpone the meeting to Monday?
+empfehlen | empfahl, hat empfohlen | to recommend | Der Kellner hat uns den Fisch [empfohlen]. | The waiter recommended the fish.
+versprechen | versprach, hat versprochen | to promise | Du hast mir [versprochen], pünktlich zu sein. | You promised me to be on time.
+versuchen | versuchte, hat versucht | to try | Ich habe [versucht], dich anzurufen. | I tried to call you.
+vorhaben | hatte vor, hat vorgehabt | to plan, to intend | Was [hast] du am Wochenende vor? | What are your plans for the weekend?
+aufhören mit | hörte auf, hat aufgehört | to stop | Er hat mit dem Rauchen [aufgehört]. | He has stopped smoking.
+sich beeilen | beeilte sich, hat sich beeilt | to hurry | Wir müssen uns [beeilen], der Zug fährt gleich. | We have to hurry, the train is about to leave.
+benutzen | benutzte, hat benutzt | to use | Darf ich kurz dein Handy [benutzen]? | May I use your phone for a moment?
+bemerken | bemerkte, hat bemerkt | to notice | Ich habe den Fehler erst später [bemerkt]. | I only noticed the mistake later.
+bitten um | bat, hat gebeten | to ask for | Ich möchte Sie um eine Antwort [bitten]. | I would like to ask you for a reply.
+sich bedanken für | bedankte sich, hat sich bedankt | to thank for | Ich möchte mich für Ihre Hilfe [bedanken]. | I would like to thank you for your help.
+erreichen | erreichte, hat erreicht | to reach | Sie können mich unter dieser Nummer [erreichen]. | You can reach me on this number.
+mitbringen | brachte mit, hat mitgebracht | to bring along | Soll ich etwas zu trinken [mitbringen]? | Should I bring something to drink?
+gefallen | gefiel, hat gefallen | to please, to be liked | Die Stadt hat mir sehr gut [gefallen]. | I liked the city very much.
+passieren | passierte, ist passiert | to happen | Gestern ist ein Unfall [passiert]. | An accident happened yesterday.
+sich verändern | veränderte sich, hat sich verändert | to change (oneself) | Du hast dich gar nicht [verändert]! | You have not changed at all!
+aufwachsen | wuchs auf, ist aufgewachsen | to grow up | Ich bin auf dem Land [aufgewachsen]. | I grew up in the countryside.
+abhängen von | hing ab, hat abgehangen | to depend on | Das [hängt] vom Wetter ab. | That depends on the weather.
+## Food, weather and daily life
+das Lebensmittel | die Lebensmittel | food item, groceries | Dieses [Lebensmittel] muss man kühl lagern. | This food item has to be stored in a cool place.
+die Speisekarte | die Speisekarten | menu | Könnten wir bitte die [Speisekarte] haben? | Could we have the menu, please?
+die Zutat | die Zutaten | ingredient | Für den Kuchen fehlt noch eine [Zutat]. | One ingredient is still missing for the cake.
+das Trinkgeld | die Trinkgelder | tip (money) | Der Kellner hat viel [Trinkgeld] bekommen. | The waiter got a big tip.
+der Geschmack | die Geschmäcker | taste | Der [Geschmack] erinnert mich an meine Kindheit. | The taste reminds me of my childhood.
+das Gewitter | die Gewitter | thunderstorm | Am Abend gab es ein starkes [Gewitter]. | There was a heavy thunderstorm in the evening.
+der Haushalt | die Haushalte | household, housework | Wer macht bei euch den [Haushalt]? | Who does the housework at your place?
+der Alltag | - | everyday life | Im [Alltag] habe ich wenig Zeit zum Lesen. | In everyday life I have little time to read.
+die Gewohnheit | die Gewohnheiten | habit | Kaffee am Morgen ist eine alte [Gewohnheit] von mir. | Coffee in the morning is an old habit of mine.
+das Gerät | die Geräte | device, appliance | Dieses [Gerät] ist ganz einfach zu bedienen. | This device is very easy to use.
+probieren | probierte, hat probiert | to try, to taste | Möchtest du die Suppe [probieren]? | Would you like to try the soup?
+schmecken | schmeckte, hat geschmeckt | to taste (good) | Das Essen hat allen gut [geschmeckt]. | Everyone enjoyed the food.
+aufräumen | räumte auf, hat aufgeräumt | to tidy up | Ich habe mein Zimmer noch nicht [aufgeräumt]. | I have not tidied my room yet.
+putzen | putzte, hat geputzt | to clean | Am Samstag [putzen] wir immer die Wohnung. | We always clean the flat on Saturdays.
+regnen | regnete, hat geregnet | to rain | Gestern hat es den ganzen Tag [geregnet]. | It rained all day yesterday.
+einschlafen | schlief ein, ist eingeschlafen | to fall asleep | Ich bin gestern vor dem Fernseher [eingeschlafen]. | I fell asleep in front of the TV yesterday.
+vegetarisch | | vegetarian | Haben Sie auch [vegetarische] Gerichte? | Do you have vegetarian dishes too?
+scharf | | spicy; sharp | Vorsicht, die Soße ist sehr [scharf]! | Careful, the sauce is very spicy!
+bequem | | comfortable | Diese Schuhe sind schön und [bequem]. | These shoes are nice and comfortable.
+praktisch | | practical | Ein Fahrrad ist in der Stadt sehr [praktisch]. | A bike is very practical in the city.

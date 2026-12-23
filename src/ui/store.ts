@@ -1,0 +1,119 @@
+import { useEffect, useState } from "preact/hooks";
+import { TOPICS } from "../content";
+import { TASKS } from "../content/writing";
+import { correctText, toPlain } from "../lib/claude";
+import { dayKey } from "../lib/dates";
+import { bringForward } from "../lib/practice";
+import { mistakeCards } from "../lib/score";
+import { newCard } from "../lib/srs";
+import { emptyDay, emptyState } from "../lib/state";
+import { loadKey, loadState, saveKey, saveState } from "../lib/store";
+import type { DayLog, State } from "../lib/types";
+
+export type Screen = "today" | "settings" | "words" | "grammar" | "writing" | "exam" | "placement";
+interface Live { ready: boolean; broken: boolean; state: State; apiKey: string; screen: Screen; today: string; correcting: string | null; problem: string | null; saveFailed: boolean }
+
+let live: Live = { ready: false, broken: false, state: emptyState(), apiKey: "", screen: "today", today: dayKey(new Date()), correcting: null, problem: null, saveFailed: false };
+const listeners = new Set<() => void>();
+const set = (patch: Partial<Live>) => { live = { ...live, ...patch }; listeners.forEach((f) => f()); };
+
+export const getLive = () => live;
+export function useLive(): Live {
+  const [, bump] = useState(0);
+  useEffect(() => { const f = () => bump((n) => n + 1); listeners.add(f); f(); return () => void listeners.delete(f); }, []);
+  return live;
+}
+
+let writing: Promise<void> = Promise.resolve();
+const persist = () => {
+  writing = writing.then(() => saveState(live.state)).then(
+    () => { if (live.saveFailed) set({ saveFailed: false }); },
+    () => set({ saveFailed: true }),
+  );
+  return writing;
+};
+
+/** Change the state in place inside `fn`. Every change is written at once. */
+export function update(fn: (s: State) => void) {
+  const next = structuredClone(live.state);
+  fn(next);
+  set({ state: next });
+  void persist();
+}
+export const log = (s: State, part: Partial<DayLog>) => {
+  const day = (s.days[dayKey(new Date())] ??= emptyDay());
+  for (const [k, v] of Object.entries(part)) day[k as keyof DayLog] += v;
+};
+export const replaceState = (s: State) => { set({ state: s }); return persist(); };
+export const go = (screen: Screen) => { set({ screen, problem: null }); window.scrollTo(0, 0); };
+export const setKey = async (k: string) => { await saveKey(k); set({ apiKey: k.trim() }); };
+
+export async function start() {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const [state, apiKey] = await Promise.all([loadState(), loadKey()]);
+      set({ ready: true, state, apiKey });
+      break;
+    } catch {
+      // Never continue with an empty state here: the next save would replace the real progress.
+      if (attempt === 3) return set({ broken: true });
+      await new Promise((ok) => setTimeout(ok, 400));
+    }
+  }
+  const tick = () => { const t = dayKey(new Date()); if (t !== live.today) set({ today: t }); };
+  setInterval(tick, 30_000);
+  document.addEventListener("visibilitychange", () => { tick(); if (!document.hidden) void sendWaiting(); });
+  window.addEventListener("online", () => void sendWaiting());
+  void sendWaiting();
+}
+
+export async function sendWaiting() {
+  if (!navigator.onLine || !live.apiKey || live.correcting) return;
+  const next = Object.entries(live.state.texts).find(([id, t]) => t.waiting && TASKS.some((k) => k.id === id));
+  if (next) await correct(next[0]);
+}
+
+/** Keeps a finished text under another name, so the task can be written again. */
+export function archive(taskId: string) {
+  update((s) => { const old = s.texts[taskId]; if (!old?.versions.length) return; s.texts[`${taskId}#${old.versions[0].at}`] = { ...old, draft: "", startedAt: null, waiting: false }; delete s.texts[taskId]; });
+}
+
+/** Marks the oldest version of a text that has no correction yet, then whatever else is waiting. */
+export async function correct(taskId: string): Promise<void> {
+  const task = TASKS.find((t) => t.id === taskId);
+  const version = live.state.texts[taskId]?.versions.find((v) => !v.correction);
+  if (!task || !version || live.correcting) return;
+  const { text, at } = version;
+  // The text may be archived or replaced by a restored copy while Claude is reading, so look for it again.
+  const find = (s: State) => {
+    const entry = Object.values(s.texts).find((t) => t.taskId === taskId && t.versions.some((v) => v.at === at && v.text === text));
+    return entry && { entry, index: entry.versions.findIndex((v) => v.at === at) };
+  };
+  set({ correcting: taskId, problem: null });
+  let more = false;
+  try {
+    const { correction, cost } = await correctText(task, text, live.apiKey);
+    update((s) => {
+      s.spent += cost;
+      const hit = find(s);
+      if (!hit) return;
+      hit.entry.versions[hit.index].correction = correction;
+      hit.entry.waiting = s.texts[taskId] === hit.entry && hit.entry.versions.some((v) => !v.correction);
+      if (hit.index > 0) return;
+      bringForward(s, correction, TOPICS);
+      const now = new Date();
+      for (const c of mistakeCards(`${taskId}:${at}`, correction.corrections)) {
+        s.mistakes[c.id] = c;
+        s.cards[c.id] = { ...newCard(now), due: now.getTime() + 8 * 3_600_000 };
+      }
+    });
+    more = true;
+  } catch (e) {
+    const p = toPlain(e);
+    update((s) => { const hit = find(s); if (hit) hit.entry.waiting = p.connection && s.texts[taskId] === hit.entry; });
+    set({ problem: p.message });
+  } finally {
+    set({ correcting: null });
+  }
+  if (more) await sendWaiting();
+}

@@ -1,0 +1,20 @@
+import { render } from "preact";
+import { z } from "zod";
+import { registerSW } from "virtual:pwa-register";
+import "@fontsource-variable/archivo/wdth.css";
+import "./style.css";
+import { App } from "./ui/App";
+import { getLive, start } from "./ui/store";
+
+z.config({ jitless: true });
+// A new version waits until the app is in the background on the Today screen, so it never interrupts an exercise.
+const activate = registerSW({
+  immediate: true,
+  onNeedRefresh: () => {
+    const swap = () => { if (document.hidden && getLive().screen === "today" && !getLive().correcting) { document.removeEventListener("visibilitychange", swap); void activate(true); } };
+    document.addEventListener("visibilitychange", swap);
+  },
+});
+void navigator.storage?.persist?.();
+void start();
+render(<App />, document.getElementById("app")!);
