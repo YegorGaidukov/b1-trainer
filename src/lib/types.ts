@@ -23,8 +23,8 @@ export interface ExResult { right: number; wrong: number; last: number }
 
 export interface State {
   v: 1;
-  /** `lang` is missing in copies saved before there was a choice. It means English. */
-  settings: { lang?: Lang; examDate: string | null; place: string; registerBy: string | null; registered: boolean; minutes: 60 | 90 | 120; startedOn: string | null };
+  /** `lang` is missing in copies saved before there was a choice. It means English. `limit` is dollars a month for Claude. */
+  settings: { lang?: Lang; limit?: number; examDate: string | null; place: string; registerBy: string | null; registered: boolean; minutes: 60 | 90 | 120; startedOn: string | null };
   cards: Record<string, SrsCard>;
   mistakes: Record<string, MistakeCard>;
   exercises: Record<string, ExResult>;
@@ -36,6 +36,8 @@ export interface State {
   /** Per story: the paragraph reached. Missing in copies saved before stories existed. */
   reading?: Record<string, { at: number; done: boolean }>;
   reports: { id: string; at: number }[];
+  /** All costs of Claude in dollars, and the same per month ("2026-12"). Months before the usage bar existed are missing. */
   spent: number;
+  usage?: Record<string, { emails: number; questions: number }>;
   lastBackup: number | null;
 }

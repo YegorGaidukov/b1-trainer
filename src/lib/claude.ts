@@ -6,9 +6,11 @@ import { t } from "../text";
 import { getLang, type Lang } from "./lang";
 import type { Correction } from "./types";
 
+/** Dollars for a million tokens. */
+const PRICE = { "claude-opus-5-6": { input: 4, output: 20 }, "claude-sonnet-5-6": { input: 2, output: 10 } };
+/** Corrects the emails. The model that answers questions is in sidekick.ts. */
 export const MODEL = "claude-opus-5-6";
-const PRICE = { input: 4 / 1e6, output: 20 / 1e6 };
-export const costOf = (u: { input_tokens: number; output_tokens: number }) => u.input_tokens * PRICE.input + u.output_tokens * PRICE.output;
+export const costOf = (model: keyof typeof PRICE, u: { input_tokens: number; output_tokens: number }) => (u.input_tokens * PRICE[model].input + u.output_tokens * PRICE[model].output) / 1e6;
 
 const Mark = z.enum(["A", "B", "C", "D"]);
 const Schema = z.object({
@@ -82,7 +84,7 @@ export async function correctText(task: WritingTask, text: string, key: string):
     });
     if (r.stop_reason === "refusal") throw new PlainError(t().problem.refused);
     if (r.stop_reason !== "end_turn" || !r.parsed_output || r.parsed_output.points.length !== 4) throw new PlainError(t().problem.incomplete.join(" "));
-    return { correction: r.parsed_output, cost: costOf(r.usage) };
+    return { correction: r.parsed_output, cost: costOf(MODEL, r.usage) };
   } catch (e) {
     throw toPlain(e);
   }

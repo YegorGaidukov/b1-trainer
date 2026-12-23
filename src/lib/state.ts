@@ -23,7 +23,7 @@ const correction = z.object({
 });
 const stateSchema = z.object({
   v: z.literal(1),
-  settings: z.object({ lang: z.enum(LANGS).optional(), examDate: date, place: z.string(), registerBy: date, registered: z.boolean(), minutes: z.union([z.literal(60), z.literal(90), z.literal(120)]), startedOn: date }),
+  settings: z.object({ lang: z.enum(LANGS).optional(), limit: num.positive().optional(), examDate: date, place: z.string(), registerBy: date, registered: z.boolean(), minutes: z.union([z.literal(60), z.literal(90), z.literal(120)]), startedOn: date }),
   cards: z.record(z.string(), z.object({ due: num, stability: num, difficulty: num, reps: num, lapses: num, state: num, steps: num, last: num.nullable() })),
   mistakes: z.record(z.string(), z.object({ id: z.string(), before: z.string(), answer: z.string(), after: z.string(), reason: z.string(), topic })),
   exercises: z.record(z.string(), z.object({ right: num, wrong: num, last: num })),
@@ -35,6 +35,7 @@ const stateSchema = z.object({
   reading: z.record(z.string(), z.object({ at: num, done: z.boolean() })).optional(),
   reports: z.array(z.object({ id: z.string(), at: num })),
   spent: num,
+  usage: z.record(z.string(), z.object({ emails: num, questions: num })).optional(),
   lastBackup: num.nullable(),
 });
 

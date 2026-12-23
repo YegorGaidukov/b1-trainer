@@ -1,7 +1,9 @@
 import type Anthropic from "@anthropic-ai/sdk";
 import { t } from "../text";
-import { client, costOf, LANGUAGE, MODEL, PlainError, toPlain } from "./claude";
+import { client, costOf, LANGUAGE, PlainError, toPlain } from "./claude";
 import { getLang, type Lang } from "./lang";
+
+const MODEL = "claude-sonnet-5-6";
 
 /** What the learner selected, the line it stands in and everything else on the screen. `open`: an exercise there is not answered yet. */
 export interface Selected { text: string; line: string; screen: string; open: boolean }
@@ -53,7 +55,7 @@ export async function ask(history: History, question: string, key: string, onTex
     if (r.stop_reason === "refusal") throw new PlainError(x.refused);
     const text = r.content.map((b) => (b.type === "text" ? b.text : "")).join("");
     if (!text.trim()) throw new PlainError(x.failed);
-    return { text, history: [...messages, { role: "assistant", content: echo(r.content) }], cost: costOf(r.usage) };
+    return { text, history: [...messages, { role: "assistant", content: echo(r.content) }], cost: costOf(MODEL, r.usage) };
   } catch (e) {
     throw toPlain(e, false, x.failed);
   }

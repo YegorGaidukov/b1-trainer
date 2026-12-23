@@ -121,7 +121,7 @@ export const en = {
   /** What can go wrong with a correction. `check` is shown when only the key was tested and there is no text. */
   problem: {
     key: "Claude did not accept the API key. Check it in Settings.",
-    permission: "This API key is not allowed to use Claude Opus 5.6. Check its workspace in the Claude Console.",
+    permission: "This API key is not allowed to use this Claude model. Check its workspace in the Claude Console.",
     limit: ["Too many requests or the spending limit is reached.", "Your text is saved.", "Try again later."],
     credit: ["There is no API credit left.", "Your text is saved.", "Add credit or wait for next month’s."],
     connection: ["No connection to Claude.", "Your text is saved and will be corrected when you are online.", ""],
@@ -134,7 +134,10 @@ export const en = {
   set: {
     exam: "Exam", registered: "I have registered",
     corrections: "Help from Claude",
-    keySaved: (end: string, spent: string) => `A key ending in ${end} is saved. Spent so far: about $${spent}.`,
+    keySaved: (end: string) => `A key ending in ${end} is saved.`,
+    month: (sum: string, limit: string) => `About ${sum} of ${limit} used this month.`, over: "That is more than you planned.",
+    emails: "Emails", questions: "Questions", total: (spent: string) => `Since you started: about ${spent}.`,
+    limit: "Dollars a month", limitHow: "The bar only shows this amount and does not stop at it. Set a real limit in the Claude Console.",
     keyNone: "Claude corrects your emails and answers your questions with your own API key. Create a separate key with a monthly limit in the Claude Console and paste it here. It stays on this iPhone and is never part of a saved copy.",
     removeKey: "Remove the key", keyRemoved: "The key is removed.", key: "API key", checkKey: "Check and save the key", checking: "Checking the key with Claude.", keyWorks: "The key works and is saved on this iPhone.",
     copy: "Save a copy", lastCopy: (date: string) => `Last copy: ${date}.`, noCopy: "No copy saved yet.", copyWhy: "Your progress lives only on this iPhone, so save a copy to Files once a week.",

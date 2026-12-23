@@ -5,6 +5,7 @@ import { dayKey } from "../lib/dates";
 import { getLang, LANGS, LOCALE } from "../lib/lang";
 import { exportBackup, parseBackup } from "../lib/state";
 import type { State } from "../lib/types";
+import { thisMonth } from "../lib/usage";
 import { t } from "../text";
 import { Button, say, Session } from "./parts";
 import { getLive, go, replaceState, setKey, update, useLive } from "./store";
@@ -26,6 +27,21 @@ const NAMES = { en: "English", ru: "Русский" };
 export const Language = () => (
   <fieldset><legend>{t().language}</legend><div class="choice">{LANGS.map((l) => <label key={l}><input type="radio" name="lang" checked={getLang() === l} onChange={() => update((s) => { s.settings.lang = l; })} /><span lang={l}>{NAMES[l]}</span></label>)}</div></fieldset>
 );
+
+const dollars = (n: number) => `$${n.toFixed(2)}`;
+/** What Claude has cost this month, as a part of the amount the learner has set. */
+function Usage() {
+  const { state: s } = useLive(), x = t().set, u = thisMonth(s);
+  const limit = Number.isInteger(u.limit) ? `$${u.limit}` : dollars(u.limit);
+  return <div class="usage">
+    <p>{x.month(dollars(u.sum), limit)}{u.over && ` ${x.over}`}</p>
+    <div class="usage-bar" aria-hidden="true">{u.bar.map((part, i) => <span key={i} class={part > 0 ? "some" : ""} style={{ width: `${part}%` }} />)}</div>
+    <dl><dt>{x.emails}</dt><dd>{dollars(u.emails)}</dd><dt>{x.questions}</dt><dd>{dollars(u.questions)}</dd></dl>
+    <p class="small">{x.total(dollars(s.spent))}</p>
+    <label>{x.limit}<input type="number" inputmode="decimal" min="1" step="any" value={u.limit} onChange={(e) => { const n = e.currentTarget.valueAsNumber; if (n > 0) update((d) => { d.settings.limit = n; }); else e.currentTarget.value = String(u.limit); }} /></label>
+    <p class="small">{x.limitHow}</p>
+  </div>;
+}
 
 export function Settings() {
   const { state: s, apiKey } = useLive(), x = t().set;
@@ -62,7 +78,8 @@ export function Settings() {
           <fieldset><legend>{t().timePerDay}</legend><div class="choice">{([60, 90, 120] as const).map((m) => <label key={m}><input type="radio" name="m" checked={s.settings.minutes === m} onChange={() => set({ minutes: m })} /><span>{m} {t().min}</span></label>)}</div></fieldset>
         </section>
         <section><h2>{x.corrections}</h2>
-          <p>{apiKey ? x.keySaved(apiKey.slice(-4), s.spent.toFixed(2)) : x.keyNone}</p>
+          <p>{apiKey ? x.keySaved(apiKey.slice(-4)) : x.keyNone}</p>
+          {(apiKey || s.spent > 0) && <Usage />}
           {apiKey ? <Button quiet onClick={async () => { await setKey(""); setKeyNote(x.keyRemoved); }}>{x.removeKey}</Button>
             : <form onSubmit={(e) => { e.preventDefault(); void addKey(); }}><label>{x.key}<input type="password" autocomplete="off" value={key} onInput={(e) => setKeyText(e.currentTarget.value)} /></label><Button type="submit" disabled={busy || !key.trim()}>{x.checkKey}</Button></form>}
           {keyNote && <p role="status">{keyNote}</p>}

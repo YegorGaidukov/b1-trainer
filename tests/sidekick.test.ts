@@ -20,7 +20,7 @@ const stream = (texts: string[], stop = "end_turn") => {
   return new Response(events.map((e) => `event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`).join(""), { headers: { "content-type": "text/event-stream" } });
 };
 const answering = (...answers: (() => Response)[]) => {
-  const sent: { messages: Anthropic.Beta.BetaMessageParam[] }[] = [];
+  const sent: { model: string; messages: Anthropic.Beta.BetaMessageParam[] }[] = [];
   vi.stubGlobal("fetch", async (_: unknown, init: RequestInit) => { sent.push(JSON.parse(init.body as string)); return answers[sent.length - 1](); });
   return sent;
 };
@@ -44,12 +44,13 @@ describe("what Claude is asked", () => {
 
 describe("asking", () => {
   it("shows the text as it comes and counts the cost", async () => {
-    answering(() => stream(["Because ", "of *weil*."]));
+    const sent = answering(() => stream(["Because ", "of *weil*."]));
     const seen: string[] = [];
     const r = await ask([], firstMessage(rule), "key", (s) => seen.push(s), never);
     expect(seen).toEqual(["Because ", "Because of *weil*."]);
     expect(r.text).toBe("Because of *weil*.");
-    expect(r.cost).toBeCloseTo(1000 * 4e-6 + 200 * 20e-6);
+    expect(r.cost).toBeCloseTo(1000 * 2e-6 + 200 * 10e-6);
+    expect(sent[0].model).toBe("claude-sonnet-5-6");
   });
   it("sends a second question with the whole conversation, thinking included", async () => {
     const sent = answering(() => stream(["One."]), () => stream(["Two."]));

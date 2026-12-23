@@ -108,6 +108,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `.foot` | Bar at the bottom with the main button |
 | `Sidekick` | "Ask Claude". Appears over the bottom bar while text is selected on a learning screen, and opens a panel with the explanation, More examples, Simpler and a field for questions. A new learning screen has to be added to `SCREENS` in `Sidekick.tsx`. Before an exercise is answered it only gives hints, so mark an open exercise with `Options` or `AnswerField` |
 | `.link` | Small action in plain text, such as Listen or Report a mistake |
+| `.usage-bar` | In Settings, what Claude cost this month. Black for emails, grey for questions, no strong colour |
 | `Minutes` | How long something takes, as a thin number |
 | `Arrow`, `Check` | The icons, with a 1.5 line. Draw new ones the same way in a 24 by 24 box |
 

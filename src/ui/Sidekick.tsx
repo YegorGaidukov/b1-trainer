@@ -1,6 +1,7 @@
 import { Fragment } from "preact";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { ask, firstMessage, MORE, parseAnswer, SIMPLER, type History, type Selected } from "../lib/sidekick";
+import { spend } from "../lib/usage";
 import { t } from "../text";
 import { Arrow, Button } from "./parts";
 import { askAbout, getLive, go, update, useLive, type Screen } from "./store";
@@ -87,7 +88,7 @@ function Panel({ about }: { about: Selected }) {
     try {
       const r = await ask(history.current, message, getLive().apiKey, (answer) => change({ answer }), mine.signal);
       history.current = r.history;
-      update((s) => { s.spent += r.cost; });
+      update((s) => spend(s, "questions", r.cost));
       change({ answer: r.text, state: "done" });
     } catch (e) {
       change({ answer: "", state: "failed", problem: (e as Error).message });

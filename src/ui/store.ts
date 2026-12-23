@@ -11,6 +11,7 @@ import { emptyDay, emptyState } from "../lib/state";
 import type { Selected } from "../lib/sidekick";
 import { loadKey, loadState, saveKey, saveState } from "../lib/store";
 import type { DayLog, State } from "../lib/types";
+import { spend } from "../lib/usage";
 
 export type Screen = "today" | "settings" | "words" | "grammar" | "writing" | "exam" | "reading" | "story" | "placement";
 interface Live { ready: boolean; broken: boolean; state: State; apiKey: string; screen: Screen; story: string | null; today: string; correcting: string | null; problem: string | null; saveFailed: boolean; asking: Selected | null }
@@ -99,7 +100,7 @@ export async function correct(taskId: string): Promise<void> {
   try {
     const { correction, cost } = await correctText(task, text, live.apiKey);
     update((s) => {
-      s.spent += cost;
+      spend(s, "emails", cost);
       const hit = find(s);
       if (!hit) return;
       hit.entry.versions[hit.index].correction = correction;

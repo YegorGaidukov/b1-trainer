@@ -265,6 +265,16 @@ fieldset { border: 0; }
 .choice input:focus-visible + span { outline: 3px solid currentColor; outline-offset: 2px; }
 .settings section { gap: 16px; padding-bottom: 28px; border-bottom: 1px solid var(--rule); }
 .settings section:last-child { border: 0; }
+/* What Claude cost this month: emails black, questions grey. The list below explains the bar. */
+.usage { display: grid; gap: 12px; }
+.usage-bar { display: flex; height: 14px; overflow: hidden; border-radius: 999px; background: var(--rule); }
+.usage-bar span { background: var(--ink); }
+.usage-bar .some { min-width: 4px; }
+.usage dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+.usage dd { text-align: right; }
+.usage dt { display: flex; align-items: center; gap: 10px; }
+.usage dt::before { content: ""; width: 12px; height: 12px; border-radius: 999px; background: var(--ink); }
+.usage-bar span:last-child, .usage dt:last-of-type::before { background: var(--edge); }
 .tick { display: flex; align-items: center; gap: 12px; min-height: 44px; }
 .tick input { width: 26px; height: 26px; accent-color: var(--btn); }
 .settings .note { margin: 0; padding: 16px 0 0; display: grid; gap: 10px; }
