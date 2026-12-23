@@ -4,7 +4,7 @@ import type { Sentence } from "../content/stories/parse";
 import { announce, Articles, Button, FitWord, Hear, Minutes, Report, Session } from "./parts";
 import { tr } from "../lib/lang";
 import { t } from "../text";
-import { getLive, go, openStory, update, useLive } from "./store";
+import { askAbout, getLive, go, openStory, update, useLive } from "./store";
 
 export const minutes = (words: number) => Math.max(2, Math.round(words / 80));
 
@@ -69,6 +69,7 @@ export function StoryText() {
   }, [tap, whole]);
 
   const onTap = (e: MouseEvent) => {
+    if (!getSelection()?.isCollapsed) return; // the end of selecting, not a tap
     const at = (e.target as HTMLElement).closest<HTMLElement>("[data-g]")?.dataset.g?.split(",").map(Number);
     setWhole(false);
     if (!at) return setTap(null);
@@ -83,6 +84,11 @@ export function StoryText() {
   const word = sentence && sentence.glosses[tap!.g];
   const [head, plural] = word?.lemma.split(/, (?=die [A-ZÄÖÜ])/) ?? [];
   const gender = word && !word.lemma.includes("(plural)") ? word.lemma.match(/^(der|die|das) \S/)?.[1] : undefined;
+
+  const askWord = () => askAbout({
+    text: sentence!.parts.filter((x) => x.g === tap!.g).map((x) => x.text).join(" … "), line: sentence!.de,
+    screen: [story.title, ...text!.slice(Math.max(0, tap!.p - 1), tap!.p + 2).map((p) => p.map((s) => s.de).join(" "))].join("\n"), open: false,
+  });
 
   return (
     <Session title={story.title} lang="de" sub={`${tr(story.author).split(" ").at(-1)}, ${story.published}`} onClose={() => { savePlace.current(); go("reading"); }}>
@@ -104,6 +110,7 @@ export function StoryText() {
         <div class="tools">
           <Hear text={whole ? sentence!.de : head!.split(/[,(]/)[0]} />
           <button type="button" class="link" aria-expanded={whole} onClick={() => setWhole(!whole)}>{whole ? t().reading.hide : t().reading.translate}</button>
+          <button type="button" class="link" onClick={askWord}>{t().ask.open}</button>
           <button type="button" class="link sheet-close" onClick={() => setTap(null)}>{t().close}</button>
         </div>
         {whole && <Report key={`${tap!.p},${tap!.s}`} id={`story:${story.id}:${sentence!.de.slice(0, 60)}`} />}

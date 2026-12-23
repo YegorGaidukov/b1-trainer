@@ -73,6 +73,14 @@ export const en = {
     meaning: "Meaning", plural: "Plural:", hide: "Hide sentence", translate: "Translate sentence",
   },
 
+  ask: {
+    open: "Ask Claude", tip: "Something unclear? Select it and ask Claude.",
+    more: "More examples", simpler: "Simpler", question: "Ask something else", send: "Send the question",
+    thinking: "One moment.", again: "Try again",
+    noKey: "Claude explains this with your own API key. Add the key in Settings first.", toSettings: "Open Settings",
+    refused: "Claude would not answer this. Try another question.", failed: "The answer did not arrive complete. Try again.",
+  },
+
   exam: {
     title: "Exam practice", heading: "Reading and listening",
     intro: "Together they are half of your points. Do 20 minutes with one of these, then tick it off here.",
@@ -125,9 +133,9 @@ export const en = {
 
   set: {
     exam: "Exam", registered: "I have registered",
-    corrections: "Corrections by Claude",
+    corrections: "Help from Claude",
     keySaved: (end: string, spent: string) => `A key ending in ${end} is saved. Spent so far: about $${spent}.`,
-    keyNone: "Your emails are corrected with your own Claude API key. Create a separate key with a monthly limit in the Claude Console and paste it here. It stays on this iPhone and is never part of a saved copy.",
+    keyNone: "Claude corrects your emails and answers your questions with your own API key. Create a separate key with a monthly limit in the Claude Console and paste it here. It stays on this iPhone and is never part of a saved copy.",
     removeKey: "Remove the key", keyRemoved: "The key is removed.", key: "API key", checkKey: "Check and save the key", checking: "Checking the key with Claude.", keyWorks: "The key works and is saved on this iPhone.",
     copy: "Save a copy", lastCopy: (date: string) => `Last copy: ${date}.`, noCopy: "No copy saved yet.", copyWhy: "Your progress lives only on this iPhone, so save a copy to Files once a week.",
     load: "Load a saved copy", badCopy: "This file is not a copy from this app, or it is damaged. Your progress has not changed.",

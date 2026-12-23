@@ -2,7 +2,7 @@
 
 A small home-screen app for the telc Deutsch B1 exam: words, grammar and corrected emails, a little every day.
 
-It is a static website. Progress stays on the device in IndexedDB. Emails are corrected by the Claude API with a key each user enters in Settings. The key is stored only on that device and is never part of a saved copy.
+It is a static website. Progress stays on the device in IndexedDB. Emails are corrected by the Claude API with a key each user enters in Settings. With the same key Claude explains any text selected on a learning screen, answers questions about it and writes more examples (`src/lib/sidekick.ts`). It gets the selection and the text around it, and the conversation is gone when the panel closes. The key is stored only on that device and is never part of a saved copy.
 
 ```
 npm install

@@ -38,6 +38,7 @@ export function Grammar() {
       <article class="read">
         <div class="card lilac"><h2>{tr(topic.title)}</h2><p class="lead">{tr(topic.purpose)}</p></div>
         <Rules topic={topic} />
+        <p class="small">{t().ask.tip}</p>
         <details><summary>{t().grammar.other}</summary>
           <ul class="list">{TOPICS.map((x) => <li key={x.id}><button type="button" aria-current={x === topic} onClick={() => { setTopic(x); window.scrollTo(0, 0); }}><span>{tr(x.title)}</span><span class="small">{t().grammar.mastery(Math.round(mastery(state, x) * x.exercises.length), x.exercises.length)}</span></button></li>)}</ul>
         </details>

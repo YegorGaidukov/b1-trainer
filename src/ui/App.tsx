@@ -5,6 +5,7 @@ import { Placement } from "./Placement";
 import { Reading, StoryText } from "./Reading";
 import { Settings } from "./Settings";
 import { Setup } from "./Setup";
+import { Sidekick } from "./Sidekick";
 import { Stack } from "./Stack";
 import { useLive } from "./store";
 import { Today } from "./Today";
@@ -19,5 +20,5 @@ export function App() {
   const l = useLive();
   if (l.broken) return <main class="page"><h1>{t().app.broken}</h1><p>{t().app.brokenMore}</p></main>;
   if (!l.ready) return null;
-  return <>{l.saveFailed && <p class="alert" role="alert">{t().app.saveFailed}</p>}<Stack screen={l.state.settings.startedOn ? l.screen : "setup"} screens={SCREENS} parent={parent} /><p id="announce" class="hidden" role="status" /></>;
+  return <>{l.saveFailed && <p class="alert" role="alert">{t().app.saveFailed}</p>}<Stack screen={l.state.settings.startedOn ? l.screen : "setup"} screens={SCREENS} parent={parent} /><Sidekick /><p id="announce" class="hidden" role="status" /></>;
 }

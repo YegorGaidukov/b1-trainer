@@ -8,6 +8,7 @@ import type { Correction } from "./types";
 
 export const MODEL = "claude-opus-5-6";
 const PRICE = { input: 4 / 1e6, output: 20 / 1e6 };
+export const costOf = (u: { input_tokens: number; output_tokens: number }) => u.input_tokens * PRICE.input + u.output_tokens * PRICE.output;
 
 const Mark = z.enum(["A", "B", "C", "D"]);
 const Schema = z.object({
@@ -21,7 +22,7 @@ const Schema = z.object({
   corrected: z.string(),
 });
 
-const LANGUAGE: Record<Lang, string> = { en: "simple English", ru: "simple Russian" };
+export const LANGUAGE: Record<Lang, string> = { en: "simple English", ru: "simple Russian" };
 
 /** How the app talks to the learner, see DESIGN.md. */
 const TONE: Record<Lang, string> = { en: "", ru: " Write that Russian the way a friend would explain it: casual and natural, «ты» to the learner, masculine forms (ты написал, ты забыл), no textbook phrases." };
@@ -53,8 +54,8 @@ export const userMessage = (task: WritingTask, text: string) =>
 
 export class PlainError extends Error { constructor(message: string, readonly connection = false) { super(message); } }
 
-/** `hasText` is false when only the key was tested, so there is no text that could be saved. */
-export function toPlain(e: unknown, hasText = true): PlainError {
+/** `hasText` is false when there is no text that could be saved. `other` is said when nothing more exact is known. */
+export function toPlain(e: unknown, hasText = true, other?: string): PlainError {
   if (e instanceof PlainError) return e;
   const p = t().problem;
   const say = ([what, saved, advice]: string[]) => [what, hasText && saved, advice].filter(Boolean).join(" ");
@@ -64,10 +65,10 @@ export function toPlain(e: unknown, hasText = true): PlainError {
   if (e instanceof Anthropic.BadRequestError && /credit/i.test(e.message)) return new PlainError(say(p.credit));
   if (e instanceof Anthropic.APIConnectionError) return new PlainError(say(p.connection), true);
   if (e instanceof Anthropic.APIError && (e.status ?? 0) >= 500) return new PlainError(say(p.busy));
-  return new PlainError(say(p.incomplete));
+  return new PlainError(other ?? say(p.incomplete));
 }
 
-const client = (key: string) => new Anthropic({ apiKey: key, dangerouslyAllowBrowser: true, timeout: 180_000, maxRetries: 1 });
+export const client = (key: string) => new Anthropic({ apiKey: key, dangerouslyAllowBrowser: true, timeout: 180_000, maxRetries: 1 });
 
 export async function correctText(task: WritingTask, text: string, key: string): Promise<{ correction: Correction; cost: number }> {
   if (!key) throw new PlainError(t().problem.noKey);
@@ -81,7 +82,7 @@ export async function correctText(task: WritingTask, text: string, key: string):
     });
     if (r.stop_reason === "refusal") throw new PlainError(t().problem.refused);
     if (r.stop_reason !== "end_turn" || !r.parsed_output || r.parsed_output.points.length !== 4) throw new PlainError(t().problem.incomplete.join(" "));
-    return { correction: r.parsed_output, cost: r.usage.input_tokens * PRICE.input + r.usage.output_tokens * PRICE.output };
+    return { correction: r.parsed_output, cost: costOf(r.usage) };
   } catch (e) {
     throw toPlain(e);
   }
