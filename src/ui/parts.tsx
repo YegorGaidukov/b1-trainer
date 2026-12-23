@@ -1,6 +1,9 @@
 import type { ComponentChildren, ComponentProps } from "preact";
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { Verdict } from "../lib/answer";
+import type { Word } from "../content";
+import { articleRule } from "../lib/article";
+import { tr } from "../lib/lang";
 import { t } from "../text";
 import { update } from "./store";
 
@@ -40,6 +43,12 @@ export const Swap = ({ on, front, back }: { on: boolean; front: ComponentChildre
 export const Articles = ({ it }: { it?: string | null }) => (
   <p class={`articles${it ? " known" : ""}`} lang="de">{["der", "die", "das"].map((a) => <span key={a} class={a === it ? `${a} it` : a} aria-hidden={a !== it}>{a}</span>)}</p>
 );
+
+/** Why the noun has its article, if there is a rule. An article on its own has its colour. */
+export const ArticleRule = ({ word }: { word: Word }) => {
+  const rule = articleRule(word);
+  return rule ? <p class="article-rule">{tr(rule).split("*").map((x, i) => (i % 2 ? <b key={i} lang="de" class={/^(der|die|das)$/.test(x) ? x : undefined}>{x}</b> : x))}</p> : null;
+};
 
 /** The sentence of an exercise. The answer fades into the gap, and the lines are already long enough for it. */
 export const Gap = ({ before, after, answer, ok }: { before: string; after: string; answer: string; ok?: boolean }) => (

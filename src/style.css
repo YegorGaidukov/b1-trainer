@@ -138,6 +138,9 @@ q { font-weight: 500; }
 .about { padding: 22px var(--side) 0; display: grid; gap: 4px; }
 .about .meaning { font-size: var(--title); font-weight: 500; letter-spacing: var(--snug); line-height: 1.12; }
 .about .forms { color: var(--soft); }
+.article-rule { margin-top: 10px; line-height: 1.45; text-wrap: pretty; }
+.article-rule b { font-weight: 500; white-space: nowrap; }
+.article-rule .der, .article-rule .die, .article-rule .das { padding: 0 6px 2px; border-radius: var(--r-mark); }
 .sentence { margin-top: 18px; font-size: var(--lead); letter-spacing: var(--near); line-height: 1.28; }
 .tools { display: flex; align-items: center; flex-wrap: wrap; gap: 0 26px; }
 

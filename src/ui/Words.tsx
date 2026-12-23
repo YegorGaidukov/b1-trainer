@@ -5,7 +5,7 @@ import { stageOf, wordQueue, type Stage } from "../lib/plan";
 import { acceptedForms, meanings } from "../lib/practice";
 import { newCard, review } from "../lib/srs";
 import type { Grade, MistakeCard } from "../lib/types";
-import { announce, AnswerField, Articles, Button, Check, FitWord, Gap, Hear, Option, Options, Outcome, Report, Session, Swap, useAnswer } from "./parts";
+import { announce, AnswerField, ArticleRule, Articles, Button, Check, FitWord, Gap, Hear, Option, Options, Outcome, Report, Session, Swap, useAnswer } from "./parts";
 import { tr } from "../lib/lang";
 import { t } from "../text";
 import { getLive, go, log, update } from "./store";
@@ -78,6 +78,7 @@ function Card({ id, item, stage, progress, onDone }: { id: number; item: string;
         <div class="about">
           <p class="meaning">{stage === "sentence" && <><span lang="de">{w.de}</span><br /></>}{tr(w.meaning)}</p>
           {w.extra && <p class="forms">{w.kind === "noun" && `${t().words.plural} `}<span lang="de">{w.extra}</span></p>}
+          <ArticleRule word={w} />
           {stage !== "sentence" && <p class="sentence" lang="de">{w.before}<b>{w.gap}</b>{w.after}</p>}
           <p class="small">{tr(w.sentenceMeaning)}</p>
           <p class="tools"><Hear text={`${w.de}. ${w.before}${w.gap}${w.after}`} /><Report id={w.id} /></p>

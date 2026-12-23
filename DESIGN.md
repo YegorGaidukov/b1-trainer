@@ -100,6 +100,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `Outcome` | Result of an answer: lilac when right, black with the right answer when not |
 | `.word-card`, with `.tuck` after it | A word, before and after the answer. Before, it has no colour. After a mistake a black card comes out from under it, and the word keeps the colour of its gender |
 | `Articles` | der, die and das in their colours, above every noun that has a card |
+| `ArticleRule` | Under the plural, why a noun has its article, for example "The ending -ung is always die." Rules and their exceptions are in `src/lib/article.ts`. Without a good rule it shows nothing |
 | `Gap` | A sentence with a gap that the answer fades into |
 | `Swap` | Two contents in one place, with space for both |
 | `useAnswer` | What was typed or chosen, and whether it was right. Empty again for every new exercise |
