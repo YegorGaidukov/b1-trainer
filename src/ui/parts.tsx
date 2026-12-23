@@ -90,7 +90,7 @@ export function AnswerField({ value, onInput, onEnter, label, long }: { value: s
     onInput(value.slice(0, a) + ch + value.slice(b));
     requestAnimationFrame(() => { el.focus(); el.setSelectionRange(a + 1, a + 1); });
   };
-  const plain = { ref, lang: "de", "aria-label": label, placeholder: label, value, autocomplete: "off", autocorrect: "off", autocapitalize: "off", spellcheck: false } as const;
+  const plain = { ref, lang: "de", "aria-label": label, placeholder: " ", value, autocomplete: "off", autocorrect: "off", autocapitalize: "off", spellcheck: false } as const;
   return (
     <div class={`card lilac answer${long ? " long" : ""}`}>
       {long ? <textarea {...plain} class="field" rows={14} onInput={(e) => onInput(e.currentTarget.value)} />

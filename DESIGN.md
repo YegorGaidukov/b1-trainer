@@ -96,7 +96,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `.card` with `lilac`, `pink`, `stone`, `black`, `der`, `die`, `das` or `plain` | The one card. The class also sets the right text colours inside |
 | `FitWord` | The one big word |
 | `Options` and `Option` | Answers to tap, all in one lilac card |
-| `AnswerField` | An answer to type, with ä ö ü ß. No box inside the card: the text stands on the lilac. No field has a box or a line, also not in forms and panels, so an empty field always needs a hint (`placeholder`) |
+| `AnswerField` | An answer to type, with ä ö ü ß. No box inside the card: the text stands on the lilac. No field has a box or a line, also not in forms and panels, so an empty field in a form or panel always needs a hint (`placeholder`). `AnswerField` shows a still cursor instead, because the question above it already says what to write |
 | `Outcome` | Result of an answer: lilac when right, black with the right answer when not |
 | `.word-card`, with `.tuck` after it | A word, before and after the answer. Before, it has no colour. After a mistake a black card comes out from under it, and the word keeps the colour of its gender |
 | `Articles` | der, die and das in their colours, above every noun that has a card |

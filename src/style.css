@@ -151,10 +151,13 @@ q { font-weight: 500; }
 
 .answer { padding: 8px 16px 6px; }
 .answer.long { margin-inline: calc(var(--gutter) - var(--side)); }
-/* A field has no box and no line. What is typed stands on the surface itself, so an empty field always shows a hint. */
+/* A field has no box and no line. What is typed stands on the surface itself, so an empty field always shows a hint or a cursor. */
 .field, label > input:not([type="checkbox"], [type="radio"], [type="file"]) { display: block; width: 100%; min-width: 0; min-height: 56px; padding: 10px 0; background: none; border: 0; border-radius: 0; -webkit-appearance: none; appearance: none; }
 .field:focus, label > input:not([type="checkbox"], [type="radio"], [type="file"]):focus { outline: none; }
 .field::placeholder, label > input::placeholder, .no-date::before { color: color-mix(in srgb, var(--ink) 68%, transparent); font-weight: 400; opacity: 1; }
+/* An empty answer shows a still cursor where the text will start. The question already says what to write. */
+.answer .field:placeholder-shown:not(:focus) { background: linear-gradient(currentColor, currentColor) no-repeat 0 50% / 2px 1.25em; }
+.answer.long .field:placeholder-shown:not(:focus) { background-position: 0 12px; }
 ::-webkit-date-and-time-value { text-align: left; }
 /* The iPhone shows nothing at all in an empty date. Other browsers show their own hint. */
 @supports (-webkit-touch-callout: none) { .no-date::before { content: attr(placeholder); } }
