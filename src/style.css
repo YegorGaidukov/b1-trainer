@@ -244,6 +244,7 @@ details > :not(summary) { margin-bottom: 14px; }
 /* Asking Mephi: the button that covers the bottom bar while something is selected, and the panel with the answers. */
 .ask-bar { position: fixed; z-index: 4; inset: auto 0 0; max-width: 560px; margin: 0 auto; padding: 10px var(--gutter) calc(10px + max(0px, env(safe-area-inset-bottom) - 12px)); background: var(--ground); -webkit-user-select: none; user-select: none; }
 .ask-sheet { width: calc(100% - 2 * var(--gutter)); max-height: min(78dvh, var(--seen, 100dvh) - 24px - env(safe-area-inset-top)); margin-bottom: var(--lift, 0px); padding: 14px 16px 12px; border: 0; display: flex; flex-direction: column; gap: 14px; overflow: hidden; box-shadow: none; }
+.ask-sheet:focus { outline: none; }
 .ask-sheet::backdrop { background: color-mix(in srgb, var(--ink) 14%, transparent); }
 .ask-sheet header { display: flex; align-items: center; gap: 12px; }
 .ask-sheet .quote { flex: 1; min-width: 0; }
