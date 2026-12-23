@@ -77,7 +77,7 @@ Inter Tight, included with the app so that it works offline. 1rem is 18 px.
 
 ## Motion
 
-Motion shows where you are going or what has changed, and only that. It never plays on its own and never repeats.
+Motion shows where you are going or what has changed, and only that. It never plays on its own and never repeats. The one exception is Mephi: when he has nothing to do, his eyes wander a little every few seconds. While he thinks they are still.
 
 - A new screen slides in from the right over the old one. Going back slides it out to the right again. `Stack` does this for every screen in `App`, so a screen needs nothing of its own.
 - Swiping to the right anywhere on a screen does what its close button does. Give `Session` the property `stay` where leaving by accident would lose answers, as in the starting test.
@@ -107,7 +107,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `Button` | Main action, one per screen. `forward` adds the arrow and is for moving on. `quiet` is the second choice |
 | `.foot` | Bar at the bottom with the main button |
 | `Sidekick` | "Ask Mephi". Appears over the bottom bar while text is selected on a learning screen, and opens a panel with the explanation, More examples, Simpler and a field for questions. A new learning screen has to be added to `SCREENS` in `Sidekick.tsx`. Before an exercise is answered it only gives hints, so mark an open exercise with `Options` or `AnswerField` |
-| `Mascot` | Mephi, the face of the sidekick: beside the title of its panel and beside the tip in Grammatik, nowhere else. Black, no strong colour; his eyes are holes and show the surface. Only the pupils move: he glances up, and down once there is an answer to read. The interface says Mephi («Мефи», never declined) for the helper, and Claude wherever it is about the key, the costs, the emails or where text is sent |
+| `Mascot` | Mephi, the face of the sidekick: beside the title of its panel and beside the tip in Grammatik, nowhere else. Black, no strong colour; his eyes are holes and show the surface. Only the pupils move: he glances up, and down once there is an answer to read, with small glances aside while he is idle. The interface says Mephi («Мефи», never declined) for the helper, and Claude wherever it is about the key, the costs, the emails or where text is sent |
 | `.link` | Small action in plain text, such as Listen or Report a mistake |
 | `.usage-bar` | In Settings, what Claude cost this month. Black for emails, grey for questions, no strong colour |
 | `Minutes` | How long something takes, as a thin number |

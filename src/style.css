@@ -228,11 +228,14 @@ details > :not(summary) { margin-bottom: 14px; }
 .sheet { position: fixed; z-index: 2; inset: auto 8px calc(8px + max(0px, env(safe-area-inset-bottom) - 12px)); max-width: 544px; max-height: 60dvh; overflow-y: auto; margin: 0 auto; padding: 18px 16px 6px; box-shadow: 0 40px 0 var(--gutter) var(--ground); display: grid; gap: 6px; }
 @keyframes rise { from { transform: translateY(calc(100% + 40px)); } }
 @keyframes appear { from { opacity: 0; } }
+/* Uses translate, so it adds to the transform that lowers the eyes to an answer. Most of the time they rest. */
+@keyframes glance { 0%, 30%, 49%, 70%, 85%, 100% { translate: 0 0; } 33%, 46% { translate: -36px 8px; } 73%, 82% { translate: -14px 14px; } }
 @media (prefers-reduced-motion: no-preference) {
   .sheet { animation: rise 0.3s cubic-bezier(0.32, 0.72, 0, 1); }
   .appear { animation: appear var(--fade); }
   .word-card, .sheet, .articles span, .text [data-g], .btn { transition: background-color var(--fade), color var(--fade), opacity var(--fade), box-shadow var(--fade); }
   .pupils { transition: transform var(--fade); }
+  .idle .pupils { animation: glance 9s infinite; }
   .swap > *, .hint { transition: opacity var(--fade), visibility var(--fade); }
 }
 .sheet > .appear { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }

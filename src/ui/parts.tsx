@@ -1,6 +1,7 @@
 import type { ComponentChildren, ComponentProps } from "preact";
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { Verdict } from "../lib/answer";
+import { say, stopSaying, type Sound } from "../lib/speech";
 import type { Word } from "../content";
 import { articleRule } from "../lib/article";
 import { tr } from "../lib/lang";
@@ -33,9 +34,9 @@ const Icon = ({ d, size = 24 }: { d: string; size?: number }) => <svg viewBox="0
 export const Arrow = ({ size }: { size?: number }) => <Icon size={size} d="M5 5l14 14M19 7v12H7" />;
 export const Check = ({ size }: { size?: number }) => <Icon size={size} d="M4 13l5 5L20 6" />;
 export const Close = ({ onClick }: { onClick: () => void }) => <button type="button" class="close" aria-label={t().close} onClick={onClick}><Icon size={26} d="M5 5l14 14M19 5L5 19" /></button>;
-/** Mephi, the mascot. He glances up, and down at the answer once there is one. His eyes are holes, so the surface shows through. */
-export const Mascot = ({ reading }: { reading?: boolean }) => (
-  <svg class={`mascot${reading ? " reading" : ""}`} viewBox="361 982 424 412" aria-hidden="true">
+/** Mephi, the mascot. He glances up, and down at the answer once there is one. When he has nothing to do, his eyes wander a little. They are holes, so the surface shows through. */
+export const Mascot = ({ reading, busy }: { reading?: boolean; busy?: boolean }) => (
+  <svg class={`mascot${reading ? " reading" : ""}${busy ? "" : " idle"}`} viewBox="361 982 424 412" aria-hidden="true">
     <path d="M783.6,1158.9c-3.2-9-41.6-38.9-88.2-68.8-30.9-19.8-65.5-35.8-95.7-59.5-8.3-4.7-55.8-49-65.4-48.3-10.9.8-24.3,17.8-31.8,25.4-24.1,29.9-36.7,70.5-68.8,94.4-21.3,22.9-37.3,49.5-49.2,78.1-6.1,14.5-24.2,32.1-23,42.6s19.4,17.3,28.7,25.2c29.9,26.9,63.1,40.9,97.3,62.8,35.1,22.5,47.2,32.6,80,52.9,8.2,3.4,36,31.8,48.9,30,7.7-2.7,24.8-32.4,46.2-62.1,20.6-28.7,45.4-57.2,58.1-74.7,10.8-15.6,19.5-33.1,31.8-47.9,7.8-15,37.3-32.6,31.1-50.2ZM552.6,1214.5c-12.8,14.3-43.2,21.7-56.8,23.4-16.9,2.1-40.3-1.1-53.5-11.9-12-9.9-5-11.9,2.5-19.4,11.2-11.2,21.5-23.8,35.4-31.6,10.4-5.9,26.4-12.4,35.9-14.1s18.2.9,23.2,5.5c5,4.6,8.5,11.4,9.9,17.7,1,4.6,9.5,23.7,3.5,30.4ZM692.5,1180.4c-6.7,3.4-33.4,15-40,15-26-.1-79.1,10.8-57.1-18.3s24.2-33,38.9-43c16.7-8,34.5-17.6,46.6-8.1,8.3,5.5,12.6,5.3,17.9,15.1,12.6,19.9,15.4,25.5-6.2,39.2Z" />
     <g class="pupils"><circle cx="520" cy="1186" r="30" /><circle cx="672" cy="1145" r="29" /></g>
   </svg>
@@ -102,16 +103,15 @@ export function AnswerField({ value, onInput, onEnter, label, long }: { value: s
   );
 }
 
-let german: SpeechSynthesisVoice | undefined;
-export function say(text: string) {
-  const s = window.speechSynthesis;
-  if (!s) return;
-  german ??= s.getVoices().filter((v) => v.lang.startsWith("de")).sort((a, b) => Number(/premium|enhanced|anna|petra/i.test(b.name)) - Number(/premium|enhanced|anna|petra/i.test(a.name)))[0];
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "de-DE"; u.rate = 0.92; if (german) u.voice = german;
-  s.cancel(); s.speak(u);
+/** Reads German aloud. While it speaks the button stops it, so a learner who hears nothing knows that it is the phone. */
+export function Hear({ text, label, quiet }: { text: string; label?: string; quiet?: boolean }) {
+  const [sound, setSound] = useState<Sound>("off");
+  const on = sound === "on";
+  return <>
+    <button type="button" class={quiet ? "btn quiet" : "link"} onClick={() => (on ? stopSaying() : say(text, setSound))}><Swap on={on} front={label ?? t().listen} back={t().stop} /></button>
+    {sound === "failed" && <span class="small" role="status">{t().noSound}</span>}
+  </>;
 }
-export const Hear = ({ text }: { text: string }) => ("speechSynthesis" in window ? <button type="button" class="link" onClick={() => say(text)}>{t().listen}</button> : null);
 
 export function Report({ id }: { id: string }) {
   const [sent, setSent] = useState(false);
