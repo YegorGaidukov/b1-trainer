@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "preact/hooks";
 import { loadStory, STORIES, type Story } from "../content/stories";
 import type { Sentence } from "../content/stories/parse";
 import { announce, Articles, Button, FitWord, Hear, Minutes, Report, Session } from "./parts";
+import { tr } from "../lib/lang";
+import { t } from "../text";
 import { getLive, go, openStory, update, useLive } from "./store";
 
 export const minutes = (words: number) => Math.max(2, Math.round(words / 80));
@@ -9,17 +11,17 @@ export const minutes = (words: number) => Math.max(2, Math.round(words / 80));
 export function Reading() {
   const { state } = useLive();
   return (
-    <Session title="Reading" onClose={() => go("today")}>
+    <Session title={t().reading.title} onClose={() => go("today")}>
       <article class="read">
-        <h2>Short stories</h2>
-        <p>Tap any word to see what it means there. Everything works offline.</p>
+        <h2>{t().reading.stories}</h2>
+        <p>{t().reading.how}</p>
         <ul class="stories">{STORIES.map((s) => {
           const r = state.reading?.[s.id];
           return <li key={s.id}><button type="button" onClick={() => openStory(s.id)}>
             <b lang="de">{s.title}</b><Minutes n={minutes(s.words)} />
-            <span>{s.author}, {s.published}</span>
-            <span class="small">{s.about}</span>
-            <span class="small">{r?.done ? "Read, level" : r ? "Started, level" : "Level"} {s.level}</span>
+            <span>{tr(s.author)}, {s.published}</span>
+            <span class="small">{tr(s.about)}</span>
+            <span class="small">{r?.done ? t().reading.read : r ? t().reading.started : t().reading.level} {tr(s.level)}</span>
           </button></li>;
         })}</ul>
       </article>
@@ -74,7 +76,7 @@ export function StoryText() {
     if (tap && tap.p === p && tap.s === s && tap.g === g) return setTap(null);
     setTap({ p, s, g });
     const w = text![p][s].glosses[g];
-    announce(`${w.lemma}: ${w.meaning}`);
+    announce(`${t().lemma(w.lemma)}: ${tr(w.meaning)}`);
   };
 
   const sentence = tap && text ? text[tap.p][tap.s] : null;
@@ -83,26 +85,26 @@ export function StoryText() {
   const gender = word && !word.lemma.includes("(plural)") ? word.lemma.match(/^(der|die|das) \S/)?.[1] : undefined;
 
   return (
-    <Session title={story.title} lang="de" sub={`${story.author.split(" ").at(-1)}, ${story.published}`} onClose={() => { savePlace.current(); go("reading"); }}>
+    <Session title={story.title} lang="de" sub={`${tr(story.author).split(" ").at(-1)}, ${story.published}`} onClose={() => { savePlace.current(); go("reading"); }}>
       <article class="read story">
-        {failed ? <p>This story is not on your phone yet. Connect to the internet and open it again.</p>
+        {failed ? <p>{t().reading.failed}</p>
           : text && <div class="text" lang="de" ref={body} onClick={onTap}>{text.map((p, i) => <p key={i}>{p.map((s, j) => <span key={j}>{s.parts.map((x, k) =>
             x.g === null ? x.text : <span key={k} data-g={`${i},${j},${x.g}`} class={tap && tap.p === i && tap.s === j && tap.g === x.g ? `tapped ${gender ?? ""}` : undefined}>{x.text}</span>)} </span>)}</p>)}</div>}
-        {text && <><Button onClick={() => { update((s) => { (s.reading ??= {})[story.id] = { at: 0, done: true }; }); go("reading"); }}>I have read it</Button>
-          <p class="small">Text by {story.author} ({story.years}), first published {story.published}, from <a href={story.source} target="_blank" rel="noreferrer">German Wikisource</a>, in the public domain. The spelling follows today’s rules. Meanings and translations were written with AI for this app.</p></>}
+        {text && <><Button onClick={() => { update((s) => { (s.reading ??= {})[story.id] = { at: 0, done: true }; }); go("reading"); }}>{t().reading.done}</Button>
+          <p class="small">{t().reading.source(tr(story.author), tr(story.years), story.published)} <a href={story.source} target="_blank" rel="noreferrer">{t().reading.wikisource}</a>, {t().reading.rights}</p></>}
       </article>
-      {word && <aside class={`card sheet ${gender ?? "plain"}`} ref={sheet} aria-label="Meaning">
+      {word && <aside class={`card sheet ${gender ?? "plain"}`} ref={sheet} aria-label={t().reading.meaning}>
         <div key={`${tap!.p},${tap!.s},${tap!.g}`} class="appear">
           {gender && <Articles it={gender} />}
-          <div lang="de"><FitWord text={gender ? head!.slice(4) : head!} /></div>
-          {plural && <p class="small">Plural: <span lang="de">{plural.trim()}</span></p>}
-          <p class="meaning">{word.meaning}</p>
+          <div lang="de"><FitWord text={t().lemma(gender ? head!.slice(4) : head!)} /></div>
+          {plural && <p class="small">{t().reading.plural} <span lang="de">{t().lemma(plural.trim())}</span></p>}
+          <p class="meaning">{tr(word.meaning)}</p>
         </div>
-        {whole && <p class="sheet-sentence">{sentence!.en}</p>}
+        {whole && <p class="sheet-sentence">{tr(sentence!.meaning)}</p>}
         <div class="tools">
           <Hear text={whole ? sentence!.de : head!.split(/[,(]/)[0]} />
-          <button type="button" class="link" aria-expanded={whole} onClick={() => setWhole(!whole)}>{whole ? "Hide sentence" : "Translate sentence"}</button>
-          <button type="button" class="link sheet-close" onClick={() => setTap(null)}>Close</button>
+          <button type="button" class="link" aria-expanded={whole} onClick={() => setWhole(!whole)}>{whole ? t().reading.hide : t().reading.translate}</button>
+          <button type="button" class="link sheet-close" onClick={() => setTap(null)}>{t().close}</button>
         </div>
         {whole && <Report key={`${tap!.p},${tap!.s}`} id={`story:${story.id}:${sentence!.de.slice(0, 60)}`} />}
       </aside>}

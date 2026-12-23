@@ -108,7 +108,7 @@ svg { display: block; flex: none; }
 .session { min-height: 100dvh; display: flex; flex-direction: column; }
 .ask, .why, .read, .answer, .settings section { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; }
 .ask { gap: 12px; padding: 32px var(--side) 28px; }
-.english { font-size: var(--big); letter-spacing: var(--tight); line-height: 1.05; overflow-wrap: break-word; }
+.prompt .fit { font-size: var(--big); line-height: 1.05; }
 .gap { font-size: var(--heading); letter-spacing: var(--tight); line-height: 1.24; text-wrap: pretty; overflow-wrap: break-word; }
 .gap b { font-weight: 500; padding: 0 0.16em 0.04em; border-radius: var(--r-mark); background: var(--lilac); color: var(--on-colour); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .word-card .gap b { background: var(--paper); }

@@ -46,14 +46,15 @@ describe("words", () => {
     expect(by("die Bewerbung")).toEqual(["die Bewerbung"]);
   });
   it("offers four different meanings including the right one", () => {
-    for (const w of WORDS) { const m = meanings(w, WORDS); expect(new Set(m).size).toBe(4); expect(m).toContain(w.en); }
+    for (const w of WORDS) { const m = meanings(w, WORDS); expect(new Set(m).size).toBe(4); expect(m).toContain(w.meaning.en); }
   });
 });
 
 describe("saving on the phone", () => {
   it("gives an empty start, then what was saved, with the key kept apart", async () => {
-    expect(await loadState()).toEqual(emptyState());
-    const s = emptyState(); s.settings.place = "Testort"; s.texts.a = { taskId: "a", draft: "Hallo", startedAt: 1, versions: [], waiting: false };
+    const s = emptyState(); s.settings.lang = "en";
+    expect(await loadState()).toEqual(s);
+    s.settings.place = "Testort"; s.texts.a = { taskId: "a", draft: "Hallo", startedAt: 1, versions: [], waiting: false };
     await saveState(s); await saveKey("  not-a-real-key ");
     expect(await loadState()).toEqual(s);
     expect(await loadKey()).toBe("not-a-real-key");

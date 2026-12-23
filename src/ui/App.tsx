@@ -1,3 +1,4 @@
+import { t } from "../text";
 import { ExamPractice } from "./ExamPractice";
 import { Grammar } from "./Grammar";
 import { Placement } from "./Placement";
@@ -16,7 +17,7 @@ const parent = (screen: string) => (screen === "story" ? "reading" : screen === 
 
 export function App() {
   const l = useLive();
-  if (l.broken) return <main class="page"><h1>Your progress could not be opened</h1><p>Nothing is lost. Close the app completely and open it again. If this keeps happening, restart your iPhone.</p></main>;
+  if (l.broken) return <main class="page"><h1>{t().app.broken}</h1><p>{t().app.brokenMore}</p></main>;
   if (!l.ready) return null;
-  return <>{l.saveFailed && <p class="alert" role="alert">Your last change could not be saved. Check that your iPhone has free storage.</p>}<Stack screen={l.state.settings.startedOn ? l.screen : "setup"} screens={SCREENS} parent={parent} /><p id="announce" class="hidden" role="status" /></>;
+  return <>{l.saveFailed && <p class="alert" role="alert">{t().app.saveFailed}</p>}<Stack screen={l.state.settings.startedOn ? l.screen : "setup"} screens={SCREENS} parent={parent} /><p id="announce" class="hidden" role="status" /></>;
 }

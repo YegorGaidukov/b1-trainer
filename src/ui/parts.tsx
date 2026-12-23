@@ -1,6 +1,7 @@
 import type { ComponentChildren, ComponentProps } from "preact";
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { Verdict } from "../lib/answer";
+import { t } from "../text";
 import { update } from "./store";
 
 /** A big word. Its size comes from the styles and gets smaller only when its longest part would not fit on one line. */
@@ -28,7 +29,7 @@ export function FitWord({ text, as: Tag = "span" }: { text: string; as?: "span" 
 const Icon = ({ d, size = 24 }: { d: string; size?: number }) => <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d={d} /></svg>;
 export const Arrow = ({ size }: { size?: number }) => <Icon size={size} d="M5 5l14 14M19 7v12H7" />;
 export const Check = ({ size }: { size?: number }) => <Icon size={size} d="M4 13l5 5L20 6" />;
-export const Minutes = ({ n }: { n: number }) => <span class="min">{n}<small> min</small></span>;
+export const Minutes = ({ n }: { n: number }) => <span class="min">{n}<small> {t().min}</small></span>;
 
 /** Two contents in one place. The space fits both, so nothing around them moves when one fades into the other. */
 export const Swap = ({ on, front, back }: { on: boolean; front: ComponentChildren; back: ComponentChildren }) => (
@@ -43,7 +44,7 @@ export const Articles = ({ it }: { it?: string | null }) => (
 /** The sentence of an exercise. The answer fades into the gap, and the lines are already long enough for it. */
 export const Gap = ({ before, after, answer, ok }: { before: string; after: string; answer: string; ok?: boolean }) => (
   <Swap on={ok !== undefined}
-    front={<h2 class="gap" lang="de">{before}<span class="blank" role="img" aria-label="gap" />{after}</h2>}
+    front={<h2 class="gap" lang="de">{before}<span class="blank" role="img" aria-label={t().gap} />{after}</h2>}
     back={<h2 class="gap" lang="de">{before}<b class={ok === false ? "fixed" : ""}>{answer}</b>{after}</h2>} />
 );
 
@@ -93,12 +94,12 @@ export function say(text: string) {
   u.lang = "de-DE"; u.rate = 0.92; if (german) u.voice = german;
   s.cancel(); s.speak(u);
 }
-export const Hear = ({ text }: { text: string }) => ("speechSynthesis" in window ? <button type="button" class="link" onClick={() => say(text)}>Listen</button> : null);
+export const Hear = ({ text }: { text: string }) => ("speechSynthesis" in window ? <button type="button" class="link" onClick={() => say(text)}>{t().listen}</button> : null);
 
 export function Report({ id }: { id: string }) {
   const [sent, setSent] = useState(false);
-  return sent ? <span class="small">Noted. It is in Settings.</span>
-    : <button type="button" class="link" onClick={() => { update((s) => { s.reports.push({ id, at: Date.now() }); }); setSent(true); }}>Report a mistake</button>;
+  return sent ? <span class="small">{t().reported}</span>
+    : <button type="button" class="link" onClick={() => { update((s) => { s.reports.push({ id, at: Date.now() }); }); setSent(true); }}>{t().report}</button>;
 }
 
 /** The answers to choose from, together in one card. */
@@ -108,7 +109,7 @@ export const Option = ({ text, lang, onClick }: { text: string; lang?: string; o
 /** What came of an answer: lilac when it was right, black with the right answer when it was not. */
 export const Outcome = ({ ok, note, wrote, answer, why }: { ok: boolean; note?: string; wrote: string; answer: string; why: string }) => (
   <section class={`card why ${ok ? "lilac" : "black"}`}>
-    <p class="result"><span>{ok ? note ?? "Right" : <>Not yet.{wrote && <> You wrote: <q lang="de">{wrote}</q></>}</>}</span>{ok && <Check size={28} />}</p>
+    <p class="result"><span>{ok ? note ?? t().right : <>{t().notYet}.{wrote && <> {t().youWrote} <q lang="de">{wrote}</q></>}</>}</span>{ok && <Check size={28} />}</p>
     {!ok && <p class="right-answer" lang="de">{answer}</p>}
     <p>{why}</p>
   </section>
@@ -116,12 +117,12 @@ export const Outcome = ({ ok, note, wrote, answer, why }: { ok: boolean; note?: 
 
 /** `stay` turns off swiping back, for screens where leaving by accident would lose answers. */
 export function Session({ title, lang, sub, done, total, stay, onClose, children }: { title: string; lang?: string; sub?: string; done?: number; total?: number; stay?: boolean; onClose: () => void; children: ComponentChildren }) {
-  const line = total ? `${(done ?? 0) + 1} of ${total}` : sub;
+  const line = total ? t().of((done ?? 0) + 1, total) : sub;
   return (
     <main class="session" data-stay={stay || undefined}>
       <header class="head bar">
         <div><h1 lang={lang}>{title}</h1>{line && <p class="sub">{line}</p>}</div>
-        <button type="button" class="close" aria-label="Close" onClick={onClose}><Icon size={26} d="M5 5l14 14M19 5L5 19" /></button>
+        <button type="button" class="close" aria-label={t().close} onClick={onClose}><Icon size={26} d="M5 5l14 14M19 5L5 19" /></button>
       </header>
       {children}
     </main>

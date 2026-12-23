@@ -3,6 +3,7 @@ import { TOPICS } from "../content";
 import { TASKS } from "../content/writing";
 import { correctText, toPlain } from "../lib/claude";
 import { dayKey } from "../lib/dates";
+import { setLang } from "../lib/lang";
 import { bringForward } from "../lib/practice";
 import { mistakeCards } from "../lib/score";
 import { newCard } from "../lib/srs";
@@ -15,7 +16,7 @@ interface Live { ready: boolean; broken: boolean; state: State; apiKey: string; 
 
 let live: Live = { ready: false, broken: false, state: emptyState(), apiKey: "", screen: "today", story: null, today: dayKey(new Date()), correcting: null, problem: null, saveFailed: false };
 const listeners = new Set<() => void>();
-const set = (patch: Partial<Live>) => { live = { ...live, ...patch }; listeners.forEach((f) => f()); };
+const set = (patch: Partial<Live>) => { live = { ...live, ...patch }; if (patch.state) setLang(patch.state.settings.lang ?? "en"); listeners.forEach((f) => f()); };
 
 export const getLive = () => live;
 export function useLive(): Live {

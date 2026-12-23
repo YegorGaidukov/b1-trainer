@@ -4,6 +4,8 @@ import { meanings, shuffle } from "../lib/practice";
 import { newCard, review } from "../lib/srs";
 import { Question, record } from "./Grammar";
 import { Articles, Button, FitWord, Option, Options, Session } from "./parts";
+import { tr } from "../lib/lang";
+import { t } from "../text";
 import { go, update } from "./store";
 
 export function Placement() {
@@ -16,18 +18,18 @@ export function Placement() {
   const leave = () => { update((s) => { if (s.placement === "todo") s.placement = "skipped"; }); go("today"); };
 
   if (step < 0) return (
-    <Session title="Starting test" onClose={leave}>
-      <section class="card lilac end"><FitWord as="h2" text="Wo stehst du?" /><div><p class="lead">16 grammar questions and 30 words, about 15 minutes. The app then starts with the topics you need most and leaves out words you already know.</p><p>Guessing hides what you need to learn, so say when you don’t know.</p></div></section>
-      <div class="foot"><Button quiet onClick={leave}>Skip it</Button><Button forward onClick={() => setStep(0)}>Start the test</Button></div>
+    <Session title={t().placement.title} onClose={leave}>
+      <section class="card lilac end"><FitWord as="h2" text="Wo stehst du?" /><div><p class="lead">{t().placement.intro}</p><p>{t().placement.honest}</p></div></section>
+      <div class="foot"><Button quiet onClick={leave}>{t().placement.skip}</Button><Button forward onClick={() => setStep(0)}>{t().placement.start}</Button></div>
     </Session>
   );
   if (step >= total) {
     const weakest = TOPICS.filter((t) => wrong[t.id]).sort((a, b) => wrong[b.id] - wrong[a.id]);
     return (
-      <Session title="Starting test" onClose={() => go("today")}>
-        <section class="card lilac end"><FitWord as="h2" text="Los geht’s" /><div><p class="lead">You knew {known} of 30 words and got {items.length - Object.values(wrong).reduce((a, b) => a + b, 0)} of 16 grammar questions right.</p>
-          {weakest.length > 0 && <><p>You start with:</p><ul class="rules">{weakest.slice(0, 3).map((t) => <li key={t.id}>{t.title}</li>)}</ul></>}</div></section>
-        <div class="foot"><Button onClick={() => go("today")}>Go to today</Button></div>
+      <Session title={t().placement.title} onClose={() => go("today")}>
+        <section class="card lilac end"><FitWord as="h2" text="Los geht’s" /><div><p class="lead">{t().placement.result(known, items.length - Object.values(wrong).reduce((a, b) => a + b, 0))}</p>
+          {weakest.length > 0 && <><p>{t().placement.startWith}</p><ul class="rules">{weakest.slice(0, 3).map((x) => <li key={x.id}>{tr(x.title)}</li>)}</ul></>}</div></section>
+        <div class="foot"><Button onClick={() => go("today")}>{t().placement.go}</Button></div>
       </Session>
     );
   }
@@ -37,7 +39,7 @@ export function Placement() {
   };
   const e = items[step];
   if (e) return (
-    <Session title="Starting test" done={step} total={total} stay onClose={leave}>
+    <Session title={t().placement.title} done={step} total={total} stay onClose={leave}>
       <Question e={e} onAnswer={(ok) => { record(e, ok); if (!ok) setWrong({ ...wrong, [e.topic]: (wrong[e.topic] ?? 0) + 1 }); }} onNext={() => advance()} />
     </Session>
   );
@@ -47,12 +49,12 @@ export function Placement() {
     advance();
   };
   return (
-    <Session title="Starting test" done={step} total={total} stay onClose={leave}>
+    <Session title={t().placement.title} done={step} total={total} stay onClose={leave}>
       <section class="card word-card"><div key={w.id} class="appear">
-        <p class="hint">What does it mean?</p>
+        <p class="hint">{t().whatMeans}</p>
         <div>{w.gender && <Articles />}<div lang="de"><FitWord as="h2" text={w.gender ? w.bare : w.de} /></div></div>
       </div></section>
-      <div key={w.id} class="below appear"><Options>{options.map((o) => <Option key={o} text={o} onClick={() => pick(o === w.en)} />)}<button type="button" class="unsure" onClick={() => pick(false)}>I don’t know</button></Options></div>
+      <div key={w.id} class="below appear"><Options>{options.map((o) => <Option key={o} text={o} onClick={() => pick(o === tr(w.meaning))} />)}<button type="button" class="unsure" onClick={() => pick(false)}>{t().dontKnow}</button></Options></div>
     </Session>
   );
 }

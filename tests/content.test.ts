@@ -1,20 +1,20 @@
 import { describe, expect, it } from "vitest";
 import { TOPICS, WORDS } from "../src/content";
 import { TASKS } from "../src/content/writing";
+import { LANGS } from "../src/lib/lang";
 import { checkAnswer } from "../src/lib/answer";
 
 describe("words", () => {
   it("has at least 300, all different", () => {
     expect(WORDS.length).toBeGreaterThanOrEqual(300);
     expect(new Set(WORDS.map((w) => w.id)).size).toBe(WORDS.length);
-    const dupEn = WORDS.map((w) => w.en).filter((e, i, a) => a.indexOf(e) !== i);
-    expect(dupEn).toEqual([]);
+    for (const lang of LANGS) expect(WORDS.map((w) => w.meaning[lang].toLowerCase()).filter((e, i, a) => a.indexOf(e) !== i)).toEqual([]);
   });
   it("gives every noun a plural or a dash and every verb its forms", () => {
     for (const w of WORDS) {
       if (w.kind === "noun" && w.extra) expect(w.extra, w.de).toMatch(/^die \p{Lu}/u);
       if (w.kind === "other") expect(w.extra, w.de).toBe("");
-      if (/^(sich )?\p{Ll}+(e?n|ern|eln)( \p{Ll}+)?$/u.test(w.de) && / \p{Ll}|^to /u.test(w.en) && w.en.startsWith("to ")) expect(w.kind, w.de).toBe("verb");
+      if (/^(sich )?\p{Ll}+(e?n|ern|eln)( \p{Ll}+)?$/u.test(w.de) && / \p{Ll}|^to /u.test(w.meaning.en) && w.meaning.en.startsWith("to ")) expect(w.kind, w.de).toBe("verb");
     }
   });
 });
@@ -31,7 +31,7 @@ describe("grammar", () => {
   });
   it("has three different options and no wrong option that would be accepted", () => {
     for (const e of TOPICS.flatMap((t) => t.exercises)) {
-      expect(e.why.length, e.id).toBeGreaterThan(8);
+      for (const lang of LANGS) expect(e.why[lang].length, e.id).toBeGreaterThan(8);
       if (e.kind !== "choose") continue;
       expect(new Set(e.options).size, e.id).toBe(3);
     }

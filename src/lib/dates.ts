@@ -1,3 +1,6 @@
+import { t } from "../text";
+import { getLang, LOCALE } from "./lang";
+
 export const dayKey = (d: Date): string =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
@@ -17,4 +20,4 @@ export const startOf = (key: string): number => {
 };
 
 export const niceDate = (key: string): string =>
-  new Date(startOf(key)).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  new Date(startOf(key)).toLocaleDateString(LOCALE[getLang()], t().date);

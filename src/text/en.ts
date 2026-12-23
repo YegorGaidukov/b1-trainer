@@ -1,0 +1,141 @@
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const note = { article: "Look at the article.", capital: "Right. Mind the capital letter.", umlaut: "Right. Mind the ä, ö, ü or ß.", close: "Almost. Compare the spelling." };
+
+/** Every text of the interface. German headings stay in the screens, because they are the same in every language. */
+export const en = {
+  date: { weekday: "long", day: "numeric", month: "long" } as Intl.DateTimeFormatOptions,
+  /** Remarks inside a dictionary form in the stories, such as "die Leute (plural)". */
+  lemma: (s: string) => s,
+
+  right: "Right", notYet: "Not yet", youWrote: "You wrote:", dontKnow: "I don’t know", check: "Check", next: "Next",
+  gap: "gap", answerInGerman: "Your answer in German", whatMeans: "What does it mean?",
+  settings: "Settings", close: "Close", listen: "Listen", min: "min", backToToday: "Back to today", doneToday: "Done for today",
+  of: (at: number, total: number) => `${at} of ${total}`,
+  report: "Report a mistake", reported: "Noted. It is in Settings.",
+  examDate: "Exam date", place: "Where", registerBy: "Last day to register", timePerDay: "Time per day", language: "Language",
+
+  app: {
+    broken: "Your progress could not be opened", brokenMore: "Nothing is lost. Close the app completely and open it again. If this keeps happening, restart your iPhone.",
+    saveFailed: "Your last change could not be saved. Check that your iPhone has free storage.",
+  },
+
+  setup: {
+    intro: "Words, grammar and writing for the B1 exam, a little every day. Tell the app about your exam and it plans the rest.",
+    noDate: "No date yet? Leave it empty and add it later in Settings.", start: "Start",
+  },
+
+  today: {
+    title: "Today",
+    words: (n: number) => plural(n, "word"), fresh: (n: number) => `${n} new`,
+    needKey: "Corrections need your API key. Add it in Settings.", exam: "Reading and listening", doneNow: "Done for now",
+    countdown: (left: number | null) => left === null ? "No exam date yet" : left > 1 ? `${left} days until the exam` : left === 1 ? "The exam is tomorrow" : left === 0 ? "The exam is today. Viel Erfolg!" : "The exam is over",
+    register: (place: string, date: string, left: number) => `Register${place && ` at ${place}`} by ${date}. ${left === 0 ? "That is today." : `${plural(left, "day")} left.`}`,
+    registerOver: (date: string) => `The last day to register was ${date}. Ask the exam centre if a place is still free.`,
+    registered: "I have registered",
+    placement: "The starting test takes 15 minutes and puts your weakest topics first.", takePlacement: "Take the starting test",
+    backup: "Your progress is only on this iPhone. Save a copy.", saveCopy: "Save a copy",
+    allDone: "Done for today. Bis morgen!",
+    stories: "Short stories", goOn: "Continue", aStory: "A short story",
+  },
+
+  words: {
+    title: "Words", note: { ...note, capital: "Right. Nouns start with a capital letter." },
+    end: (right: number, total: number) => `${right} of ${total} right the first time. The others come back tomorrow.`,
+    none: "No words are due right now. New ones come tomorrow.",
+    easy: "Too easy", next: "Next word", plural: "Plural:",
+    typeNoun: "Type the German word with der, die or das.", type: "Type the German word.",
+    fromText: "From your text", fromTextAsk: "You got this wrong in an email. What belongs in the gap?",
+  },
+
+  grammar: {
+    title: "Grammar", note,
+    other: "Choose another topic", mastery: (n: number, total: number) => `${n} of ${total} right`,
+    goOn: (n: number) => `Continue with exercise ${n}`, start: "Start 20 exercises",
+    end: (score: number, total: number, passed: boolean) => `${score} of ${total} right. ${passed ? "Next time you get a new topic." : "This topic comes back next time, with the ones you missed first."}`,
+    rules: "See the rules again", missing: "The missing word",
+  },
+
+  placement: {
+    title: "Starting test",
+    intro: "16 grammar questions and 30 words, about 15 minutes. The app then starts with the topics you need most and leaves out words you already know.",
+    honest: "Guessing hides what you need to learn, so say when you don’t know.",
+    skip: "Skip it", start: "Start the test",
+    result: (words: number, grammar: number) => `You knew ${words} of 30 words and got ${grammar} of 16 grammar questions right.`,
+    startWith: "You start with:", go: "Go to today",
+  },
+
+  reading: {
+    title: "Reading", stories: "Short stories", how: "Tap any word to see what it means there. Everything works offline.",
+    level: "Level", started: "Started, level", read: "Read, level",
+    failed: "This story is not on your phone yet. Connect to the internet and open it again.", done: "I have read it",
+    source: (author: string, years: string, published: number) => `Text by ${author} (${years}), first published ${published}, from`, wikisource: "German Wikisource",
+    rights: "in the public domain. The spelling follows today’s rules. Meanings and translations were written with AI for this app.",
+    meaning: "Meaning", plural: "Plural:", hide: "Hide sentence", translate: "Translate sentence",
+  },
+
+  exam: {
+    title: "Exam practice", heading: "Reading and listening",
+    intro: "Together they are half of your points. Do 20 minutes with one of these, then tick it off here.",
+    links: {
+      telc: { href: "https://www.telc.net/sprachpruefungen/deutsch/zertifikat-deutsch-telc-deutsch-b1/", name: "telc practice test", text: "The official free test with audio files. Do one part at a time, and keep the listening part for a quiet moment." },
+      nico: { href: "https://learngerman.dw.com/en/learn-german/s-9528", name: "Nicos Weg", text: "Free video course by Deutsche Welle. Choose level B1. One lesson is about 15 minutes." },
+      vhs: { href: "https://www.vhs-lernportal.de/", name: "vhs-Lernportal", text: "Free B1 German course by the adult education centres, with reading and listening. You need a free account there." },
+    },
+    how: "How the exam works",
+    rules: ["Reading and grammar: 90 minutes, 105 points.", "Listening: about 30 minutes, 75 points.", "Writing one email: 30 minutes, 45 points.", "Speaking with a partner: about 15 minutes after 20 minutes to prepare, 75 points.",
+      "To pass you need 60 percent in the written part (135 of 225) and 60 percent in the speaking part (45 of 75)."],
+    done: "I practised today",
+  },
+
+  writing: {
+    title: "Writing", how: "Write about 100 to 150 words without a dictionary. Use invented names and addresses, because your text is sent to Claude to be corrected.",
+    other: "Choose another task", written: "Written", friend: "To a friend", formal: "Formal",
+    noTimer: "No timer", start: "Start, 30 min",
+    newWords: "Try to use these new words", used: "used",
+    again: "Write it again", words: (n: number) => `${n} words`, left: (n: number) => `${n} min left`, timeUp: "Time is up. Finish your sentence.",
+    change: "What to change", message: "Read the message again", yourEmail: "Your email in German", send: "Send for correction",
+    noMistakes: "No mistakes found.",
+    mark: { A: "very good", B: "good", C: "needs work", D: "no points" },
+    offTask: "The text does not answer the task, so in the exam it would get no points.",
+    pass: "In the exam this would reach the 60 percent line of 27 points.", fail: "In the exam this would stay under the 60 percent line of 27 points.",
+    task: "Task", style: "Style and links", accuracy: "Accuracy", missing: "Missing points", first: "Work on this first",
+    reading: "Claude is reading your text.", ready: "Your correction is ready.", readingMore: "Claude is reading your text. This takes up to a minute. You can leave this screen.",
+    copied: "Copied. Paste it into a new chat in the Claude app.", copyFailed: "Copying did not work on this phone.",
+    second: "Second version", correction: "Your correction",
+    compare: (p1: number, m1: number, p2: number, m2: number) => `First version: ${p1} points, ${plural(m1, "mistake")}. Now: ${p2} points, ${plural(m2, "mistake")}.`,
+    mistakes: "Mistakes", comeBack: "These come back as gaps in your word practice.",
+    notYet: "Not corrected yet", waiting: "Your text is saved. It will be corrected when you are online.", saved: "Your text is saved.",
+    correctNow: "Correct it now", noKey: "No API key yet? Copy your text with the task and paste it into the Claude app.", copy: "Copy for the Claude app",
+    yourText: "Your text", clean: "Your text without mistakes", model: "One good answer", modelLater: "You see a good answer after your second version.", repeat: "Do it again",
+    forClaudeApp: "Please mark this practice email for the exam telc Deutsch B1. I am between A2 and B1. Tell me: which of the four points are covered, a mark from A to D for task, communication and accuracy, and a list of my real mistakes with the corrected sentence and a short reason in simple English. Do not list things that are correct, and do not write a new email for me.",
+  },
+
+  /** What can go wrong with a correction. `check` is shown when only the key was tested and there is no text. */
+  problem: {
+    key: "Claude did not accept the API key. Check it in Settings.",
+    permission: "This API key is not allowed to use Claude Opus 5.6. Check its workspace in the Claude Console.",
+    limit: ["Too many requests or the spending limit is reached.", "Your text is saved.", "Try again later."],
+    credit: ["There is no API credit left.", "Your text is saved.", "Add credit or wait for next month’s."],
+    connection: ["No connection to Claude.", "Your text is saved and will be corrected when you are online.", ""],
+    busy: ["Claude is busy right now.", "Your text is saved.", "Try again in a few minutes."],
+    incomplete: ["The correction did not arrive complete.", "Your text is saved.", "Try again."],
+    noKey: "Add your API key in Settings first. Your text is saved.",
+    refused: "Claude would not correct this text. Try changing its content.",
+  },
+
+  set: {
+    exam: "Exam", registered: "I have registered",
+    corrections: "Corrections by Claude",
+    keySaved: (end: string, spent: string) => `A key ending in ${end} is saved. Spent so far: about $${spent}.`,
+    keyNone: "Your emails are corrected with your own Claude API key. Create a separate key with a monthly limit in the Claude Console and paste it here. It stays on this iPhone and is never part of a saved copy.",
+    removeKey: "Remove the key", keyRemoved: "The key is removed.", key: "API key", checkKey: "Check and save the key", checking: "Checking the key with Claude.", keyWorks: "The key works and is saved on this iPhone.",
+    copy: "Save a copy", lastCopy: (date: string) => `Last copy: ${date}.`, noCopy: "No copy saved yet.", copyWhy: "Your progress lives only on this iPhone, so save a copy to Files once a week.",
+    load: "Load a saved copy", badCopy: "This file is not a copy from this app, or it is damaged. Your progress has not changed.",
+    incoming: (words: number, emails: number) => `This copy has ${plural(words, "word")} and ${plural(emails, "email")}. It replaces everything on this iPhone.`,
+    replace: "Replace my progress", keep: "Keep what I have", loaded: "The copy is loaded.",
+    voice: "German voice", voiceHow: "Listen once. If it sounds unclear, download a better German voice on your iPhone: Settings, Accessibility, Read & Speak, Voices.", sample: "Play a sample",
+    placement: "Starting test", placementAgain: "Take it again", placementTake: "Take the starting test",
+    reports: "Reported mistakes", copyList: "Copy the list",
+  },
+};
+export type Texts = typeof en;

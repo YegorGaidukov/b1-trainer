@@ -1,5 +1,6 @@
 import type { Exercise, GrammarTopic, Word } from "../content";
 import type { WritingTask } from "../content/writing";
+import { tr } from "./lang";
 import type { Correction, State } from "./types";
 
 /** Fisher-Yates. `random` can be fixed in tests. */
@@ -47,11 +48,11 @@ export function acceptedForms(w: Word): string[] {
   return [...new Set([w.de, core.join(" "), core.at(-1)!])];
 }
 
-/** Three wrong meanings of the same kind of word, from the same theme where possible. */
+/** The meaning and three wrong ones of the same kind of word, from the same theme where possible, in the chosen language. */
 export function meanings(w: Word, words: Word[], random?: () => number): string[] {
-  const same = shuffle(words.filter((x) => x.kind === w.kind && x.id !== w.id && x.en !== w.en), random);
+  const same = shuffle(words.filter((x) => x.kind === w.kind && x.id !== w.id && tr(x.meaning) !== tr(w.meaning)), random);
   const near = [...same.filter((x) => x.theme === w.theme), ...same.filter((x) => x.theme !== w.theme)];
-  return shuffle([w.en, ...near.slice(0, 3).map((x) => x.en)], random);
+  return shuffle([w, ...near.slice(0, 3)].map((x) => tr(x.meaning)), random);
 }
 
 const tokens = (t: string): string[] => t.toLocaleLowerCase("de").match(/[\p{L}]+/gu) ?? [];

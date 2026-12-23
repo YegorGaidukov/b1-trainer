@@ -1,3 +1,4 @@
+import { deviceLang } from "./lang";
 import { emptyState } from "./state";
 import type { State } from "./types";
 
@@ -30,7 +31,7 @@ const put = (key: string, value: unknown) => run<void>("readwrite", (s) => (valu
 export const loadState = async (): Promise<State> => {
   const s = await get<State>("state");
   const base = emptyState();
-  return s ? { ...base, ...s, settings: { ...base.settings, ...s.settings } } : base;
+  return s ? { ...base, ...s, settings: { ...base.settings, ...s.settings } } : { ...base, settings: { ...base.settings, lang: deviceLang() } };
 };
 export const saveState = (s: State) => put("state", s);
 /** The key lives apart from the state, so no backup can contain it. */

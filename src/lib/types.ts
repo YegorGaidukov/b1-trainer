@@ -1,3 +1,5 @@
+import type { Lang } from "./lang";
+
 export type Topic =
   | "word-order" | "connectors" | "perfect" | "cases" | "adjectives" | "verb-prepositions" | "relative" | "zu-infinitive"
   | "konjunktiv" | "passive" | "vocabulary" | "spelling" | "register" | "other";
@@ -21,7 +23,8 @@ export interface ExResult { right: number; wrong: number; last: number }
 
 export interface State {
   v: 1;
-  settings: { examDate: string | null; place: string; registerBy: string | null; registered: boolean; minutes: 60 | 90 | 120; startedOn: string | null };
+  /** `lang` is missing in copies saved before there was a choice. It means English. */
+  settings: { lang?: Lang; examDate: string | null; place: string; registerBy: string | null; registered: boolean; minutes: 60 | 90 | 120; startedOn: string | null };
   cards: Record<string, SrsCard>;
   mistakes: Record<string, MistakeCard>;
   exercises: Record<string, ExResult>;

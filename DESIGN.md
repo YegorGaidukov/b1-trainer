@@ -57,7 +57,7 @@ Inter Tight, included with the app so that it works offline. 1rem is 18 px.
 | `--lead` | 1.15rem | Introductions, German sentences, stories, answer fields |
 | `--title` | 1.5rem | Screen title, answers to choose from, list items |
 | `--heading` | 1.95rem | Section headings, sentences with a gap, topics on Today |
-| `--big` | up to 2.7rem | The next topic, the English word to translate, minutes, the word in the reading panel |
+| `--big` | up to 2.7rem | The next topic, the word to translate, minutes, the word in the reading panel |
 | `--display` | up to 3.65rem | The one big word |
 
 - Weights: 300 for numbers, 400 for text and articles, 500 for headings and names, 600 only for a word inside a sentence.
@@ -111,7 +111,9 @@ Motion shows where you are going or what has changed, and only that. It never pl
 
 ## Words in the interface
 
-- Topics are named in German (Wörter, Grammatik, Schreiben, Prüfung, Lesen). Instructions and buttons are in simple English.
+- Topics are named in German (Wörter, Grammatik, Schreiben, Prüfung, Lesen). They are the same in both languages. Instructions and buttons are in simple English or in Russian, as chosen in Settings.
+- No text is written in a screen. It goes into `src/text/en.ts` and `src/text/ru.ts`, and the screen asks for it with `t()` while it draws. Russian says «вы» to the learner.
+- Russian is often longer. Check a new screen in both languages.
 - A button says what happens: "Start 20 exercises", "Check", "Next word".
 - After a mistake: "Not yet", then what was written, the right answer and one sentence why. No "Wrong", no exclamation marks.
 
