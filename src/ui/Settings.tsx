@@ -71,9 +71,9 @@ export function Settings() {
       <article class="read settings">
         <section><Language /></section>
         <section><h2>{x.exam}</h2>
-          <label>{t().examDate}<input type="date" value={s.settings.examDate ?? ""} onChange={(e) => set({ examDate: e.currentTarget.value || null })} /></label>
-          <label>{t().place}<input value={s.settings.place} autocomplete="off" onChange={(e) => set({ place: e.currentTarget.value.trim() })} /></label>
-          <label>{t().registerBy}<input type="date" value={s.settings.registerBy ?? ""} onChange={(e) => set({ registerBy: e.currentTarget.value || null })} /></label>
+          <label>{t().examDate}<input type="date" class={s.settings.examDate ? "" : "no-date"} placeholder={t().pickDate} value={s.settings.examDate ?? ""} onChange={(e) => set({ examDate: e.currentTarget.value || null })} /></label>
+          <label>{t().place}<input placeholder={t().placeHint} value={s.settings.place} autocomplete="off" onChange={(e) => set({ place: e.currentTarget.value.trim() })} /></label>
+          <label>{t().registerBy}<input type="date" class={s.settings.registerBy ? "" : "no-date"} placeholder={t().pickDate} value={s.settings.registerBy ?? ""} onChange={(e) => set({ registerBy: e.currentTarget.value || null })} /></label>
           <label class="tick"><input type="checkbox" checked={s.settings.registered} onChange={(e) => set({ registered: e.currentTarget.checked })} />{x.registered}</label>
           <fieldset><legend>{t().timePerDay}</legend><div class="choice">{([60, 90, 120] as const).map((m) => <label key={m}><input type="radio" name="m" checked={s.settings.minutes === m} onChange={() => set({ minutes: m })} /><span>{m} {t().min}</span></label>)}</div></fieldset>
         </section>
@@ -81,7 +81,7 @@ export function Settings() {
           <p>{apiKey ? x.keySaved(apiKey.slice(-4)) : x.keyNone}</p>
           {(apiKey || s.spent > 0) && <Usage />}
           {apiKey ? <Button quiet onClick={async () => { await setKey(""); setKeyNote(x.keyRemoved); }}>{x.removeKey}</Button>
-            : <form onSubmit={(e) => { e.preventDefault(); void addKey(); }}><label>{x.key}<input type="password" autocomplete="off" value={key} onInput={(e) => setKeyText(e.currentTarget.value)} /></label><Button type="submit" disabled={busy || !key.trim()}>{x.checkKey}</Button></form>}
+            : <form onSubmit={(e) => { e.preventDefault(); void addKey(); }}><label>{x.key}<input type="password" placeholder="sk-ant-..." autocomplete="off" value={key} onInput={(e) => setKeyText(e.currentTarget.value)} /></label><Button type="submit" disabled={busy || !key.trim()}>{x.checkKey}</Button></form>}
           {keyNote && <p role="status">{keyNote}</p>}
         </section>
         <section><h2>{x.copy}</h2>

@@ -20,9 +20,9 @@ export function Setup() {
       <p class="lead">{x.intro}</p></div>
       <form onSubmit={(e) => { e.preventDefault(); begin(); }}>
         <Language />
-        <label>{t().examDate}<input type="date" min={today} value={exam} onInput={(e) => setExam(e.currentTarget.value)} /></label>
-        <label>{t().place}<input value={place} autocomplete="off" onInput={(e) => setPlace(e.currentTarget.value)} /></label>
-        <label>{t().registerBy}<input type="date" value={by} onInput={(e) => setBy(e.currentTarget.value)} /></label>
+        <label>{t().examDate}<input type="date" class={exam ? "" : "no-date"} placeholder={t().pickDate} min={today} value={exam} onInput={(e) => setExam(e.currentTarget.value)} /></label>
+        <label>{t().place}<input placeholder={t().placeHint} value={place} autocomplete="off" onInput={(e) => setPlace(e.currentTarget.value)} /></label>
+        <label>{t().registerBy}<input type="date" class={by ? "" : "no-date"} placeholder={t().pickDate} value={by} onInput={(e) => setBy(e.currentTarget.value)} /></label>
         <fieldset><legend>{t().timePerDay}</legend>
           <div class="choice">{([60, 90, 120] as const).map((m) => <label key={m}><input type="radio" name="m" checked={minutes === m} onChange={() => setMinutes(m)} /><span>{m} {t().min}</span></label>)}</div>
         </fieldset>

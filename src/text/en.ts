@@ -12,7 +12,7 @@ export const en = {
   settings: "Settings", close: "Close", listen: "Listen", min: "min", backToToday: "Back to today", doneToday: "Done for today",
   of: (at: number, total: number) => `${at} of ${total}`,
   report: "Report a mistake", reported: "Noted. It is in Settings.",
-  examDate: "Exam date", place: "Where", registerBy: "Last day to register", timePerDay: "Time per day", language: "Language",
+  examDate: "Exam date", pickDate: "Choose a date", place: "Where", placeHint: "City or school", registerBy: "Last day to register", timePerDay: "Time per day", language: "Language",
 
   app: {
     broken: "Your progress could not be opened", brokenMore: "Nothing is lost. Close the app completely and open it again. If this keeps happening, restart your iPhone.",
@@ -74,11 +74,11 @@ export const en = {
   },
 
   ask: {
-    open: "Ask Claude", tip: "Something unclear? Select it and ask Claude.",
+    open: "Ask Mephi", tip: "Something unclear? Select it and ask Mephi.",
     more: "More examples", simpler: "Simpler", question: "Ask something else", send: "Send the question",
     thinking: "One moment.", again: "Try again",
-    noKey: "Claude explains this with your own API key. Add the key in Settings first.", toSettings: "Open Settings",
-    refused: "Claude would not answer this. Try another question.", failed: "The answer did not arrive complete. Try again.",
+    noKey: "Mephi runs on Claude and needs your API key. Add it in Settings.", toSettings: "Open Settings",
+    refused: "Mephi would not answer this. Try another question.", failed: "The answer did not arrive complete. Try again.",
   },
 
   exam: {

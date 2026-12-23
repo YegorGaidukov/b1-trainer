@@ -9,7 +9,7 @@ Main device: iPhone 16, opened from the home screen. That is 393 pt wide and abo
 1. **One card per screen.** The card holds the thing you act on or came to see. Everything else is plain text on the ground, separated by space or a thin line. The only screen with several cards is Today, because there every topic is a choice.
 2. **Colour has a meaning.** A strong colour says der, die, das or "your turn". Never use one as decoration.
 3. **One big word.** Each screen has one thing in a large size. What stands beside it is small.
-4. **Nothing decorative.** No shadows, gradients, tilts, borders around cards, emoji or illustrations.
+4. **Nothing decorative.** No shadows, gradients, tilts, borders around cards, emoji or illustrations. The one exception is Mephi, and only where he speaks.
 
 ## Colour
 
@@ -54,7 +54,7 @@ Inter Tight, included with the app so that it works offline. 1rem is 18 px.
 |---|---|---|
 | `--small` | 0.92rem | Second lines, translations, small actions |
 | `--body` | 1rem | Explanations, rules, buttons |
-| `--lead` | 1.15rem | Introductions, German sentences, stories, the question to Claude |
+| `--lead` | 1.15rem | Introductions, German sentences, stories, the question to Mephi |
 | `--title` | 1.5rem | Screen title, answers to choose from or to type, list items |
 | `--heading` | 1.95rem | Section headings, sentences with a gap, topics on Today |
 | `--big` | up to 2.7rem | The next topic, the word to translate, minutes, the word in the reading panel |
@@ -81,7 +81,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 
 - A new screen slides in from the right over the old one. Going back slides it out to the right again. `Stack` does this for every screen in `App`, so a screen needs nothing of its own.
 - Swiping to the right anywhere on a screen does what its close button does. Give `Session` the property `stay` where leaving by accident would lose answers, as in the starting test.
-- The reading panel and the panel of Claude rise from the bottom when they open. Tapping another word fades the new one in.
+- The reading panel and the panel of Mephi rise from the bottom when they open. Tapping another word fades the new one in.
 - In an exercise nothing changes its place. The question stays where it is when the answer comes, and the next question starts in the same place. Give a card the space it needs after the answer from the beginning, with `Swap` or `Gap`.
 - What changes in its place fades, with `--fade` (0.28 seconds). New content has the class `appear`, and a `key` so that it is drawn again.
 - What moves across the screen uses one curve, `cubic-bezier(0.32, 0.72, 0, 1)`, and at most 0.34 seconds.
@@ -96,7 +96,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `.card` with `lilac`, `pink`, `stone`, `black`, `der`, `die`, `das` or `plain` | The one card. The class also sets the right text colours inside |
 | `FitWord` | The one big word |
 | `Options` and `Option` | Answers to tap, all in one lilac card |
-| `AnswerField` | An answer to type, with ä ö ü ß. No box inside the card: the text stands on the lilac, over a line. Fields in forms and panels are also only a line, never a white box |
+| `AnswerField` | An answer to type, with ä ö ü ß. No box inside the card: the text stands on the lilac. No field has a box or a line, also not in forms and panels, so an empty field always needs a hint (`placeholder`) |
 | `Outcome` | Result of an answer: lilac when right, black with the right answer when not |
 | `.word-card`, with `.tuck` after it | A word, before and after the answer. Before, it has no colour. After a mistake a black card comes out from under it, and the word keeps the colour of its gender |
 | `Articles` | der, die and das in their colours, above every noun that has a card |
@@ -106,7 +106,8 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `useAnswer` | What was typed or chosen, and whether it was right. Empty again for every new exercise |
 | `Button` | Main action, one per screen. `forward` adds the arrow and is for moving on. `quiet` is the second choice |
 | `.foot` | Bar at the bottom with the main button |
-| `Sidekick` | "Ask Claude". Appears over the bottom bar while text is selected on a learning screen, and opens a panel with the explanation, More examples, Simpler and a field for questions. A new learning screen has to be added to `SCREENS` in `Sidekick.tsx`. Before an exercise is answered it only gives hints, so mark an open exercise with `Options` or `AnswerField` |
+| `Sidekick` | "Ask Mephi". Appears over the bottom bar while text is selected on a learning screen, and opens a panel with the explanation, More examples, Simpler and a field for questions. A new learning screen has to be added to `SCREENS` in `Sidekick.tsx`. Before an exercise is answered it only gives hints, so mark an open exercise with `Options` or `AnswerField` |
+| `Mascot` | Mephi, the face of the sidekick: beside the title of its panel and beside the tip in Grammatik, nowhere else. Black, no strong colour; his eyes are holes and show the surface. Only the pupils move: he glances up, and down once there is an answer to read. The interface says Mephi («Мефи», never declined) for the helper, and Claude wherever it is about the key, the costs, the emails or where text is sent |
 | `.link` | Small action in plain text, such as Listen or Report a mistake |
 | `.usage-bar` | In Settings, what Claude cost this month. Black for emails, grey for questions, no strong colour |
 | `Minutes` | How long something takes, as a thin number |

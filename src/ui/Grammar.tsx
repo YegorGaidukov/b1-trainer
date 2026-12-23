@@ -2,7 +2,7 @@ import { useMemo, useState } from "preact/hooks";
 import { TOPICS, type Exercise, type GrammarTopic } from "../content";
 import { checkAnswer, type Verdict } from "../lib/answer";
 import { grammarSession, mastery, nextTopic, shuffle } from "../lib/practice";
-import { announce, AnswerField, Button, FitWord, Gap, Option, Options, Outcome, Report, Session, useAnswer } from "./parts";
+import { announce, AnswerField, Button, FitWord, Gap, Mascot, Option, Options, Outcome, Report, Session, useAnswer } from "./parts";
 import { tr } from "../lib/lang";
 import { t } from "../text";
 import { getLive, go, log, update, useLive } from "./store";
@@ -38,7 +38,7 @@ export function Grammar() {
       <article class="read">
         <div class="card lilac"><h2>{tr(topic.title)}</h2><p class="lead">{tr(topic.purpose)}</p></div>
         <Rules topic={topic} />
-        <p class="small">{t().ask.tip}</p>
+        <div class="ask-tip"><Mascot /><p class="small">{t().ask.tip}</p></div>
         <details><summary>{t().grammar.other}</summary>
           <ul class="list">{TOPICS.map((x) => <li key={x.id}><button type="button" aria-current={x === topic} onClick={() => { setTopic(x); window.scrollTo(0, 0); }}><span>{tr(x.title)}</span><span class="small">{t().grammar.mastery(Math.round(mastery(state, x) * x.exercises.length), x.exercises.length)}</span></button></li>)}</ul>
         </details>

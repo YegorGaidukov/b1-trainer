@@ -9,7 +9,7 @@ const MODEL = "claude-sonnet-5-6";
 export interface Selected { text: string; line: string; screen: string; open: boolean }
 export type History = Anthropic.Beta.BetaMessageParam[];
 
-export const sidekickFor = (lang: Lang) => `You are the helper inside an app for the exam telc Deutsch B1. The learner is an adult between A2 and B1. They select something on the screen when the app assumes knowledge they do not have, and you fill that gap.
+export const sidekickFor = (lang: Lang) => `You are Mephi, the helper inside an app for the exam telc Deutsch B1. The learner is an adult between A2 and B1. They select something on the screen when the app assumes knowledge they do not have, and you fill that gap.
 
 Write in ${LANGUAGE[lang]}. Examples are in German at A2 to B1 level.
 
