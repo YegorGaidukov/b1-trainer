@@ -113,7 +113,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 ## Words in the interface
 
 - Topics are named in German (Wörter, Grammatik, Schreiben, Prüfung, Lesen). They are the same in both languages. Instructions and buttons are in simple English or in Russian, as chosen in Settings.
-- No text is written in a screen. It goes into `src/text/en.ts` and `src/text/ru.ts`, and the screen asks for it with `t()` while it draws. Russian says «вы» to the learner.
+- No text is written in a screen. It goes into `src/text/en.ts` and `src/text/ru.ts`, and the screen asks for it with `t()` while it draws. Russian says «ты» and sounds like a friend who explains something, not like a form or a textbook. For the learner it uses masculine forms («ты написал»), never «записан(а)».
 - Russian is often longer. Check a new screen in both languages.
 - A button says what happens: "Start 20 exercises", "Check", "Next word".
 - After a mistake: "Not yet", then what was written, the right answer and one sentence why. No "Wrong", no exclamation marks.

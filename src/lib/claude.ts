@@ -23,7 +23,10 @@ const Schema = z.object({
 
 const LANGUAGE: Record<Lang, string> = { en: "simple English", ru: "simple Russian" };
 
-export const systemFor = (lang: Lang) => `You mark practice emails for the exam telc Deutsch B1. The writer is an adult learner between A2 and B1 whose explanations should be in ${LANGUAGE[lang]}.
+/** How the app talks to the learner, see DESIGN.md. */
+const TONE: Record<Lang, string> = { en: "", ru: " Write that Russian the way a friend would explain it: casual and natural, «ты» to the learner, masculine forms (ты написал, ты забыл), no textbook phrases." };
+
+export const systemFor = (lang: Lang) => `You mark practice emails for the exam telc Deutsch B1. The writer is an adult learner between A2 and B1 whose explanations should be in ${LANGUAGE[lang]}.${TONE[lang]}
 
 Mark three criteria from A (best) to D:
 - task: are the four points covered? A: all four, developed. B: three points, or four but some only touched. C: two. D: the text does not fit the task, or covers one point or none.

@@ -17,8 +17,8 @@ describe("Russian", () => {
     const all = [...WORDS.flatMap((w) => [w.meaning, w.sentenceMeaning]),
       ...TOPICS.flatMap((t) => [t.title, t.purpose, ...t.rules, ...t.examples.map((e) => e.meaning), ...t.exercises.map((e) => e.why)]),
       ...STORIES.map((s) => s.about), ...STORIES.map((s) => s.author)];
-    // 29 texts name only German forms, such as "sehen, sah, gesehen.". One more means something was left untranslated.
-    expect(all.filter((b) => !/[а-яё]/i.test(b.ru)).map((b) => b.ru)).toHaveLength(29);
+    // 23 texts name only German forms, such as "sehen, sah, gesehen.". One more means something was left untranslated.
+    expect(all.filter((b) => !/[а-яё]/i.test(b.ru)).map((b) => b.ru)).toHaveLength(23);
     for (const b of all) expect(b.ru).not.toBe("");
   });
   it("is there for every common word of the stories", () => {
