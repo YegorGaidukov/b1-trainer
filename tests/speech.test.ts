@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { say, stopSaying, type Sound } from "../src/lib/speech";
 
-type Said = { text: string; voice?: { name: string }; onstart?: () => void; onend?: () => void; onerror?: () => void };
+type Said = { text: string; lang?: string; voice?: { name: string }; onstart?: () => void; onend?: () => void; onerror?: () => void };
 const anna = { name: "Anna", lang: "de-DE" }, eddy = { name: "Eddy", lang: "de-DE" }, daniel = { name: "Daniel", lang: "en-GB" };
 let spoken: Said[], log: Sound[], synth: { speaking: boolean; pending: boolean; paused: boolean; cancel: ReturnType<typeof vi.fn>; resume: ReturnType<typeof vi.fn>; speak: (u: Said) => void; getVoices: () => object[] };
 const tell = (s: Sound) => { log.push(s); };
@@ -21,7 +21,6 @@ describe("reading aloud", () => {
   it("speaks at once, inside the tap, and does not cancel when nothing is playing", () => {
     say("Guten Tag", tell);
     expect(spoken.map((u) => u.text)).toEqual(["Guten Tag"]);
-    expect(spoken[0].voice?.name).toBe("Anna");
     expect(synth.cancel).not.toHaveBeenCalled();
     start(spoken[0]); finish(spoken[0]);
     expect(log).toEqual(["on", "off"]);
@@ -36,10 +35,18 @@ describe("reading aloud", () => {
     spoken[0].onerror?.(); // the late report of the stopped text changes nothing
     expect(log).toEqual(["on"]);
   });
-  it("tries without a voice when the chosen one stays silent, then says that it failed", () => {
+  it("leaves the voice to the phone, also once the list of voices has arrived", () => {
+    const voices = synth.getVoices;
+    synth.getVoices = () => []; say("eins"); start(spoken[0]); finish(spoken[0]);
+    synth.getVoices = voices; say("zwei"); start(spoken[1]); finish(spoken[1]);
+    say("drei"); start(spoken[2]); say("vier"); vi.advanceTimersByTime(250);
+    expect(spoken).toHaveLength(4);
+    for (const u of spoken) { expect(u.voice).toBeUndefined(); expect(u.lang).toBe("de-DE"); }
+  });
+  it("tries a German voice from the list when the phone's own stays silent, then says that it failed", () => {
     say("Hallo", tell);
     vi.advanceTimersByTime(2600);
-    expect(spoken).toHaveLength(2); expect(spoken[1].voice).toBeUndefined(); expect(log).toEqual(["on"]);
+    expect(spoken).toHaveLength(2); expect(spoken[1].voice?.name).toBe("Anna"); expect(log).toEqual(["on"]);
     vi.advanceTimersByTime(2600);
     expect(log).toEqual(["on", "failed"]);
   });
