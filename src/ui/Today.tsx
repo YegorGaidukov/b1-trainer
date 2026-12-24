@@ -24,18 +24,18 @@ export function Today() {
   const topic = nextTopic(s, TOPICS);
   const task = currentTask(s);
   const part = nextPart(s, SETS);
-  const { examDate, registerBy, registered, place } = s.settings;
+  const { examDate, registerBy, registered } = s.settings;
   const left = examDate ? daysBetween(today, examDate) : null;
   const regLeft = registerBy && !registered ? daysBetween(today, registerBy) : null;
   const fresh = queue.filter((q) => q.isNew).length;
 
-  const steps: { screen: Screen; word: string; done: boolean; line: string; more?: string; min: number }[] = [
+  const steps: { screen: Screen; word: string; done: boolean; line?: string; more?: string; min: number }[] = [
     { screen: "words", word: "Wörter", done: queue.length === 0, line: x.words(queue.length), more: fresh ? x.fresh(fresh) : undefined, min: Math.max(1, Math.round(queue.length / 3)) },
     { screen: "tenses", word: "Zeiten", done: forms.length === 0, line: x.forms(forms.length), more: x.formsMore, min: Math.max(1, Math.round(forms.length / 3)) },
     { screen: "grammar", word: "Grammatik", done: day.grammar >= SESSION, line: tr(topic.title), more: tr(topic.purpose), min: 20 },
     { screen: "writing", word: "Schreiben", done: day.writing > 0, line: TASKS.find((k) => k.id === task)!.title, more: apiKey ? undefined : x.needKey, min: 30 },
     { screen: "reading", word: "Lesen", done: (day.reading ?? 0) > 0, line: t().reading.parts[part.part], more: t().reading.where(part.set, part.part), min: PARTS[part.part].minutes },
-    { screen: "exam", word: "Prüfung", done: day.exam > 0, line: x.exam, min: 20 },
+    { screen: "exam", word: "Prüfung", done: day.exam > 0, min: 20 },
   ];
   const next = steps.findIndex((step) => !step.done);
   const backupDue = s.settings.startedOn! !== today && daysBetween(s.settings.startedOn!, today) >= 7 && Date.now() - Math.max(s.lastBackup ?? 0, upload?.last ?? 0) > 7 * 86_400_000;
@@ -47,7 +47,7 @@ export function Today() {
         <button type="button" class="link" onClick={() => go("settings")}>{t().settings}</button>
       </header>
       {regLeft !== null && <div class="note">{regLeft >= 0
-        ? <p>{x.register(place, niceDate(registerBy!), regLeft)}</p>
+        ? <p>{x.register(niceDate(registerBy!), regLeft)}</p>
         : <p>{x.registerOver(niceDate(registerBy!))}</p>}
         <button type="button" class="link" onClick={() => update((d) => { d.settings.registered = true; })}>{x.registered}</button></div>}
       {s.placement === "todo" && <div class="note"><p>{x.placement}</p><button type="button" class="link" onClick={() => go("placement")}>{x.takePlacement}</button></div>}
@@ -58,19 +58,19 @@ export function Today() {
         {steps.map((step, i) => (
           <li key={step.screen} class={step.done ? "done" : i === next ? "next" : step.screen}>
             <button type="button" onClick={() => go(step.screen)}>
-              {step.done ? <span class="row"><span class="word" lang="de">{step.word}</span><span class="line">{step.screen === "words" || step.screen === "tenses" ? x.doneNow : t().doneToday} <Check /></span></span>
+              {step.done ? <span class="row"><span class="word" lang="de">{step.word}</span><span class="line"><span class="hidden">{step.screen === "words" || step.screen === "tenses" ? x.doneNow : t().doneToday}</span><Check /></span></span>
                 : i === next ? <>
                   <span class="top"><span class="line">{step.line}{step.more && <><br />{step.more}</>}</span><Arrow size={34} /></span>
                   <span class="row"><span class="word" lang="de">{step.word}</span><Minutes n={step.min} /></span>
                 </> : <>
                   <span class="row"><span class="word" lang="de">{step.word}</span><Minutes n={step.min} /></span>
-                  <span class="line">{step.line}</span>
+                  {step.line && <span class="line">{step.line}</span>}
                 </>}
             </button>
           </li>
         ))}
         <li class="extra"><button type="button" onClick={() => go("stories")}>
-          <span class="row"><span class="word" lang="de">Geschichten</span><span class="line">{Object.values(s.reading ?? {}).some((r) => !r.done) ? x.goOnStory : x.stories}</span></span>
+          <span class="row"><span class="word" lang="de">Geschichten</span></span>
         </button></li>
       </ol>
     </main>

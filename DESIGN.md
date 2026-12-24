@@ -22,7 +22,7 @@ The app is always light, also when the iPhone is in dark mode.
 | `--soft` | `#595956` | Second line, translations, hints |
 | `--edge` | `#7b7b77` | Outline of outlined buttons and choices |
 | `--paper` | `#f8f8f6` | Panels, Lesen on Today when it is not next, Geschichten, and the filled gap on a coloured card |
-| `--done` | `#dbdbd8` | Finished topics |
+| `--done` | `#dbdbd8` | Finished topics, with only a check mark beside the name |
 | `--black` | `#161616` | Mistakes and alerts |
 | `--btn` | `#0f0f0f` | Main button |
 
