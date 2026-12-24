@@ -59,7 +59,7 @@ export function Writing() {
 }
 
 const Brief = ({ task }: { task: WritingTask }) => <>
-  <blockquote class="card pink message" lang="de">{task.incoming}</blockquote>
+  <blockquote class="card message" lang="de">{task.incoming}</blockquote>
   <ol class="points" lang="de">{task.points.map((p) => <li key={p}>{p}</li>)}</ol>
 </>;
 
@@ -106,7 +106,7 @@ function Corrections({ c, hideAnswers }: { c: Correction; hideAnswers?: boolean 
 function Marks({ c, task }: { c: Correction; task: WritingTask }) {
   const score = writingScore(c.marks), x = t().writing;
   return <>
-    <div class="card lilac"><FitWord as="h2" text={`${score} von ${WRITING_MAX}`} />
+    <div class="card topic"><FitWord as="h2" text={`${score} von ${WRITING_MAX}`} />
     <p class="lead">{c.marks.task === "D" ? x.offTask : c.marks.accuracy === "D" ? x.tooManyMistakes : score >= WRITING_MAX * 0.6 ? x.pass : x.fail}</p></div>
     <dl class="marks"><dt>{x.task}</dt><dd>{x.mark[c.marks.task]}</dd><dt>{x.style}</dt><dd>{x.mark[c.marks.communication]}</dd><dt>{x.accuracy}</dt><dd>{x.mark[c.marks.accuracy]}</dd></dl>
     {c.points.some((p) => !p.covered) && <><h3>{x.missing}</h3><ul class="rules">{c.points.map((p, i) => p.covered ? null : <li key={i}><span lang="de">{task.points[i]}</span> {p.comment}</li>)}</ul></>}
@@ -130,7 +130,7 @@ function Result({ task, entry, onRewrite, onAgain }: { task: WritingTask; entry:
           {second && before && <p>{x.compare(writingScore(before.marks), before.corrections.length, writingScore(c.marks), c.corrections.length)}</p>}
           <h3>{c.corrections.length ? `${x.mistakes} (${c.corrections.length})` : x.mistakes}</h3><Corrections c={c} />
           {!second && c.corrections.length > 0 && <p class="small">{x.comeBack}</p>}
-        </> : busy ? <div class="card lilac"><FitWord as="h2" text="Moment" /><p class="lead">{x.readingMore}</p></div>
+        </> : busy ? <div class="card topic"><FitWord as="h2" text="Moment" /><p class="lead">{x.readingMore}</p></div>
           : <>
             <h2>{x.notYet}</h2>
             <p>{problem ?? (entry.waiting ? x.waiting : x.saved)}</p>

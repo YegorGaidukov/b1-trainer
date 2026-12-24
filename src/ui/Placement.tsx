@@ -20,7 +20,7 @@ export function Placement() {
 
   if (step < 0) return (
     <Session title={t().placement.title} onClose={leave}>
-      <section class="card lilac end"><FitWord as="h2" text="Wo stehst du?" /><div><p class="lead">{t().placement.intro}</p><p>{t().placement.honest}</p></div></section>
+      <section class="card topic end"><FitWord as="h2" text="Wo stehst du?" /><div><p class="lead">{t().placement.intro}</p><p>{t().placement.honest}</p></div></section>
       <div class="foot"><Button quiet onClick={leave}>{t().placement.skip}</Button><Button forward onClick={() => setStep(0)}>{t().placement.start}</Button></div>
     </Session>
   );
@@ -28,7 +28,7 @@ export function Placement() {
     const weakest = TOPICS.filter((t) => wrong[t.id]).sort((a, b) => wrong[b.id] - wrong[a.id]);
     return (
       <Session title={t().placement.title} onClose={() => go("today")}>
-        <section class="card lilac end"><FitWord as="h2" text="Los geht’s" /><div><p class="lead">{t().placement.result(known, items.length - Object.values(wrong).reduce((a, b) => a + b, 0))}</p>
+        <section class="card topic end"><FitWord as="h2" text="Los geht’s" /><div><p class="lead">{t().placement.result(known, items.length - Object.values(wrong).reduce((a, b) => a + b, 0))}</p>
           {weakest.length > 0 && <><p>{t().placement.startWith}</p><ul class="rules">{weakest.slice(0, 3).map((x) => <li key={x.id}>{tr(x.title)}</li>)}</ul></>}</div></section>
         <div class="foot"><Button onClick={() => go("today")}>{t().placement.go}</Button></div>
       </Session>

@@ -58,7 +58,7 @@ export function Today() {
       {next < 0 && <p class="lead">{x.allDone}</p>}
       <ol class="stack">
         {steps.map((step, i) => (
-          <li key={step.screen} class={step.done ? "done" : `topic ${step.screen} ${i === next ? "next" : ""}`}>
+          <li key={step.screen} data-topic={step.screen} class={step.done ? "done" : i === next ? "topic next" : "topic"}>
             <button type="button" onClick={() => go(step.screen)}>
               {step.done ? <span class="row"><span class="word" lang="de">{step.word}</span><span class="line"><span class="hidden">{step.screen === "words" || step.screen === "tenses" ? x.doneNow : t().doneToday}</span><Check /></span></span>
                 : i === next ? <>

@@ -73,7 +73,7 @@ function Part({ of: ref }: { of: PartRef }) {
     return (
       <Session title={title} lang="de" sub={x.set(ref.set)} onClose={close}>
         <article class="read">
-          <div class="card lilac"><FitWord as="h2" text={x.points(pointsText(points))} /><p class="lead">{x.result(right, items.length, Math.max(1, Math.round(mine.seconds / 60)))}</p>{points < GOAL && <p>{x.goal}</p>}{!!mine.asked && <p>{x.asked(mine.asked)}</p>}</div>
+          <div class="card topic"><FitWord as="h2" text={x.points(pointsText(points))} /><p class="lead">{x.result(right, items.length, Math.max(1, Math.round(mine.seconds / 60)))}</p>{points < GOAL && <p>{x.goal}</p>}{!!mine.asked && <p>{x.asked(mine.asked)}</p>}</div>
           {part === 2 && <details><summary>{x.readAgain}</summary>{article}</details>}
           <div class="review">{items.map((item, i) => {
             const ok = mine.given[i] === item.answer, ad = part === 3 && item.answer !== "x" ? set.ads[letters.indexOf(item.answer)] : null;
@@ -101,7 +101,7 @@ function Part({ of: ref }: { of: PartRef }) {
         <p class="small" lang="de">{TASK[2]}</p>
         <div><h2 lang="de">{set.article.title}</h2><p class="lead" lang="de">{set.article.sub}</p></div>
         {article}
-        <div class="card lilac options questions">{items.map((q, i) => <fieldset key={i} lang="de">
+        <div class="card topic options questions">{items.map((q, i) => <fieldset key={i} lang="de">
           <legend><span class="no">{first + i}</span> {q.text}</legend>
           <div class="pick">{set.article.questions[i].options.map((o, k) => <label key={o}>
             <input type="radio" name={`q${i}`} checked={mine.given[i] === letters[k]} onChange={() => pick(i, letters[k])} /><span class="letter-of">{letters[k]}</span><span>{o}</span>
@@ -120,7 +120,7 @@ function Part({ of: ref }: { of: PartRef }) {
       <article class="read part">
         <p class="small" lang="de">{TASK[part]}</p>
         {part === 1 && <div key={at} class="text appear" lang="de"><p><span class="no">{first + at}</span> {item.text}</p></div>}
-        <div class="card lilac options"><div class="pick" role="radiogroup" aria-label={`${x.item[part]} ${first + at}`}>{choices.map((c, k) => {
+        <div class="card topic options"><div class="pick" role="radiogroup" aria-label={`${x.item[part]} ${first + at}`}>{choices.map((c, k) => {
           const letter = letters[k], other = letter === "x" ? undefined : Object.keys(mine.given).find((n) => n !== String(at) && mine.given[n] === letter);
           return <label key={letter}>
             <input type="radio" name={`i${at}`} checked={mine.given[at] === letter} onChange={() => pick(at, letter)} />

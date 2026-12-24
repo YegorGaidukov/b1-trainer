@@ -23,7 +23,7 @@ export function MyWords() {
     <Session title={x.title} sub={x.count(words.length)} onClose={() => go("today")}>
       <article class="read">
         {!words.length && <p class="lead">{x.none}</p>}
-        {waits && <div class="card stone"><p role="status">{explaining ? x.busy : mineProblem ?? (apiKey ? x.offline : x.noKey)}</p>
+        {waits && <div class="card"><p role="status">{explaining ? x.busy : mineProblem ?? (apiKey ? x.offline : x.noKey)}</p>
           {!explaining && (apiKey ? <Button quiet onClick={() => void explainMarked()}>{x.again}</Button> : <Button quiet onClick={() => go("settings")}>{t().ask.toSettings}</Button>)}</div>}
         {words.length > 0 && <ul class="mine">{words.map((w) => <Entry key={w.id} w={w} />)}</ul>}
       </article>

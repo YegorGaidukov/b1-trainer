@@ -2,16 +2,16 @@
   /* Ground and text */
   --ground: #e9e9e7; --ink: #0f0f0f; --soft: #595956; --edge: #7b7b77;
   --paper: #f8f8f6; --paper-ink: #0f0f0f; --done: #dbdbd8; --black: #161616; --btn: #0f0f0f; --btn-text: #ffffff;
-  /* Strong colours: gender, and lilac for answering */
-  --der: #78b0f5; --die: #ff7340; --das: #8fcf9c; --lilac: #bdb0f8;
-  /* The topics, only on Today */
+  /* The six colours. Each is a topic, on Today and on its own screens */
   --words: #fab42a; --tenses: #0c76ff; --grammar: #ffb0d6; --writing: #ff5900; --reading: #acc4f9; --exam: #86986c;
-  /* Pale colours: cards inside a topic */
-  --pink: #f1cfc8; --stone: #cfc6b9;
+  /* Three of them are also the genders, wherever a noun has its article */
+  --der: #0c76ff; --die: #ff5900; --das: #86986c;
+  /* The topic of the screen, see data-topic. Where there is none, as in the setup, it is Wörter */
+  --topic: var(--words);
   /* Text on the coloured and on the black cards */
-  --on-colour: #0f0f0f; --on-colour-soft: #2f2f2c; --on-black: #ffffff; --on-black-soft: #c9c9c5;
+  --on-colour: #0f0f0f; --on-black: #ffffff; --on-black-soft: #c9c9c5;
   /* Under a marked word. Changes on cards, see .learn */
-  --mark: var(--lilac);
+  --mark: var(--words);
   /* Type: seven sizes, three trackings */
   --small: 0.92rem; --body: 1rem; --lead: 1.15rem; --title: 1.5rem; --heading: 1.95rem; --big: min(2.7rem, 12.4vw); --display: min(3.65rem, 16.8vw);
   --near: -0.012em; --snug: -0.028em; --tight: -0.042em;
@@ -54,9 +54,11 @@ svg { display: block; flex: none; }
 
 /* Cards. One per screen for the main thing, except on Today, where every topic has its own. */
 .card { margin: 0 var(--gutter); padding: 18px 16px; border-radius: var(--r); background: var(--paper); color: var(--paper-ink); }
-.lilac, .der, .die, .das, .plain, .pink, .stone { --ink: var(--on-colour); --soft: var(--on-colour-soft); --btn: var(--on-colour); --btn-text: var(--on-black); --rule: color-mix(in srgb, var(--on-colour) 24%, transparent); color: var(--ink); }
-.lilac { background: var(--lilac); } .der { background: var(--der); } .die { background: var(--die); } .das { background: var(--das); }
-.plain, .stone { background: var(--stone); } .pink { background: var(--pink); }
+/* Only full black is readable on all six colours, so there is no softer text on them. */
+.topic, .der, .die, .das, .plain { --ink: var(--on-colour); --soft: var(--on-colour); --btn: var(--on-colour); --btn-text: var(--on-black); --rule: color-mix(in srgb, var(--on-colour) 24%, transparent); color: var(--ink); }
+.topic, .plain { background: var(--topic); } .der { background: var(--der); } .die { background: var(--die); } .das { background: var(--das); }
+[data-topic="tenses"] { --topic: var(--tenses); } [data-topic="grammar"] { --topic: var(--grammar); } [data-topic="writing"] { --topic: var(--writing); }
+[data-topic="reading"] { --topic: var(--reading); } [data-topic="exam"] { --topic: var(--exam); }
 .black { --ink: var(--on-black); --soft: var(--on-black-soft); --rule: color-mix(in srgb, var(--on-black) 28%, transparent); background: var(--black); color: var(--ink); }
 
 .btn { min-height: 60px; padding: 12px 22px; display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; border-radius: 999px; background: var(--btn); color: var(--btn-text); font-weight: 500; font-size: var(--body); letter-spacing: var(--near); text-align: center; }
@@ -94,10 +96,7 @@ svg { display: block; flex: none; }
 .stack .line { margin-top: 6px; font-size: var(--small); color: var(--soft); }
 .min { font-size: var(--big); font-weight: 300; letter-spacing: var(--tight); line-height: 0.9; white-space: nowrap; }
 .min small { font-size: var(--small); font-weight: 400; letter-spacing: 0; }
-/* A topic keeps its colour when it is next, and loses it when it is done. Only full black is readable on all six. */
-.stack .topic { --soft: var(--on-colour); color: var(--on-colour); }
-.stack .words { background: var(--words); } .stack .tenses { background: var(--tenses); } .stack .grammar { background: var(--grammar); }
-.stack .writing { background: var(--writing); } .stack .reading { background: var(--reading); } .stack .exam { background: var(--exam); }
+/* A topic keeps its colour when it is next, and loses it when it is done. */
 /* Reading for fun is no task for today, so it is as low as a finished one. */
 .stack .extra { background: var(--paper); color: var(--paper-ink); }
 .stack .extra button { min-height: 0; padding-top: 16px; }
@@ -121,10 +120,10 @@ svg { display: block; flex: none; }
 .ask { gap: 12px; padding: 32px var(--side) 28px; }
 .prompt .fit { font-size: var(--big); line-height: 1.05; }
 .gap { font-size: var(--heading); letter-spacing: var(--tight); line-height: 1.24; text-wrap: pretty; overflow-wrap: break-word; }
-.gap b { font-weight: 500; padding: 0 0.16em 0.04em; border-radius: var(--r-mark); background: var(--lilac); color: var(--on-colour); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.gap b { font-weight: 500; padding: 0 0.16em 0.04em; border-radius: var(--r-mark); background: var(--topic); color: var(--on-colour); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .word-card .gap b { background: var(--paper); }
 .gap b.fixed, .word-card .gap b.fixed { background: var(--black); color: var(--on-black); }
-.blank { display: inline-block; width: 3.4em; height: 1em; margin: 0 2px; border-radius: var(--r-mark); background: var(--lilac); vertical-align: -0.16em; }
+.blank { display: inline-block; width: 3.4em; height: 1em; margin: 0 2px; border-radius: var(--r-mark); background: var(--topic); vertical-align: -0.16em; }
 .hint { font-size: var(--lead); color: var(--soft); }
 q { font-weight: 500; }
 
@@ -173,7 +172,7 @@ q { font-weight: 500; }
 .practice .mark { flex: none; width: 24px; padding-top: 10px; }
 .practice .hint { padding-top: 10px; border-top: 1px solid var(--rule); }
 .practice ol:not(:empty) + .hint { border-top: 0; }
-.typed { max-width: 100%; height: 36px; margin: 0 1px; padding: 0 0.3em; border: 0; border-radius: var(--r-mark); background: var(--lilac); color: var(--on-colour); font-weight: 500; -webkit-appearance: none; appearance: none; }
+.typed { max-width: 100%; height: 36px; margin: 0 1px; padding: 0 0.3em; border: 0; border-radius: var(--r-mark); background: var(--topic); color: var(--on-colour); font-weight: 500; -webkit-appearance: none; appearance: none; }
 .typed.wrong { background: var(--black); color: var(--on-black); }
 .typed:focus { outline: none; }
 .tools { display: flex; align-items: center; flex-wrap: wrap; gap: 0 26px; }
@@ -246,7 +245,7 @@ details > :not(summary) { margin-bottom: 14px; }
 .fixes { display: grid; gap: 18px; }
 .fixes li { display: grid; gap: 3px; }
 .fixes s { color: var(--soft); }
-.fixes b { font-weight: 500; padding: 0 4px; border-radius: var(--r-mark); background: var(--lilac); color: var(--on-colour); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.fixes b { font-weight: 500; padding: 0 4px; border-radius: var(--r-mark); background: var(--topic); color: var(--on-colour); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .letter { white-space: pre-line; }
 
 /* Reading as in the exam. The situation stays under the title while the adverts scroll. A chosen answer is black, like every choice. */
@@ -281,7 +280,7 @@ details > :not(summary) { margin-bottom: 14px; }
 .text { font-size: var(--lead); letter-spacing: var(--near); line-height: 1.62; display: grid; gap: 0.9em; }
 .text p { hyphens: auto; overflow-wrap: break-word; scroll-margin-top: calc(110px + env(safe-area-inset-top)); }
 .text [data-g] { cursor: pointer; border-radius: var(--r-mark); }
-.text .tapped { color: var(--on-colour); box-shadow: 0 0 0 3px var(--tap); background: var(--tap); --tap: var(--stone); }
+.text .tapped { color: var(--on-colour); box-shadow: 0 0 0 3px var(--tap); background: var(--tap); --tap: var(--topic); }
 .text .tapped.der { --tap: var(--der); } .text .tapped.die { --tap: var(--die); } .text .tapped.das { --tap: var(--das); }
 .story { padding-bottom: 60px; }
 .story:has(+ .sheet) { padding-bottom: 60dvh; }
@@ -325,8 +324,8 @@ details > :not(summary) { margin-bottom: 14px; }
 /* Holding a word marks it, so text on learning screens cannot be selected. See Touch.tsx. */
 .learn { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .learn :is(input, textarea) { -webkit-user-select: text; user-select: text; }
-:is(.lilac, .pink) { --mark: var(--paper); }
-.pick label:has(input:checked) { --mark: color-mix(in srgb, var(--lilac) 45%, var(--black)); }
+:is(.topic, .der, .die, .das) { --mark: var(--paper); }
+.pick label:has(input:checked) { --mark: color-mix(in srgb, var(--words) 45%, var(--black)); }
 
 .mine { list-style: none; }
 .mine li { padding: 18px 0 8px; display: grid; gap: 4px; border-top: 1px solid var(--rule); }

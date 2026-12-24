@@ -28,7 +28,7 @@ export function Tenses() {
   const again = item ? [] : nextRound();
   if (!item) return (
     <Session title={x.title} onClose={() => go("today")}>
-      <section class="card lilac end"><FitWord as="h2" text={queue.length ? "Geschafft" : "Alles klar"} />
+      <section class="card topic end"><FitWord as="h2" text={queue.length ? "Geschafft" : "Alles klar"} />
         <p class="lead">{queue.length ? x.end(right, total) : x.none}</p></section>
       <div class="foot">{again.length > 0 ? <>
         <Button quiet onClick={() => go("today")}>{t().today.title}</Button>

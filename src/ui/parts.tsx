@@ -104,7 +104,7 @@ export function AnswerField({ value, onInput, onEnter, label, long }: { value: s
   };
   const plain = { ref, lang: "de", "aria-label": label, placeholder: " ", value, autocomplete: "off", autocorrect: "off", autocapitalize: "off", spellcheck: false } as const;
   return (
-    <div class={`card lilac answer${long ? " long" : ""}`}>
+    <div class={`card answer${long ? " long" : " topic"}`}>
       {long ? <textarea {...plain} class="field" rows={14} onInput={(e) => onInput(e.currentTarget.value)} />
         : <input {...plain} class="field" autofocus enterkeyhint="go" onInput={(e) => onInput(e.currentTarget.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); onEnter?.(); } }} />}
       <div class="keys">
@@ -131,12 +131,12 @@ export function Report({ id }: { id: string }) {
 }
 
 /** The answers to choose from, together in one card. */
-export const Options = ({ children }: { children: ComponentChildren }) => <div class="card lilac options">{children}</div>;
+export const Options = ({ children }: { children: ComponentChildren }) => <div class="card topic options">{children}</div>;
 export const Option = ({ text, lang, onClick }: { text: string; lang?: string; onClick: () => void }) => <button type="button" lang={lang} onClick={onClick}>{text}<Arrow size={26} /></button>;
 
-/** What came of an answer: lilac when it was right, black with the right answer when it was not. */
+/** What came of an answer: the colour of the topic when it was right, black with the right answer when it was not. */
 export const Outcome = ({ ok, note, wrote, answer, why }: { ok: boolean; note?: string; wrote: string; answer: string; why: string }) => (
-  <section class={`card why ${ok ? "lilac" : "black"}`}>
+  <section class={`card why ${ok ? "topic" : "black"}`}>
     <p class="result"><span>{ok ? note ?? t().right : <>{t().notYet}.{wrote && <> {t().youWrote} <q lang="de">{wrote}</q></>}</>}</span>{ok && <Check size={28} />}</p>
     {!ok && <p class="right-answer" lang="de">{answer}</p>}
     <p>{why}</p>
@@ -147,6 +147,8 @@ export const Outcome = ({ ok, note, wrote, answer, why }: { ok: boolean; note?: 
 const LEARNING: Screen[] = ["words", "tenses", "grammar", "writing", "exam", "reading", "part", "stories", "story", "mine"];
 /** Here German is only forms, or the list of marked words itself. Mephi can still be asked. */
 const NO_MARKS: Screen[] = ["tenses", "mine"];
+/** Screens whose colour is not that of Wörter. */
+const TOPIC: Partial<Record<Screen, string>> = { tenses: "tenses", grammar: "grammar", writing: "writing", reading: "reading", part: "reading", exam: "exam" };
 
 /** `pinned` stays under the title while the rest scrolls. `count` stands small beside a short title, so that nothing moves when it comes. `stay` turns off swiping back, for screens where leaving by accident would lose answers. */
 export function Session({ title, lang, sub, count, done, total, stay, pinned, onClose, children }: { title: string; lang?: string; sub?: string; count?: ComponentChildren; done?: number; total?: number; stay?: boolean; pinned?: ComponentChildren; onClose: () => void; children: ComponentChildren }) {
@@ -155,7 +157,7 @@ export function Session({ title, lang, sub, count, done, total, stay, pinned, on
   // While Mephi is on, what to do stands in place of the second line, or of the title where there is none.
   const orHint = (text: string) => (learn ? <span class="swap"><span class={awake ? "off" : ""}>{text}</span><span class={awake ? "tap-hint" : "off tap-hint"} lang={getLang()}>{t().ask.tap}</span></span> : text);
   return (
-    <main class={`session${learn ? " learn" : ""}${NO_MARKS.includes(screen) ? " plain-text" : ""}`} data-stay={stay || undefined}>
+    <main class={`session${learn ? " learn" : ""}${NO_MARKS.includes(screen) ? " plain-text" : ""}`} data-topic={TOPIC[screen]} data-stay={stay || undefined}>
       <header class="head bar">
         <div><h1 lang={lang}>{line ? title : orHint(title)}{count && <span class="count" lang={getLang()}>{count}</span>}</h1>{line && <p class="sub">{orHint(line)}</p>}</div>
         {learn && <MephiButton />}

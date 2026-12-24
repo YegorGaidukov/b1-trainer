@@ -16,7 +16,7 @@ export function Setup() {
   };
   return (
     <main class="page">
-      <div class="card lilac"><FitWord as="h1" text="Los geht’s" />
+      <div class="card topic"><FitWord as="h1" text="Los geht’s" />
       <p class="lead">{x.intro}</p></div>
       <form onSubmit={(e) => { e.preventDefault(); begin(); }}>
         <Language />

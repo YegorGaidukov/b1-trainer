@@ -7,7 +7,7 @@ Main device: iPhone 16, opened from the home screen. That is 393 pt wide and abo
 ## Principles
 
 1. **One card per screen.** The card holds the thing you act on or came to see. Everything else is plain text on the ground, separated by space or a thin line. The only screen with several cards is Today, because there every topic is a choice. Geschichten lies at the bottom as a low card: it is for fun, has no minutes and is never the next task. Exam practice and reading for fun stay on separate screens.
-2. **Colour has a meaning.** On Today a strong colour is a topic that is still to do. On every other screen it says der, die, das or "your turn". Never use one as decoration.
+2. **Colour has a meaning.** There are six strong colours, one for each topic. A topic keeps its colour from Today through all its screens. Three of the six also say der, die and das, but only on a noun with its article. Never use one as decoration, and never add a seventh.
 3. **One big word.** Each screen has one thing in a large size. What stands beside it is small.
 4. **Nothing decorative.** No shadows, gradients, tilts, borders around cards, emoji or illustrations. The one exception is Mephi: his button beside `Close`, and his panel.
 
@@ -21,37 +21,34 @@ The app is always light, also when the iPhone is in dark mode.
 | `--ink` | `#0f0f0f` | Text |
 | `--soft` | `#595956` | Second line, translations, hints |
 | `--edge` | `#7b7b77` | Outline of outlined buttons and choices |
-| `--paper` | `#f8f8f6` | Panels, Meine Wörter and Geschichten on Today, and the filled gap on a coloured card |
+| `--paper` | `#f8f8f6` | Panels, Meine Wörter and Geschichten on Today, the emails in Schreiben, and the filled gap or a marked word on a coloured card |
 | `--done` | `#dbdbd8` | Finished topics, with only a check mark beside the name |
 | `--black` | `#161616` | Mistakes and alerts |
 | `--btn` | `#0f0f0f` | Main button |
 
-Text on the colours below is always `--on-colour`.
-
-| Token | Value | Means |
-|---|---|---|
-| `--der` | `#78b0f5` | A der word |
-| `--die` | `#ff7340` | A die word |
-| `--das` | `#8fcf9c` | A das word |
-| `--lilac` | `#bdb0f8` | Your turn: the place to answer, a right answer |
-| `--pink` | `#f1cfc8` | The email to answer in Schreiben |
-| `--stone` | `#cfc6b9` | Links in Prüfung, a note in Meine Wörter, words without an article |
-
-The topics have their colours only on Today. All text on them is `--on-colour`, also the second line, because `--on-colour-soft` is too weak on the blue.
+The six colours. All text on them is `--on-colour`, also the second line, because nothing softer is readable on the blue.
 
 | Token | Value | Topic |
 |---|---|---|
-| `--words` | `#fab42a` | Wörter |
+| `--words` | `#fab42a` | Wörter, also Meine Wörter, Geschichten, the starting test and the setup |
 | `--tenses` | `#0c76ff` | Zeiten |
 | `--grammar` | `#ffb0d6` | Grammatik |
 | `--writing` | `#ff5900` | Schreiben |
 | `--reading` | `#acc4f9` | Lesen |
 | `--exam` | `#86986c` | Prüfung |
 
-- A topic keeps its colour when it is the next task. What shows the next task is its size and the arrow. A finished topic turns grey, so the colours left on Today are what is still to do.
+| Token | Value | Means |
+|---|---|---|
+| `--der` | `#0c76ff` | A der word, the blue of Zeiten |
+| `--die` | `#ff5900` | A die word, the orange of Schreiben |
+| `--das` | `#86986c` | A das word, the green of Prüfung |
 
-- Blue, orange and green are only for gender. Not for links, success or errors. The one exception is the topics on Today, where no article is shown. Never take a colour of a topic into its exercises.
-- A mistake is black, not red, because red is too close to the orange of die. A right answer is lilac with a check mark, not green, because green is das.
+- `--topic` is the colour of the screen. `Session` sets it with `data-topic`, so a card, a gap or a field only says `--topic` or the class `topic`. It is the main card, the place to answer and a right answer. Without `data-topic` it is the amber of Wörter.
+- On Today a topic keeps its colour when it is the next task. What shows the next task is its size and the arrow. A finished topic turns grey, so the colours left are what is still to do.
+- ✓ The colours of der, die and das are three of the six. They cannot be confused with the topic: Zeiten, Schreiben and Prüfung show no articles, and Wörter and Geschichten, which do, are amber.
+- A marked word is amber on every screen, because it goes to Wörter.
+- Emails lie on `--paper`, not on a strong colour: the one to answer and the learner's own. They are long to read and to write. In Schreiben the orange is for the result and the corrected words.
+- A mistake is black, not red, because red is too close to the orange of die. A right answer is the colour of the topic with a check mark, not green, because green is das.
 - Show what the colours of der, die and das mean wherever they are used. `Articles` puts the three labels above a noun, each in its colour. After the answer the right label stays and its colour fills the card. A coloured card without the labels looks like a random choice of colour.
 - Before an answer, show all three labels or none, never only the right one. It gives the answer away.
 - Colour is never the only sign. The article, the words "Right" or "Not yet", or a check mark says the same.
@@ -105,26 +102,26 @@ Motion shows where you are going or what has changed, and only that. It never pl
 |---|---|
 | `Stack` | Shows the screens and moves them, see Motion |
 | `Session` | Frame of every screen except Today and the first setup: title, grey second line, Mephi on learning screens, close button. A new learning screen has to be added to `LEARNING` in `parts.tsx`, and to `NO_MARKS` if its German is only forms. `count` is a small number beside a short title |
-| `.card` with `lilac`, `pink`, `stone`, `black`, `der`, `die`, `das` or `plain` | The one card. The class also sets the right text colours inside |
+| `.card` with `topic`, `black`, `der`, `die`, `das` or `plain` | The one card. The class also sets the right text colours inside. `plain` is a word without an article, in the colour of the topic |
 | `FitWord` | The one big word |
-| `Options` and `Option` | Answers to tap, all in one lilac card |
-| `AnswerField` | An answer to type, with ä ö ü ß. No box inside the card: the text stands on the lilac. No field has a box or a line, also not in forms and panels, so an empty field in a form or panel always needs a hint (`placeholder`). `AnswerField` shows a still cursor instead, because the question above it already says what to write |
+| `Options` and `Option` | Answers to tap, all in one card in the colour of the topic |
+| `AnswerField` | An answer to type, with ä ö ü ß. No box inside the card: the text stands on the colour of the topic, and a long text (`long`) on paper. No field has a box or a line, also not in forms and panels, so an empty field in a form or panel always needs a hint (`placeholder`). `AnswerField` shows a still cursor instead, because the question above it already says what to write |
 | `.pick` inside `.options` | A longer list to choose from, as in Lesen: letter, text, and "for 12" where the answer is already used. The chosen one is black. It can be changed until the end, so nothing says right or wrong before |
 | `.numbers` in `.foot.steps` | All items of an exam part, to go back and forth. Grey is answered, black is the one on the screen |
 | `pinned` of `Session` | What must stay in sight while the rest scrolls, such as the situation above the adverts |
-| `Outcome` | Result of an answer: lilac when right, black with the right answer when not |
+| `Outcome` | Result of an answer: the colour of the topic when right, black with the right answer when not |
 | `.word-card`, with `.tuck` after it | A word, before and after the answer. Before, it has no colour. After a mistake a black card comes out from under it, and the word keeps the colour of its gender |
 | `Articles` | der, die and das in their colours, above every noun that has a card |
 | `ArticleRule` | Under the plural, why a noun has its article, for example "The ending -ung is always die." Rules and their exceptions are in `src/lib/article.ts`. Without a good rule it shows nothing |
 | `.persons` | All persons of a tense, under the answer in Zeiten. The one that was asked is heavier |
-| `Practice` | After a mistake in Zeiten, for learners with an API key: ten sentences of Claude below the black card, each with the same form to type. A gap is lilac, black after a mistake until the right form stands in it, and the line gets a check mark. The lines appear as they are written. What stands below them waits until they are all there. It counts for nothing, so "Skip the rest" is always there. Without a key, or when it fails, the screen goes on as usual |
+| `Practice` | After a mistake in Zeiten, for learners with an API key: ten sentences of Claude below the black card, each with the same form to type. A gap has the colour of the topic, black after a mistake until the right form stands in it, and the line gets a check mark. The lines appear as they are written. What stands below them waits until they are all there. It counts for nothing, so "Skip the rest" is always there. Without a key, or when it fails, the screen goes on as usual |
 | `Gap` | A sentence with a gap that the answer fades into |
 | `Swap` | Two contents in one place, with space for both |
 | `useAnswer` | What was typed or chosen, and whether it was right. Empty again for every new exercise |
 | `Button` | Main action, one per screen. `forward` adds the arrow and is for moving on. `quiet` is the second choice |
 | `.foot` | Bar at the bottom with the main button |
 | `Touch` | Holding a German word for 0.38 seconds marks it, holding it again removes the mark, dragging on takes more words. It works on everything with `lang="de"` on a learning screen, so a new text needs nothing. What must not be marked is listed in `NOT_HERE`; for the learner's own text use the class `own`. Text on learning screens cannot be selected, except in fields |
-| `--mark` | Colour under a marked word: lilac on the ground, paper on lilac and pink cards, dark lilac on a black answer |
+| `--mark` | Colour under a marked word: amber on the ground, paper on coloured cards, dark amber on a black answer |
 | `MephiButton` | Mephi beside `Close`, 40 px without a background. Round while he waits. A tap gives him his own shape, and the second line (or the title where there is none) says "Tap what is unclear". The next tap on a word asks him and does nothing else |
 | `Sidekick` | The panel of Mephi with the explanation, More examples, Simpler and a field for questions. Before an exercise is answered it only gives hints, so mark an open exercise with `Options` or `AnswerField` |
 | `Mascot` | Mephi himself, only in his button and his panel. Black, no strong colour; his eyes are holes and show the surface. His shape and movement are in `src/lib/mephi.ts`. He glances up, and down once there is an answer to read. The interface says Mephi («Мефи», never declined) for the helper, and Claude wherever it is about the key, the costs, the emails, the meanings of marked words or where text is sent |
@@ -144,7 +141,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 ## Adding a screen
 
 1. Start with `Session` and decide what the one card is. If nothing needs to stand out, use no card, as in Settings.
-2. Use lilac if the learner has to do something there. Otherwise use a pale colour, or no colour. The strong colours of the topics stay on Today.
+2. Give the one card the class `topic`. If the screen belongs to a topic other than Wörter, add it to `TOPIC` in `parts.tsx`.
 3. Use existing parts and tokens. If a value is missing, first try the nearest one. If you do need a new one, add it to `:root` and to this file.
 4. Look at it at 393 by 793, with the longest German word, and at 320 px.
 5. Run `npm test`.

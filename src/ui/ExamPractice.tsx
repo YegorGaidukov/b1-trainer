@@ -34,7 +34,7 @@ export function ExamPractice() {
       <article class="read">
         <h2>{x.heading}</h2>
         <p class="lead">{x.intro}</p>
-        <ul class="card stone links">{Object.values(x.links).map((l) => <li key={l.href}><a href={l.href} target="_blank" rel="noreferrer"><span>{l.name} <Arrow size={26} /></span><span>{l.text}</span></a></li>)}</ul>
+        <ul class="card topic links">{Object.values(x.links).map((l) => <li key={l.href}><a href={l.href} target="_blank" rel="noreferrer"><span>{l.name} <Arrow size={26} /></span><span>{l.text}</span></a></li>)}</ul>
         {upload && <Result />}
         <h3>{x.how}</h3>
         <ul class="rules">{x.rules.map((r) => <li key={r}>{r}</li>)}</ul>

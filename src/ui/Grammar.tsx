@@ -39,7 +39,7 @@ export function Grammar() {
   if (!list) return (
     <Session title={t().grammar.title} onClose={() => go("today")}>
       <article class="read">
-        <div class="card lilac"><h2>{tr(topic.title)}</h2><p class="lead">{tr(topic.purpose)}</p></div>
+        <div class="card topic"><h2>{tr(topic.title)}</h2><p class="lead">{tr(topic.purpose)}</p></div>
         <Rules topic={topic} />
         <details><summary>{t().grammar.other}</summary>
           <ul class="list">{TOPICS.map((x) => <li key={x.id}><button type="button" aria-current={x === topic} onClick={() => { setTopic(x); window.scrollTo(0, 0); }}><span>{tr(x.title)}</span><span class="small">{t().grammar.mastery(Math.round(mastery(state, x) * x.exercises.length), x.exercises.length)}</span></button></li>)}</ul>
@@ -52,7 +52,7 @@ export function Grammar() {
   const e = list[at];
   if (!e) return (
     <Session title={t().grammar.title} onClose={() => go("today")}>
-      <section class="card lilac end"><FitWord as="h2" text={score >= list.length * 0.8 ? "Sehr gut" : "Weiter so"} />
+      <section class="card topic end"><FitWord as="h2" text={score >= list.length * 0.8 ? "Sehr gut" : "Weiter so"} />
         <p class="lead">{t().grammar.end(score, list.length, score >= list.length * 0.8)}</p></section>
       <div class="foot"><Button onClick={() => go("today")}>{t().backToToday}</Button></div>
     </Session>
