@@ -7,7 +7,7 @@ Main device: iPhone 16, opened from the home screen. That is 393 pt wide and abo
 ## Principles
 
 1. **One card per screen.** The card holds the thing you act on or came to see. Everything else is plain text on the ground, separated by space or a thin line. The only screen with several cards is Today, because there every topic is a choice. Geschichten lies at the bottom as a low card: it is for fun, has no minutes and is never the next task. Exam practice and reading for fun stay on separate screens.
-2. **Colour has a meaning.** A strong colour says der, die, das or "your turn". Never use one as decoration.
+2. **Colour has a meaning.** On Today a strong colour is a topic that is still to do. On every other screen it says der, die, das or "your turn". Never use one as decoration.
 3. **One big word.** Each screen has one thing in a large size. What stands beside it is small.
 4. **Nothing decorative.** No shadows, gradients, tilts, borders around cards, emoji or illustrations. The one exception is Mephi: his button beside `Close`, and his panel.
 
@@ -21,7 +21,7 @@ The app is always light, also when the iPhone is in dark mode.
 | `--ink` | `#0f0f0f` | Text |
 | `--soft` | `#595956` | Second line, translations, hints |
 | `--edge` | `#7b7b77` | Outline of outlined buttons and choices |
-| `--paper` | `#f8f8f6` | Panels, Lesen on Today when it is not next, Geschichten, and the filled gap on a coloured card |
+| `--paper` | `#f8f8f6` | Panels, Meine Wörter and Geschichten on Today, and the filled gap on a coloured card |
 | `--done` | `#dbdbd8` | Finished topics, with only a check mark beside the name |
 | `--black` | `#161616` | Mistakes and alerts |
 | `--btn` | `#0f0f0f` | Main button |
@@ -33,12 +33,24 @@ Text on the colours below is always `--on-colour`.
 | `--der` | `#78b0f5` | A der word |
 | `--die` | `#ff7340` | A die word |
 | `--das` | `#8fcf9c` | A das word |
-| `--lilac` | `#bdb0f8` | Your turn: the next task, the place to answer, a right answer |
-| `--pale-lilac` | `#dad4f2` | Grammatik, when it is not next |
-| `--pink` | `#f1cfc8` | Schreiben, and Zeiten on Today |
-| `--stone` | `#cfc6b9` | Prüfung, and words without an article |
+| `--lilac` | `#bdb0f8` | Your turn: the place to answer, a right answer |
+| `--pink` | `#f1cfc8` | The email to answer in Schreiben |
+| `--stone` | `#cfc6b9` | Links in Prüfung, a note in Meine Wörter, words without an article |
 
-- Blue, orange and green are only for gender. Not for topics, links, success or errors.
+The topics have their colours only on Today. All text on them is `--on-colour`, also the second line, because `--on-colour-soft` is too weak on the blue.
+
+| Token | Value | Topic |
+|---|---|---|
+| `--words` | `#fab42a` | Wörter |
+| `--tenses` | `#0c76ff` | Zeiten |
+| `--grammar` | `#ffb0d6` | Grammatik |
+| `--writing` | `#ff5900` | Schreiben |
+| `--reading` | `#acc4f9` | Lesen |
+| `--exam` | `#86986c` | Prüfung |
+
+- A topic keeps its colour when it is the next task. What shows the next task is its size and the arrow. A finished topic turns grey, so the colours left on Today are what is still to do.
+
+- Blue, orange and green are only for gender. Not for links, success or errors. The one exception is the topics on Today, where no article is shown. Never take a colour of a topic into its exercises.
 - A mistake is black, not red, because red is too close to the orange of die. A right answer is lilac with a check mark, not green, because green is das.
 - Show what the colours of der, die and das mean wherever they are used. `Articles` puts the three labels above a noun, each in its colour. After the answer the right label stays and its colour fills the card. A coloured card without the labels looks like a random choice of colour.
 - Before an answer, show all three labels or none, never only the right one. It gives the answer away.
@@ -132,7 +144,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 ## Adding a screen
 
 1. Start with `Session` and decide what the one card is. If nothing needs to stand out, use no card, as in Settings.
-2. Use lilac if the learner has to do something there. Otherwise use the colour of the topic, or no colour.
+2. Use lilac if the learner has to do something there. Otherwise use a pale colour, or no colour. The strong colours of the topics stay on Today.
 3. Use existing parts and tokens. If a value is missing, first try the nearest one. If you do need a new one, add it to `:root` and to this file.
 4. Look at it at 393 by 793, with the longest German word, and at 320 px.
 5. Run `npm test`.

@@ -36,8 +36,9 @@ describe("design system", () => {
     for (const m of rules.matchAll(/var\(--([\w-]+)\)/g)) if (m[1] !== "tap") expect(known(m[1]), m[1]).toBe(true);
   });
 
-  const cards = ["der", "die", "das", "lilac", "pale-lilac", "pink", "stone"].flatMap((c) => [["on-colour", c], ["on-colour-soft", c]]);
-  const pairs = [["ink", "ground"], ["soft", "ground"], ["paper-ink", "paper"], ["soft", "paper"], ["soft", "done"], ["btn-text", "btn"], ["on-black", "black"], ["on-black-soft", "black"], ...cards];
+  const cards = ["der", "die", "das", "lilac", "pink", "stone"].flatMap((c) => [["on-colour", c], ["on-colour-soft", c]]);
+  const topics = ["words", "tenses", "grammar", "writing", "reading", "exam"].map((c) => ["on-colour", c]);
+  const pairs = [["ink", "ground"], ["soft", "ground"], ["paper-ink", "paper"], ["soft", "paper"], ["soft", "done"], ["btn-text", "btn"], ["on-black", "black"], ["on-black-soft", "black"], ...cards, ...topics];
   it("keeps text readable", () => {
     for (const [text, surface] of pairs) expect(contrast(light[text], light[surface]), `${text} on ${surface}`).toBeGreaterThanOrEqual(4.5);
   });
