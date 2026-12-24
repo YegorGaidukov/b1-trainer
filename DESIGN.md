@@ -22,7 +22,7 @@ The app is always light, also when the iPhone is in dark mode.
 | `--soft` | `#595956` | Second line, translations, hints |
 | `--edge` | `#7b7b77` | Outline of outlined buttons and choices |
 | `--paper` | `#f8f8f6` | Panels, Lesen on Today when it is not next, Geschichten, and the filled gap on a coloured card |
-| `--done` | `#dbdbd8` | Finished topics |
+| `--done` | `#dbdbd8` | Finished topics, with only a check mark beside the name |
 | `--black` | `#161616` | Mistakes and alerts |
 | `--btn` | `#0f0f0f` | Main button |
 
@@ -54,7 +54,7 @@ Inter Tight, included with the app so that it works offline. 1rem is 18 px.
 |---|---|---|
 | `--small` | 0.92rem | Second lines, translations, small actions |
 | `--body` | 1rem | Explanations, rules, buttons |
-| `--lead` | 1.15rem | Introductions, German sentences, stories, the question to Mephi |
+| `--lead` | 1.15rem | Introductions, German sentences, also those with gaps to type into, stories, the question to Mephi |
 | `--title` | 1.5rem | Screen title, answers to choose from or to type, list items |
 | `--heading` | 1.95rem | Section headings, sentences with a gap, topics on Today |
 | `--big` | up to 2.7rem | The next topic, the word to translate, minutes, the word in the reading panel |
@@ -105,6 +105,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `Articles` | der, die and das in their colours, above every noun that has a card |
 | `ArticleRule` | Under the plural, why a noun has its article, for example "The ending -ung is always die." Rules and their exceptions are in `src/lib/article.ts`. Without a good rule it shows nothing |
 | `.persons` | All persons of a tense, under the answer in Zeiten. The one that was asked is heavier |
+| `Practice` | After a mistake in Zeiten, for learners with an API key: ten sentences of Claude below the black card, each with the same form to type. A gap is lilac, black after a mistake until the right form stands in it, and the line gets a check mark. The lines appear as they are written. What stands below them waits until they are all there. It counts for nothing, so "Skip the rest" is always there. Without a key, or when it fails, the screen goes on as usual |
 | `Gap` | A sentence with a gap that the answer fades into |
 | `Swap` | Two contents in one place, with space for both |
 | `useAnswer` | What was typed or chosen, and whether it was right. Empty again for every new exercise |
@@ -116,7 +117,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `Sidekick` | The panel of Mephi with the explanation, More examples, Simpler and a field for questions. Before an exercise is answered it only gives hints, so mark an open exercise with `Options` or `AnswerField` |
 | `Mascot` | Mephi himself, only in his button and his panel. Black, no strong colour; his eyes are holes and show the surface. His shape and movement are in `src/lib/mephi.ts`. He glances up, and down once there is an answer to read. The interface says Mephi («Мефи», never declined) for the helper, and Claude wherever it is about the key, the costs, the emails, the meanings of marked words or where text is sent |
 | `.link` | Small action in plain text, such as Listen or Report a mistake |
-| `.usage-bar` | In Settings, what Claude cost this month. Black for emails, grey for questions, no strong colour |
+| `.usage-bar` | In Settings, what Claude cost this month. Black for emails, grey for questions and practice sentences, no strong colour |
 | `Minutes` | How long something takes, as a thin number |
 | `Arrow`, `Check`, `Close` | The icons, with a 1.5 line. Draw new ones the same way in a 24 by 24 box |
 

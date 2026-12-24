@@ -156,6 +156,22 @@ q { font-weight: 500; }
 .persons dt { flex: none; width: 4.3em; color: var(--soft); }
 .persons.short div:nth-child(n + 4) dt { width: 3.3em; }
 .persons .it dd { font-weight: 600; }
+/* Ten sentences to type a form into, after a mistake in Zeiten. The place for the check mark is kept free, so a finished line does not break anew. */
+.practice { padding: 22px var(--side) 0; }
+.practice h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; font-size: var(--title); line-height: 1.12; }
+.practice .count { flex: none; font-size: var(--body); font-weight: 400; letter-spacing: 0; color: var(--soft); }
+.practice ol { list-style: none; }
+.practice li { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0 12px; border-top: 1px solid var(--rule); }
+.practice li:last-child { border-bottom: 1px solid var(--rule); }
+.practice li > div { min-width: 0; }
+.practice .line { font-size: var(--lead); letter-spacing: var(--near); line-height: 44px; text-wrap: pretty; overflow-wrap: break-word; }
+.practice .again { color: var(--ink); }
+.practice .mark { flex: none; width: 24px; padding-top: 10px; }
+.practice .hint { padding-top: 10px; border-top: 1px solid var(--rule); }
+.practice ol:not(:empty) + .hint { border-top: 0; }
+.typed { max-width: 100%; height: 36px; margin: 0 1px; padding: 0 0.3em; border: 0; border-radius: var(--r-mark); background: var(--lilac); color: var(--on-colour); font-weight: 500; -webkit-appearance: none; appearance: none; }
+.typed.wrong { background: var(--black); color: var(--on-black); }
+.typed:focus { outline: none; }
 .tools { display: flex; align-items: center; flex-wrap: wrap; gap: 0 26px; }
 
 .options { margin-top: auto; padding-block: 4px; margin-bottom: calc(8px + max(0px, env(safe-area-inset-bottom) - 12px)); }
@@ -273,8 +289,8 @@ details > :not(summary) { margin-bottom: 14px; }
 @media (prefers-reduced-motion: no-preference) {
   .sheet { animation: rise 0.3s cubic-bezier(0.32, 0.72, 0, 1); }
   .appear { animation: appear var(--fade); }
-  .word-card, .sheet, .articles span, .text [data-g], .btn { transition: background-color var(--fade), color var(--fade), opacity var(--fade), box-shadow var(--fade); }
-    .swap > *, .hint { transition: opacity var(--fade), visibility var(--fade); }
+  .word-card, .sheet, .articles span, .text [data-g], .btn, .typed { transition: background-color var(--fade), color var(--fade), opacity var(--fade), box-shadow var(--fade); }
+  .swap > *, .hint { transition: opacity var(--fade), visibility var(--fade); }
 }
 .sheet > .appear { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 .sheet .articles { margin-bottom: 2px; }
@@ -312,11 +328,6 @@ details > :not(summary) { margin-bottom: 14px; }
 .mine li { padding: 18px 0 8px; display: grid; gap: 4px; border-top: 1px solid var(--rule); }
 .mine h2 { font-size: var(--title); overflow-wrap: break-word; }
 .mine .sentence { margin-top: 8px; }
-.quote { flex: 1; min-width: 0; }
-.ask-sheet .close { align-self: flex-start; margin-top: -8px; }
-/* Mephi. Only his eyes move, when what he is doing changes. */
-.mascot { flex: none; width: 60px; fill: var(--ink); pointer-events: none; }
-.mascot.reading .pupils { transform: translate(-6px, 24px); }
 .quote { font-size: var(--title); font-weight: 500; letter-spacing: var(--snug); line-height: 1.15; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .turns { position: relative; flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 18px; }
 .turn { display: grid; gap: 10px; }

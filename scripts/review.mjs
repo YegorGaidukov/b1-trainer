@@ -38,6 +38,8 @@ title("Verb forms by tense, without new ones");
 table(["tense", ...RIGHT], right(group(forms.filter((e) => !e.fresh), (e) => e.card.split(":")[2])));
 title("Verb forms missed most");
 table(["form", "missed", "given instead"], missed(group(of("form"), (e) => `${e.card.slice(2)} ${e.person}`)));
+title("Sentences typed after a mistake in a verb form");
+table(["form", "times", "sentences", "typed instead"], bySize(group(of("practice"), (e) => `${e.card.slice(2)} ${e.person}`)).map(([k, l]) => [k, l.length, l.map((e) => `${e.typed} of ${e.of}`).join(", "), l.flatMap((e) => e.slips).join("; ")]));
 title("Grammar topics");
 table(["topic", ...RIGHT], right(group(of("grammar"), (e) => e.topic)));
 title("Exercises missed most");

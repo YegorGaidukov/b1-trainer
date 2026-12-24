@@ -22,6 +22,9 @@ interface Block { el: Element; text: string; nodes: { node: Text; start: number 
 /** A piece of a block's text. */
 interface Hit { block: Block; start: number; end: number }
 
+/** A gap to type into, in the sentences of Practice. */
+const isGap = (el: Element): el is HTMLInputElement => el instanceof HTMLInputElement && el.matches(".typed");
+
 const inline = new WeakMap<Element, boolean>();
 const isInline = (el: Element) => { let x = inline.get(el); if (x === undefined) inline.set(el, (x = getComputedStyle(el).display.startsWith("inline"))); return x; };
 /** The paragraph a piece of text belongs to, or the German part of an English line. */
@@ -38,6 +41,7 @@ function readBlock(el: Element): Block {
       if (n instanceof Text) { block.nodes.push({ node: n, start: block.text.length }); block.text += n.data; }
       else if (n instanceof Element) {
         if (n.matches(".blank")) block.text += BLANK;
+        else if (isGap(n)) block.text += n.value || BLANK;
         else if (n.localName === "br") block.text += "\n";
         else if (!n.matches(LABELS) && isInline(n)) walk(n);
       }
@@ -114,6 +118,7 @@ function textOf(node: Node): string {
   if (node instanceof Text) return node.data;
   if (!(node instanceof HTMLElement) || node.matches(".off, [aria-hidden=true], .foot, .tools, .link, .close, .mephi, .keys, .sheet, details:not([open])")) return "";
   if (node.matches(".blank")) return BLANK;
+  if (isGap(node)) return node.value || BLANK;
   const inside = [...node.childNodes].map(textOf).join("");
   return getComputedStyle(node).display.startsWith("inline") ? inside : `\n${inside}\n`;
 }
