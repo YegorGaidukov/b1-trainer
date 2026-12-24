@@ -69,6 +69,9 @@ export function Today() {
             </button>
           </li>
         ))}
+        <li class="extra"><button type="button" onClick={() => go("stories")}>
+          <span class="row"><span class="word" lang="de">Geschichten</span><span class="line">{Object.values(s.reading ?? {}).some((r) => !r.done) ? x.goOnStory : x.stories}</span></span>
+        </button></li>
       </ol>
     </main>
   );

@@ -34,7 +34,7 @@ export const systemFor = (lang: Lang) => `You mark practice emails for the exam 
 Mark three criteria from A (best) to D:
 - task: are the four points covered? A: all four, developed. B: three points, or four but some only touched. C: two. D: the text does not fit the task, or covers one point or none.
 - communication: greeting, opening, closing, one consistent register that fits the reader, linked sentences, varied sentence openings. D: cannot be followed.
-- accuracy: grammar, spelling, punctuation. A: few mistakes for B1. B: several, but everything is understood at once. C: many, and some sentences must be read twice. D: so many that the text cannot be understood.
+- accuracy: grammar, spelling, punctuation. A: few mistakes for B1. B: several, but everything is understood at once. C: many, and some sentences must be read twice. D: so many that the text can hardly be understood. A D here means no points for the whole email, so give it only then.
 Mark as a fair B1 examiner would, not as a native speaker would edit.
 
 points: exactly four entries, in the order given. covered: true if the point is answered, even briefly; false if it is missing or off the point. comment: one short sentence in ${LANGUAGE[lang]}, saying what is missing if anything is.

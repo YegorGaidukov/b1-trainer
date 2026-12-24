@@ -6,7 +6,7 @@ Main device: iPhone 16, opened from the home screen. That is 393 pt wide and abo
 
 ## Principles
 
-1. **One card per screen.** The card holds the thing you act on or came to see. Everything else is plain text on the ground, separated by space or a thin line. The only screen with several cards is Today, because there every topic is a choice.
+1. **One card per screen.** The card holds the thing you act on or came to see. Everything else is plain text on the ground, separated by space or a thin line. The only screen with several cards is Today, because there every topic is a choice. Geschichten lies at the bottom as a low card: it is for fun, has no minutes and is never the next task. Exam practice and reading for fun stay on separate screens.
 2. **Colour has a meaning.** A strong colour says der, die, das or "your turn". Never use one as decoration.
 3. **One big word.** Each screen has one thing in a large size. What stands beside it is small.
 4. **Nothing decorative.** No shadows, gradients, tilts, borders around cards, emoji or illustrations. The one exception is Mephi, and only where he speaks.
@@ -21,7 +21,7 @@ The app is always light, also when the iPhone is in dark mode.
 | `--ink` | `#0f0f0f` | Text |
 | `--soft` | `#595956` | Second line, translations, hints |
 | `--edge` | `#7b7b77` | Outline of outlined buttons and choices |
-| `--paper` | `#f8f8f6` | Panels, Lesen on Today when it is not next, and the filled gap on a coloured card |
+| `--paper` | `#f8f8f6` | Panels, Lesen on Today when it is not next, Geschichten, and the filled gap on a coloured card |
 | `--done` | `#dbdbd8` | Finished topics |
 | `--black` | `#161616` | Mistakes and alerts |
 | `--btn` | `#0f0f0f` | Main button |
@@ -119,7 +119,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 
 ## Words in the interface
 
-- Topics are named in German (Wörter, Zeiten, Grammatik, Schreiben, Prüfung, Lesen). They are the same in both languages. Instructions and buttons are in simple English or in Russian, as chosen in Settings.
+- Topics are named in German (Wörter, Zeiten, Grammatik, Schreiben, Lesen, Prüfung, Geschichten). They are the same in both languages. Instructions and buttons are in simple English or in Russian, as chosen in Settings.
 - No text is written in a screen. It goes into `src/text/en.ts` and `src/text/ru.ts`, and the screen asks for it with `t()` while it draws. Russian says «ты» and sounds like a friend who explains something, not like a form or a textbook. For the learner it uses masculine forms («ты написал»), never «записан(а)».
 - Russian is often longer. Check a new screen in both languages.
 - A button says what happens: "Start 20 exercises", "Check", "Next word".

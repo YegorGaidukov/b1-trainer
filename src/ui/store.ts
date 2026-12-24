@@ -16,7 +16,7 @@ import type { DayLog, State } from "../lib/types";
 import { uploadAll, UploadError } from "../lib/upload";
 import { spend } from "../lib/usage";
 
-export type Screen = "today" | "settings" | "words" | "tenses" | "grammar" | "writing" | "exam" | "reading" | "part" | "story" | "placement";
+export type Screen = "today" | "settings" | "words" | "tenses" | "grammar" | "writing" | "exam" | "reading" | "part" | "stories" | "story" | "placement";
 interface Live { ready: boolean; broken: boolean; state: State; apiKey: string; screen: Screen; story: string | null; part: PartRef | null; today: string; correcting: string | null; problem: string | null; saveFailed: boolean; asking: Selected | null; upload: UploadSettings | null; uploading: boolean }
 
 let live: Live = { ready: false, broken: false, state: emptyState(), apiKey: "", screen: "today", story: null, part: null, today: dayKey(new Date()), correcting: null, problem: null, saveFailed: false, asking: null, upload: null, uploading: false };

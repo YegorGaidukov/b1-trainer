@@ -14,12 +14,13 @@ describe.each(SETS)("set $id", (set) => {
     expect([set.situations.length, set.ads.length]).toEqual([10, 12]);
     for (const part of NO) expect(itemsOf(set, part).length * PARTS[part].each).toBe(PART_POINTS);
   });
-  it("uses every heading and advert once at most, and x twice", () => {
+  it("uses every heading and advert once at most, and x one to three times", () => {
     const letters = (part: PartNo) => itemsOf(set, part).map((x) => x.answer);
     for (const part of NO) for (const l of letters(part)) expect(PARTS[part].letters).toContain(l);
     expect(new Set(letters(1)).size).toBe(5);
-    expect(letters(3).filter((l) => l === "x")).toHaveLength(2);
-    expect(new Set(letters(3)).size).toBe(9);
+    const none = letters(3).filter((l) => l === "x").length;
+    expect(none).toBeGreaterThanOrEqual(1); expect(none).toBeLessThanOrEqual(3);
+    expect(new Set(letters(3)).size).toBe(10 - none + 1);
     expect(new Set(letters(2)).size).toBe(3);
   });
   it("has texts as long as in the exam", () => {

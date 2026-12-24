@@ -2,6 +2,9 @@ import type { Both } from "../../lib/lang";
 import { set1 } from "./1";
 import { set2 } from "./2";
 import { set3 } from "./3";
+import { set4 } from "./4";
+import { set5 } from "./5";
+import { set6 } from "./6";
 
 /**
  * Reading in the format of telc Deutsch B1. Everything is written for this app, nothing is taken from telc.
@@ -15,9 +18,9 @@ export interface ReadingSet {
   texts: Item[];
   /** One text of 300 to 400 words. `text` of a question is the beginning of a sentence that a, b or c completes. */
   article: { title: string; sub: string; paragraphs: string[]; questions: (Item & { options: [string, string, string] })[] };
-  /** Ten situations and twelve adverts, a to l. Two situations have no advert, their answer is x. */
+  /** Ten situations and twelve adverts, a to l. One to three situations have no advert, their answer is x. The exam does not say how many. */
   situations: Item[];
   ads: { title: string; text: string }[];
 }
 
-export const SETS: ReadingSet[] = [set1, set2, set3];
+export const SETS: ReadingSet[] = [set1, set2, set3, set4, set5, set6];

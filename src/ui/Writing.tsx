@@ -107,7 +107,7 @@ function Marks({ c, task }: { c: Correction; task: WritingTask }) {
   const score = writingScore(c.marks), x = t().writing;
   return <>
     <div class="card lilac"><FitWord as="h2" text={`${score} von ${WRITING_MAX}`} />
-    <p class="lead">{c.marks.task === "D" ? x.offTask : score >= WRITING_MAX * 0.6 ? x.pass : x.fail}</p></div>
+    <p class="lead">{c.marks.task === "D" ? x.offTask : c.marks.accuracy === "D" ? x.tooManyMistakes : score >= WRITING_MAX * 0.6 ? x.pass : x.fail}</p></div>
     <dl class="marks"><dt>{x.task}</dt><dd>{x.mark[c.marks.task]}</dd><dt>{x.style}</dt><dd>{x.mark[c.marks.communication]}</dd><dt>{x.accuracy}</dt><dd>{x.mark[c.marks.accuracy]}</dd></dl>
     {c.points.some((p) => !p.covered) && <><h3>{x.missing}</h3><ul class="rules">{c.points.map((p, i) => p.covered ? null : <li key={i}><span lang="de">{task.points[i]}</span> {p.comment}</li>)}</ul></>}
     {c.top.length > 0 && <><h3>{x.first}</h3><ol class="points">{c.top.map((line) => <li key={line}>{line}</li>)}</ol></>}

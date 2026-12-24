@@ -28,7 +28,7 @@ export const en = {
     title: "Today",
     words: (n: number) => plural(n, "question"), fresh: (n: number) => `${n} new`,
     needKey: "Corrections need your API key. Add it in Settings.", forms: (n: number) => plural(n, "verb form"), formsMore: "ich, du, er in every tense",
-    exam: "Listening and practice tests", doneNow: "Done for now",
+    exam: "Listening and practice tests", doneNow: "Done for now", stories: "Read for fun", goOnStory: "Continue reading",
     countdown: (left: number | null) => left === null ? "No exam date yet" : left > 1 ? `${left} days until the exam` : left === 1 ? "The exam is tomorrow" : left === 0 ? "The exam is today. Viel Erfolg!" : "The exam is over",
     register: (place: string, date: string, left: number) => `Register${place && ` at ${place}`} by ${date}. ${left === 0 ? "That is today." : `${plural(left, "day")} left.`}`,
     registerOver: (date: string) => `The last day to register was ${date}. Ask the exam centre if a place is still free.`,
@@ -98,14 +98,17 @@ export const en = {
     yours: "Your answer:", nothing: "none", correct: "Right answer:", readAgain: "Read the text again", again: "Do it again", back: "Back to reading",
     howExam: "Reading in the exam",
     rules: ["Three parts with 25 points each. Together that is a quarter of all points.", "You have 90 minutes for reading and the part Sprachbausteine together, and you divide the time yourself.",
-      "A wrong answer costs nothing, so always mark one.", "In part 1 the right heading sums up the whole text. The wrong ones have the same topic but say something else.", "In part 3 compare every detail: day, time, age and place. One that does not fit is enough to rule an advert out."],
+      "A wrong answer costs nothing, so always mark one.", "In part 1 the right heading sums up the whole text. The wrong ones have the same topic but say something else.", "In part 3 compare every detail: day, time, age and place. One that does not fit is enough to rule an advert out.", "The exam does not say how often the answer is x. It can be once or several times."],
     own: "The texts were written with AI for this app, in the format of telc Deutsch B1. For the real thing, also do the practice test under Prüfung.",
-    stories: "Short stories", how: "To enjoy, not to test. Tap any word to see what it means there. Everything works offline.",
+  },
+
+  stories: {
+    title: "Stories", how: "To enjoy, not to test. Tap any word to see what it means there. Everything works offline.",
     level: "Level", started: "Started, level", read: "Read, level",
     failed: "This story is not on your phone yet. Connect to the internet and open it again.", done: "I have read it",
     source: (author: string, years: string, published: number) => `Text by ${author} (${years}), first published ${published}, from`, wikisource: "German Wikisource",
     rights: "in the public domain. The spelling follows today’s rules. Meanings and translations were written with AI for this app.",
-    meaning: "Meaning", plural: "Plural:", hide: "Hide sentence", translate: "Translate sentence",
+    meaning: "Meaning", plural: "Plural:", hide: "Hide translation", translate: "Translate sentence",
   },
 
   ask: {
@@ -142,6 +145,7 @@ export const en = {
     noMistakes: "No mistakes found.",
     mark: { A: "very good", B: "good", C: "needs work", D: "no points" },
     offTask: "The text does not answer the task, so in the exam it would get no points.",
+    tooManyMistakes: "There are so many mistakes that the text is hard to understand. In the exam it would get no points, even if the rest is good.",
     pass: "In the exam this would reach the 60 percent line of 27 points.", fail: "In the exam this would stay under the 60 percent line of 27 points.",
     task: "Task", style: "Style and links", accuracy: "Accuracy", missing: "Missing points", first: "Work on this first",
     reading: "Claude is reading your text.", ready: "Your correction is ready.", readingMore: "Claude is reading your text. This takes up to a minute. You can leave this screen.",

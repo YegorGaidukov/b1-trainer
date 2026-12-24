@@ -7,7 +7,7 @@ import { Arrow, Button, Close, Marked, Mascot } from "./parts";
 import { askAbout, getLive, go, note, update, useLive, type Screen } from "./store";
 
 /** Where there is something to learn. Not in the starting test, and not where only settings and dates stand. */
-const SCREENS: Screen[] = ["words", "tenses", "grammar", "writing", "exam", "reading", "part", "story"];
+const SCREENS: Screen[] = ["words", "tenses", "grammar", "writing", "exam", "reading", "part", "stories", "story"];
 
 /** The text of a part of the screen as the learner sees it: without buttons, closed parts and an answer that is still hidden. */
 function textOf(node: Node): string {
