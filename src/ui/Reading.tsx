@@ -1,19 +1,33 @@
 import { useEffect, useRef, useState } from "preact/hooks";
+import { SETS } from "../content/reading";
 import { loadStory, STORIES, type Story } from "../content/stories";
 import type { Sentence } from "../content/stories/parse";
 import { announce, Articles, Button, FitWord, Hear, Minutes, Report, Session } from "./parts";
 import { tr } from "../lib/lang";
+import { nextPart, partKey, PARTS } from "../lib/reading";
 import { t } from "../text";
-import { askAbout, getLive, go, note, openStory, update, useLive } from "./store";
+import { askAbout, getLive, go, note, openPart, openStory, update, useLive } from "./store";
+import { pointsText } from "./ReadingPart";
 
-export const minutes = (words: number) => Math.max(2, Math.round(words / 80));
+const minutes = (words: number) => Math.max(2, Math.round(words / 80));
 
 export function Reading() {
-  const { state } = useLive();
+  const { state } = useLive(), x = t().reading;
+  const next = nextPart(state, SETS), begun = state.readingParts?.[partKey(next)], p = PARTS[next.part];
+  const goesOn = !!begun && !begun.done && Object.keys(begun.given).length > 0;
+  // A part that comes round again starts empty. Its old results are kept.
+  const start = () => { if (begun?.done) update((s) => { const y = s.readingParts![partKey(next)]; y.given = {}; y.seconds = 0; y.done = false; }); openPart(next); };
   return (
-    <Session title={t().reading.title} onClose={() => go("today")}>
+    <Session title={x.title} onClose={() => go("today")}>
       <article class="read">
-        <h2>{t().reading.stories}</h2>
+        <div class="card lilac"><p>{x.where(next.set, next.part)}</p><h2>{x.parts[next.part]}</h2><p class="lead">{x.tasks[next.part]}</p><p>{x.worth(pointsText(p.each))}</p></div>
+        <details><summary>{x.howExam}</summary><ul class="rules">{x.rules.map((r) => <li key={r}>{r}</li>)}</ul><p class="small">{x.own}</p></details>
+        <details><summary>{x.all}</summary>{SETS.map((set) => <div key={set.id} class="set"><h3>{x.set(set.id)}</h3><ul class="list">{([1, 2, 3] as const).map((part) => {
+          const y = state.readingParts?.[partKey({ set: set.id, part })], last = y?.results.at(-1);
+          return <li key={part}><button type="button" onClick={() => openPart({ set: set.id, part })}><span>{x.parts[part]}</span>
+            <span class="small">{y && !y.done && Object.keys(y.given).length ? x.startedPart : last ? x.points(pointsText(last.points)) : x.open}</span></button></li>;
+        })}</ul></div>)}</details>
+        <h3>{t().reading.stories}</h3>
         <p>{t().reading.how}</p>
         <ul class="stories">{STORIES.map((s) => {
           const r = state.reading?.[s.id];
@@ -25,6 +39,7 @@ export function Reading() {
           </button></li>;
         })}</ul>
       </article>
+      <div class="foot"><Button forward onClick={start}>{goesOn ? x.goOnPart : x.startPart(p.minutes)}</Button></div>
     </Session>
   );
 }

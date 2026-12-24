@@ -221,6 +221,31 @@ details > :not(summary) { margin-bottom: 14px; }
 .fixes b { font-weight: 500; padding: 0 4px; border-radius: var(--r-mark); background: var(--lilac); color: var(--on-colour); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .letter { white-space: pre-line; }
 
+/* Reading as in the exam. The situation stays under the title while the adverts scroll. A chosen answer is black, like every choice. */
+.head:has(.pinned) { flex-wrap: wrap; }
+.head:has(.pinned) > div:first-child { flex: 1; }
+.head > .pinned { flex: 0 0 100%; padding-top: 0; text-wrap: pretty; }
+.no { font-weight: 600; margin-right: 0.2em; }
+.pick { display: grid; }
+.pick label { position: relative; display: grid; grid-template-columns: 1.2em minmax(0, 1fr) auto; gap: 0 8px; align-items: baseline; min-height: 48px; margin-inline: -8px; padding: 12px 8px; border-radius: var(--r-field); font-size: var(--lead); letter-spacing: var(--near); line-height: 1.25; cursor: pointer; overflow-wrap: break-word; }
+.pick input { position: absolute; opacity: 0; inset: 0; }
+.pick label:has(input:checked) { background: var(--btn); color: var(--btn-text); }
+.pick label:has(input:focus-visible) { outline: 3px solid currentColor; outline-offset: -3px; }
+.pick .letter-of { font-weight: 400; }
+.pick .ad { display: block; margin-top: 4px; font-size: var(--body); font-weight: 400; letter-spacing: 0; line-height: 1.4; }
+.pick .used { font-size: var(--small); font-weight: 400; letter-spacing: 0; }
+.questions { gap: 22px; padding-block: 18px 10px; }
+.questions legend { font-size: var(--lead); letter-spacing: var(--near); line-height: 1.25; padding-bottom: 6px; }
+.questions label { font-weight: 400; }
+.foot.steps { flex-wrap: wrap; }
+.numbers { flex: 0 0 100%; display: flex; gap: 2px; }
+.numbers button { flex: 1; min-width: 0; min-height: 44px; border-radius: var(--r-field); text-align: center; }
+.numbers .given { background: var(--done); font-weight: 600; }
+.numbers [aria-current="true"] { background: var(--btn); color: var(--btn-text); }
+.review summary > span:first-child { flex: 1; }
+.verdict { display: flex; align-items: center; gap: 6px; font-weight: 400; }
+.set h3 { margin-top: 0; font-size: var(--body); letter-spacing: var(--near); padding: 10px 0; }
+
 .stories button { width: 100%; padding: 18px 0; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: end; border-top: 1px solid var(--rule); }
 .stories b { font-size: var(--title); font-weight: 500; letter-spacing: var(--snug); line-height: 1.1; text-wrap: balance; }
 .stories button > :nth-child(n + 3) { grid-column: 1 / -1; }

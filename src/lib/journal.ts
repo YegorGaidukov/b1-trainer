@@ -14,6 +14,7 @@ export type Entry =
   | { k: "lookup"; story: string; word: string; sentence: string }
   | { k: "translate"; story: string; sentence: string }
   | { k: "ask"; by: "open" | "more" | "simpler" | "typed"; text: string; line: string; screen: string; question?: string }
+  | { k: "reading"; set: string; part: number; points: number; of: number; s: number; items: { n: number; said: string; answer: string }[] }
   | { k: "exam"; part: string; points: number; of: number };
 
 export const toLine = (e: Entry, now = new Date()) => JSON.stringify({ at: now.toISOString(), v: __VERSION__, ...e });

@@ -1,17 +1,17 @@
 import { CARD_ORDER, TOPICS } from "../content";
 import { FORM_ORDER } from "../content/forms";
-import { STORIES } from "../content/stories";
+import { SETS } from "../content/reading";
 import { TASKS } from "../content/writing";
 import { daysBetween, niceDate } from "../lib/dates";
 import { formQueue } from "../lib/forms";
 import { tr } from "../lib/lang";
 import { wordQueue } from "../lib/plan";
 import { nextTopic, SESSION } from "../lib/practice";
+import { nextPart, PARTS } from "../lib/reading";
 import { stuck } from "../lib/upload";
 import { emptyDay } from "../lib/state";
 import { t } from "../text";
 import { Arrow, Check, Minutes } from "./parts";
-import { minutes } from "./Reading";
 import { go, update, useLive, type Screen } from "./store";
 import { currentTask } from "./Writing";
 
@@ -23,6 +23,7 @@ export function Today() {
   const forms = formQueue(s, FORM_ORDER, new Date());
   const topic = nextTopic(s, TOPICS);
   const task = currentTask(s);
+  const part = nextPart(s, SETS);
   const { examDate, registerBy, registered, place } = s.settings;
   const left = examDate ? daysBetween(today, examDate) : null;
   const regLeft = registerBy && !registered ? daysBetween(today, registerBy) : null;
@@ -33,13 +34,11 @@ export function Today() {
     { screen: "tenses", word: "Zeiten", done: forms.length === 0, line: x.forms(forms.length), more: x.formsMore, min: Math.max(1, Math.round(forms.length / 3)) },
     { screen: "grammar", word: "Grammatik", done: day.grammar >= SESSION, line: tr(topic.title), more: tr(topic.purpose), min: 20 },
     { screen: "writing", word: "Schreiben", done: day.writing > 0, line: TASKS.find((k) => k.id === task)!.title, more: apiKey ? undefined : x.needKey, min: 30 },
+    { screen: "reading", word: "Lesen", done: (day.reading ?? 0) > 0, line: t().reading.parts[part.part], more: t().reading.where(part.set, part.part), min: PARTS[part.part].minutes },
     { screen: "exam", word: "Prüfung", done: day.exam > 0, line: x.exam, min: 20 },
   ];
   const next = steps.findIndex((step) => !step.done);
   const backupDue = s.settings.startedOn! !== today && daysBetween(s.settings.startedOn!, today) >= 7 && Date.now() - Math.max(s.lastBackup ?? 0, upload?.last ?? 0) > 7 * 86_400_000;
-
-  const reading = s.reading ?? {};
-  const story = STORIES.find((r) => reading[r.id] && !reading[r.id].done) ?? STORIES.find((r) => !reading[r.id]);
 
   return (
     <main class="today">
@@ -70,10 +69,6 @@ export function Today() {
             </button>
           </li>
         ))}
-        <li class="reading"><button type="button" onClick={() => go("reading")}>
-          <span class="row"><span class="word" lang="de">Lesen</span>{story && <Minutes n={minutes(story.words)} />}</span>
-          <span class="line">{!story ? x.stories : <>{reading[story.id] ? x.goOn : x.aStory}: <span lang="de">{story.title}</span></>}</span>
-        </button></li>
       </ol>
     </main>
   );

@@ -28,7 +28,7 @@ export const en = {
     title: "Today",
     words: (n: number) => plural(n, "question"), fresh: (n: number) => `${n} new`,
     needKey: "Corrections need your API key. Add it in Settings.", forms: (n: number) => plural(n, "verb form"), formsMore: "ich, du, er in every tense",
-    exam: "Reading and listening", doneNow: "Done for now",
+    exam: "Listening and practice tests", doneNow: "Done for now",
     countdown: (left: number | null) => left === null ? "No exam date yet" : left > 1 ? `${left} days until the exam` : left === 1 ? "The exam is tomorrow" : left === 0 ? "The exam is today. Viel Erfolg!" : "The exam is over",
     register: (place: string, date: string, left: number) => `Register${place && ` at ${place}`} by ${date}. ${left === 0 ? "That is today." : `${plural(left, "day")} left.`}`,
     registerOver: (date: string) => `The last day to register was ${date}. Ask the exam centre if a place is still free.`,
@@ -36,7 +36,6 @@ export const en = {
     placement: "The starting test takes 15 minutes and puts your weakest topics first.", takePlacement: "Take the starting test",
     backup: "Your progress is only on this iPhone. Save a copy.", saveCopy: "Save a copy",
     allDone: "Done for today. Bis morgen!", notSent: "Your learning data has not been uploaded for three days.",
-    stories: "Short stories", goOn: "Continue", aStory: "A short story",
   },
 
   words: {
@@ -80,7 +79,28 @@ export const en = {
   },
 
   reading: {
-    title: "Reading", stories: "Short stories", how: "Tap any word to see what it means there. Everything works offline.",
+    title: "Reading",
+    parts: { 1: "Headings for short texts", 2: "Questions about a long text", 3: "Adverts for situations" },
+    tasks: {
+      1: "Find the right heading for five short texts. There are ten headings. Each fits only once, and five are left over.",
+      2: "Read one long text and complete five sentences with a, b or c. The sentences are not always in the order of the text.",
+      3: "Find the right advert for ten situations. There are twelve adverts, and each fits only once. If none fits, the answer is x.",
+    },
+    where: (set: string, part: number) => `Set ${set}, part ${part} of 3`,
+    worth: (each: string) => `25 points, ${each} for each right answer`,
+    startPart: (min: number) => `Start, about ${min} minutes`, goOnPart: "Continue", all: "All exercises", set: (n: string) => `Set ${n}`,
+    open: "Not done yet", startedPart: "Started", points: (p: string) => `${p} of 25 points`,
+    time: (used: number, min: number) => `${used} of ${min} minutes`,
+    item: { 1: "Text", 2: "Sentence", 3: "Situation" }, answered: "answered", usedFor: (n: number) => `for ${n}`, noAd: "No advert fits",
+    next: { 1: "Next text", 3: "Next situation" }, finish: (open: number) => open ? `Finish, ${open} still open` : "Finish",
+    result: (right: number, total: number, min: number) => `${right} of ${total} right in ${plural(min, "minute")}.`,
+    goal: "In the exam you need 60 percent of all written points. For this part that would be 15 of 25.",
+    yours: "Your answer:", nothing: "none", correct: "Right answer:", readAgain: "Read the text again", again: "Do it again", back: "Back to reading",
+    howExam: "Reading in the exam",
+    rules: ["Three parts with 25 points each. Together that is a quarter of all points.", "You have 90 minutes for reading and the part Sprachbausteine together, and you divide the time yourself.",
+      "A wrong answer costs nothing, so always mark one.", "In part 1 the right heading sums up the whole text. The wrong ones have the same topic but say something else.", "In part 3 compare every detail: day, time, age and place. One that does not fit is enough to rule an advert out."],
+    own: "The texts were written with AI for this app, in the format of telc Deutsch B1. For the real thing, also do the practice test under Prüfung.",
+    stories: "Short stories", how: "To enjoy, not to test. Tap any word to see what it means there. Everything works offline.",
     level: "Level", started: "Started, level", read: "Read, level",
     failed: "This story is not on your phone yet. Connect to the internet and open it again.", done: "I have read it",
     source: (author: string, years: string, published: number) => `Text by ${author} (${years}), first published ${published}, from`, wikisource: "German Wikisource",
@@ -97,8 +117,8 @@ export const en = {
   },
 
   exam: {
-    title: "Exam practice", heading: "Reading and listening",
-    intro: "Together they are half of your points. Do 20 minutes with one of these, then tick it off here.",
+    title: "Exam practice", heading: "Listening and practice tests",
+    intro: "Listening is a quarter of your points. Do 20 minutes with one of these, then tick it off here. Exam tasks for reading are under Lesen.",
     links: {
       telc: { href: "https://www.telc.net/sprachpruefungen/deutsch/zertifikat-deutsch-telc-deutsch-b1/", name: "telc practice test", text: "The official free test with audio files. Do one part at a time, and keep the listening part for a quiet moment." },
       nico: { href: "https://learngerman.dw.com/en/learn-german/s-9528", name: "Nicos Weg", text: "Free video course by Deutsche Welle. Choose level B1. One lesson is about 15 minutes." },

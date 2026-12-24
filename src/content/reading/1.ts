@@ -1,0 +1,113 @@
+import type { ReadingSet } from ".";
+
+export const set1: ReadingSet = {
+  id: "1",
+  headings: [
+    "Neues Geschäft verkauft gebrauchte Elektrogeräte",
+    "Im Schlaf ans Ziel: Nachtzüge sind wieder beliebt",
+    "Schulessen wird in diesem Jahr teurer",
+    "Wohnen gegen Hilfe: Jung und Alt unter einem Dach",
+    "Viele Firmen schaffen das Homeoffice wieder ab",
+    "Neues Wohnheim für ältere Menschen",
+    "Wer zu Hause arbeitet, bewegt sich weniger",
+    "Reparieren statt wegwerfen: Freiwillige helfen",
+    "Schüler bauen ihr Mittagessen selbst an",
+    "Zu wenig Fahrgäste: Bahn streicht Nachtzüge",
+  ],
+  texts: [
+    {
+      text: "Der Toaster bleibt kalt, das Radio macht keinen Ton mehr. Viele Leute kaufen dann einfach ein neues Gerät. In Kassel geht das auch anders: Jeden ersten Samstag im Monat treffen sich im Nachbarschaftshaus Menschen, die sich mit Technik auskennen. Kostenlos sehen sie sich an, was die Besucher mitbringen, und oft läuft das alte Gerät nach einer Stunde wieder. Geld verdienen sie damit nicht. „Uns macht es Spaß, und es landet weniger im Müll“, sagt Elektriker Holger Brandt, 67.",
+      answer: "h",
+      why: { en: "The old device often works again after an hour, and the helpers earn no money. Nothing is sold there, so heading a is wrong.", ru: "Часто старый прибор уже через час снова работает, и денег за это не берут. Там ничего не продают, поэтому a не подходит." },
+    },
+    {
+      text: "Kein Weg ins Büro, keine Treppen, kein Spaziergang in der Mittagspause: Forscher haben 1.200 Angestellte befragt und ihre Schritte gezählt. Das Ergebnis: An Tagen, an denen sie nicht ins Büro fahren, machen sie im Durchschnitt nur halb so viele Schritte wie sonst. Viele klagen außerdem über Rückenschmerzen. Trotzdem möchten die meisten nicht jeden Tag in die Firma zurück. Die Forscher raten deshalb, vor der Arbeit einmal um den Block zu gehen und beim Telefonieren aufzustehen.",
+      answer: "g",
+      why: { en: "*Nur halb so viele Schritte* means they move less. The text does not say that companies end working from home (e).", ru: "*Nur halb so viele Schritte*, то есть люди меньше двигаются. О том, что фирмы отменяют удалёнку (e), в тексте ничего нет." },
+    },
+    {
+      text: "Abends in Hamburg einsteigen, morgens in Wien frühstücken: Noch vor wenigen Jahren glaubten viele, dass diese Art zu reisen keine Zukunft hat. Jetzt sind die Plätze im Schlafwagen oft schon Wochen vorher ausgebucht, besonders in den Ferien. Viele Reisende wollen nicht mehr fliegen, weil sie an die Umwelt denken. Andere sparen so eine Nacht im Hotel. Die Bahnunternehmen haben deshalb neue Wagen bestellt und planen weitere Verbindungen, zum Beispiel nach Italien.",
+      answer: "b",
+      why: { en: "The places are booked out weeks before, and new connections are planned. That is the opposite of heading j.", ru: "Места раскупают за несколько недель, планируют новые маршруты. Заголовок j говорит обратное." },
+    },
+    {
+      text: "Karotten, Lauch, Kartoffeln und Kräuter: Hinter der Grundschule am Stadtpark wächst fast alles, was man für eine gute Suppe braucht. Seit zwei Jahren arbeiten die Kinder der dritten und vierten Klassen jede Woche zwei Stunden im Garten. Was sie ernten, kommt noch am selben Tag in die Küche und dann auf den Tisch. „Früher haben viele das Gemüse liegen lassen“, erzählt die Lehrerin Anja Roth. „Heute essen sie alles auf, weil sie wissen, wie viel Arbeit darin steckt.“",
+      answer: "i",
+      why: { en: "The children work in the garden, and their harvest is on the table the same day. Prices (c) are not mentioned.", ru: "Дети работают в саду, и урожай в тот же день попадает на стол. О ценах (c) речи нет." },
+    },
+    {
+      text: "Als ihr Mann starb, war das Haus für Irmgard Vogel, 78, plötzlich viel zu groß. Zur gleichen Zeit suchte der Student Samir ein bezahlbares Zimmer und fand keins. Ein Verein in Freiburg hat die beiden zusammengebracht. Samir zahlt nun keine Miete. Dafür kauft er ein, mäht den Rasen und bringt das Auto in die Werkstatt. Am Sonntag kochen sie meistens zusammen. „Ich bin nicht mehr allein“, sagt Frau Vogel, „und er spart viel Geld.“",
+      answer: "d",
+      why: { en: "Samir pays no rent and helps in the house instead. It is Frau Vogel’s own house, not a new home for older people (f).", ru: "Самир не платит за жильё, а вместо этого помогает. Это дом самой фрау Фогель, а не новый дом престарелых (f)." },
+    },
+  ],
+  article: {
+    title: "Vom Büro in die Backstube",
+    sub: "Mit 37 Jahren begann Katrin Lorenz noch einmal von vorn",
+    paragraphs: [
+      "Um zwei Uhr nachts, wenn andere von einer Party nach Hause kommen, beginnt für Katrin Lorenz der Arbeitstag. Die 41-Jährige ist Bäckerin in Göttingen, und sie ist es noch nicht lange. Fünfzehn Jahre lang hat sie bei einer Versicherung gearbeitet, hatte ein eigenes Büro, ein gutes Gehalt und sechs Wochen Urlaub.",
+      "„Ich war nicht unglücklich“, sagt sie heute, „aber am Abend wusste ich oft nicht, was ich den ganzen Tag gemacht hatte.“ Gebacken hat sie schon immer gern, allerdings nur für die Familie. Dann bekam sie von ihrem Bruder zum Geburtstag einen Brotbackkurs geschenkt. Der Bäckermeister, der den Kurs leitete, merkte schnell, dass sie Talent hatte. Er bot ihr an, in ihrem Urlaub zwei Wochen bei ihm mitzuarbeiten. Danach stand ihr Entschluss fest.",
+      "Einfach war der Wechsel nicht. In der Berufsschule saß Katrin Lorenz neben Jugendlichen, die ihre Kinder sein könnten. „Am Anfang haben sie mich für die Lehrerin gehalten“, erzählt sie und lacht. Auch das Geld war knapp, denn in der Ausbildung verdiente sie nicht einmal halb so viel wie früher. Die Familie verkaufte das zweite Auto und fuhr im Sommer nicht weg. Ihr Mann, der anfangs gegen die Idee gewesen war, übernahm den Haushalt und unterstützte sie, wo er konnte.",
+      "Seit einem Jahr führt sie nun zusammen mit einem Bäckermeister ein eigenes kleines Geschäft. Dort gibt es nur sechs Sorten Brot, aber die sind so gut, dass die Kunden am Samstag bis auf die Straße stehen. Mehr Sorten will sie nicht anbieten, denn alles wird von Hand und ohne fertige Backmischungen gemacht. Wenn das Brot verkauft ist, schließt sie, manchmal schon um elf Uhr.",
+      "Vermisst sie etwas? „Die freien Wochenenden“, antwortet sie sofort. Auch Freunde sieht sie seltener, weil sie abends um sieben ins Bett geht. Zurück ins Büro möchte sie trotzdem nie wieder. Zweimal im Jahr kommen ihre ehemaligen Kollegen vorbei. „Sie sagen, dass sie mich beneiden“, erzählt sie. „Aber wenn ich ihnen erkläre, wann mein Wecker klingelt, wollen sie doch lieber Kunden bleiben.“",
+    ],
+    questions: [
+      {
+        text: "Katrin Lorenz hat ihre Stelle bei der Versicherung aufgegeben, weil",
+        options: ["sie dort zu wenig Geld verdiente.", "sie abends oft nicht wusste, was sie geleistet hatte.", "sie dort sehr unglücklich war."],
+        answer: "b",
+        why: { en: "*Am Abend wusste ich oft nicht, was ich den ganzen Tag gemacht hatte.* She had a good salary (a) and says she was not unhappy (c).", ru: "*Am Abend wusste ich oft nicht, was ich den ganzen Tag gemacht hatte.* Зарплата была хорошая (a), и несчастной она себя не считала (c)." },
+      },
+      {
+        text: "Ihr Mann",
+        options: ["hatte die Idee mit der Bäckerei.", "arbeitet jetzt auch in der Bäckerei.", "war zuerst nicht einverstanden, half ihr dann aber."],
+        answer: "c",
+        why: { en: "He was *anfangs gegen die Idee*, then he took over the household and supported her.", ru: "Он был *anfangs gegen die Idee*, а потом взял на себя хозяйство и поддерживал её." },
+      },
+      {
+        text: "In der Berufsschule",
+        options: ["war Katrin Lorenz viel älter als die anderen.", "arbeitete Katrin Lorenz als Lehrerin.", "hatte Katrin Lorenz Streit mit den Jugendlichen."],
+        answer: "a",
+        why: { en: "The others are young people *die ihre Kinder sein könnten*. They only thought at first that she was the teacher (b).", ru: "Вокруг неё подростки, *die ihre Kinder sein könnten*. За учительницу её только приняли по ошибке (b)." },
+      },
+      {
+        text: "In ihrem Geschäft",
+        options: ["kann man jeden Tag bis zum Abend einkaufen.", "werden nur wenige Sorten Brot verkauft.", "benutzt man auch fertige Backmischungen."],
+        answer: "b",
+        why: { en: "There are *nur sechs Sorten Brot*. The shop closes when everything is sold (a), and the bread is made *ohne fertige Backmischungen* (c).", ru: "Там *nur sechs Sorten Brot*. Магазин закрывается, когда всё продано (a), а пекут *ohne fertige Backmischungen* (c)." },
+      },
+      {
+        text: "Die früheren Kollegen",
+        options: ["besuchen Katrin Lorenz regelmäßig.", "möchten auch in einer Bäckerei arbeiten.", "finden, dass sie einen Fehler gemacht hat."],
+        answer: "a",
+        why: { en: "They come *zweimal im Jahr*. They envy her (c), but would rather stay customers (b).", ru: "Они приходят *zweimal im Jahr*. Они ей завидуют (c), но предпочитают остаться покупателями (b)." },
+      },
+    ],
+  },
+  situations: [
+    { text: "Ein Freund von Ihnen, 35, kann nicht schwimmen und möchte es lernen. Er arbeitet bis 18 Uhr.", answer: "k", why: { en: "Courses for adults, from 19.30. Advert a is for children and in the afternoon.", ru: "Курсы для взрослых, с 19.30. Объявление a для детей, и занятия днём." } },
+    { text: "Es ist Sonntag. Sie brauchen noch heute ein gutes Foto für eine Bewerbung.", answer: "x", why: { en: "The photo studio (e) is closed on Sunday: *Mo–Fr* and *Sa* only.", ru: "Фотостудия (e) в воскресенье закрыта: только *Mo–Fr* и *Sa*." } },
+    { text: "Sie ziehen um. Freunde helfen Ihnen beim Tragen, Sie brauchen nur noch ein großes Fahrzeug.", answer: "g", why: { en: "You hire a van and drive yourself. Company c does the whole move for you, and you do not need that.", ru: "Берёшь фургон и ведёшь сам. Фирма c делает весь переезд целиком, а это не нужно." } },
+    { text: "Sie haben viele Bücher, die Sie nicht mehr lesen. Sie möchten dafür noch etwas Geld bekommen.", answer: "b", why: { en: "The shop buys books and pays at once: *Wir kaufen … und zahlen sofort bar.*", ru: "Магазин покупает книги и сразу платит: *Wir kaufen … und zahlen sofort bar.*" } },
+    { text: "Sie fahren zwei Wochen in Urlaub. Ihre Katze soll in der Wohnung bleiben.", answer: "j", why: { en: "Somebody comes to your home, and the animal stays *in seiner gewohnten Umgebung*.", ru: "Человек приходит к тебе домой, а животное остаётся *in seiner gewohnten Umgebung*." } },
+    { text: "Ihre Kollegin möchte am Sonntag mit 25 Gästen Geburtstag feiern. Viele von ihnen essen vegetarisch.", answer: "h", why: { en: "There is a room for up to 40 guests and food without meat, and the kitchen is open every day except Monday. The ship (d) has only 20 places.", ru: "Есть зал до 40 гостей и блюда без мяса, а кухня не работает только по понедельникам. На корабле (d) помещается только 20 человек." } },
+    { text: "Ihr Neffe studiert und sucht einen Job, bei dem er nur am Wochenende arbeitet.", answer: "x", why: { en: "The café (i) needs people from Monday to Friday: *Wochenende frei!*", ru: "Кафе (i) нужны люди на будни, с понедельника по пятницу: *Wochenende frei!*" } },
+    { text: "Sie suchen ein günstiges Fahrrad. Es muss nicht neu, aber sicher sein.", answer: "l", why: { en: "Used bikes, *von unseren Mechanikern geprüft*, so they are safe.", ru: "Подержанные велосипеды, *von unseren Mechanikern geprüft*, значит, безопасные." } },
+    { text: "Sie schreiben bei der Arbeit oft E-Mails auf Deutsch und möchten das besser können. Sie haben aber jede Woche zu anderen Zeiten frei.", answer: "f", why: { en: "An online course for texts at work, and you learn when you want: *wann Sie wollen*.", ru: "Онлайн-курс по рабочим текстам, заниматься можно когда угодно: *wann Sie wollen*." } },
+    { text: "Ihre Eltern besuchen Sie und möchten die Stadt kennenlernen. Sie können nicht mehr weit zu Fuß gehen.", answer: "d", why: { en: "They see the city from a ship and can sit: *Bequem sitzen und trotzdem alles sehen.* The tour in b is a walk of two hours.", ru: "Город можно посмотреть с корабля, сидя: *Bequem sitzen und trotzdem alles sehen.* В b это прогулка пешком на два часа." } },
+  ],
+  ads: [
+    { title: "Schwimmschule Delfin", text: "Kleine Fische lernen schnell! Schwimmkurse für Kinder ab 5 Jahren, immer nachmittags von 15 bis 17 Uhr. Kleine Gruppen, warmes Wasser. Eltern können zusehen. Anmeldung im Hallenbad Nord." },
+    { title: "Antiquariat Lindner", text: "Regale zu voll? Wir kaufen gut erhaltene Bücher, auch ganze Sammlungen. Bei größeren Mengen kommen wir zu Ihnen nach Hause und zahlen sofort bar. Di–Sa 10–18 Uhr. Samstags um 11 Uhr: Spaziergang durch die Altstadt mit Geschichten, zwei Stunden." },
+    { title: "Umzüge Krause", text: "Wir packen, tragen und fahren. Unser Team bringt Ihre Möbel sicher in die neue Wohnung, in ganz Deutschland. Sie müssen nichts tun! Kostenloses Preisangebot bei Ihnen zu Hause." },
+    { title: "Die Stadt vom Wasser aus", text: "Bequem sitzen und trotzdem alles sehen: In 90 Minuten fahren Sie mit unserem Schiff an den schönsten Gebäuden vorbei. Unser Kapitän erzählt dazu Geschichten. Kaffee und Kuchen an Bord. Täglich 11, 14 und 16 Uhr. Auch für private Feiern mit bis zu 20 Personen." },
+    { title: "Foto Sander", text: "Familienfotos, Hochzeitsfotos, Bewerbungsfotos. Ohne Termin! Ihre Bewerbungsfotos bekommen Sie schon nach zehn Minuten. Mo–Fr 9–18 Uhr, Sa 9–13 Uhr, in der Bahnhofstraße." },
+    { title: "Besser schreiben im Beruf", text: "E-Mails, Berichte, Protokolle: In unserem Onlinekurs üben Sie Texte für den Arbeitsalltag. Lernen Sie, wann Sie wollen. Eine Lehrerin korrigiert Ihre Texte persönlich. Für Deutschlernende ab B1." },
+    { title: "Autovermietung Weber", text: "Transporter für einen Tag oder ein Wochenende, ab 49 Euro. Sie fahren selbst, ein normaler Führerschein reicht. Auf Wunsch mit Decken und Gurten. Auch sonntags geöffnet." },
+    { title: "Gasthaus Zur Linde", text: "Feiern Sie bei uns! Schöner Raum für bis zu 40 Gäste, großer Garten. Viele Gerichte ohne Fleisch. Warme Küche täglich außer Montag, 12–22 Uhr." },
+    { title: "Café Morgenrot sucht Verstärkung", text: "Wir suchen ab sofort freundliche Mitarbeiter für den Verkauf, montags bis freitags von 6 bis 14 Uhr. Erfahrung ist nicht nötig. Wochenende frei! Bewerbung bitte per E-Mail." },
+    { title: "Tierfreundin kommt ins Haus", text: "Sie fahren weg, Ihr Tier bleibt in seiner gewohnten Umgebung. Ich füttere Katzen, Vögel und Fische, gieße die Blumen und leere den Briefkasten. 12 Euro pro Besuch." },
+    { title: "Nie zu spät!", text: "Sie sind erwachsen und können nicht schwimmen? Damit sind Sie nicht allein. Kurse für Anfänger ab 18 Jahren, dienstags und donnerstags ab 19.30 Uhr. Geduldige Lehrer, höchstens acht Personen." },
+    { title: "Radhaus am Markt", text: "Gebrauchte Fahrräder, von unseren Mechanikern geprüft, mit einem Jahr Garantie, ab 90 Euro. Außerdem: Reparaturen innerhalb von 24 Stunden." },
+  ],
+};

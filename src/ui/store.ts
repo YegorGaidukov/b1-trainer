@@ -9,16 +9,17 @@ import { bringForward } from "../lib/practice";
 import { mistakeCards } from "../lib/score";
 import { newCard } from "../lib/srs";
 import { emptyDay, emptyState, exportBackup } from "../lib/state";
+import type { PartRef } from "../lib/reading";
 import type { Selected } from "../lib/sidekick";
 import { addToLog, deviceId, loadKey, loadLogs, loadState, loadUpload, markSent, pruneLogs, resetSent, saveKey, saveState, saveUpload, type UploadSettings } from "../lib/store";
 import type { DayLog, State } from "../lib/types";
 import { uploadAll, UploadError } from "../lib/upload";
 import { spend } from "../lib/usage";
 
-export type Screen = "today" | "settings" | "words" | "tenses" | "grammar" | "writing" | "exam" | "reading" | "story" | "placement";
-interface Live { ready: boolean; broken: boolean; state: State; apiKey: string; screen: Screen; story: string | null; today: string; correcting: string | null; problem: string | null; saveFailed: boolean; asking: Selected | null; upload: UploadSettings | null; uploading: boolean }
+export type Screen = "today" | "settings" | "words" | "tenses" | "grammar" | "writing" | "exam" | "reading" | "part" | "story" | "placement";
+interface Live { ready: boolean; broken: boolean; state: State; apiKey: string; screen: Screen; story: string | null; part: PartRef | null; today: string; correcting: string | null; problem: string | null; saveFailed: boolean; asking: Selected | null; upload: UploadSettings | null; uploading: boolean }
 
-let live: Live = { ready: false, broken: false, state: emptyState(), apiKey: "", screen: "today", story: null, today: dayKey(new Date()), correcting: null, problem: null, saveFailed: false, asking: null, upload: null, uploading: false };
+let live: Live = { ready: false, broken: false, state: emptyState(), apiKey: "", screen: "today", story: null, part: null, today: dayKey(new Date()), correcting: null, problem: null, saveFailed: false, asking: null, upload: null, uploading: false };
 const listeners = new Set<() => void>();
 const set = (patch: Partial<Live>) => { live = { ...live, ...patch }; if (patch.state) setLang(patch.state.settings.lang ?? "en"); listeners.forEach((f) => f()); };
 
@@ -47,11 +48,12 @@ export function update(fn: (s: State) => void) {
 }
 export const log = (s: State, part: Partial<DayLog>) => {
   const day = (s.days[dayKey(new Date())] ??= emptyDay());
-  for (const [k, v] of Object.entries(part)) day[k as keyof DayLog] += v;
+  for (const [k, v] of Object.entries(part)) day[k as keyof DayLog] = (day[k as keyof DayLog] ?? 0) + v;
 };
 export const replaceState = (s: State) => { set({ state: s }); return persist(); };
 export const go = (screen: Screen) => { set({ screen, problem: null, asking: null }); if (screen === "today") uploadSoon(); };
 export const openStory = (id: string) => set({ screen: "story", story: id, asking: null });
+export const openPart = (part: PartRef) => set({ screen: "part", part, asking: null });
 /** Opens the panel that explains something on the screen, or closes it. */
 export const askAbout = (asking: Selected | null) => set({ asking });
 export const setKey = async (k: string) => { await saveKey(k); set({ apiKey: k.trim() }); };

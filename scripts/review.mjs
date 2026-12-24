@@ -46,6 +46,9 @@ title("Words looked up in stories");
 table(["word", "times", "story"], bySize(group(of("lookup"), (e) => e.word)).slice(0, 40).map(([w, l]) => [w, l.length, [...new Set(l.map((e) => e.story))].join(", ")]));
 title("Questions to Mephi");
 table(["day", "screen", "selected", "line", "question"], of("ask").map((e) => [e.day, e.screen, e.text, e.line === e.text ? "" : e.line, e.question ?? e.by]));
+const parts = of("reading");
+title("Reading as in the exam");
+table(["day", "set and part", "points", "minutes", "missed: given instead of right"], parts.map((e) => [e.day, `${e.set}.${e.part}`, `${e.points} of ${e.of}`, Math.round(e.s / 60), e.items.filter((x) => x.said !== x.answer).map((x) => `${x.n}: ${x.said || "nothing"} instead of ${x.answer}`).join("; ")]));
 title("Practice exams");
 table(["day", "part", "points", "percent"], of("exam").map((e) => [e.day, e.part, `${e.points} of ${e.of}`, `${Math.round((e.points / e.of) * 100)}%`]));
 

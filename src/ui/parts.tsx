@@ -44,6 +44,9 @@ export const Mascot = ({ reading, busy }: { reading?: boolean; busy?: boolean })
 );
 export const Minutes = ({ n }: { n: number }) => <span class="min">{n}<small> {t().min}</small></span>;
 
+/** German stands between stars. */
+export const Marked = ({ text }: { text: string }) => <>{text.split("*").map((x, i) => (i % 2 ? <b key={i} lang="de">{x}</b> : x))}</>;
+
 /** Two contents in one place. The space fits both, so nothing around them moves when one fades into the other. */
 export const Swap = ({ on, front, back }: { on: boolean; front: ComponentChildren; back: ComponentChildren }) => (
   <div class="swap"><div class={on ? "off" : ""}>{front}</div><div class={on ? "" : "off"}>{back}</div></div>
@@ -146,14 +149,15 @@ export const Outcome = ({ ok, note, wrote, answer, why }: { ok: boolean; note?: 
   </section>
 );
 
-/** `stay` turns off swiping back, for screens where leaving by accident would lose answers. */
-export function Session({ title, lang, sub, done, total, stay, onClose, children }: { title: string; lang?: string; sub?: string; done?: number; total?: number; stay?: boolean; onClose: () => void; children: ComponentChildren }) {
+/** `pinned` stays under the title while the rest scrolls. `stay` turns off swiping back, for screens where leaving by accident would lose answers. */
+export function Session({ title, lang, sub, done, total, stay, pinned, onClose, children }: { title: string; lang?: string; sub?: string; done?: number; total?: number; stay?: boolean; pinned?: ComponentChildren; onClose: () => void; children: ComponentChildren }) {
   const line = total ? t().of((done ?? 0) + 1, total) : sub;
   return (
     <main class="session" data-stay={stay || undefined}>
       <header class="head bar">
         <div><h1 lang={lang}>{title}</h1>{line && <p class="sub">{line}</p>}</div>
         <Close onClick={onClose} />
+        {pinned && <div class="pinned">{pinned}</div>}
       </header>
       {children}
     </main>

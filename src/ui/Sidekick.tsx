@@ -3,11 +3,11 @@ import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { ask, firstMessage, MORE, parseAnswer, SIMPLER, type History, type Selected } from "../lib/sidekick";
 import { spend } from "../lib/usage";
 import { t } from "../text";
-import { Arrow, Button, Close, Mascot } from "./parts";
+import { Arrow, Button, Close, Marked, Mascot } from "./parts";
 import { askAbout, getLive, go, note, update, useLive, type Screen } from "./store";
 
 /** Where there is something to learn. Not in the starting test, and not where only settings and dates stand. */
-const SCREENS: Screen[] = ["words", "tenses", "grammar", "writing", "exam", "reading", "story"];
+const SCREENS: Screen[] = ["words", "tenses", "grammar", "writing", "exam", "reading", "part", "story"];
 
 /** The text of a part of the screen as the learner sees it: without buttons, closed parts and an answer that is still hidden. */
 function textOf(node: Node): string {
@@ -64,8 +64,6 @@ function AskBar() {
   return on ? <div class="ask-bar"><Button forward onPointerDown={() => { pressed.current = true; }} onClick={open}>{t().ask.open}</Button></div> : null;
 }
 
-/** German stands between stars. */
-const Marked = ({ text }: { text: string }) => <>{text.split("*").map((x, i) => (i % 2 ? <b key={i} lang="de">{x}</b> : x))}</>;
 const Answer = ({ text }: { text: string }) => <>{parseAnswer(text).map((b, i) => "de" in b
   ? <p class="example" key={i}><span lang="de">{b.de.split("*").map((x, k) => (k % 2 ? <b key={k}>{x}</b> : <Fragment key={k}>{x}</Fragment>))}</span><span class="small">{b.meaning}</span></p>
   : <p key={i}><Marked text={b.text} /></p>)}</>;

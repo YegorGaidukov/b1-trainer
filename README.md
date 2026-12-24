@@ -11,7 +11,7 @@ npm test         # logic and content checks
 npm run build    # writes dist/
 ```
 
-Words are in `src/content/words.txt`, a second sentence for every verb in `verbs.txt`, grammar in `src/content/grammar.txt`, email tasks in `src/content/writing.ts`. Stories are in `src/content/stories/`: public-domain texts from German Wikisource with a meaning for every word and a translation of every sentence. The format is explained in `parse.ts`.
+Words are in `src/content/words.txt`, a second sentence for every verb in `verbs.txt`, grammar in `src/content/grammar.txt`, email tasks in `src/content/writing.ts`. Reading exercises are in `src/content/reading/`, one file for each set, in the format of telc Deutsch B1: headings for 5 short texts, 5 sentences about a long text, adverts for 10 situations. `src/lib/reading.ts` has the points and times, and `tests/reading.test.ts` checks the format. Stories are in `src/content/stories/`: public-domain texts from German Wikisource with a meaning for every word and a translation of every sentence. The format is explained in `parse.ts`.
 
 New words are three verbs to one other word. A verb has two cards: what it means (`w:`), and how it is used (`v:`), which asks for a sentence, the Perfekt and an irregular Präteritum. The number of new words for today is a suggestion: after it there is always another round (`moreWords` in `src/lib/plan.ts`). Many of the verbs were chosen with the German list of [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (OpenSubtitles, CC BY-SA 4.0). The sentences are our own.
 

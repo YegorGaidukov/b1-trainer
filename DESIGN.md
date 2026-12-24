@@ -21,7 +21,7 @@ The app is always light, also when the iPhone is in dark mode.
 | `--ink` | `#0f0f0f` | Text |
 | `--soft` | `#595956` | Second line, translations, hints |
 | `--edge` | `#7b7b77` | Outline of outlined buttons and choices |
-| `--paper` | `#f8f8f6` | Panels, Lesen on Today, and the filled gap on a coloured card |
+| `--paper` | `#f8f8f6` | Panels, Lesen on Today when it is not next, and the filled gap on a coloured card |
 | `--done` | `#dbdbd8` | Finished topics |
 | `--black` | `#161616` | Mistakes and alerts |
 | `--btn` | `#0f0f0f` | Main button |
@@ -97,6 +97,9 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `FitWord` | The one big word |
 | `Options` and `Option` | Answers to tap, all in one lilac card |
 | `AnswerField` | An answer to type, with ä ö ü ß. No box inside the card: the text stands on the lilac. No field has a box or a line, also not in forms and panels, so an empty field in a form or panel always needs a hint (`placeholder`). `AnswerField` shows a still cursor instead, because the question above it already says what to write |
+| `.pick` inside `.options` | A longer list to choose from, as in Lesen: letter, text, and "for 12" where the answer is already used. The chosen one is black. It can be changed until the end, so nothing says right or wrong before |
+| `.numbers` in `.foot.steps` | All items of an exam part, to go back and forth. Grey is answered, black is the one on the screen |
+| `pinned` of `Session` | What must stay in sight while the rest scrolls, such as the situation above the adverts |
 | `Outcome` | Result of an answer: lilac when right, black with the right answer when not |
 | `.word-card`, with `.tuck` after it | A word, before and after the answer. Before, it has no colour. After a mistake a black card comes out from under it, and the word keeps the colour of its gender |
 | `Articles` | der, die and das in their colours, above every noun that has a card |
