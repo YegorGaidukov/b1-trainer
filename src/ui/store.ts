@@ -80,7 +80,10 @@ export async function start() {
 export const note = (e: Entry) => { if (live.upload) void addToLog(dayKey(new Date()), toLine(e)).catch(() => { /* one line less in the log */ }); };
 
 const PAUSE = 5 * 60_000;
-let lastTry = 0, timer = 0;
+let lastTry = 0, timer = 0, stop = new AbortController();
+let saving: Promise<void> = Promise.resolve();
+/** Saves what is true when its turn comes, so that a slow save cannot bring back a token that was removed. */
+const keepUpload = () => (saving = saving.catch(() => { /* reported to whoever asked for it */ }).then(() => saveUpload(live.upload)));
 /** Uploads now, or once five minutes have passed since the last time. */
 function uploadSoon() {
   clearTimeout(timer);
@@ -95,7 +98,7 @@ export async function uploadNow() {
   set({ uploading: true });
   let next: UploadSettings;
   try {
-    const shas = await uploadAll(u, exportBackup(live.state), await loadLogs(), markSent);
+    const shas = await uploadAll({ ...u, stop: stop.signal }, exportBackup(live.state), await loadLogs(), markSent);
     next = { ...u, shas, last: Date.now(), failed: null };
     await pruneLogs(addDays(dayKey(new Date()), -30));
   } catch (e) {
@@ -104,19 +107,23 @@ export async function uploadNow() {
   // The learner may have removed the token meanwhile.
   const same = live.upload === u;
   set(same ? { uploading: false, upload: next } : { uploading: false });
-  if (same) await saveUpload(next).catch(() => { /* the next upload finds out again what is there */ });
+  if (same) await keepUpload().catch(() => { /* the next upload finds out again what is there */ });
 }
 /** The first upload is the test of the token. It is only kept if that works. */
 export async function connectUpload(repo: string, token: string) {
   const u: UploadSettings = { repo, token, device: await deviceId(), shas: {}, last: null, failed: null };
   await resetSent();
   const shas = await uploadAll(u, exportBackup(live.state), await loadLogs(), markSent);
-  const upload = { ...u, shas, last: Date.now() };
-  await saveUpload(upload);
   lastTry = Date.now();
-  set({ upload });
+  set({ upload: { ...u, shas, last: lastTry } });
+  await keepUpload();
 }
-export const disconnectUpload = async () => { await saveUpload(null); set({ upload: null }); };
+/** From here on nothing is recorded or sent, also not by an upload that is still running. */
+export async function disconnectUpload() {
+  stop.abort(); stop = new AbortController();
+  set({ upload: null });
+  await keepUpload();
+}
 
 export async function sendWaiting() {
   if (!navigator.onLine || !live.apiKey || live.correcting) return;
