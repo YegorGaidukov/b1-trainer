@@ -1,5 +1,6 @@
 import type { FunctionComponent } from "preact";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
+import { ScreenName } from "./store";
 import { direction, goesBack, speedOf } from "../lib/swipe";
 
 /** `out` starts where the finger let go, so `x` is how far the upper screen has already moved. */
@@ -133,6 +134,6 @@ export function Stack({ screen, screens, parent }: { screen: string; screens: Sc
 
   return <div class="layers" ref={box}>{(m ? [m.under, m.over] : [screen]).map((name) => {
     const Screen = screens[name], below = m?.under === name;
-    return <div key={name} class={`layer ${m ? (below ? "under" : "over") : ""}`} inert={below}><div class="scroll"><Screen /></div>{below && <div class="dim" />}</div>;
+    return <div key={name} class={`layer ${m ? (below ? "under" : "over") : ""}`} inert={below}><div class="scroll"><ScreenName.Provider value={name}><Screen /></ScreenName.Provider></div>{below && <div class="dim" />}</div>;
   })}</div>;
 }

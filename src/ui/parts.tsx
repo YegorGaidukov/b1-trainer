@@ -1,13 +1,14 @@
 import type { ComponentChildren, ComponentProps } from "preact";
-import { useLayoutEffect, useRef, useState } from "preact/hooks";
+import { useContext, useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { Verdict } from "../lib/answer";
 import { secondsSince, type Given } from "../lib/journal";
 import { say, stopSaying, type Sound } from "../lib/speech";
 import type { Word } from "../content";
 import { articleRule } from "../lib/article";
-import { tr } from "../lib/lang";
+import { getLang, tr } from "../lib/lang";
 import { t } from "../text";
-import { update } from "./store";
+import { MephiButton } from "./Mephi";
+import { ScreenName, update, useLive, type Screen } from "./store";
 
 /** A big word. Its size comes from the styles and gets smaller only when its longest part would not fit on one line. */
 export function FitWord({ text, as: Tag = "span" }: { text: string; as?: "span" | "h1" | "h2" }) {
@@ -35,13 +36,6 @@ const Icon = ({ d, size = 24 }: { d: string; size?: number }) => <svg viewBox="0
 export const Arrow = ({ size }: { size?: number }) => <Icon size={size} d="M5 5l14 14M19 7v12H7" />;
 export const Check = ({ size }: { size?: number }) => <Icon size={size} d="M4 13l5 5L20 6" />;
 export const Close = ({ onClick }: { onClick: () => void }) => <button type="button" class="close" aria-label={t().close} onClick={onClick}><Icon size={26} d="M5 5l14 14M19 5L5 19" /></button>;
-/** Mephi, the mascot. He glances up, and down at the answer once there is one. When he has nothing to do, his eyes wander a little. They are holes, so the surface shows through. */
-export const Mascot = ({ reading, busy }: { reading?: boolean; busy?: boolean }) => (
-  <svg class={`mascot${reading ? " reading" : ""}${busy ? "" : " idle"}`} viewBox="361 982 424 412" aria-hidden="true">
-    <path d="M783.6,1158.9c-3.2-9-41.6-38.9-88.2-68.8-30.9-19.8-65.5-35.8-95.7-59.5-8.3-4.7-55.8-49-65.4-48.3-10.9.8-24.3,17.8-31.8,25.4-24.1,29.9-36.7,70.5-68.8,94.4-21.3,22.9-37.3,49.5-49.2,78.1-6.1,14.5-24.2,32.1-23,42.6s19.4,17.3,28.7,25.2c29.9,26.9,63.1,40.9,97.3,62.8,35.1,22.5,47.2,32.6,80,52.9,8.2,3.4,36,31.8,48.9,30,7.7-2.7,24.8-32.4,46.2-62.1,20.6-28.7,45.4-57.2,58.1-74.7,10.8-15.6,19.5-33.1,31.8-47.9,7.8-15,37.3-32.6,31.1-50.2ZM552.6,1214.5c-12.8,14.3-43.2,21.7-56.8,23.4-16.9,2.1-40.3-1.1-53.5-11.9-12-9.9-5-11.9,2.5-19.4,11.2-11.2,21.5-23.8,35.4-31.6,10.4-5.9,26.4-12.4,35.9-14.1s18.2.9,23.2,5.5c5,4.6,8.5,11.4,9.9,17.7,1,4.6,9.5,23.7,3.5,30.4ZM692.5,1180.4c-6.7,3.4-33.4,15-40,15-26-.1-79.1,10.8-57.1-18.3s24.2-33,38.9-43c16.7-8,34.5-17.6,46.6-8.1,8.3,5.5,12.6,5.3,17.9,15.1,12.6,19.9,15.4,25.5-6.2,39.2Z" />
-    <g class="pupils"><circle cx="520" cy="1186" r="30" /><circle cx="672" cy="1145" r="29" /></g>
-  </svg>
-);
 export const Minutes = ({ n }: { n: number }) => <span class="min">{n}<small> {t().min}</small></span>;
 
 /** German stands between stars. */
@@ -149,13 +143,22 @@ export const Outcome = ({ ok, note, wrote, answer, why }: { ok: boolean; note?: 
   </section>
 );
 
-/** `pinned` stays under the title while the rest scrolls. `stay` turns off swiping back, for screens where leaving by accident would lose answers. */
-export function Session({ title, lang, sub, done, total, stay, pinned, onClose, children }: { title: string; lang?: string; sub?: string; done?: number; total?: number; stay?: boolean; pinned?: ComponentChildren; onClose: () => void; children: ComponentChildren }) {
+/** Where there is something to learn. Mephi is there, and words can be marked. Not in the starting test, and not where only settings and dates stand. */
+const LEARNING: Screen[] = ["words", "tenses", "grammar", "writing", "exam", "reading", "part", "stories", "story", "mine"];
+/** Here German is only forms, or the list of marked words itself. Mephi can still be asked. */
+const NO_MARKS: Screen[] = ["tenses", "mine"];
+
+/** `pinned` stays under the title while the rest scrolls. `count` stands small beside a short title, so that nothing moves when it comes. `stay` turns off swiping back, for screens where leaving by accident would lose answers. */
+export function Session({ title, lang, sub, count, done, total, stay, pinned, onClose, children }: { title: string; lang?: string; sub?: string; count?: ComponentChildren; done?: number; total?: number; stay?: boolean; pinned?: ComponentChildren; onClose: () => void; children: ComponentChildren }) {
   const line = total ? t().of((done ?? 0) + 1, total) : sub;
+  const screen = useContext(ScreenName) as Screen, learn = LEARNING.includes(screen), awake = useLive().awake && learn;
+  // While Mephi is on, what to do stands in place of the second line, or of the title where there is none.
+  const orHint = (text: string) => (learn ? <span class="swap"><span class={awake ? "off" : ""}>{text}</span><span class={awake ? "tap-hint" : "off tap-hint"} lang={getLang()}>{t().ask.tap}</span></span> : text);
   return (
-    <main class="session" data-stay={stay || undefined}>
+    <main class={`session${learn ? " learn" : ""}${NO_MARKS.includes(screen) ? " plain-text" : ""}`} data-stay={stay || undefined}>
       <header class="head bar">
-        <div><h1 lang={lang}>{title}</h1>{line && <p class="sub">{line}</p>}</div>
+        <div><h1 lang={lang}>{line ? title : orHint(title)}{count && <span class="count" lang={getLang()}>{count}</span>}</h1>{line && <p class="sub">{orHint(line)}</p>}</div>
+        {learn && <MephiButton />}
         <Close onClick={onClose} />
         {pinned && <div class="pinned">{pinned}</div>}
       </header>

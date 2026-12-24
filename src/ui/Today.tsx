@@ -5,6 +5,7 @@ import { TASKS } from "../content/writing";
 import { daysBetween, niceDate } from "../lib/dates";
 import { formQueue } from "../lib/forms";
 import { tr } from "../lib/lang";
+import { markedWords } from "../lib/marks";
 import { wordQueue } from "../lib/plan";
 import { nextTopic, SESSION } from "../lib/practice";
 import { nextPart, PARTS } from "../lib/reading";
@@ -27,6 +28,7 @@ export function Today() {
   const { examDate, registerBy, registered, place } = s.settings;
   const left = examDate ? daysBetween(today, examDate) : null;
   const regLeft = registerBy && !registered ? daysBetween(today, registerBy) : null;
+  const mine = markedWords(s).length;
   const fresh = queue.filter((q) => q.isNew).length;
 
   const steps: { screen: Screen; word: string; done: boolean; line: string; more?: string; min: number }[] = [
@@ -69,6 +71,9 @@ export function Today() {
             </button>
           </li>
         ))}
+        {mine > 0 && <li class="extra"><button type="button" onClick={() => go("mine")}>
+          <span class="row"><span class="word" lang="de">Meine Wörter</span><span class="line">{t().mine.count(mine)}</span></span>
+        </button></li>}
         <li class="extra"><button type="button" onClick={() => go("stories")}>
           <span class="row"><span class="word" lang="de">Geschichten</span><span class="line">{Object.values(s.reading ?? {}).some((r) => !r.done) ? x.goOnStory : x.stories}</span></span>
         </button></li>

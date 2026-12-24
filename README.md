@@ -2,7 +2,7 @@
 
 A small home-screen app for the telc Deutsch B1 exam: words, grammar and corrected emails, a little every day.
 
-It is a static website. Progress stays on the device in IndexedDB, unless the learner connects a private GitHub repository in Settings (see below). Emails are corrected by the Claude API with a key each user enters in Settings. With the same key Claude explains any text selected on a learning screen, answers questions about it and writes more examples (`src/lib/sidekick.ts`). It gets the selection and the text around it, and the conversation is gone when the panel closes. The key is stored only on that device and is never part of a saved copy.
+It is a static website. Progress stays on the device in IndexedDB, unless the learner connects a private GitHub repository in Settings (see below). Emails are corrected by the Claude API with a key each user enters in Settings. With the same key Claude explains any word the learner asks Mephi about, answers questions about it and writes more examples (`src/lib/sidekick.ts`). It gets the word and the text around it, and the conversation is gone when the panel closes. Words the learner marks by holding them are kept in "Meine Wörter" (`src/lib/marks.ts`). Claude looks up their meaning in that sentence (`src/lib/dictionary.ts`), and from the next day they are part of the word training. The key is stored only on that device and is never part of a saved copy.
 
 ```
 npm install
@@ -17,7 +17,7 @@ New words are three verbs to one other word. A verb has two cards: what it means
 
 Zeiten is a short daily drill of verb forms: one verb, one tense, one person at a time. The verbs are in `src/content/forms.txt`, with only what is irregular about them; `src/lib/forms.ts` makes the other forms and decides what is asked. Each verb and tense has its own card (`f:gehen:past`) and comes back like a word does.
 
-A learner can have their data looked at. With a repository and a token in Settings, the app keeps a log of every answer, word looked up, question to Mephi and result of a practice exam (`src/lib/journal.ts`) and uploads it with the progress, emails included, to that repository (`src/lib/upload.ts`). It refuses a repository that is not private. The token stays on the device, and without one nothing is recorded or sent. `node scripts/review.mjs <folder>` sums up the data. This repository is public: never put learning data into it.
+A learner can have their data looked at. With a repository and a token in Settings, the app keeps a log of every answer, word looked up or marked, question to Mephi and result of a practice exam (`src/lib/journal.ts`) and uploads it with the progress, emails included, to that repository (`src/lib/upload.ts`). It refuses a repository that is not private. The token stays on the device, and without one nothing is recorded or sent. `node scripts/review.mjs <folder>` sums up the data. This repository is public: never put learning data into it.
 
 The app speaks English and Russian. Every content file has its Russian next to it (`words.ru.txt`, `verbs.ru.txt`, `forms.ru.txt`, `grammar.ru.txt`, `stories/*.ru.txt`), and the texts of the interface are in `src/text/`. If you add or change content, change the Russian too: `npm test` fails when something is missing.
 

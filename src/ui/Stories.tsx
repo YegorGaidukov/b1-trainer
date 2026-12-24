@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { loadStory, STORIES, type Story } from "../content/stories";
 import type { Sentence } from "../content/stories/parse";
 import { announce, Articles, Button, FitWord, Hear, Minutes, Report, Session } from "./parts";
 import { tr } from "../lib/lang";
 import { t } from "../text";
-import { askAbout, getLive, go, note, openStory, update, useLive } from "./store";
+import { getLive, go, inStory, note, openStory, update, useLive } from "./store";
+import { isMarked, toggleMark } from "./Touch";
 
 const minutes = (words: number) => Math.max(2, Math.round(words / 80));
 
@@ -29,6 +30,7 @@ export function Stories() {
 }
 
 export function StoryText() {
+  const { state } = useLive();
   const [story] = useState<Story>(() => STORIES.find((s) => s.id === getLive().story)!);
   const [text, setText] = useState<Sentence[][] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -68,7 +70,6 @@ export function StoryText() {
   }, [tap, whole]);
 
   const onTap = (e: MouseEvent) => {
-    if (!getSelection()?.isCollapsed) return; // the end of selecting, not a tap
     const at = (e.target as HTMLElement).closest<HTMLElement>("[data-g]")?.dataset.g?.split(",").map(Number);
     setWhole(false);
     if (!at) return setTap(null);
@@ -85,10 +86,19 @@ export function StoryText() {
   const [head, plural] = word?.lemma.split(/, (?=die [A-ZÄÖÜ])/) ?? [];
   const gender = word && !word.lemma.includes("(plural)") ? word.lemma.match(/^(der|die|das) \S/)?.[1] : undefined;
 
-  const askWord = () => askAbout({
+  const asking = () => !tap || !text ? null : ({
     text: sentence!.parts.filter((x) => x.g === tap!.g).map((x) => x.text).join(" … "), line: sentence!.de,
     screen: [story.title, ...text!.slice(Math.max(0, tap!.p - 1), tap!.p + 2).map((p) => p.map((s) => s.de).join(" "))].join("\n"), open: false,
   });
+  // For Touch.tsx: the meaning of a word that is held, and what Mephi is asked about while the panel is open.
+  useEffect(() => {
+    inStory.gloss = (el) => { const at = el.closest<HTMLElement>("[data-g]")?.dataset.g?.split(",").map(Number); return at && text ? text[at[0]][at[1]].glosses[at[2]] : null; };
+    return () => { inStory.gloss = null; };
+  }, [text]);
+  useEffect(() => { inStory.asking = asking; return () => { inStory.asking = null; }; }, [tap, text]);
+  const tapped = () => body.current?.querySelector(".tapped") ?? null;
+  const [marked, setMarked] = useState(false);
+  useLayoutEffect(() => { const el = tapped(); setMarked(!!el && isMarked(el)); }, [tap, state.marked]);
 
   return (
     <Session title={story.title} lang="de" sub={`${tr(story.author).split(" ").at(-1)}, ${story.published}`} onClose={() => { savePlace.current(); go("stories"); }}>
@@ -110,7 +120,7 @@ export function StoryText() {
         <div class="tools">
           <Hear text={whole ? sentence!.de : head!.split(/[,(]/)[0]} />
           <button type="button" class="link" aria-expanded={whole} onClick={() => { if (!whole) note({ k: "translate", story: story.id, sentence: sentence!.de }); setWhole(!whole); }}>{whole ? t().stories.hide : t().stories.translate}</button>
-          <button type="button" class="link" onClick={askWord}>{t().ask.open}</button>
+          <button type="button" class="link" aria-pressed={marked} onClick={() => { const el = tapped(); if (el) toggleMark(el); }}>{marked ? t().mine.isMarked : t().mine.mark}</button>
           <button type="button" class="link sheet-close" onClick={() => setTap(null)}>{t().close}</button>
         </div>
         {whole && <Report key={`${tap!.p},${tap!.s}`} id={`story:${story.id}:${sentence!.de.slice(0, 60)}`} />}

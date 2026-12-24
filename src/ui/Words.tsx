@@ -1,6 +1,7 @@
 import { useMemo, useState } from "preact/hooks";
-import { CARD_ORDER, isUse, USES, WORDS, wordOf } from "../content";
+import { CARD_ORDER, isUse, USES, WORDS } from "../content";
 import { checkAnswer, type Verdict } from "../lib/answer";
+import { cardWord } from "../lib/marks";
 import { moreWords, stageOf, useStageOf, wordQueue, type Stage } from "../lib/plan";
 import { checkForm, checkWord, formsOf, isIrregular, meanings, personOf, verbOf } from "../lib/practice";
 import { newCard, review } from "../lib/srs";
@@ -52,7 +53,7 @@ export function Words() {
     window.scrollTo(0, 0);
   };
   // No key: the card stays on the screen and only what is on it changes.
-  const w = wordOf(item.id), reps = getLive().state.cards[item.id]?.reps ?? 0;
+  const w = cardWord(getLive().state, item.id), reps = getLive().state.cards[item.id]?.reps ?? 0;
   // A repeat asks the same form again. Its first answer has already been counted.
   const stage = w && isUse(item.id) ? useStageOf(first ? reps : reps - 1, isIrregular(w)) : first ? stageOf(reps) : "type";
   return <Card id={at} item={item.id} stage={stage} progress={[at, queue.length]} onDone={done} />;
@@ -68,7 +69,7 @@ export function Buttons({ verdict, known, next = t().words.next, onDone }: { ver
 const tell = (v: Verdict, answer: string) => announce(`${v.ok ? t().right : t().notYet}. ${answer}`);
 
 function Card({ id, item, stage, progress, onDone }: { id: number; item: string; stage: Stage; progress: [number, number]; onDone: (g: Grade, given: Given) => void }) {
-  const w = wordOf(item);
+  const w = cardWord(getLive().state, item);
   const { text, verdict, given, setText, settle } = useAnswer(id);
   const options = useMemo(() => (w && stage === "choose" ? meanings(w, WORDS) : []), [id]);
   if (!w) return <MistakeGap id={id} card={getLive().state.mistakes[item]} progress={progress} onDone={onDone} />;
@@ -107,7 +108,7 @@ function Card({ id, item, stage, progress, onDone }: { id: number; item: string;
           <ArticleRule word={w} />
           {!asked?.meaning && <p class="sentence" lang="de">{example.before}<b>{example.gap}</b>{example.after}</p>}
           <p class="small">{tr(example.meaning)}</p>
-          <p class="tools"><Hear text={`${w.de}. ${example.before}${example.gap}${example.after}`} /><Report id={item} /></p>
+          <p class="tools"><Hear text={`${w.de}. ${example.before}${example.gap}${example.after}`} />{!item.startsWith("o:") && <Report id={item} />}</p>
         </div>
         <Buttons verdict={verdict} known={stage === "choose" && w.kind === "noun"} onDone={(g) => onDone(g, given!)} />
       </> : stage === "choose" ? <Options>{options.map((o) => <Option key={o} text={o} onClick={() => answer({ ok: o === tr(w.meaning), note: null }, o)} />)}</Options>

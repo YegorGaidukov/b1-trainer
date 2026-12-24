@@ -69,9 +69,9 @@ export function acceptedForms(w: Word): string[] {
   return [...new Set([w.de, core.join(" "), core.at(-1)!])];
 }
 
-/** The meaning and three wrong ones of the same kind of word, from the same theme where possible, in the chosen language. */
+/** The meaning and three wrong ones of the same kind of word, from the same theme where possible, in the chosen language. Another meaning of the same word is not wrong, so it is never among them. */
 export function meanings(w: Word, words: Word[], random?: () => number): string[] {
-  const same = shuffle(words.filter((x) => x.kind === w.kind && x.id !== w.id && tr(x.meaning) !== tr(w.meaning)), random);
+  const same = shuffle(words.filter((x) => x.kind === w.kind && x.de !== w.de && tr(x.meaning) !== tr(w.meaning)), random);
   const near = [...same.filter((x) => x.theme === w.theme), ...same.filter((x) => x.theme !== w.theme)];
   return shuffle([w, ...near.slice(0, 3)].map((x) => tr(x.meaning)), random);
 }

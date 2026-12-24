@@ -27,7 +27,7 @@ const Schema = z.object({
 export const LANGUAGE: Record<Lang, string> = { en: "simple English", ru: "simple Russian" };
 
 /** How the app talks to the learner, see DESIGN.md. */
-const TONE: Record<Lang, string> = { en: "", ru: " Write that Russian the way a friend would explain it: casual and natural, «ты» to the learner, masculine forms (ты написал, ты забыл), no textbook phrases." };
+export const TONE: Record<Lang, string> = { en: "", ru: " Write that Russian the way a friend would explain it: casual and natural, «ты» to the learner, masculine forms (ты написал, ты забыл), no textbook phrases." };
 
 export const systemFor = (lang: Lang) => `You mark practice emails for the exam telc Deutsch B1. The writer is an adult learner between A2 and B1 whose explanations should be in ${LANGUAGE[lang]}.${TONE[lang]}
 

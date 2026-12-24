@@ -13,6 +13,7 @@ export type Entry =
   | { k: "grammar"; id: string; topic: string; test?: true } & Given
   | { k: "lookup"; story: string; word: string; sentence: string }
   | { k: "translate"; story: string; sentence: string }
+  | { k: "mark"; on: boolean; word: string; sentence: string; screen: string }
   | { k: "ask"; by: "open" | "more" | "simpler" | "typed"; text: string; line: string; screen: string; question?: string }
   | { k: "reading"; set: string; part: number; points: number; of: number; s: number; items: { n: number; said: string; answer: string }[] }
   | { k: "exam"; part: string; points: number; of: number };

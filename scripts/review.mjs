@@ -44,6 +44,8 @@ title("Exercises missed most");
 table(["exercise", "missed", "given instead"], missed(group(of("grammar"), (e) => e.id)));
 title("Words looked up in stories");
 table(["word", "times", "story"], bySize(group(of("lookup"), (e) => e.word)).slice(0, 40).map(([w, l]) => [w, l.length, [...new Set(l.map((e) => e.story))].join(", ")]));
+title("Words marked");
+table(["day", "word", "where", "sentence"], group(of("mark"), (e) => `${e.word}|${e.sentence}`).map(([, l]) => l.at(-1)).filter((e) => e.on).map((e) => [e.day, e.word, e.screen, e.sentence]));
 title("Questions to Mephi");
 table(["day", "screen", "selected", "line", "question"], of("ask").map((e) => [e.day, e.screen, e.text, e.line === e.text ? "" : e.line, e.question ?? e.by]));
 const parts = of("reading");
@@ -60,6 +62,9 @@ if (existsSync(progress)) {
   table(["day", "task", "version", "task, style, accuracy", "mistakes"], drafts.map((v) => [new Date(v.at).toISOString().slice(0, 10), v.id, v.n, Object.values(v.correction.marks).join(" "), v.correction.corrections.length]));
   title("Mistakes in emails");
   table(["topic", "times", "examples"], bySize(group(drafts.flatMap((v) => v.correction.corrections), (c) => c.topic)).map(([k, l]) => [k, l.length, l.slice(0, 5).map((c) => `${c.original} → ${c.answer}`).join("; ")]));
+  const marked = Object.values(state.marked?.words ?? {}).sort((a, b) => a.at - b.at);
+  title("Marked words in training since the start");
+  table(["marked", "word", "meaning", "card", "seen", "forgotten"], marked.map((w) => { const c = state.cards[w.same ?? w.id]; return [new Date(w.at).toISOString().slice(0, 10), w.lemma ?? w.text, w.meaning?.en, w.same ?? (w.card ? "own" : w.card === null ? "list only" : "waiting"), c?.reps ?? 0, c?.lapses ?? 0]; }));
   title("Words forgotten most since the start");
   table(["card", "forgotten", "seen"], Object.entries(state.cards).filter(([, c]) => c.lapses).sort((a, b) => b[1].lapses - a[1].lapses).slice(0, 30).map(([id, c]) => [id, c.lapses, c.reps]));
 }

@@ -1,4 +1,4 @@
-import type { Lang } from "./lang";
+import type { Both, Lang } from "./lang";
 
 export type Topic =
   | "word-order" | "connectors" | "perfect" | "cases" | "adjectives" | "verb-prepositions" | "relative" | "zu-infinitive"
@@ -22,12 +22,25 @@ export interface DayLog { words: number; newWords: number; grammar: number; writ
 export interface ExResult { right: number; wrong: number; last: number }
 
 /** One part of a reading set. `given`: letters by the place of the item in the part, from 0. `done`: finished, so the answers are shown. */
-export interface ReadingTry { given: Record<string, string>; seconds: number; done: boolean; results: { at: number; points: number; seconds: number }[] }
+export interface ReadingTry { given: Record<string, string>; seconds: number; done: boolean; /** Questions to Mephi while the clock ran. */ asked?: number; results: { at: number; points: number; seconds: number }[] }
+
+/** Where a word is highlighted: the sentence, and where in it. `from`: "part:1.3", "story:kaese" or the name of a screen. */
+export interface Place { sentence: string; start: number; text: string; from: string; word: string }
+/**
+ * A word the learner marked, as it stood in its first sentence. `lemma` and `meaning` come from the story at once, or from Claude later.
+ * `card`: what the training needs, missing until Claude has made it, null if the word cannot be asked on its own.
+ * `same`: the app's own card for this meaning, which is used instead. `due`: when that card was due before the mark moved it.
+ */
+export interface MarkedWord {
+  id: string; at: number; text: string; sentence: string; start: number; from: string;
+  lemma?: string; meaning?: Both; same?: string; due?: number;
+  card?: { kind: "noun" | "verb" | "other"; extra: string; before: string; gap: string; after: string; sentenceMeaning: Both } | null;
+}
 
 export interface State {
   v: 1;
-  /** `lang` is missing in copies saved before there was a choice. It means English. `limit` is dollars a month for Claude. */
-  settings: { lang?: Lang; limit?: number; examDate: string | null; place: string; registerBy: string | null; registered: boolean; minutes: 60 | 90 | 120; startedOn: string | null };
+  /** `lang` is missing in copies saved before there was a choice. It means English. `limit` is dollars a month for Claude. `mephi`: whether he moves, missing as long as the phone decides. */
+  settings: { lang?: Lang; limit?: number; mephi?: boolean; examDate: string | null; place: string; registerBy: string | null; registered: boolean; minutes: 60 | 90 | 120; startedOn: string | null };
   cards: Record<string, SrsCard>;
   mistakes: Record<string, MistakeCard>;
   exercises: Record<string, ExResult>;
@@ -40,6 +53,8 @@ export interface State {
   reading?: Record<string, { at: number; done: boolean }>;
   /** Reading in the exam format, by set and part ("1.3"). Missing in copies saved before it existed. */
   readingParts?: Record<string, ReadingTry>;
+  /** Missing until the first word is marked. */
+  marked?: { words: Record<string, MarkedWord>; places: Place[] };
   reports: { id: string; at: number }[];
   /** All costs of Claude in dollars, and the same per month ("2026-12"). Months before the usage bar existed are missing. */
   spent: number;

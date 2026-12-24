@@ -3,9 +3,10 @@ import { t } from "../text";
 import { client, costOf, LANGUAGE, PlainError, toPlain } from "./claude";
 import { getLang, type Lang } from "./lang";
 
-const MODEL = "claude-sonnet-5-6";
+/** Answers questions and explains marked words. */
+export const MODEL = "claude-sonnet-5-6";
 
-/** What the learner selected, the line it stands in and everything else on the screen. `open`: an exercise there is not answered yet. */
+/** What the learner asks about, the line it stands in and everything else on the screen. `open`: an exercise there is not answered yet. */
 export interface Selected { text: string; line: string; screen: string; open: boolean }
 export type History = Anthropic.Beta.BetaMessageParam[];
 

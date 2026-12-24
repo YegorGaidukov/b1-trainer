@@ -90,7 +90,8 @@ export const en = {
     worth: (each: string) => `25 points, ${each} for each right answer`,
     startPart: (min: number) => `Start, about ${min} minutes`, goOnPart: "Continue", all: "All exercises", set: (n: string) => `Set ${n}`,
     open: "Not done yet", startedPart: "Started", points: (p: string) => `${p} of 25 points`,
-    time: (used: number, min: number) => `${used} of ${min} minutes`,
+    time: (used: number, min: number) => `${used} of ${min} min`, marked: (n: number) => `${n} marked`, asked: (n: number) => `You asked Mephi ${n === 1 ? "once" : `${n} times`}.`,
+    hold: "Hold a word you don’t know to mark it. You get its meaning after you finish.",
     item: { 1: "Text", 2: "Sentence", 3: "Situation" }, answered: "answered", usedFor: (n: number) => `for ${n}`, noAd: "No advert fits",
     next: { 1: "Next text", 3: "Next situation" }, finish: (open: number) => open ? `Finish, ${open} still open` : "Finish",
     result: (right: number, total: number, min: number) => `${right} of ${total} right in ${plural(min, "minute")}.`,
@@ -103,7 +104,7 @@ export const en = {
   },
 
   stories: {
-    title: "Stories", how: "To enjoy, not to test. Tap any word to see what it means there. Everything works offline.",
+    title: "Stories", how: "To enjoy, not to test. Tap any word to see what it means there. Hold it to learn it later. Everything works offline.",
     level: "Level", started: "Started, level", read: "Read, level",
     failed: "This story is not on your phone yet. Connect to the internet and open it again.", done: "I have read it",
     source: (author: string, years: string, published: number) => `Text by ${author} (${years}), first published ${published}, from`, wikisource: "German Wikisource",
@@ -111,8 +112,19 @@ export const en = {
     meaning: "Meaning", plural: "Plural:", hide: "Hide translation", translate: "Translate sentence",
   },
 
+  /** Words the learner marked. */
+  mine: {
+    title: "My words", count: (n: number) => plural(n, "word"), none: "Hold a German word in any text to mark it. It is then listed here and comes up in your word training the next day.",
+    mark: "Mark word", isMarked: "Marked", marked: (w: string) => `Marked: ${w}`, unmarked: (w: string) => `No longer marked: ${w}`,
+    afterFinish: "Meaning comes after you finish this exercise.", waiting: "No meaning yet.", listOnly: "Only in this list. It does not work as a question on its own.",
+    busy: "Claude is looking up your words.", offline: "Some words are still waiting for Claude.", again: "Look them up now",
+    noKey: "Claude looks up your words and needs your API key. Add it in Settings.", failed: "Not every word could be looked up. Try again.",
+    remove: "Remove", keep: "Keep it", sure: "Remove this word and its training?",
+    where: { part: (set: string, part: string) => `Lesen, set ${set}, Teil ${part}`, grammar: "Grammatik", writing: "Schreiben", words: "Wörter", other: "From the app" },
+  },
+
   ask: {
-    open: "Ask Mephi", tip: "Something unclear? Select it and ask Mephi.",
+    open: "Ask Mephi", tap: "Tap what is unclear",
     more: "More examples", simpler: "Simpler", question: "Ask something else", send: "Send the question",
     thinking: "One moment.", again: "Try again",
     noKey: "Mephi runs on Claude and needs your API key. Add it in Settings.", toSettings: "Open Settings",
@@ -198,6 +210,7 @@ export const en = {
       },
     },
     voice: "German voice", voiceHow: "Listen once. If you hear nothing, turn off silent mode and turn up the volume. If it sounds unclear, download a better German voice on your iPhone: Settings, Accessibility, Read & Speak, Voices.", sample: "Play a sample",
+    mephi: "Mephi", mephiMoves: "Mephi moves", mephiHow: "Turn this off if his movement distracts you.",
     placement: "Starting test", placementAgain: "Take it again", placementTake: "Take the starting test",
     reports: "Reported mistakes", copyList: "Copy the list",
   },

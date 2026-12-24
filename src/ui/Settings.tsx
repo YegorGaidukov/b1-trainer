@@ -9,6 +9,7 @@ import { exportBackup, parseBackup } from "../lib/state";
 import type { State } from "../lib/types";
 import { thisMonth } from "../lib/usage";
 import { t } from "../text";
+import { moves } from "./Mephi";
 import { Button, Hear, Session } from "./parts";
 import { parseRepo, UploadError } from "../lib/upload";
 import { connectUpload, disconnectUpload, getLive, go, replaceState, setKey, update, uploadNow, useLive } from "./store";
@@ -129,6 +130,7 @@ export function Settings() {
         </section>
         <section><h2>{x.voice}</h2><p>{x.voiceHow}</p>
           <Hear quiet label={x.sample} text="Guten Tag. Ich habe mich für die Prüfung angemeldet und freue mich auf den Kurs." /></section>
+        <section><h2>{x.mephi}</h2><label class="tick"><input type="checkbox" checked={moves(s.settings.mephi)} onChange={(e) => set({ mephi: e.currentTarget.checked })} />{x.mephiMoves}</label><p class="small">{x.mephiHow}</p></section>
         <section><h2>{x.placement}</h2><Button quiet onClick={() => go("placement")}>{s.placement === "done" ? x.placementAgain : x.placementTake}</Button></section>
         {s.reports.length > 0 && <section><h2>{x.reports}</h2><ul class="rules">{s.reports.map((r) => { const e = exerciseById.get(r.id); return <li key={r.at} lang="de">{e ? `${e.before}…${e.after}` : isForm(r.id) ? `${formOf(r.id).verb?.de ?? r.id}, ${TENSE_NAME[formOf(r.id).tense]}` : wordOf(r.id)?.de ?? r.id}</li>; })}</ul>
           <Button quiet onClick={() => void navigator.clipboard.writeText(s.reports.map((r) => r.id).join("\n"))}>{x.copyList}</Button></section>}

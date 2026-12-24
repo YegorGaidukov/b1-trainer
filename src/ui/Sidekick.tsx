@@ -3,66 +3,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { ask, firstMessage, MORE, parseAnswer, SIMPLER, type History, type Selected } from "../lib/sidekick";
 import { spend } from "../lib/usage";
 import { t } from "../text";
-import { Arrow, Button, Close, Marked, Mascot } from "./parts";
-import { askAbout, getLive, go, note, update, useLive, type Screen } from "./store";
-
-/** Where there is something to learn. Not in the starting test, and not where only settings and dates stand. */
-const SCREENS: Screen[] = ["words", "tenses", "grammar", "writing", "exam", "reading", "part", "stories", "story"];
-
-/** The text of a part of the screen as the learner sees it: without buttons, closed parts and an answer that is still hidden. */
-function textOf(node: Node): string {
-  if (node instanceof Text) return node.data;
-  if (!(node instanceof HTMLElement) || node.matches(".off, [aria-hidden=true], .foot, .tools, .link, .close, .keys, .sheet, details:not([open])")) return "";
-  if (node.matches(".blank")) return "___";
-  const inside = [...node.childNodes].map(textOf).join("");
-  return getComputedStyle(node).display.startsWith("inline") ? inside : `\n${inside}\n`;
-}
-const tidy = (s: string) => s.replace(/[^\S\n]+/g, " ").replace(/\s*\n\s*/g, "\n").trim();
-const elementAt = (n: Node) => (n instanceof HTMLElement ? n : n.parentElement!);
-
-/** A selection with what stands around it. In a story that is the paragraph and its neighbours, elsewhere the whole screen. */
-function around(range: Range, text: string): Selected {
-  const from = elementAt(range.startContainer), main = from.closest("main")!;
-  let line = from;
-  while (line !== main && getComputedStyle(line).display.startsWith("inline")) line = line.parentElement!;
-  const paragraph = from.closest(".text > p");
-  const near = paragraph ? [main.querySelector("h1"), paragraph.previousElementSibling, paragraph, paragraph.nextElementSibling] : [main];
-  return {
-    text, line: tidy(textOf(line)) || text, screen: tidy(near.map((el) => (el ? textOf(el) : "")).join("\n")),
-    open: !!main.querySelector(".options, .answer"),
-  };
-}
-
-/** The button that comes up while something is selected. */
-function AskBar() {
-  const [on, setOn] = useState(false);
-  const range = useRef<Range | null>(null), words = useRef(""), pressed = useRef(false);
-  useEffect(() => {
-    const look = () => {
-      // The iPhone drops the selection when the button is touched, before the button hears of the tap.
-      if (pressed.current) return;
-      const s = getSelection(), r = s && s.rangeCount && !s.isCollapsed ? s.getRangeAt(0) : null;
-      const main = r && s!.toString().trim() ? elementAt(r.commonAncestorContainer).closest("main.session") : null;
-      range.current = main ? r!.cloneRange() : null;
-      words.current = main ? s!.toString() : ""; // not from the range: that has the hidden answer of an exercise in it
-      setOn(!!main);
-    };
-    const release = () => setTimeout(() => { if (pressed.current) { pressed.current = false; look(); } }, 400);
-    document.addEventListener("selectionchange", look);
-    document.addEventListener("pointerup", release);
-    document.addEventListener("pointercancel", release);
-    look();
-    return () => { document.removeEventListener("selectionchange", look); document.removeEventListener("pointerup", release); document.removeEventListener("pointercancel", release); };
-  }, []);
-  const open = () => {
-    pressed.current = false;
-    const r = range.current;
-    if (!r?.startContainer.isConnected) return setOn(false);
-    askAbout(around(r, tidy(words.current)));
-    getSelection()?.removeAllRanges();
-  };
-  return on ? <div class="ask-bar"><Button forward onPointerDown={() => { pressed.current = true; }} onClick={open}>{t().ask.open}</Button></div> : null;
-}
+import { Mascot } from "./Mephi";
+import { Arrow, Button, Close, Marked } from "./parts";
+import { askAbout, getLive, go, note, update, useLive } from "./store";
 
 const Answer = ({ text }: { text: string }) => <>{parseAnswer(text).map((b, i) => "de" in b
   ? <p class="example" key={i}><span lang="de">{b.de.split("*").map((x, k) => (k % 2 ? <b key={k}>{x}</b> : <Fragment key={k}>{x}</Fragment>))}</span><span class="small">{b.meaning}</span></p>
@@ -144,8 +87,8 @@ function Panel({ about }: { about: Selected }) {
   );
 }
 
-/** Explains whatever is selected on the screen. */
+/** The panel in which Mephi explains words. They are chosen in Touch.tsx. */
 export function Sidekick() {
-  const { asking, screen } = useLive();
-  return asking ? <Panel about={asking} /> : SCREENS.includes(screen) ? <AskBar key={screen} /> : null;
+  const { asking } = useLive();
+  return asking && <Panel about={asking} />;
 }

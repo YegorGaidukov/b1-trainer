@@ -1,10 +1,14 @@
 import { addDays, dayKey, daysBetween, startOf } from "./dates";
+import { markedNew, markedToday, markedWords } from "./marks";
 import { isDue } from "./srs";
 import type { State } from "./types";
 
 export const STOP_NEW_DAYS = 8;
 const NEW_PER_DAY = { 60: 14, 90: 20, 120: 28 } as const;
 const REVIEW_CAP = { 60: 40, 90: 60, 120: 90 } as const;
+
+/** So many marked words come on a day even if repeats fill it. */
+const MARKED_PER_DAY = 5;
 
 export const stopNewWordsOn = (examDate: string) => addDays(examDate, -STOP_NEW_DAYS);
 
@@ -17,20 +21,25 @@ export function newWordsToday(o: { unseen: number; today: string; examDate: stri
 
 export interface QueueItem { id: string; isNew: boolean }
 
+const knownCards = (s: State, ids: string[]) => new Set([...ids, ...Object.keys(s.mistakes), ...markedWords(s).map((w) => w.id)]);
+/** All words in the order in which new ones are introduced: what the learner marked comes first. */
+const withMarked = (s: State, ids: string[], now: Date) => { const first = new Set(markedNew(s, now)); return [...first, ...ids.filter((id) => !first.has(id))]; };
+
 /** What the plan suggests for today. It is not a limit: `moreWords` goes on from there. */
 export function wordQueue(s: State, wordIds: string[], now: Date): QueueItem[] {
-  const known = new Set([...wordIds, ...Object.keys(s.mistakes)]);
+  const known = knownCards(s, wordIds);
   const allDue = Object.entries(s.cards)
     .filter(([id, c]) => known.has(id) && isDue(c, now))
     .sort((a, b) => a[1].due - b[1].due);
   const today = dayKey(now);
   const day = s.days[today];
   const reviewed = day ? day.words - day.newWords : 0;
-  const unseen = wordIds.filter((id) => !s.cards[id]);
-  const fresh = newWordsToday({
+  const marked = markedNew(s, now), unseen = withMarked(s, wordIds, now).filter((id) => !s.cards[id]);
+  const noMore = s.settings.examDate && daysBetween(today, stopNewWordsOn(s.settings.examDate)) <= 0;
+  const fresh = Math.max(noMore ? 0 : Math.min(marked.length, MARKED_PER_DAY - markedToday(s, now)), newWordsToday({
     unseen: unseen.length, today, examDate: s.settings.examDate, minutes: s.settings.minutes,
     due: allDue.length + reviewed, learnedToday: day?.newWords ?? 0,
-  });
+  }));
   return [
     ...allDue.slice(0, Math.max(0, REVIEW_CAP[s.settings.minutes] - reviewed)).map(([id]) => ({ id, isNew: false })),
     ...unseen.slice(0, fresh).map((id) => ({ id, isNew: true })),
@@ -46,7 +55,7 @@ export function round(s: State, ids: string[], known: Set<string>, size: number,
   const midnight = startOf(dayKey(now));
   return seen.filter(([, c]) => c.last !== null && c.last < midnight).sort((a, b) => a[1].stability - b[1].stability).slice(0, size).map(([id]) => ({ id, isNew: false }));
 }
-export const moreWords = (s: State, ids: string[], now: Date) => round(s, ids, new Set([...ids, ...Object.keys(s.mistakes)]), NEW_PER_DAY[s.settings.minutes], now);
+export const moreWords = (s: State, ids: string[], now: Date) => round(s, withMarked(s, ids, now), knownCards(s, ids), NEW_PER_DAY[s.settings.minutes], now);
 
 export type Stage = "choose" | "type" | "sentence" | "use" | "perfect" | "past";
 export const stageOf = (reps: number): Stage => (reps === 0 ? "choose" : reps % 2 ? "type" : "sentence");

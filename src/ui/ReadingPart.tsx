@@ -4,7 +4,7 @@ import { tr } from "../lib/lang";
 import { emptyTry, GOAL, itemsOf, mark, PART_POINTS, partKey, PARTS, score, type PartNo, type PartRef } from "../lib/reading";
 import { t } from "../text";
 import { announce, Button, Check, FitWord, Marked, Report, Session } from "./parts";
-import { getLive, go, log, note, update, useLive } from "./store";
+import { explainMarked, getLive, go, log, note, update, useLive } from "./store";
 
 /** What the exam sheet says. Always in German, because that is how the learner will meet it. */
 const TASK: Record<PartNo, string> = {
@@ -57,8 +57,9 @@ function Part({ of: ref }: { of: PartRef }) {
     });
     announce(t().reading.result(right, items.length, Math.max(1, Math.round(s / 60))));
     window.scrollTo(0, 0);
+    void explainMarked(true);
   };
-  const again = () => { seconds.current = 0; setMin(0); setAt(0); update((s) => { const x = s.readingParts![key]; x.given = {}; x.seconds = 0; x.done = false; }); window.scrollTo(0, 0); };
+  const again = () => { seconds.current = 0; setMin(0); setAt(0); update((s) => { const x = s.readingParts![key]; x.given = {}; x.seconds = 0; x.asked = 0; x.done = false; }); window.scrollTo(0, 0); };
 
   const x = t().reading, title = `Teil ${part}`;
   const optionText = (item: number, letter: string | undefined) => !letter ? x.nothing
@@ -72,7 +73,7 @@ function Part({ of: ref }: { of: PartRef }) {
     return (
       <Session title={title} lang="de" sub={x.set(ref.set)} onClose={close}>
         <article class="read">
-          <div class="card lilac"><FitWord as="h2" text={x.points(pointsText(points))} /><p class="lead">{x.result(right, items.length, Math.max(1, Math.round(mine.seconds / 60)))}</p>{points < GOAL && <p>{x.goal}</p>}</div>
+          <div class="card lilac"><FitWord as="h2" text={x.points(pointsText(points))} /><p class="lead">{x.result(right, items.length, Math.max(1, Math.round(mine.seconds / 60)))}</p>{points < GOAL && <p>{x.goal}</p>}{!!mine.asked && <p>{x.asked(mine.asked)}</p>}</div>
           {part === 2 && <details><summary>{x.readAgain}</summary>{article}</details>}
           <div class="review">{items.map((item, i) => {
             const ok = mine.given[i] === item.answer, ad = part === 3 && item.answer !== "x" ? set.ads[letters.indexOf(item.answer)] : null;
@@ -92,9 +93,10 @@ function Part({ of: ref }: { of: PartRef }) {
     );
   }
 
-  const time = x.time(min, minutes), open = items.filter((_, i) => !mine.given[i]).length;
+  const marks = state.marked?.places.filter((p) => p.from === `part:${key}`).length ?? 0;
+  const time = x.time(min, minutes), count = marks > 0 && x.marked(marks), open = items.filter((_, i) => !mine.given[i]).length;
   if (part === 2) return (
-    <Session title={title} lang="de" sub={time} onClose={close}>
+    <Session title={title} lang="de" sub={time} count={count} onClose={close}>
       <article class="read part">
         <p class="small" lang="de">{TASK[2]}</p>
         <div><h2 lang="de">{set.article.title}</h2><p class="lead" lang="de">{set.article.sub}</p></div>
@@ -114,7 +116,7 @@ function Part({ of: ref }: { of: PartRef }) {
   const choices = part === 1 ? set.headings.map((h) => ({ title: h, text: "" })) : [...set.ads, { title: x.noAd, text: "" }];
   const pinned = part === 3 && <p class="lead" lang="de"><span class="no">{first + at}</span> {item.text}</p>;
   return (
-    <Session title={title} lang="de" sub={time} pinned={pinned} onClose={close}>
+    <Session title={title} lang="de" sub={time} count={count} pinned={pinned} onClose={close}>
       <article class="read part">
         <p class="small" lang="de">{TASK[part]}</p>
         {part === 1 && <div key={at} class="text appear" lang="de"><p><span class="no">{first + at}</span> {item.text}</p></div>}

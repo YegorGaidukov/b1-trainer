@@ -97,7 +97,7 @@ function Corrections({ c, hideAnswers }: { c: Correction; hideAnswers?: boolean 
   if (!c.corrections.length) return <p>{t().writing.noMistakes}</p>;
   return <ul class="fixes">{c.corrections.map((x, i) => {
     const at = x.sentence.indexOf(x.answer);
-    return <li key={i}><p lang="de"><s>{x.original}</s></p>
+    return <li key={i}><p lang="de" class="own"><s>{x.original}</s></p>
       {!hideAnswers && <p lang="de">{at < 0 ? x.sentence : <>{x.sentence.slice(0, at)}<b>{x.answer}</b>{x.sentence.slice(at + x.answer.length)}</>}</p>}
       <p class="small">{x.reason}</p></li>;
   })}</ul>;
@@ -138,7 +138,7 @@ function Result({ task, entry, onRewrite, onAgain }: { task: WritingTask; entry:
             <p>{x.noKey}</p>
             <Button quiet onClick={copy}>{x.copy}</Button>{copied && <p class="small" role="status">{copied}</p>}
           </>}
-        <details><summary>{x.yourText}</summary><p class="letter" lang="de">{v.text}</p></details>
+        <details><summary>{x.yourText}</summary><p class="letter own" lang="de">{v.text}</p></details>
         {second && c && <details><summary>{x.clean}</summary><p class="letter" lang="de">{c.corrected}</p></details>}
         {second ? <details open><summary>{x.model}</summary><p class="letter" lang="de">{task.model}</p></details>
           : <p class="small">{x.modelLater}</p>}

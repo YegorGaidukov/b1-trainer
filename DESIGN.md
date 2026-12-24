@@ -9,7 +9,7 @@ Main device: iPhone 16, opened from the home screen. That is 393 pt wide and abo
 1. **One card per screen.** The card holds the thing you act on or came to see. Everything else is plain text on the ground, separated by space or a thin line. The only screen with several cards is Today, because there every topic is a choice. Geschichten lies at the bottom as a low card: it is for fun, has no minutes and is never the next task. Exam practice and reading for fun stay on separate screens.
 2. **Colour has a meaning.** A strong colour says der, die, das or "your turn". Never use one as decoration.
 3. **One big word.** Each screen has one thing in a large size. What stands beside it is small.
-4. **Nothing decorative.** No shadows, gradients, tilts, borders around cards, emoji or illustrations. The one exception is Mephi, and only where he speaks.
+4. **Nothing decorative.** No shadows, gradients, tilts, borders around cards, emoji or illustrations. The one exception is Mephi: his button beside `Close`, and his panel.
 
 ## Colour
 
@@ -77,7 +77,7 @@ Inter Tight, included with the app so that it works offline. 1rem is 18 px.
 
 ## Motion
 
-Motion shows where you are going or what has changed, and only that. It never plays on its own and never repeats. The one exception is Mephi: when he has nothing to do, his eyes wander a little every few seconds. While he thinks they are still.
+Motion shows where you are going or what has changed, and only that. It never plays on its own and never repeats. The one exception is Mephi, because he is alive: his outline is uneven, moves and turns slowly, and his eyes stay where they are. When he has nothing to do, his eyes wander a little every few seconds. While he thinks they are still.
 
 - A new screen slides in from the right over the old one. Going back slides it out to the right again. `Stack` does this for every screen in `App`, so a screen needs nothing of its own.
 - Swiping to the right anywhere on a screen does what its close button does. Give `Session` the property `stay` where leaving by accident would lose answers, as in the starting test.
@@ -85,14 +85,14 @@ Motion shows where you are going or what has changed, and only that. It never pl
 - In an exercise nothing changes its place. The question stays where it is when the answer comes, and the next question starts in the same place. Give a card the space it needs after the answer from the beginning, with `Swap` or `Gap`.
 - What changes in its place fades, with `--fade` (0.28 seconds). New content has the class `appear`, and a `key` so that it is drawn again.
 - What moves across the screen uses one curve, `cubic-bezier(0.32, 0.72, 0, 1)`, and at most 0.34 seconds.
-- With "Reduce motion" on the iPhone, everything changes at once.
+- With "Reduce motion" on the iPhone, everything changes at once and Mephi stands still. "Mephi moves" in Settings overrides that for him alone.
 
 ## Parts
 
 | Part | Use |
 |---|---|
 | `Stack` | Shows the screens and moves them, see Motion |
-| `Session` | Frame of every screen except Today and the first setup: title, grey second line, close button |
+| `Session` | Frame of every screen except Today and the first setup: title, grey second line, Mephi on learning screens, close button. A new learning screen has to be added to `LEARNING` in `parts.tsx`, and to `NO_MARKS` if its German is only forms. `count` is a small number beside a short title |
 | `.card` with `lilac`, `pink`, `stone`, `black`, `der`, `die`, `das` or `plain` | The one card. The class also sets the right text colours inside |
 | `FitWord` | The one big word |
 | `Options` and `Option` | Answers to tap, all in one lilac card |
@@ -110,8 +110,11 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `useAnswer` | What was typed or chosen, and whether it was right. Empty again for every new exercise |
 | `Button` | Main action, one per screen. `forward` adds the arrow and is for moving on. `quiet` is the second choice |
 | `.foot` | Bar at the bottom with the main button |
-| `Sidekick` | "Ask Mephi". Appears over the bottom bar while text is selected on a learning screen, and opens a panel with the explanation, More examples, Simpler and a field for questions. A new learning screen has to be added to `SCREENS` in `Sidekick.tsx`. Before an exercise is answered it only gives hints, so mark an open exercise with `Options` or `AnswerField` |
-| `Mascot` | Mephi, the face of the sidekick: beside the title of its panel and beside the tip in Grammatik, nowhere else. Black, no strong colour; his eyes are holes and show the surface. Only the pupils move: he glances up, and down once there is an answer to read, with small glances aside while he is idle. The interface says Mephi («Мефи», never declined) for the helper, and Claude wherever it is about the key, the costs, the emails or where text is sent |
+| `Touch` | Holding a German word for 0.38 seconds marks it, holding it again removes the mark, dragging on takes more words. It works on everything with `lang="de"` on a learning screen, so a new text needs nothing. What must not be marked is listed in `NOT_HERE`; for the learner's own text use the class `own`. Text on learning screens cannot be selected, except in fields |
+| `--mark` | Colour under a marked word: lilac on the ground, paper on lilac and pink cards, dark lilac on a black answer |
+| `MephiButton` | Mephi beside `Close`, 40 px without a background. Round while he waits. A tap gives him his own shape, and the second line (or the title where there is none) says "Tap what is unclear". The next tap on a word asks him and does nothing else |
+| `Sidekick` | The panel of Mephi with the explanation, More examples, Simpler and a field for questions. Before an exercise is answered it only gives hints, so mark an open exercise with `Options` or `AnswerField` |
+| `Mascot` | Mephi himself, only in his button and his panel. Black, no strong colour; his eyes are holes and show the surface. His shape and movement are in `src/lib/mephi.ts`. He glances up, and down once there is an answer to read. The interface says Mephi («Мефи», never declined) for the helper, and Claude wherever it is about the key, the costs, the emails, the meanings of marked words or where text is sent |
 | `.link` | Small action in plain text, such as Listen or Report a mistake |
 | `.usage-bar` | In Settings, what Claude cost this month. Black for emails, grey for questions, no strong colour |
 | `Minutes` | How long something takes, as a thin number |
