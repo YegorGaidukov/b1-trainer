@@ -8,11 +8,12 @@ import { Setup } from "./Setup";
 import { Sidekick } from "./Sidekick";
 import { Stack } from "./Stack";
 import { useLive } from "./store";
+import { Tenses } from "./Tenses";
 import { Today } from "./Today";
 import { Words } from "./Words";
 import { Writing } from "./Writing";
 
-const SCREENS = { setup: Setup, today: Today, words: Words, grammar: Grammar, writing: Writing, exam: ExamPractice, reading: Reading, story: StoryText, settings: Settings, placement: Placement };
+const SCREENS = { setup: Setup, today: Today, words: Words, tenses: Tenses, grammar: Grammar, writing: Writing, exam: ExamPractice, reading: Reading, story: StoryText, settings: Settings, placement: Placement };
 
 const parent = (screen: string) => (screen === "story" ? "reading" : screen === "today" || screen === "setup" ? null : "today");
 

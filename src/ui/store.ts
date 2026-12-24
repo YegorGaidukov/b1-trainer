@@ -13,7 +13,7 @@ import { loadKey, loadState, saveKey, saveState } from "../lib/store";
 import type { DayLog, State } from "../lib/types";
 import { spend } from "../lib/usage";
 
-export type Screen = "today" | "settings" | "words" | "grammar" | "writing" | "exam" | "reading" | "story" | "placement";
+export type Screen = "today" | "settings" | "words" | "tenses" | "grammar" | "writing" | "exam" | "reading" | "story" | "placement";
 interface Live { ready: boolean; broken: boolean; state: State; apiKey: string; screen: Screen; story: string | null; today: string; correcting: string | null; problem: string | null; saveFailed: boolean; asking: Selected | null }
 
 let live: Live = { ready: false, broken: false, state: emptyState(), apiKey: "", screen: "today", story: null, today: dayKey(new Date()), correcting: null, problem: null, saveFailed: false, asking: null };

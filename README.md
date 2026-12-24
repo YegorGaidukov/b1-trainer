@@ -15,7 +15,9 @@ Words are in `src/content/words.txt`, a second sentence for every verb in `verbs
 
 New words are three verbs to one other word. A verb has two cards: what it means (`w:`), and how it is used (`v:`), which asks for a sentence, the Perfekt and an irregular Präteritum. The number of new words for today is a suggestion: after it there is always another round (`moreWords` in `src/lib/plan.ts`). Many of the verbs were chosen with the German list of [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (OpenSubtitles, CC BY-SA 4.0). The sentences are our own.
 
-The app speaks English and Russian. Every content file has its Russian next to it (`words.ru.txt`, `verbs.ru.txt`, `grammar.ru.txt`, `stories/*.ru.txt`), and the texts of the interface are in `src/text/`. If you add or change content, change the Russian too: `npm test` fails when something is missing.
+Zeiten is a short daily drill of verb forms: one verb, one tense, one person at a time. The verbs are in `src/content/forms.txt`, with only what is irregular about them; `src/lib/forms.ts` makes the other forms and decides what is asked. Each verb and tense has its own card (`f:gehen:past`) and comes back like a word does.
+
+The app speaks English and Russian. Every content file has its Russian next to it (`words.ru.txt`, `verbs.ru.txt`, `forms.ru.txt`, `grammar.ru.txt`, `stories/*.ru.txt`), and the texts of the interface are in `src/text/`. If you add or change content, change the Russian too: `npm test` fails when something is missing.
 
 How the app looks and why is in [DESIGN.md](DESIGN.md). Read it before changing or adding a screen.
 

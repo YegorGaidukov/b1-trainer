@@ -1,7 +1,9 @@
 import { useState } from "preact/hooks";
 import { exerciseById, isUse, wordOf } from "../content";
+import { formOf } from "../content/forms";
 import { testKey } from "../lib/claude";
 import { dayKey } from "../lib/dates";
+import { isForm, TENSE_NAME } from "../lib/forms";
 import { getLang, LANGS, LOCALE } from "../lib/lang";
 import { exportBackup, parseBackup } from "../lib/state";
 import type { State } from "../lib/types";
@@ -89,13 +91,13 @@ export function Settings() {
           <Button onClick={() => void saveCopy()}>{t().today.saveCopy}</Button>
           <label class="file">{x.load}<input type="file" accept="application/json,.json" onChange={(e) => { void read(e.currentTarget.files?.[0]); e.currentTarget.value = ""; }} /></label>
           {copyNote && <p role="status">{copyNote}</p>}
-          {incoming && <div class="note"><p>{x.incoming(Object.keys(incoming.cards).filter((id) => !isUse(id)).length, Object.values(incoming.texts).filter((e) => e.versions.length).length)}</p>
+          {incoming && <div class="note"><p>{x.incoming(Object.keys(incoming.cards).filter((id) => !isUse(id) && !isForm(id)).length, Object.values(incoming.texts).filter((e) => e.versions.length).length)}</p>
             <Button onClick={() => { void replaceState(incoming); setIncoming(null); setCopyNote(t().set.loaded); }}>{x.replace}</Button><Button quiet onClick={() => setIncoming(null)}>{x.keep}</Button></div>}
         </section>
         <section><h2>{x.voice}</h2><p>{x.voiceHow}</p>
           <Hear quiet label={x.sample} text="Guten Tag. Ich habe mich für die Prüfung angemeldet und freue mich auf den Kurs." /></section>
         <section><h2>{x.placement}</h2><Button quiet onClick={() => go("placement")}>{s.placement === "done" ? x.placementAgain : x.placementTake}</Button></section>
-        {s.reports.length > 0 && <section><h2>{x.reports}</h2><ul class="rules">{s.reports.map((r) => { const e = exerciseById.get(r.id); return <li key={r.at} lang="de">{e ? `${e.before}…${e.after}` : wordOf(r.id)?.de ?? r.id}</li>; })}</ul>
+        {s.reports.length > 0 && <section><h2>{x.reports}</h2><ul class="rules">{s.reports.map((r) => { const e = exerciseById.get(r.id); return <li key={r.at} lang="de">{e ? `${e.before}…${e.after}` : isForm(r.id) ? `${formOf(r.id).verb?.de ?? r.id}, ${TENSE_NAME[formOf(r.id).tense]}` : wordOf(r.id)?.de ?? r.id}</li>; })}</ul>
           <Button quiet onClick={() => void navigator.clipboard.writeText(s.reports.map((r) => r.id).join("\n"))}>{x.copyList}</Button></section>}
       </article>
     </Session>

@@ -27,7 +27,8 @@ export const en = {
   today: {
     title: "Today",
     words: (n: number) => plural(n, "question"), fresh: (n: number) => `${n} new`,
-    needKey: "Corrections need your API key. Add it in Settings.", exam: "Reading and listening", doneNow: "Done for now",
+    needKey: "Corrections need your API key. Add it in Settings.", forms: (n: number) => plural(n, "verb form"), formsMore: "ich, du, er in every tense",
+    exam: "Reading and listening", doneNow: "Done for now",
     countdown: (left: number | null) => left === null ? "No exam date yet" : left > 1 ? `${left} days until the exam` : left === 1 ? "The exam is tomorrow" : left === 0 ? "The exam is today. Viel Erfolg!" : "The exam is over",
     register: (place: string, date: string, left: number) => `Register${place && ` at ${place}`} by ${date}. ${left === 0 ? "That is today." : `${plural(left, "day")} left.`}`,
     registerOver: (date: string) => `The last day to register was ${date}. Ask the exam centre if a place is still free.`,
@@ -45,6 +46,20 @@ export const en = {
     easy: "Too easy", next: "Next word", plural: "Plural:",
     typeNoun: "Type the German word with der, die or das.", type: "Type the German word.",
     fromText: "From your text", fromTextAsk: "You got this wrong in an email. What belongs in the gap?",
+  },
+
+  tenses: {
+    title: "Verb forms",
+    end: (right: number, total: number) => `${right} of ${total} right the first time. The others come back tomorrow.`,
+    none: "You have practised every form today. They come back tomorrow.",
+    /** When each tense is used and how it is made. Shown after every answer. */
+    about: {
+      present: "For now, for habits, and with a time word also for the future. Many verbs change their vowel with du and er.",
+      perfect: "The past when you talk or write to friends: haben or sein, and the participle.",
+      past: "The past in stories and news. With sein, haben and modal verbs also when you talk. ich and er are the same.",
+      before: "For what happened before something else in the past, often with nachdem: hatte or war, and the participle.",
+      future: "For promises, forecasts and guesses: werden and the infinitive. For plans the Präsens is usually enough.",
+    },
   },
 
   grammar: {

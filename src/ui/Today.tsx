@@ -1,7 +1,9 @@
 import { CARD_ORDER, TOPICS } from "../content";
+import { FORM_ORDER } from "../content/forms";
 import { STORIES } from "../content/stories";
 import { TASKS } from "../content/writing";
 import { daysBetween, niceDate } from "../lib/dates";
+import { formQueue } from "../lib/forms";
 import { tr } from "../lib/lang";
 import { wordQueue } from "../lib/plan";
 import { nextTopic, SESSION } from "../lib/practice";
@@ -16,6 +18,7 @@ export function Today() {
   const { state: s, today, apiKey } = useLive(), x = t().today;
   const day = s.days[today] ?? emptyDay();
   const queue = wordQueue(s, CARD_ORDER, new Date());
+  const forms = formQueue(s, FORM_ORDER, new Date());
   const topic = nextTopic(s, TOPICS);
   const task = currentTask(s);
   const { examDate, registerBy, registered, place } = s.settings;
@@ -25,6 +28,7 @@ export function Today() {
 
   const steps: { screen: Screen; word: string; done: boolean; line: string; more?: string; min: number }[] = [
     { screen: "words", word: "Wörter", done: queue.length === 0, line: x.words(queue.length), more: fresh ? x.fresh(fresh) : undefined, min: Math.max(1, Math.round(queue.length / 3)) },
+    { screen: "tenses", word: "Zeiten", done: forms.length === 0, line: x.forms(forms.length), more: x.formsMore, min: Math.max(1, Math.round(forms.length / 3)) },
     { screen: "grammar", word: "Grammatik", done: day.grammar >= SESSION, line: tr(topic.title), more: tr(topic.purpose), min: 20 },
     { screen: "writing", word: "Schreiben", done: day.writing > 0, line: TASKS.find((k) => k.id === task)!.title, more: apiKey ? undefined : x.needKey, min: 30 },
     { screen: "exam", word: "Prüfung", done: day.exam > 0, line: x.exam, min: 20 },
@@ -52,7 +56,7 @@ export function Today() {
         {steps.map((step, i) => (
           <li key={step.screen} class={step.done ? "done" : i === next ? "next" : step.screen}>
             <button type="button" onClick={() => go(step.screen)}>
-              {step.done ? <span class="row"><span class="word" lang="de">{step.word}</span><span class="line">{step.screen === "words" ? x.doneNow : t().doneToday} <Check /></span></span>
+              {step.done ? <span class="row"><span class="word" lang="de">{step.word}</span><span class="line">{step.screen === "words" || step.screen === "tenses" ? x.doneNow : t().doneToday} <Check /></span></span>
                 : i === next ? <>
                   <span class="top"><span class="line">{step.line}{step.more && <><br />{step.more}</>}</span><Arrow size={34} /></span>
                   <span class="row"><span class="word" lang="de">{step.word}</span><Minutes n={step.min} /></span>

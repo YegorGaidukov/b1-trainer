@@ -1,0 +1,45 @@
+# Russian for forms.txt: infinitive | meaning
+sein | быть
+haben | иметь
+werden | становиться
+können | мочь, уметь
+müssen | быть должным, «надо»
+gehen | идти, ходить
+kommen | приходить
+wollen | хотеть
+machen | делать
+wissen | знать (факт)
+fahren | ехать, ездить
+sehen | видеть
+geben | давать
+nehmen | брать
+dürfen | мочь, «можно»
+sollen | быть должным, «следует»
+sprechen | говорить
+finden | находить
+essen | есть, кушать
+bleiben | оставаться
+mögen | любить, нравиться
+lesen | читать
+schreiben | писать
+arbeiten | работать
+schlafen | спать
+trinken | пить
+bringen | приносить
+denken | думать
+helfen | помогать
+treffen | встречать
+verstehen | понимать
+stehen | стоять
+liegen | лежать, находиться
+sitzen | сидеть
+laufen | бежать, идти пешком
+lassen | оставлять, позволять
+halten | держать, останавливаться
+tragen | носить, нести
+verlieren | терять
+beginnen | начинать
+kennen | знать (человека, место)
+rufen | звать, кричать
+tun | делать
+heißen | называться, «меня зовут»

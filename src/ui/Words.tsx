@@ -58,9 +58,9 @@ export function Words() {
 
 const gradeOf = (v: Verdict): Grade => (!v.ok ? "again" : v.note ? "hard" : "good");
 /** `known`: a right answer already counts as easy, so there is nothing to choose. */
-function Buttons({ verdict, known, onDone }: { verdict: Verdict; known?: boolean; onDone: (g: Grade) => void }) {
-  if (known && verdict.ok) return <div class="foot"><Button forward autofocus onClick={() => onDone("easy")}>{t().words.next}</Button></div>;
-  return <div class="foot">{verdict.ok && !verdict.note && <Button quiet onClick={() => onDone("easy")}>{t().words.easy}</Button>}<Button forward autofocus onClick={() => onDone(gradeOf(verdict))}>{t().words.next}</Button></div>;
+export function Buttons({ verdict, known, next = t().words.next, onDone }: { verdict: Verdict; known?: boolean; next?: string; onDone: (g: Grade) => void }) {
+  if (known && verdict.ok) return <div class="foot"><Button forward autofocus onClick={() => onDone("easy")}>{next}</Button></div>;
+  return <div class="foot">{verdict.ok && !verdict.note && <Button quiet onClick={() => onDone("easy")}>{t().words.easy}</Button>}<Button forward autofocus onClick={() => onDone(gradeOf(verdict))}>{next}</Button></div>;
 }
 
 const tell = (v: Verdict, answer: string) => announce(`${v.ok ? t().right : t().notYet}. ${answer}`);
@@ -114,7 +114,7 @@ function Card({ id, item, stage, progress, onDone }: { id: number; item: string;
   );
 }
 
-const TypeIt = ({ text, setText, check, skip }: { text: string; setText: (t: string) => void; check: () => void; skip: () => void }) => <>
+export const TypeIt = ({ text, setText, check, skip }: { text: string; setText: (t: string) => void; check: () => void; skip: () => void }) => <>
   <AnswerField value={text} onInput={setText} onEnter={check} label={t().answerInGerman} />
   <div class="foot"><Button quiet onClick={skip}>{t().dontKnow}</Button><Button disabled={!text.trim()} onClick={check}>{t().check}</Button></div>
 </>;

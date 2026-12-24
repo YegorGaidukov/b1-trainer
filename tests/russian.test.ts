@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TOPICS, USES, WORDS } from "../src/content";
+import { VERBS } from "../src/content/forms";
 import { STORIES } from "../src/content/stories";
 import { parseCommon } from "../src/content/stories/parse";
 import { systemFor } from "../src/lib/claude";
@@ -14,7 +15,7 @@ const files = import.meta.glob<string>("../src/{content,text}/**/*ru.{txt,ts}", 
 
 describe("Russian", () => {
   it("is there for every word, topic and exercise", () => {
-    const all = [...WORDS.flatMap((w) => [w.meaning, w.sentenceMeaning]), ...[...USES.values()].map((u) => u.meaning),
+    const all = [...WORDS.flatMap((w) => [w.meaning, w.sentenceMeaning]), ...[...USES.values()].map((u) => u.meaning), ...VERBS.map((v) => v.meaning),
       ...TOPICS.flatMap((t) => [t.title, t.purpose, ...t.rules, ...t.examples.map((e) => e.meaning), ...t.exercises.map((e) => e.why)]),
       ...STORIES.map((s) => s.about), ...STORIES.map((s) => s.author)];
     // 23 texts name only German forms, such as "sehen, sah, gesehen.". One more means something was left untranslated.
@@ -27,7 +28,7 @@ describe("Russian", () => {
     for (const [form, g] of parseCommon(Object.values(english)[0], raw("common.ru.txt"))) expect(g.meaning.ru, form).toMatch(/[а-яё]/i);
   });
   it("mixes no Latin letters into Russian words", () => {
-    expect(Object.keys(files)).toHaveLength(10);
+    expect(Object.keys(files)).toHaveLength(11);
     for (const [name, text] of Object.entries(files)) expect(text.match(/[a-zäöüß][а-яё]|[а-яё][a-zäöüß]/gi), name).toBeNull();
   });
   it("has text for every English text of the interface", () => {

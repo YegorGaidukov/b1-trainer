@@ -35,7 +35,7 @@ Text on the colours below is always `--on-colour`.
 | `--das` | `#8fcf9c` | A das word |
 | `--lilac` | `#bdb0f8` | Your turn: the next task, the place to answer, a right answer |
 | `--pale-lilac` | `#dad4f2` | Grammatik, when it is not next |
-| `--pink` | `#f1cfc8` | Schreiben |
+| `--pink` | `#f1cfc8` | Schreiben, and Zeiten on Today |
 | `--stone` | `#cfc6b9` | Prüfung, and words without an article |
 
 - Blue, orange and green are only for gender. Not for topics, links, success or errors.
@@ -101,6 +101,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `.word-card`, with `.tuck` after it | A word, before and after the answer. Before, it has no colour. After a mistake a black card comes out from under it, and the word keeps the colour of its gender |
 | `Articles` | der, die and das in their colours, above every noun that has a card |
 | `ArticleRule` | Under the plural, why a noun has its article, for example "The ending -ung is always die." Rules and their exceptions are in `src/lib/article.ts`. Without a good rule it shows nothing |
+| `.persons` | All persons of a tense, under the answer in Zeiten. The one that was asked is heavier |
 | `Gap` | A sentence with a gap that the answer fades into |
 | `Swap` | Two contents in one place, with space for both |
 | `useAnswer` | What was typed or chosen, and whether it was right. Empty again for every new exercise |
@@ -115,7 +116,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 
 ## Words in the interface
 
-- Topics are named in German (Wörter, Grammatik, Schreiben, Prüfung, Lesen). They are the same in both languages. Instructions and buttons are in simple English or in Russian, as chosen in Settings.
+- Topics are named in German (Wörter, Zeiten, Grammatik, Schreiben, Prüfung, Lesen). They are the same in both languages. Instructions and buttons are in simple English or in Russian, as chosen in Settings.
 - No text is written in a screen. It goes into `src/text/en.ts` and `src/text/ru.ts`, and the screen asks for it with `t()` while it draws. Russian says «ты» and sounds like a friend who explains something, not like a form or a textbook. For the learner it uses masculine forms («ты написал»), never «записан(а)».
 - Russian is often longer. Check a new screen in both languages.
 - A button says what happens: "Start 20 exercises", "Check", "Next word".
