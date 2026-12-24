@@ -1,6 +1,7 @@
 import type { ComponentChildren, ComponentProps } from "preact";
 import { useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { Verdict } from "../lib/answer";
+import { secondsSince, type Given } from "../lib/journal";
 import { say, stopSaying, type Sound } from "../lib/speech";
 import type { Word } from "../content";
 import { articleRule } from "../lib/article";
@@ -68,13 +69,26 @@ export const Gap = ({ before, after, answer, ok }: { before: string; after: stri
 
 /** What was answered to the exercise `id`. It is empty again as soon as the id changes, so the screen itself can stay. */
 export function useAnswer(id: string | number) {
-  const [last, set] = useState<{ id: string | number; text: string; verdict: Verdict | null }>({ id, text: "", verdict: null });
-  const now = last.id === id ? last : { id, text: "", verdict: null };
+  const [last, set] = useState<{ id: string | number; text: string; verdict: Verdict | null; given: Given | null }>({ id, text: "", verdict: null, given: null });
+  const now = last.id === id ? last : { id, text: "", verdict: null, given: null };
+  const seconds = useSeconds(id);
   return {
+    /** The same for the learning log. */
+    given: now.given,
     text: now.text, verdict: now.verdict,
     setText: (text: string) => set({ ...now, text }),
-    settle: (verdict: Verdict, text = now.text) => { if (!now.verdict) set({ id, text, verdict }); },
+    settle: (verdict: Verdict, text = now.text, skipped = false): Given => {
+      const given = now.given ?? { said: text.trim(), ...verdict, skipped, s: seconds() };
+      if (!now.verdict) set({ id, text, verdict, given });
+      return given;
+    },
   };
+}
+/** Seconds since the question with this id appeared. */
+export function useSeconds(id: string | number) {
+  const start = useRef({ id, at: Date.now() });
+  if (start.current.id !== id) start.current = { id, at: Date.now() };
+  return () => secondsSince(start.current.at);
 }
 
 /** For VoiceOver: one region that is always there (in App) and whose text changes. */

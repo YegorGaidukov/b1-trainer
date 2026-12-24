@@ -1,10 +1,15 @@
+import { execSync } from "node:child_process";
 import preact from "@preact/preset-vite";
 import { defineConfig } from "vitest/config";
 import { VitePWA } from "vite-plugin-pwa";
 
-const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.anthropic.com; object-src 'none'; base-uri 'none'; form-action 'none'";
+const CSP = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.anthropic.com https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'";
+
+/** The learning log says which version a question was answered in, so that a review can compare before and after a change. */
+const version = () => { try { return execSync("git rev-parse --short HEAD", { stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch { return "unknown"; } };
 
 export default defineConfig({
+  define: { __VERSION__: JSON.stringify(version()) },
   base: "./",
   test: { css: true }, // lets the design test read the styles
   plugins: [

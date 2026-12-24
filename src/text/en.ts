@@ -35,7 +35,7 @@ export const en = {
     registered: "I have registered",
     placement: "The starting test takes 15 minutes and puts your weakest topics first.", takePlacement: "Take the starting test",
     backup: "Your progress is only on this iPhone. Save a copy.", saveCopy: "Save a copy",
-    allDone: "Done for today. Bis morgen!",
+    allDone: "Done for today. Bis morgen!", notSent: "Your learning data has not been uploaded for three days.",
     stories: "Short stories", goOn: "Continue", aStory: "A short story",
   },
 
@@ -108,6 +108,8 @@ export const en = {
     rules: ["Reading and grammar: 90 minutes, 105 points.", "Listening: about 30 minutes, 75 points.", "Writing one email: 30 minutes, 45 points.", "Speaking with a partner: about 15 minutes after 20 minutes to prepare, 75 points.",
       "To pass you need 60 percent in the written part (135 of 225) and 60 percent in the speaking part (45 of 75)."],
     done: "I practised today",
+    result: "Your points", resultHow: "Did a part of a practice test? Note your points, so that Claude can see how you improve.",
+    part: "Part", points: "Points", of: "Out of", save: "Save the points", saved: "Saved.",
   },
 
   writing: {
@@ -155,10 +157,22 @@ export const en = {
     limit: "Dollars a month", limitHow: "The bar only shows this amount and does not stop at it. Set a real limit in the Claude Console.",
     keyNone: "Claude corrects your emails and answers your questions with your own API key. Create a separate key with a monthly limit in the Claude Console and paste it here. It stays on this iPhone and is never part of a saved copy.",
     removeKey: "Remove the key", keyRemoved: "The key is removed.", key: "API key", checkKey: "Check and save the key", checking: "Checking the key with Claude.", keyWorks: "The key works and is saved on this iPhone.",
-    copy: "Save a copy", lastCopy: (date: string) => `Last copy: ${date}.`, noCopy: "No copy saved yet.", copyWhy: "Your progress lives only on this iPhone, so save a copy to Files once a week.",
+    copy: "Save a copy", lastCopy: (date: string) => `Last copy: ${date}.`, noCopy: "No copy saved yet.", copyWhy: "Your progress lives only on this iPhone, so save a copy to Files once a week.", copyToo: "Your progress is also part of every upload.",
     load: "Load a saved copy", badCopy: "This file is not a copy from this app, or it is damaged. Your progress has not changed.",
     incoming: (words: number, emails: number) => `This copy has ${plural(words, "word")} and ${plural(emails, "email")}. It replaces everything on this iPhone.`,
     replace: "Replace my progress", keep: "Keep what I have", loaded: "The copy is loaded.",
+    data: {
+      title: "Learning data", about: "The app can send your answers, your emails and your questions to Mephi to a private repository on GitHub, so that Claude can see how you learn and suggest improvements. The token stays on this iPhone and is never part of a saved copy.",
+      create: "Create a token on GitHub", how: "Choose a fine-grained token for this one repository, with the permission Contents: Read and write.",
+      repo: "Repository", repoHint: "name/repository", token: "Token", connect: "Check and save", checking: "Uploading for the first time.", works: "It works. Your data is uploaded.",
+      to: (repo: string) => `Your data goes to ${repo}.`, last: (when: string) => `Last upload: ${when}.`, now: "Upload now", busy: "Uploading.",
+      stop: "Stop and remove the token", stopped: "The token is removed. Nothing is uploaded any more.",
+      why: {
+        repo: "Write the repository like this: name/repository.", token: "GitHub does not accept this token. It is wrong or has expired.",
+        access: "The token has no access. It needs this repository and the permission Contents: Read and write.", public: "This repository is public, so nothing was sent. Make it private first.",
+        offline: "No connection to GitHub.", other: "The upload did not work. The app will try again later.",
+      },
+    },
     voice: "German voice", voiceHow: "Listen once. If you hear nothing, turn off silent mode and turn up the volume. If it sounds unclear, download a better German voice on your iPhone: Settings, Accessibility, Read & Speak, Voices.", sample: "Play a sample",
     placement: "Starting test", placementAgain: "Take it again", placementTake: "Take the starting test",
     reports: "Reported mistakes", copyList: "Copy the list",

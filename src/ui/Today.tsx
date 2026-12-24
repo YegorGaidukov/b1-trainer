@@ -7,6 +7,7 @@ import { formQueue } from "../lib/forms";
 import { tr } from "../lib/lang";
 import { wordQueue } from "../lib/plan";
 import { nextTopic, SESSION } from "../lib/practice";
+import { stuck } from "../lib/upload";
 import { emptyDay } from "../lib/state";
 import { t } from "../text";
 import { Arrow, Check, Minutes } from "./parts";
@@ -15,7 +16,8 @@ import { go, update, useLive, type Screen } from "./store";
 import { currentTask } from "./Writing";
 
 export function Today() {
-  const { state: s, today, apiKey } = useLive(), x = t().today;
+  const { state: s, today, apiKey, upload, uploading } = useLive(), x = t().today;
+  const notSent = uploading ? null : stuck(upload);
   const day = s.days[today] ?? emptyDay();
   const queue = wordQueue(s, CARD_ORDER, new Date());
   const forms = formQueue(s, FORM_ORDER, new Date());
@@ -34,7 +36,7 @@ export function Today() {
     { screen: "exam", word: "Prüfung", done: day.exam > 0, line: x.exam, min: 20 },
   ];
   const next = steps.findIndex((step) => !step.done);
-  const backupDue = s.settings.startedOn! !== today && daysBetween(s.settings.startedOn!, today) >= 7 && (!s.lastBackup || Date.now() - s.lastBackup > 7 * 86_400_000);
+  const backupDue = s.settings.startedOn! !== today && daysBetween(s.settings.startedOn!, today) >= 7 && Date.now() - Math.max(s.lastBackup ?? 0, upload?.last ?? 0) > 7 * 86_400_000;
 
   const reading = s.reading ?? {};
   const story = STORIES.find((r) => reading[r.id] && !reading[r.id].done) ?? STORIES.find((r) => !reading[r.id]);
@@ -51,6 +53,7 @@ export function Today() {
         <button type="button" class="link" onClick={() => update((d) => { d.settings.registered = true; })}>{x.registered}</button></div>}
       {s.placement === "todo" && <div class="note"><p>{x.placement}</p><button type="button" class="link" onClick={() => go("placement")}>{x.takePlacement}</button></div>}
       {backupDue && <div class="note"><p>{x.backup}</p><button type="button" class="link" onClick={() => go("settings")}>{x.saveCopy}</button></div>}
+      {notSent && <div class="note"><p>{x.notSent} {t().set.data.why[notSent]}</p><button type="button" class="link" onClick={() => go("settings")}>{t().settings}</button></div>}
       {next < 0 && <p class="lead">{x.allDone}</p>}
       <ol class="stack">
         {steps.map((step, i) => (

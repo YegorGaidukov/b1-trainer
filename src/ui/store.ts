@@ -2,21 +2,23 @@ import { useEffect, useState } from "preact/hooks";
 import { TOPICS } from "../content";
 import { TASKS } from "../content/writing";
 import { correctText, toPlain } from "../lib/claude";
-import { dayKey } from "../lib/dates";
+import { addDays, dayKey } from "../lib/dates";
+import { toLine, type Entry } from "../lib/journal";
 import { setLang } from "../lib/lang";
 import { bringForward } from "../lib/practice";
 import { mistakeCards } from "../lib/score";
 import { newCard } from "../lib/srs";
-import { emptyDay, emptyState } from "../lib/state";
+import { emptyDay, emptyState, exportBackup } from "../lib/state";
 import type { Selected } from "../lib/sidekick";
-import { loadKey, loadState, saveKey, saveState } from "../lib/store";
+import { addToLog, deviceId, loadKey, loadLogs, loadState, loadUpload, markSent, pruneLogs, resetSent, saveKey, saveState, saveUpload, type UploadSettings } from "../lib/store";
 import type { DayLog, State } from "../lib/types";
+import { uploadAll, UploadError } from "../lib/upload";
 import { spend } from "../lib/usage";
 
 export type Screen = "today" | "settings" | "words" | "tenses" | "grammar" | "writing" | "exam" | "reading" | "story" | "placement";
-interface Live { ready: boolean; broken: boolean; state: State; apiKey: string; screen: Screen; story: string | null; today: string; correcting: string | null; problem: string | null; saveFailed: boolean; asking: Selected | null }
+interface Live { ready: boolean; broken: boolean; state: State; apiKey: string; screen: Screen; story: string | null; today: string; correcting: string | null; problem: string | null; saveFailed: boolean; asking: Selected | null; upload: UploadSettings | null; uploading: boolean }
 
-let live: Live = { ready: false, broken: false, state: emptyState(), apiKey: "", screen: "today", story: null, today: dayKey(new Date()), correcting: null, problem: null, saveFailed: false, asking: null };
+let live: Live = { ready: false, broken: false, state: emptyState(), apiKey: "", screen: "today", story: null, today: dayKey(new Date()), correcting: null, problem: null, saveFailed: false, asking: null, upload: null, uploading: false };
 const listeners = new Set<() => void>();
 const set = (patch: Partial<Live>) => { live = { ...live, ...patch }; if (patch.state) setLang(patch.state.settings.lang ?? "en"); listeners.forEach((f) => f()); };
 
@@ -48,7 +50,7 @@ export const log = (s: State, part: Partial<DayLog>) => {
   for (const [k, v] of Object.entries(part)) day[k as keyof DayLog] += v;
 };
 export const replaceState = (s: State) => { set({ state: s }); return persist(); };
-export const go = (screen: Screen) => set({ screen, problem: null, asking: null });
+export const go = (screen: Screen) => { set({ screen, problem: null, asking: null }); if (screen === "today") uploadSoon(); };
 export const openStory = (id: string) => set({ screen: "story", story: id, asking: null });
 /** Opens the panel that explains something on the screen, or closes it. */
 export const askAbout = (asking: Selected | null) => set({ asking });
@@ -57,8 +59,8 @@ export const setKey = async (k: string) => { await saveKey(k); set({ apiKey: k.t
 export async function start() {
   for (let attempt = 0; ; attempt++) {
     try {
-      const [state, apiKey] = await Promise.all([loadState(), loadKey()]);
-      set({ ready: true, state, apiKey });
+      const [state, apiKey, upload] = await Promise.all([loadState(), loadKey(), loadUpload()]);
+      set({ ready: true, state, apiKey, upload });
       break;
     } catch {
       // Never continue with an empty state here: the next save would replace the real progress.
@@ -68,10 +70,53 @@ export async function start() {
   }
   const tick = () => { const t = dayKey(new Date()); if (t !== live.today) set({ today: t }); };
   setInterval(tick, 30_000);
-  document.addEventListener("visibilitychange", () => { tick(); if (!document.hidden) void sendWaiting(); });
-  window.addEventListener("online", () => void sendWaiting());
+  document.addEventListener("visibilitychange", () => { tick(); if (!document.hidden) { void sendWaiting(); uploadSoon(); } });
+  window.addEventListener("online", () => { void sendWaiting(); uploadSoon(); });
   void sendWaiting();
+  uploadSoon();
 }
+
+/** Adds a line to the learning log. Only for learners who upload it. An answer never waits for this, and never fails because of it. */
+export const note = (e: Entry) => { if (live.upload) void addToLog(dayKey(new Date()), toLine(e)).catch(() => { /* one line less in the log */ }); };
+
+const PAUSE = 5 * 60_000;
+let lastTry = 0, timer = 0;
+/** Uploads now, or once five minutes have passed since the last time. */
+function uploadSoon() {
+  clearTimeout(timer);
+  if (!live.upload || !navigator.onLine) return;
+  const wait = lastTry + PAUSE - Date.now();
+  if (wait > 0) timer = window.setTimeout(uploadSoon, wait); else void uploadNow();
+}
+export async function uploadNow() {
+  const u = live.upload;
+  if (!u || live.uploading) return;
+  lastTry = Date.now();
+  set({ uploading: true });
+  let next: UploadSettings;
+  try {
+    const shas = await uploadAll(u, exportBackup(live.state), await loadLogs(), markSent);
+    next = { ...u, shas, last: Date.now(), failed: null };
+    await pruneLogs(addDays(dayKey(new Date()), -30));
+  } catch (e) {
+    next = { ...u, failed: { since: u.failed?.since ?? Date.now(), why: e instanceof UploadError ? e.why : "other" } };
+  }
+  // The learner may have removed the token meanwhile.
+  const same = live.upload === u;
+  set(same ? { uploading: false, upload: next } : { uploading: false });
+  if (same) await saveUpload(next).catch(() => { /* the next upload finds out again what is there */ });
+}
+/** The first upload is the test of the token. It is only kept if that works. */
+export async function connectUpload(repo: string, token: string) {
+  const u: UploadSettings = { repo, token, device: await deviceId(), shas: {}, last: null, failed: null };
+  await resetSent();
+  const shas = await uploadAll(u, exportBackup(live.state), await loadLogs(), markSent);
+  const upload = { ...u, shas, last: Date.now() };
+  await saveUpload(upload);
+  lastTry = Date.now();
+  set({ upload });
+}
+export const disconnectUpload = async () => { await saveUpload(null); set({ upload: null }); };
 
 export async function sendWaiting() {
   if (!navigator.onLine || !live.apiKey || live.correcting) return;
