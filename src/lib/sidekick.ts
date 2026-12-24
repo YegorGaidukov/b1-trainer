@@ -39,15 +39,14 @@ export function echo(content: Anthropic.Beta.BetaContentBlock[]) {
   return content.filter((b, i) => i > change || b.type === "text" || b.type === "fallback");
 }
 
-/** Asks one question. `onText` gets everything written so far. The history that comes back is for the next question. */
-export async function ask(history: History, question: string, key: string, onText: (soFar: string) => void, signal: AbortSignal): Promise<{ text: string; history: History; cost: number }> {
+/** One request to Mephi. `onText` gets everything written so far. */
+export async function tell(system: string, messages: History, key: string, onText: (soFar: string) => void, signal: AbortSignal): Promise<{ text: string; content: Anthropic.Beta.BetaContentBlock[]; cost: number }> {
   const x = t().ask;
   if (!key) throw new PlainError(x.noKey);
-  const messages: History = [...history, { role: "user", content: question }];
   try {
     let soFar = "";
     const r = await client(key).beta.messages.stream({
-      model: MODEL, max_tokens: 16000, system: sidekickFor(getLang()),
+      model: MODEL, max_tokens: 16000, system,
       thinking: { type: "adaptive" }, output_config: { effort: "low" },
       betas: ["server-side-fallback-2026-07-01"], fallbacks: "default",
       messages,
@@ -55,10 +54,17 @@ export async function ask(history: History, question: string, key: string, onTex
     if (r.stop_reason === "refusal") throw new PlainError(x.refused);
     const text = r.content.map((b) => (b.type === "text" ? b.text : "")).join("");
     if (!text.trim()) throw new PlainError(x.failed);
-    return { text, history: [...messages, { role: "assistant", content: echo(r.content) }], cost: costOf(MODEL, r.usage) };
+    return { text, content: r.content, cost: costOf(MODEL, r.usage) };
   } catch (e) {
     throw toPlain(e, false, x.failed);
   }
+}
+
+/** Asks one question. The history that comes back is for the next question. */
+export async function ask(history: History, question: string, key: string, onText: (soFar: string) => void, signal: AbortSignal): Promise<{ text: string; history: History; cost: number }> {
+  const messages: History = [...history, { role: "user", content: question }];
+  const { text, content, cost } = await tell(sidekickFor(getLang()), messages, key, onText, signal);
+  return { text, history: [...messages, { role: "assistant", content: echo(content) }], cost };
 }
 
 export type Block = { text: string } | { de: string; meaning: string };

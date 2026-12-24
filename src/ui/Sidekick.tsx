@@ -14,6 +14,7 @@ function textOf(node: Node): string {
   if (node instanceof Text) return node.data;
   if (!(node instanceof HTMLElement) || node.matches(".off, [aria-hidden=true], .foot, .tools, .link, .close, .keys, .sheet, details:not([open])")) return "";
   if (node.matches(".blank")) return "___";
+  if (node instanceof HTMLInputElement && node.matches(".typed")) return node.value || "___";
   const inside = [...node.childNodes].map(textOf).join("");
   return getComputedStyle(node).display.startsWith("inline") ? inside : `\n${inside}\n`;
 }

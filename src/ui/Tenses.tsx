@@ -7,8 +7,9 @@ import { tr } from "../lib/lang";
 import { newCard, review } from "../lib/srs";
 import type { Grade } from "../lib/types";
 import { t } from "../text";
+import { Practice } from "./Practice";
 import { announce, Button, Check, FitWord, Gap, Hear, Report, Session, Swap, useAnswer } from "./parts";
-import { getLive, go, note, update } from "./store";
+import { getLive, go, note, update, useLive } from "./store";
 import { Buttons, TypeIt } from "./Words";
 
 /** Today's drill first. After that there is always another round. */
@@ -56,11 +57,19 @@ export function Tenses() {
 function Card({ id, item, person, progress, onDone }: { id: number; item: string; person: Person; progress: [number, number]; onDone: (g: Grade, given: Given) => void }) {
   const { verb, tense } = formOf(item), x = t().tenses;
   const forms = formsIn(verb, tense), form = forms[person];
-  const { text, verdict, given, setText, settle } = useAnswer(id);
+  const { text, verdict, given, setText, settle } = useAnswer(id), { apiKey } = useLive();
   const answer = (v: Verdict, skipped?: boolean) => { settle(v, undefined, skipped); announce(`${v.ok ? t().right : t().notYet}. ${person} ${form}`); };
   const check = () => { if (text.trim() && !verdict) answer(checkVerbForm(verb, tense, person, text)); };
   const rows = [["ich", forms.ich], ["du", forms.du], ["er, sie, es", forms.er], ["wir", forms.wir], ["ihr", forms.ihr], ["sie, Sie", forms.wir]];
   const remark = verdict?.note && t().grammar.note[verdict.note];
+  const about = verdict && (
+    <div class="about">
+      <p class="meaning"><span lang="de">{verb.de}, {TENSE_NAME[tense]}</span></p>
+      <dl class={`persons${form.includes(" ") ? "" : " short"}`} lang="de">{rows.map(([who, f]) => <div key={who} class={who.split(", ")[0] === person ? "it" : undefined}><dt>{who}</dt><dd>{f}</dd></div>)}</dl>
+      <p>{x.about[tense]}</p>
+      <p class="tools"><Hear text={`${person} ${form}`} /><Report id={item} /></p>
+    </div>
+  );
   return (
     <Session title={x.title} done={progress[0]} total={progress[1]} onClose={() => go("today")}>
       <section class={`card word-card ${verdict ? "plain" : ""}`}>
@@ -72,13 +81,8 @@ function Card({ id, item, person, progress, onDone }: { id: number; item: string
       </section>
       <div key={`${id}${!!verdict}`} class="below appear">{verdict ? <>
         {!verdict.ok && <p class="card black tuck">{remark || `${t().notYet}.`}{text.trim() && <> {t().youWrote} <q lang="de">{text}</q></>}</p>}
-        <div class="about">
-          <p class="meaning"><span lang="de">{verb.de}, {TENSE_NAME[tense]}</span></p>
-          <dl class={`persons${form.includes(" ") ? "" : " short"}`} lang="de">{rows.map(([who, f]) => <div key={who} class={who.split(", ")[0] === person ? "it" : undefined}><dt>{who}</dt><dd>{f}</dd></div>)}</dl>
-          <p>{x.about[tense]}</p>
-          <p class="tools"><Hear text={`${person} ${form}`} /><Report id={item} /></p>
-        </div>
-        <Buttons verdict={verdict} next={t().next} onDone={(g) => onDone(g, given!)} />
+        {!verdict.ok && apiKey ? <Practice card={item} verb={verb} tense={tense} person={person} form={form} onDone={() => onDone("again", given!)}>{about}</Practice>
+          : <>{about}<Buttons verdict={verdict} next={t().next} onDone={(g) => onDone(g, given!)} /></>}
       </> : <TypeIt text={text} setText={setText} check={check} skip={() => answer({ ok: false, note: null }, true)} />}</div>
     </Session>
   );

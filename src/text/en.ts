@@ -51,6 +51,8 @@ export const en = {
     title: "Verb forms",
     end: (right: number, total: number) => `${right} of ${total} right the first time. The others come back tomorrow.`,
     none: "You have practised every form today. They come back tomorrow.",
+    practice: (n: number) => `Type it ${plural(n, "time")}`, writing: "Mephi is writing sentences for you.", skip: "Skip the rest",
+    typeAgain: (form: string) => `Not yet. Type ${form}.`, gapOf: (n: number) => `Gap in sentence ${n}`,
     /** When each tense is used and how it is made. Shown after every answer. */
     about: {
       present: "For now, for habits, and with a time word also for the future. Many verbs change their vowel with du and er.",
@@ -177,9 +179,9 @@ export const en = {
     corrections: "Help from Claude",
     keySaved: (end: string) => `A key ending in ${end} is saved.`,
     month: (sum: string, limit: string) => `About ${sum} of ${limit} used this month.`, over: "That is more than you planned.",
-    emails: "Emails", questions: "Questions", total: (spent: string) => `Since you started: about ${spent}.`,
+    emails: "Emails", questions: "Questions and sentences", total: (spent: string) => `Since you started: about ${spent}.`,
     limit: "Dollars a month", limitHow: "The bar only shows this amount and does not stop at it. Set a real limit in the Claude Console.",
-    keyNone: "Claude corrects your emails and answers your questions with your own API key. Create a separate key with a monthly limit in the Claude Console and paste it here. It stays on this iPhone and is never part of a saved copy.",
+    keyNone: "Claude corrects your emails, answers your questions and writes sentences to practise verb forms you got wrong, all with your own API key. Create a separate key with a monthly limit in the Claude Console and paste it here. It stays on this iPhone and is never part of a saved copy.",
     removeKey: "Remove the key", keyRemoved: "The key is removed.", key: "API key", checkKey: "Check and save the key", checking: "Checking the key with Claude.", keyWorks: "The key works and is saved on this iPhone.",
     copy: "Save a copy", lastCopy: (date: string) => `Last copy: ${date}.`, noCopy: "No copy saved yet.", copyWhy: "Your progress lives only on this iPhone, so save a copy to Files once a week.", copyToo: "Your progress is also part of every upload.",
     load: "Load a saved copy", badCopy: "This file is not a copy from this app, or it is damaged. Your progress has not changed.",

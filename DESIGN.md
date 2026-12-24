@@ -54,7 +54,7 @@ Inter Tight, included with the app so that it works offline. 1rem is 18 px.
 |---|---|---|
 | `--small` | 0.92rem | Second lines, translations, small actions |
 | `--body` | 1rem | Explanations, rules, buttons |
-| `--lead` | 1.15rem | Introductions, German sentences, stories, the question to Mephi |
+| `--lead` | 1.15rem | Introductions, German sentences, also those with gaps to type into, stories, the question to Mephi |
 | `--title` | 1.5rem | Screen title, answers to choose from or to type, list items |
 | `--heading` | 1.95rem | Section headings, sentences with a gap, topics on Today |
 | `--big` | up to 2.7rem | The next topic, the word to translate, minutes, the word in the reading panel |
@@ -105,6 +105,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `Articles` | der, die and das in their colours, above every noun that has a card |
 | `ArticleRule` | Under the plural, why a noun has its article, for example "The ending -ung is always die." Rules and their exceptions are in `src/lib/article.ts`. Without a good rule it shows nothing |
 | `.persons` | All persons of a tense, under the answer in Zeiten. The one that was asked is heavier |
+| `Practice` | After a mistake in Zeiten, for learners with an API key: ten sentences of Claude below the black card, each with the same form to type. A gap is lilac, black after a mistake until the right form stands in it, and the line gets a check mark. The lines appear as they are written. What stands below them waits until they are all there. It counts for nothing, so "Skip the rest" is always there. Without a key, or when it fails, the screen goes on as usual |
 | `Gap` | A sentence with a gap that the answer fades into |
 | `Swap` | Two contents in one place, with space for both |
 | `useAnswer` | What was typed or chosen, and whether it was right. Empty again for every new exercise |
@@ -113,7 +114,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `Sidekick` | "Ask Mephi". Appears over the bottom bar while text is selected on a learning screen, and opens a panel with the explanation, More examples, Simpler and a field for questions. A new learning screen has to be added to `SCREENS` in `Sidekick.tsx`. Before an exercise is answered it only gives hints, so mark an open exercise with `Options` or `AnswerField` |
 | `Mascot` | Mephi, the face of the sidekick: beside the title of its panel and beside the tip in Grammatik, nowhere else. Black, no strong colour; his eyes are holes and show the surface. Only the pupils move: he glances up, and down once there is an answer to read, with small glances aside while he is idle. The interface says Mephi («Мефи», never declined) for the helper, and Claude wherever it is about the key, the costs, the emails or where text is sent |
 | `.link` | Small action in plain text, such as Listen or Report a mistake |
-| `.usage-bar` | In Settings, what Claude cost this month. Black for emails, grey for questions, no strong colour |
+| `.usage-bar` | In Settings, what Claude cost this month. Black for emails, grey for questions and practice sentences, no strong colour |
 | `Minutes` | How long something takes, as a thin number |
 | `Arrow`, `Check`, `Close` | The icons, with a 1.5 line. Draw new ones the same way in a 24 by 24 box |
 

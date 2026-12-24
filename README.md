@@ -2,7 +2,7 @@
 
 A small home-screen app for the telc Deutsch B1 exam: words, grammar and corrected emails, a little every day.
 
-It is a static website. Progress stays on the device in IndexedDB, unless the learner connects a private GitHub repository in Settings (see below). Emails are corrected by the Claude API with a key each user enters in Settings. With the same key Claude explains any text selected on a learning screen, answers questions about it and writes more examples (`src/lib/sidekick.ts`). It gets the selection and the text around it, and the conversation is gone when the panel closes. The key is stored only on that device and is never part of a saved copy.
+It is a static website. Progress stays on the device in IndexedDB, unless the learner connects a private GitHub repository in Settings (see below). Emails are corrected by the Claude API with a key each user enters in Settings. With the same key Claude explains any text selected on a learning screen, answers questions about it and writes more examples (`src/lib/sidekick.ts`), and it writes sentences to practise a verb form that was wrong. It gets the selection and the text around it, and the conversation is gone when the panel closes. The key is stored only on that device and is never part of a saved copy.
 
 ```
 npm install
@@ -15,7 +15,7 @@ Words are in `src/content/words.txt`, a second sentence for every verb in `verbs
 
 New words are three verbs to one other word. A verb has two cards: what it means (`w:`), and how it is used (`v:`), which asks for a sentence, the Perfekt and an irregular Präteritum. The number of new words for today is a suggestion: after it there is always another round (`moreWords` in `src/lib/plan.ts`). Many of the verbs were chosen with the German list of [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (OpenSubtitles, CC BY-SA 4.0). The sentences are our own.
 
-Zeiten is a short daily drill of verb forms: one verb, one tense, one person at a time. The verbs are in `src/content/forms.txt`, with only what is irregular about them; `src/lib/forms.ts` makes the other forms and decides what is asked. Each verb and tense has its own card (`f:gehen:past`) and comes back like a word does.
+Zeiten is a short daily drill of verb forms: one verb, one tense, one person at a time. The verbs are in `src/content/forms.txt`, with only what is irregular about them; `src/lib/forms.ts` makes the other forms and decides what is asked. Each verb and tense has its own card (`f:gehen:past`) and comes back like a word does. After a mistake, Claude writes ten sentences in which the same form has to be typed (`src/lib/examples.ts`). It gets only the verb, the tense, the person and the form. This is practice and does not count for the plan, and without a key it is left out.
 
 A learner can have their data looked at. With a repository and a token in Settings, the app keeps a log of every answer, word looked up, question to Mephi and result of a practice exam (`src/lib/journal.ts`) and uploads it with the progress, emails included, to that repository (`src/lib/upload.ts`). It refuses a repository that is not private. The token stays on the device, and without one nothing is recorded or sent. `node scripts/review.mjs <folder>` sums up the data. This repository is public: never put learning data into it.
 
