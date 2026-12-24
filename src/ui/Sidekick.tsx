@@ -4,7 +4,7 @@ import { ask, firstMessage, MORE, parseAnswer, SIMPLER, type History, type Selec
 import { spend } from "../lib/usage";
 import { t } from "../text";
 import { Arrow, Button, Close, Mascot } from "./parts";
-import { askAbout, getLive, go, update, useLive, type Screen } from "./store";
+import { askAbout, getLive, go, note, update, useLive, type Screen } from "./store";
 
 /** Where there is something to learn. Not in the starting test, and not where only settings and dates stand. */
 const SCREENS: Screen[] = ["words", "grammar", "writing", "exam", "reading", "story"];
@@ -82,6 +82,10 @@ function Panel({ about }: { about: Selected }) {
 
   const send = async (said: string | null, message: string, again = false) => {
     follow.current = true;
+    if (!again) {
+      const by = said === null ? "open" : message === MORE ? "more" : message === SIMPLER ? "simpler" : "typed";
+      note({ k: "ask", by, text: about.text, line: about.line, screen: getLive().screen, question: by === "typed" ? message : undefined });
+    }
     const mine = (stop.current = new AbortController());
     const change = (patch: Partial<Turn>) => { if (!mine.signal.aborted) setTurns((all) => [...all.slice(0, -1), { ...all.at(-1)!, ...patch }]); };
     setTurns((all) => [...(again ? all.slice(0, -1) : all), { said, send: message, answer: "", state: "busy" }]);

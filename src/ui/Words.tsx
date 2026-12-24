@@ -4,11 +4,12 @@ import { checkAnswer, type Verdict } from "../lib/answer";
 import { moreWords, stageOf, useStageOf, wordQueue, type Stage } from "../lib/plan";
 import { checkForm, checkWord, formsOf, isIrregular, meanings, personOf, verbOf } from "../lib/practice";
 import { newCard, review } from "../lib/srs";
+import type { Given } from "../lib/journal";
 import type { Grade, MistakeCard } from "../lib/types";
 import { announce, AnswerField, ArticleRule, Articles, Button, Check, FitWord, Gap, Hear, Option, Options, Outcome, Report, Session, Swap, useAnswer } from "./parts";
 import { tr } from "../lib/lang";
 import { t } from "../text";
-import { getLive, go, log, update } from "./store";
+import { getLive, go, log, note, update } from "./store";
 
 /** Today's plan first. After that there is always another round. */
 const nextRound = () => {
@@ -36,7 +37,8 @@ export function Words() {
   );
 
   const first = queue.findIndex((q) => q.id === item.id) === at;
-  const done = (grade: Grade) => {
+  const done = (grade: Grade, given: Given) => {
+    note({ k: "word", card: item.id, stage: w ? stage : "mistake", grade, fresh: item.isNew, first, ...given });
     // Only the first answer of a session counts for the plan. Repeats are practice.
     if (first) update((s) => {
       const now = new Date();
@@ -65,9 +67,9 @@ function Buttons({ verdict, known, onDone }: { verdict: Verdict; known?: boolean
 
 const tell = (v: Verdict, answer: string) => announce(`${v.ok ? t().right : t().notYet}. ${answer}`);
 
-function Card({ id, item, stage, progress, onDone }: { id: number; item: string; stage: Stage; progress: [number, number]; onDone: (g: Grade) => void }) {
+function Card({ id, item, stage, progress, onDone }: { id: number; item: string; stage: Stage; progress: [number, number]; onDone: (g: Grade, given: Given) => void }) {
   const w = wordOf(item);
-  const { text, verdict, setText, settle } = useAnswer(id);
+  const { text, verdict, given, setText, settle } = useAnswer(id);
   const options = useMemo(() => (w && stage === "choose" ? meanings(w, WORDS) : []), [id]);
   if (!w) return <MistakeGap id={id} card={getLive().state.mistakes[item]} progress={progress} onDone={onDone} />;
 
@@ -77,7 +79,7 @@ function Card({ id, item, stage, progress, onDone }: { id: number; item: string;
   const asked = stage === "sentence" ? own : stage === "use" ? USES.get(w.id)! : stage === "perfect" ? form(formsOf(w).perfect) : stage === "past" ? form(formsOf(w).past) : null;
   const example = stage === "use" ? USES.get(w.id)! : own;
 
-  const answer = (v: Verdict, said?: string) => { settle(v, said); tell(v, `${w.de}, ${tr(w.meaning)}`); };
+  const answer = (v: Verdict, said?: string, skipped?: boolean) => { settle(v, said, skipped); tell(v, `${w.de}, ${tr(w.meaning)}`); };
   const check = () => { if (text.trim() && !verdict) answer(asked ? stage === "use" || stage === "sentence" ? checkAnswer(text, [asked.gap]) : checkForm(w, asked.gap, text) : checkWord(w, text)); };
   const big = <div lang="de"><FitWord as="h2" text={w.gender ? w.bare : w.de} /></div>;
   const hint = stage === "choose" ? t().whatMeans : stage === "sentence" ? tr(w.sentenceMeaning)
@@ -107,9 +109,9 @@ function Card({ id, item, stage, progress, onDone }: { id: number; item: string;
           <p class="small">{tr(example.meaning)}</p>
           <p class="tools"><Hear text={`${w.de}. ${example.before}${example.gap}${example.after}`} /><Report id={item} /></p>
         </div>
-        <Buttons verdict={verdict} known={stage === "choose" && w.kind === "noun"} onDone={onDone} />
+        <Buttons verdict={verdict} known={stage === "choose" && w.kind === "noun"} onDone={(g) => onDone(g, given!)} />
       </> : stage === "choose" ? <Options>{options.map((o) => <Option key={o} text={o} onClick={() => answer({ ok: o === tr(w.meaning), note: null }, o)} />)}</Options>
-        : <TypeIt text={text} setText={setText} check={check} skip={() => answer({ ok: false, note: null })} />}</div>
+        : <TypeIt text={text} setText={setText} check={check} skip={() => answer({ ok: false, note: null }, undefined, true)} />}</div>
     </Session>
   );
 }
@@ -119,9 +121,9 @@ const TypeIt = ({ text, setText, check, skip }: { text: string; setText: (t: str
   <div class="foot"><Button quiet onClick={skip}>{t().dontKnow}</Button><Button disabled={!text.trim()} onClick={check}>{t().check}</Button></div>
 </>;
 
-function MistakeGap({ id, card: c, progress, onDone }: { id: number; card: MistakeCard; progress: [number, number]; onDone: (g: Grade) => void }) {
-  const { text, verdict, setText, settle } = useAnswer(id);
-  const answer = (v: Verdict) => { settle(v); tell(v, c.answer); };
+function MistakeGap({ id, card: c, progress, onDone }: { id: number; card: MistakeCard; progress: [number, number]; onDone: (g: Grade, given: Given) => void }) {
+  const { text, verdict, given, setText, settle } = useAnswer(id);
+  const answer = (v: Verdict, skipped?: boolean) => { settle(v, undefined, skipped); tell(v, c.answer); };
   const check = () => { if (text.trim() && !verdict) answer(checkAnswer(text, [c.answer])); };
   return (
     <Session title={t().words.fromText} done={progress[0]} total={progress[1]} onClose={() => go("today")}>
@@ -130,8 +132,8 @@ function MistakeGap({ id, card: c, progress, onDone }: { id: number; card: Mista
         <p class={`hint ${verdict ? "off" : ""}`}>{t().words.fromTextAsk}</p>
       </section>
       <div key={`${id}${!!verdict}`} class="below appear">{verdict
-        ? <><Outcome ok={verdict.ok} note={verdict.note ? t().words.note[verdict.note] : undefined} wrote={text.trim()} answer={c.answer} why={c.reason} /><Buttons verdict={verdict} onDone={onDone} /></>
-        : <TypeIt text={text} setText={setText} check={check} skip={() => answer({ ok: false, note: null })} />}</div>
+        ? <><Outcome ok={verdict.ok} note={verdict.note ? t().words.note[verdict.note] : undefined} wrote={text.trim()} answer={c.answer} why={c.reason} /><Buttons verdict={verdict} onDone={(g) => onDone(g, given!)} /></>
+        : <TypeIt text={text} setText={setText} check={check} skip={() => answer({ ok: false, note: null }, true)} />}</div>
     </Session>
   );
 }

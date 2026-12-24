@@ -5,12 +5,15 @@ import { grammarSession, mastery, nextTopic, shuffle } from "../lib/practice";
 import { announce, AnswerField, Button, FitWord, Gap, Mascot, Option, Options, Outcome, Report, Session, useAnswer } from "./parts";
 import { tr } from "../lib/lang";
 import { t } from "../text";
-import { getLive, go, log, update, useLive } from "./store";
+import type { Given } from "../lib/journal";
+import { getLive, go, log, note, update, useLive } from "./store";
 
-export function record(e: Exercise, ok: boolean) {
+/** `test`: answered in the starting test. */
+export function record(e: Exercise, given: Given, test?: true) {
+  note({ k: "grammar", id: e.id, topic: e.topic, test, ...given });
   update((s) => {
     const r = (s.exercises[e.id] ??= { right: 0, wrong: 0, last: 0 });
-    r[ok ? "right" : "wrong"]++; r.last = Date.now();
+    r[given.ok ? "right" : "wrong"]++; r.last = Date.now();
   });
 }
 
@@ -55,9 +58,9 @@ export function Grammar() {
       <div class="foot"><Button onClick={() => go("today")}>{t().backToToday}</Button></div>
     </Session>
   );
-  const answered = (ok: boolean) => {
-    const total = score + (ok ? 1 : 0), last = at === list.length - 1;
-    record(e, ok);
+  const answered = (given: Given) => {
+    const total = score + (given.ok ? 1 : 0), last = at === list.length - 1;
+    record(e, given);
     update((s) => { log(s, { grammar: 1 }); if (last && total >= list.length * 0.8) s.topicsDone[topic.id] = Date.now(); });
     paused = last ? null : { topic, list, at: at + 1, score: total, day: today };
   };
@@ -69,10 +72,10 @@ export function Grammar() {
   );
 }
 
-export function Question({ e, onAnswer, onNext, rules }: { e: Exercise; onAnswer: (ok: boolean) => void; onNext: (ok: boolean) => void; rules?: GrammarTopic }) {
+export function Question({ e, onAnswer, onNext, rules }: { e: Exercise; onAnswer: (given: Given) => void; onNext: (ok: boolean) => void; rules?: GrammarTopic }) {
   const { text, verdict, setText, settle } = useAnswer(e.id);
   const options = useMemo(() => shuffle(e.options), [e]);
-  const answer = (v: Verdict, said?: string) => { if (verdict) return; settle(v, said); onAnswer(v.ok); announce(`${v.ok ? t().right : t().notYet}. ${e.answers[0]}. ${tr(e.why)}`); };
+  const answer = (v: Verdict, said?: string, skipped?: boolean) => { if (verdict) return; onAnswer(settle(v, said, skipped)); announce(`${v.ok ? t().right : t().notYet}. ${e.answers[0]}. ${tr(e.why)}`); };
   const check = () => { if (text.trim()) answer(checkAnswer(text, e.answers)); };
   return <>
     <section key={e.id} class="ask appear">
@@ -91,7 +94,7 @@ export function Question({ e, onAnswer, onNext, rules }: { e: Exercise; onAnswer
         : <AnswerField value={text} onInput={setText} onEnter={check} label={t().grammar.missing} />}
       {(verdict || e.kind === "type") && <div class="foot">{verdict
         ? <Button forward autofocus onClick={() => onNext(verdict.ok)}>{t().next}</Button>
-        : <><Button quiet onClick={() => answer({ ok: false, note: null })}>{t().dontKnow}</Button><Button disabled={!text.trim()} onClick={check}>{t().check}</Button></>}</div>}
+        : <><Button quiet onClick={() => answer({ ok: false, note: null }, undefined, true)}>{t().dontKnow}</Button><Button disabled={!text.trim()} onClick={check}>{t().check}</Button></>}</div>}
     </div>
   </>;
 }

@@ -1,0 +1,21 @@
+import type { AnswerNote } from "./answer";
+import type { Stage } from "./plan";
+import type { Grade } from "./types";
+
+/** What the learner did with one question. `s`: seconds until the answer, missing when the app was in the background meanwhile. */
+export interface Given { said: string; ok: boolean; note: AnswerNote; skipped: boolean; s?: number }
+
+/** One line of the learning log. Read by scripts/review.mjs. Without an upload nothing is recorded. */
+export type Entry =
+  | { k: "word"; card: string; stage: Stage | "mistake"; grade: Grade; fresh: boolean; first: boolean; test?: true } & Given
+  | { k: "grammar"; id: string; topic: string; test?: true } & Given
+  | { k: "lookup"; story: string; word: string; sentence: string }
+  | { k: "translate"; story: string; sentence: string }
+  | { k: "ask"; by: "open" | "more" | "simpler" | "typed"; text: string; line: string; screen: string; question?: string }
+  | { k: "exam"; part: string; points: number; of: number };
+
+export const toLine = (e: Entry, now = new Date()) => JSON.stringify({ at: now.toISOString(), v: __VERSION__, ...e });
+
+let hiddenAt = 0;
+if (typeof document !== "undefined") document.addEventListener("visibilitychange", () => { hiddenAt = Date.now(); });
+export const secondsSince = (start: number) => (hiddenAt >= start ? undefined : Math.round((Date.now() - start) / 100) / 10);

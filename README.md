@@ -2,7 +2,7 @@
 
 A small home-screen app for the telc Deutsch B1 exam: words, grammar and corrected emails, a little every day.
 
-It is a static website. Progress stays on the device in IndexedDB. Emails are corrected by the Claude API with a key each user enters in Settings. With the same key Claude explains any text selected on a learning screen, answers questions about it and writes more examples (`src/lib/sidekick.ts`). It gets the selection and the text around it, and the conversation is gone when the panel closes. The key is stored only on that device and is never part of a saved copy.
+It is a static website. Progress stays on the device in IndexedDB, unless the learner connects a private GitHub repository in Settings (see below). Emails are corrected by the Claude API with a key each user enters in Settings. With the same key Claude explains any text selected on a learning screen, answers questions about it and writes more examples (`src/lib/sidekick.ts`). It gets the selection and the text around it, and the conversation is gone when the panel closes. The key is stored only on that device and is never part of a saved copy.
 
 ```
 npm install
@@ -14,6 +14,8 @@ npm run build    # writes dist/
 Words are in `src/content/words.txt`, a second sentence for every verb in `verbs.txt`, grammar in `src/content/grammar.txt`, email tasks in `src/content/writing.ts`. Stories are in `src/content/stories/`: public-domain texts from German Wikisource with a meaning for every word and a translation of every sentence. The format is explained in `parse.ts`.
 
 New words are three verbs to one other word. A verb has two cards: what it means (`w:`), and how it is used (`v:`), which asks for a sentence, the Perfekt and an irregular Präteritum. The number of new words for today is a suggestion: after it there is always another round (`moreWords` in `src/lib/plan.ts`). Many of the verbs were chosen with the German list of [FrequencyWords](https://github.com/hermitdave/FrequencyWords) (OpenSubtitles, CC BY-SA 4.0). The sentences are our own.
+
+A learner can have their data looked at. With a repository and a token in Settings, the app keeps a log of every answer, word looked up, question to Mephi and result of a practice exam (`src/lib/journal.ts`) and uploads it with the progress, emails included, to that repository (`src/lib/upload.ts`). It refuses a repository that is not private. The token stays on the device, and without one nothing is recorded or sent. `node scripts/review.mjs <folder>` sums up the data. This repository is public: never put learning data into it.
 
 The app speaks English and Russian. Every content file has its Russian next to it (`words.ru.txt`, `verbs.ru.txt`, `grammar.ru.txt`, `stories/*.ru.txt`), and the texts of the interface are in `src/text/`. If you add or change content, change the Russian too: `npm test` fails when something is missing.
 

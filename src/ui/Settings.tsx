@@ -8,7 +8,8 @@ import type { State } from "../lib/types";
 import { thisMonth } from "../lib/usage";
 import { t } from "../text";
 import { Button, Hear, Session } from "./parts";
-import { getLive, go, replaceState, setKey, update, useLive } from "./store";
+import { parseRepo, UploadError } from "../lib/upload";
+import { connectUpload, disconnectUpload, getLive, go, replaceState, setKey, update, uploadNow, useLive } from "./store";
 
 async function saveCopy(): Promise<boolean> {
   const file = new File([exportBackup(getLive().state)], `b1-trainer-${dayKey(new Date())}.json`, { type: "application/json" });
@@ -43,8 +44,39 @@ function Usage() {
   </div>;
 }
 
+/** Where the learning log goes, for learners who want it to be looked at. */
+function LearningData() {
+  const { upload: u, uploading } = useLive(), x = t().set.data;
+  const [repo, setRepo] = useState(""), [token, setToken] = useState("");
+  const [note, setNote] = useState(""), [busy, setBusy] = useState(false);
+  const connect = async () => {
+    const name = parseRepo(repo);
+    if (!name) return setNote(x.why.repo);
+    setBusy(true); setNote(x.checking);
+    try { await connectUpload(name, token.trim()); setRepo(""); setToken(""); setNote(x.works); }
+    catch (e) { setNote(x.why[e instanceof UploadError ? e.why : "other"]); }
+    setBusy(false);
+  };
+  return <section><h2>{x.title}</h2>
+    {u ? <>
+      <p>{x.to(u.repo)} {u.last && x.last(new Date(u.last).toLocaleString(LOCALE[getLang()], { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }))}</p>
+      {u.failed && !uploading && <p>{x.why[u.failed.why]}</p>}
+      <Button quiet disabled={uploading} onClick={() => { setNote(""); void uploadNow(); }}>{uploading ? x.busy : x.now}</Button>
+      <Button quiet onClick={async () => { await disconnectUpload(); setNote(x.stopped); }}>{x.stop}</Button>
+    </> : <>
+      <p>{x.about}</p>
+      <p class="small"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noreferrer">{x.create}</a>. {x.how}</p>
+      <form onSubmit={(e) => { e.preventDefault(); void connect(); }}>
+        <label>{x.repo}<input placeholder={x.repoHint} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck={false} value={repo} onInput={(e) => setRepo(e.currentTarget.value)} /></label>
+        <label>{x.token}<input type="password" placeholder="github_pat_..." autocomplete="off" value={token} onInput={(e) => setToken(e.currentTarget.value)} /></label>
+        <Button type="submit" disabled={busy || !repo.trim() || !token.trim()}>{x.connect}</Button></form>
+    </>}
+    {note && <p role="status">{note}</p>}
+  </section>;
+}
+
 export function Settings() {
-  const { state: s, apiKey } = useLive(), x = t().set;
+  const { state: s, apiKey, upload } = useLive(), x = t().set;
   const [key, setKeyText] = useState("");
   const [keyNote, setKeyNote] = useState("");
   const [busy, setBusy] = useState(false);
@@ -84,8 +116,9 @@ export function Settings() {
             : <form onSubmit={(e) => { e.preventDefault(); void addKey(); }}><label>{x.key}<input type="password" placeholder="sk-ant-..." autocomplete="off" value={key} onInput={(e) => setKeyText(e.currentTarget.value)} /></label><Button type="submit" disabled={busy || !key.trim()}>{x.checkKey}</Button></form>}
           {keyNote && <p role="status">{keyNote}</p>}
         </section>
+        <LearningData />
         <section><h2>{x.copy}</h2>
-          <p>{s.lastBackup ? x.lastCopy(new Date(s.lastBackup).toLocaleDateString(LOCALE[getLang()], { day: "numeric", month: "long" })) : x.noCopy} {x.copyWhy}</p>
+          <p>{s.lastBackup ? x.lastCopy(new Date(s.lastBackup).toLocaleDateString(LOCALE[getLang()], { day: "numeric", month: "long" })) : x.noCopy} {upload ? x.copyToo : x.copyWhy}</p>
           <Button onClick={() => void saveCopy()}>{t().today.saveCopy}</Button>
           <label class="file">{x.load}<input type="file" accept="application/json,.json" onChange={(e) => { void read(e.currentTarget.files?.[0]); e.currentTarget.value = ""; }} /></label>
           {copyNote && <p role="status">{copyNote}</p>}

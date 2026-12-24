@@ -4,7 +4,7 @@ import type { Sentence } from "../content/stories/parse";
 import { announce, Articles, Button, FitWord, Hear, Minutes, Report, Session } from "./parts";
 import { tr } from "../lib/lang";
 import { t } from "../text";
-import { askAbout, getLive, go, openStory, update, useLive } from "./store";
+import { askAbout, getLive, go, note, openStory, update, useLive } from "./store";
 
 export const minutes = (words: number) => Math.max(2, Math.round(words / 80));
 
@@ -78,6 +78,7 @@ export function StoryText() {
     setTap({ p, s, g });
     const w = text![p][s].glosses[g];
     announce(`${t().lemma(w.lemma)}: ${tr(w.meaning)}`);
+    note({ k: "lookup", story: story.id, word: w.lemma, sentence: text![p][s].de });
   };
 
   const sentence = tap && text ? text[tap.p][tap.s] : null;
@@ -109,7 +110,7 @@ export function StoryText() {
         {whole && <p class="sheet-sentence">{tr(sentence!.meaning)}</p>}
         <div class="tools">
           <Hear text={whole ? sentence!.de : head!.split(/[,(]/)[0]} />
-          <button type="button" class="link" aria-expanded={whole} onClick={() => setWhole(!whole)}>{whole ? t().reading.hide : t().reading.translate}</button>
+          <button type="button" class="link" aria-expanded={whole} onClick={() => { if (!whole) note({ k: "translate", story: story.id, sentence: sentence!.de }); setWhole(!whole); }}>{whole ? t().reading.hide : t().reading.translate}</button>
           <button type="button" class="link" onClick={askWord}>{t().ask.open}</button>
           <button type="button" class="link sheet-close" onClick={() => setTap(null)}>{t().close}</button>
         </div>
