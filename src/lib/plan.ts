@@ -1,6 +1,6 @@
 import { addDays, dayKey, daysBetween, startOf } from "./dates";
 import { markedNew, markedToday, markedWords } from "./marks";
-import type { SrsCard, State } from "./types";
+import type { DayLog, SrsCard, State } from "./types";
 
 export const STOP_NEW_DAYS = 8;
 const NEW_PER_DAY = { 60: 14, 90: 20, 120: 28 } as const;
@@ -17,6 +17,19 @@ export function newWordsToday(o: { unseen: number; today: string; examDate: stri
   if (o.due >= cap) return 0;
   return Math.max(0, Math.min(NEW_PER_DAY[o.minutes] - o.learnedToday, cap - o.due, o.unseen));
 }
+
+/**
+ * What the chosen time leaves room for beside words, forms and grammar. `parts`: exam parts of Lesen, and the same number under Prüfung.
+ * With 60 minutes, writing and reading take turns. It goes by what was really done, so a missed day skips nothing.
+ */
+export function dayPlan(s: State, today: string): { writing: boolean; parts: 0 | 1 | 2 } {
+  if (s.settings.minutes !== 60) return { writing: true, parts: s.settings.minutes === 120 ? 2 : 1 };
+  const last = (did: (d: DayLog) => number | undefined) => Object.keys(s.days).filter((k) => k < today && did(s.days[k])).sort().at(-1) ?? "";
+  const writing = last((d) => d.writing) < last((d) => d.reading || examParts(d));
+  return { writing, parts: writing ? 0 : 1 };
+}
+/** What was practised under Prüfung: Sprachbausteine in the app, listening elsewhere. */
+export const examParts = (d: DayLog) => d.exam + (d.listening ?? 0);
 
 export interface QueueItem { id: string; isNew: boolean }
 

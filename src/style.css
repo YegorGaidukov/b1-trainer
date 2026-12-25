@@ -266,6 +266,7 @@ details > :not(summary) { margin-bottom: 14px; }
 .questions legend { font-size: var(--lead); letter-spacing: var(--near); line-height: 1.25; padding-bottom: 6px; }
 .questions label { font-weight: 400; }
 .foot.steps { flex-wrap: wrap; }
+.sure { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .numbers { flex: 0 0 100%; display: flex; gap: 2px; }
 .numbers button { flex: 1; min-width: 0; min-height: 44px; border-radius: var(--r-field); text-align: center; }
 .numbers .given { background: var(--done); font-weight: 600; }

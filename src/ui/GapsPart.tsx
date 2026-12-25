@@ -6,7 +6,7 @@ import { sentences } from "../lib/marks";
 import { goalOf, partKey, PARTS, type GapNo, type PartRef } from "../lib/reading";
 import { t } from "../text";
 import { useAttempt } from "./attempt";
-import { Button, Check, FitWord, Marked, Report, Session } from "./parts";
+import { Button, Check, Finish, FitWord, Marked, Report, Session } from "./parts";
 import { pointsText } from "./ReadingPart";
 import { go, useLive } from "./store";
 
@@ -100,7 +100,7 @@ function Part({ of: ref }: { of: PartRef<GapNo> }) {
             <span class="letter-of">{letter}</span><span class={other === undefined ? "" : "taken"}>{w}</span>
           </label>;
         })}</div>
-        <div class="foot"><Button onClick={finish}>{r.finish(open)}</Button></div>
+        <div class="foot"><Finish open={open} onFinish={finish} onStay={() => show(firstOpen()!)} /></div>
       </div>
     </Session>
   );

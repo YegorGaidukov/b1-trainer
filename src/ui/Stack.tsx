@@ -53,6 +53,8 @@ export function Stack({ screen, screens, parent }: { screen: string; screens: Sc
     if (!m) {
       box.current!.querySelectorAll<HTMLElement>(":scope > .layer").forEach((el) => { el.style.transform = ""; });
       if (land.current !== null) window.scrollTo(0, land.current);
+      // A field to type in is ready once its screen has arrived.
+      if (land.current !== null) box.current!.querySelector<HTMLElement>(".answer input.field")?.focus({ preventScroll: true });
       land.current = null;
       return;
     }
@@ -92,7 +94,7 @@ export function Stack({ screen, screens, parent }: { screen: string; screens: Sc
     const down = (e: TouchEvent) => {
       if (e.touches.length > 1) return settle(false);
       const on = e.target as HTMLElement, t = e.changedTouches[0];
-      if (move.current || !parent(last.current) || !el.querySelector(".close") || el.querySelector("[data-stay]") || on.closest("input, textarea, select") || !getSelection()?.isCollapsed) return;
+      if (move.current || !parent(last.current) || !el.querySelector(".close") || on.closest("input, textarea, select") || !getSelection()?.isCollapsed) return;
       start = { x: t.clientX, y: t.clientY, id: t.identifier };
       points = [];
       // If the screen changes and the element under the finger goes away, only that element hears the end of the touch.

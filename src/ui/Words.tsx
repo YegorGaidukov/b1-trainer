@@ -3,53 +3,54 @@ import { CARD_ORDER, isUse, USES, WORDS } from "../content";
 import { checkAnswer, type Verdict } from "../lib/answer";
 import { cardWord } from "../lib/marks";
 import { moreWords, stageOf, useStageOf, wordQueue, type Stage } from "../lib/plan";
+import { answered, isFirst, keepRound, openRound, startRound } from "../lib/round";
 import { checkForm, checkWord, formsOf, isIrregular, meanings, personOf, verbOf } from "../lib/practice";
 import { newCard, review } from "../lib/srs";
 import type { Given } from "../lib/journal";
-import type { Grade, MistakeCard } from "../lib/types";
+import type { Grade, MistakeCard, State } from "../lib/types";
 import { announce, AnswerField, ArticleRule, Articles, Button, Check, FitWord, Gap, Hear, Option, Options, Outcome, Report, Session, Swap, useAnswer } from "./parts";
 import { tr } from "../lib/lang";
 import { t } from "../text";
 import { getLive, go, log, note, update } from "./store";
 
+/** The round that was left halfway today. */
+export const openWords = (s: State, today: string) => openRound(s, "words", today, (id) => !!cardWord(s, id) || !!s.mistakes[id]);
 /** Today's plan first. After that there is always another round. */
 const nextRound = () => {
-  const s = getLive().state, now = new Date(), plan = wordQueue(s, CARD_ORDER, now);
-  return plan.length ? plan : moreWords(s, CARD_ORDER, now);
+  const { state: s, today } = getLive(), now = new Date(), plan = wordQueue(s, CARD_ORDER, now);
+  return startRound(plan.length ? plan : moreWords(s, CARD_ORDER, now), today, !plan.length);
 };
 
 export function Words() {
-  const [queue, setQueue] = useState(nextRound);
-  const [at, setAt] = useState(0);
-  const [right, setRight] = useState(0);
+  const [round, setRound] = useState(() => openWords(getLive().state, getLive().today) ?? nextRound());
+  const { queue, at, right } = round;
   const total = useMemo(() => new Set(queue.map((q) => q.id)).size, [queue]);
   const item = queue[at];
 
-  const again = item ? [] : nextRound();
+  const again = item ? null : nextRound();
   if (!item) return (
     <Session title={t().words.title} onClose={() => go("today")}>
       <section class="card topic end"><FitWord as="h2" text={queue.length ? "Geschafft" : "Alles klar"} />
         <p class="lead">{queue.length ? t().words.end(right, total) : t().words.none}</p></section>
-      <div class="foot">{again.length > 0 ? <>
+      <div class="foot">{again?.queue.length ? <>
         <Button quiet onClick={() => go("today")}>{t().today.title}</Button>
-        <Button forward onClick={() => { setQueue(again); setAt(0); setRight(0); window.scrollTo(0, 0); }}>{t().words.more}</Button>
+        <Button forward onClick={() => { setRound(again); window.scrollTo(0, 0); }}>{t().words.more}</Button>
       </> : <Button onClick={() => go("today")}>{t().backToToday}</Button>}</div>
     </Session>
   );
 
-  const first = queue.findIndex((q) => q.id === item.id) === at;
+  const first = isFirst(round);
   const done = (grade: Grade, given: Given) => {
     note({ k: "word", card: item.id, stage: w ? stage : "mistake", grade, fresh: item.isNew, first, ...given });
-    // Only the first answer of a session counts for the plan. Repeats are practice.
-    if (first) update((s) => {
+    const next = answered(round, grade);
+    update((s) => {
+      keepRound(s, "words", next);
+      if (!first) return;
       const now = new Date();
       s.cards[item.id] = review(s.cards[item.id] ?? newCard(now), grade, now, s.settings.examDate);
       log(s, { words: 1, newWords: item.isNew ? 1 : 0 });
     });
-    // At most three tries a day. After that the word waits for tomorrow.
-    if (grade === "again" && queue.filter((q) => q.id === item.id).length < 3) setQueue((q) => [...q, { id: item.id, isNew: false }]);
-    if (grade !== "again" && first) setRight((n) => n + 1);
-    setAt((n) => n + 1);
+    setRound(next);
     window.scrollTo(0, 0);
   };
   // No key: the card stays on the screen and only what is on it changes.
@@ -62,7 +63,7 @@ export function Words() {
 const gradeOf = (v: Verdict): Grade => (!v.ok ? "again" : v.note ? "hard" : "good");
 /** `plain`: without "Too easy", because the answer does not show enough for that. */
 export function Buttons({ verdict, plain, next = t().words.next, onDone }: { verdict: Verdict; plain?: boolean; next?: string; onDone: (g: Grade) => void }) {
-  return <div class="foot">{verdict.ok && !verdict.note && !plain && <Button quiet onClick={() => onDone("easy")}>{t().words.easy}</Button>}<Button forward autofocus onClick={() => onDone(gradeOf(verdict))}>{next}</Button></div>;
+  return <div class="foot">{verdict.ok && !verdict.note && !plain && <Button quiet onClick={() => onDone("easy")}>{t().words.easy}</Button>}<Button forward focused onClick={() => onDone(gradeOf(verdict))}>{next}</Button></div>;
 }
 
 const tell = (v: Verdict, answer: string) => announce(`${v.ok ? t().right : t().notYet}. ${answer}`);

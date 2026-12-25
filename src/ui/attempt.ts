@@ -36,7 +36,8 @@ export function useAttempt(ref: PartRef, items: { answer: string }[]) {
       update((d) => {
         const x = ((d.readingParts ??= {})[key] ??= emptyTry());
         x.done = true; x.seconds = s; x.results.push({ at: Date.now(), points, seconds: s });
-        log(d, typeof part === "number" ? { reading: 1 } : { exam: 1 });
+        // Looking at the answers of an empty part is not practice.
+        if (Object.keys(mine.given).length) log(d, typeof part === "number" ? { reading: 1 } : { exam: 1 });
       });
       announce(t().reading.result(right, items.length, minutes(s)));
       window.scrollTo(0, 0);

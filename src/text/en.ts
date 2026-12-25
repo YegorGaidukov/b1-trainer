@@ -26,7 +26,7 @@ export const en = {
 
   today: {
     title: "Today",
-    words: (n: number) => plural(n, "question"), fresh: (n: number) => `${n} new`,
+    words: (n: number) => plural(n, "question"), fresh: (n: number) => `${n} new`, wordsLeft: (n: number) => `${plural(n, "question")} left`, formsLeft: (n: number) => `${plural(n, "verb form")} left`, later: "Next time",
     needKey: "Corrections need your API key. Add it in Settings.", forms: (n: number) => plural(n, "verb form"), formsMore: "ich, du, er in every tense",
     doneNow: "Done for now",
     countdown: (left: number | null) => left === null ? "No exam date yet" : left > 1 ? `${left} days until the exam` : left === 1 ? "The exam is tomorrow" : left === 0 ? "The exam is today. Viel Erfolg!" : "The exam is over",
@@ -34,6 +34,7 @@ export const en = {
     registerOver: (date: string) => `The last day to register was ${date}. Ask the exam centre if a place is still free.`,
     registered: "I have registered",
     placement: "The starting test takes 15 minutes and puts your weakest topics first.", takePlacement: "Take the starting test",
+    placementLeft: (n: number) => `Your starting test is not finished. ${plural(n, "question")} left.`, goOnPlacement: "Continue the test",
     backup: "Your progress is only on this iPhone. Save a copy.", saveCopy: "Save a copy",
     allDone: "Done for today. Bis morgen!", notSent: "Your learning data has not been uploaded for three days.",
   },
@@ -103,7 +104,7 @@ export const en = {
     time: (used: number, min: number) => `${used} of ${min} min`, marked: (n: number) => `${n} marked`, asked: (n: number) => `You asked Mephi ${n === 1 ? "once" : `${n} times`}.`,
     hold: "Hold a word you don’t know to mark it. You get its meaning after you finish.",
     item: { 1: "Text", 2: "Sentence", 3: "Situation" }, answered: "answered", usedFor: (n: number) => `for ${n}`, noAd: "No advert fits",
-    next: { 1: "Next text", 3: "Next situation" }, finish: (open: number) => open ? `Finish, ${open} still open` : "Finish",
+    next: { 1: "Next text", 3: "Next situation" }, finish: (open: number) => open ? `Finish, ${open} still open` : "Finish", finishAnyway: "Finish anyway", answerOpen: (n: number) => `Answer ${n} more`,
     result: (right: number, total: number, min: number) => `${right} of ${total} right in ${plural(min, "minute")}.`,
     goal: "In the exam you need 60 percent of all written points. For this part that would be 15 of 25.",
     yours: "Your answer:", nothing: "none", correct: "Right answer:", readAgain: "Read the text again", again: "Do it again", back: "Back to reading",

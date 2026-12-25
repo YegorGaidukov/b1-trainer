@@ -6,7 +6,7 @@ Main device: iPhone 16, opened from the home screen. That is 393 pt wide and abo
 
 ## Principles
 
-1. **One card per screen.** The card holds the thing you act on or came to see. Everything else is plain text on the ground, separated by space or a thin line. The only screen with several cards is Today, because there every topic is a choice. Geschichten lies at the bottom as a low card: it is for fun, has no minutes and is never the next task. Exam practice and reading for fun stay on separate screens.
+1. **One card per screen.** The card holds the thing you act on or came to see. Everything else is plain text on the ground, separated by space or a thin line. The only screen with several cards is Today, because there every topic is a choice. A topic that the chosen time leaves no room for today lies below as a low card without minutes. Geschichten lies at the bottom as a low card: it is for fun, has no minutes and is never the next task. Exam practice and reading for fun stay on separate screens.
 2. **Colour has a meaning.** There are six strong colours, one for each topic. A topic keeps its colour from Today through all its screens. Three of the six also say der, die and das, but only on a noun with its article. Never use one as decoration, and never add a seventh.
 3. **One big word.** Each screen has one thing in a large size. What stands beside it is small.
 4. **Nothing decorative.** No shadows, gradients, tilts, borders around cards, emoji or illustrations. The one exception is Mephi: his button beside `Close`, and his panel.
@@ -89,7 +89,7 @@ Inter Tight, included with the app so that it works offline. 1rem is 18 px.
 Motion shows where you are going or what has changed, and only that. It never plays on its own and never repeats. The one exception is Mephi, because he is alive: his outline is uneven, moves and turns slowly, and his eyes stay where they are. When he has nothing to do, his eyes wander a little every few seconds. While he thinks they are still.
 
 - A new screen slides in from the right over the old one. Going back slides it out to the right again. `Stack` does this for every screen in `App`, so a screen needs nothing of its own.
-- Swiping to the right anywhere on a screen does what its close button does. Give `Session` the property `stay` where leaving by accident would lose answers, as in the starting test.
+- Swiping to the right anywhere on a screen does what its close button does. So leaving must not lose answers: a round of Wörter or Zeiten, the starting test and an exam part are saved with every answer and go on from there. Grammatik goes on only until the app is closed.
 - The reading panel and the panel of Mephi rise from the bottom when they open. Tapping another word fades the new one in.
 - In an exercise nothing changes its place. The question stays where it is when the answer comes, and the next question starts in the same place. Give a card the space it needs after the answer from the beginning, with `Swap` or `Gap`.
 - What changes in its place fades, with `--fade` (0.28 seconds). New content has the class `appear`, and a `key` so that it is drawn again.
@@ -105,7 +105,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `.card` with `topic`, `black`, `der`, `die`, `das` or `plain` | The one card. The class also sets the right text colours inside. `plain` is a word without an article, in the colour of the topic |
 | `FitWord` | The one big word |
 | `Options` and `Option` | Answers to tap, all in one card in the colour of the topic |
-| `AnswerField` | An answer to type, with ä ö ü ß. No box inside the card: the text stands on the colour of the topic, and a long text (`long`) on paper. No field has a box or a line, also not in forms and panels, so an empty field in a form or panel always needs a hint (`placeholder`). `AnswerField` shows a still cursor instead, because the question above it already says what to write |
+| `AnswerField` | An answer to type, with ä ö ü ß. No box inside the card: the text stands on the colour of the topic, and a long text (`long`) on paper. No field has a box or a line, also not in forms and panels, so an empty field in a form or panel always needs a hint (`placeholder`). `AnswerField` shows a still cursor instead, because the question above it already says what to write. It takes the focus as soon as it appears, so typing needs no tap |
 | `.pick` inside `.options` | A longer list to choose from, as in Lesen: letter, text, and "for 12" where the answer is already used. The chosen one is black. It can be changed until the end, so nothing says right or wrong before |
 | `.numbers` in `.foot.steps` | All items of an exam part, to go back and forth. Grey is answered, black is the one on the screen |
 | `.slot` | A numbered gap in a text, as in Sprachbausteine: a button in the line. In the topic colour while empty, grey with a word in it, black while its words are offered. Give it `data-word`, so that the text is read with the word and not with the number |
@@ -122,7 +122,8 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `SlipText` | What exactly was wrong with a verb, such as the right verb in the wrong person. It stands before the rule. Where the app cannot tell, it says nothing |
 | `Swap` | Two contents in one place, with space for both |
 | `useAnswer` | What was typed or chosen, and whether it was right. Empty again for every new exercise |
-| `Button` | Main action, one per screen. `forward` adds the arrow and is for moving on. `quiet` is the second choice |
+| `Button` | Main action, one per screen. `forward` adds the arrow and is for moving on. `quiet` is the second choice. Like `Option`, it ignores a tap in its first 0.35 seconds, so a double tap never answers the next question. `focused` lets Enter go on where there is a real keyboard |
+| `Finish` | Ends a part of the exam. While something is open it is quiet and asks once more, because the end shows every answer |
 | `.foot` | Bar at the bottom with the main button |
 | `Touch` | Holding a German word for 0.38 seconds marks it, holding it again removes the mark, dragging on takes more words. It works on everything with `lang="de"` on a learning screen, so a new text needs nothing. What must not be marked is listed in `NOT_HERE`; for the learner's own text use the class `own`. Text on learning screens cannot be selected, except in fields |
 | `--mark` | Colour under a marked word: amber on the ground, paper on coloured cards, dark amber on a black answer |

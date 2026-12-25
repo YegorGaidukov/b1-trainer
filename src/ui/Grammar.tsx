@@ -96,7 +96,7 @@ export function Question({ e, onAnswer, onNext, rules }: { e: Exercise; onAnswer
         ? <Options>{options.map((o) => <Option key={o} lang="de" text={o} onClick={() => answer({ ok: o === e.answers[0], note: null }, o)} />)}</Options>
         : <AnswerField value={text} onInput={setText} onEnter={check} label={t().grammar.missing} />}
       {(verdict || e.kind === "type") && <div class="foot">{verdict
-        ? <Button forward autofocus onClick={() => onNext(verdict.ok)}>{t().next}</Button>
+        ? <Button forward focused onClick={() => onNext(verdict.ok)}>{t().next}</Button>
         : <><Button quiet onClick={() => answer({ ok: false, note: null }, undefined, true)}>{t().dontKnow}</Button><Button disabled={!text.trim()} onClick={check}>{t().check}</Button></>}</div>}
     </div>
   </>;

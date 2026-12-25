@@ -1,7 +1,6 @@
 import { useState } from "preact/hooks";
 import { GAP_SETS } from "../content/gaps";
 import { GAP_NOS, nextPart, partKey, PARTS } from "../lib/reading";
-import { emptyDay } from "../lib/state";
 import { t } from "../text";
 import { emptied } from "./attempt";
 import { Arrow, Button, Session } from "./parts";
@@ -33,7 +32,7 @@ function Result() {
 /** Sprachbausteine as in the exam. Listening is not in the app yet, so there are links for it. */
 export function ExamPractice() {
   const { state, today, upload } = useLive(), x = t().exam, g = t().gaps, r = t().reading;
-  const practised = (state.days[today] ?? emptyDay()).exam > 0;
+  const listened = !!state.days[today]?.listening;
   const next = nextPart(state, GAP_SETS, GAP_NOS), begun = state.readingParts?.[partKey(next)], p = PARTS[next.part];
   const goesOn = !!begun && !begun.done && Object.keys(begun.given).length > 0;
   const start = () => { if (begun?.done) update((s) => emptied(s.readingParts![partKey(next)])); openPart(next); };
@@ -50,7 +49,7 @@ export function ExamPractice() {
         })}</ul></div>)}
         <h3>{x.listening}</h3><p>{x.listeningHow}</p>
         <ul class="links">{Object.values(x.links).map((l) => <li key={l.href}><a href={l.href} target="_blank" rel="noreferrer"><span>{l.name} <Arrow size={26} /></span><span>{l.text}</span></a></li>)}</ul>
-        <Button quiet disabled={practised} onClick={() => { update((s) => log(s, { exam: 1 })); go("today"); }}>{practised ? t().doneToday : x.done}</Button>
+        <Button quiet disabled={listened} onClick={() => { update((s) => log(s, { listening: 1 })); go("today"); }}>{listened ? t().doneToday : x.done}</Button>
         {upload && <Result />}
         <h3>{x.how}</h3>
         <ul class="rules">{x.rules.map((y) => <li key={y}>{y}</li>)}</ul>

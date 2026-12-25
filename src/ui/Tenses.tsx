@@ -4,53 +4,59 @@ import type { Verdict } from "../lib/answer";
 import { checkVerbForm, formQueue, formsIn, gapsOnly, isHalf, moreForms, personOfCard, sentenceOf, takeTurn, TENSE_NAME, turnOf, withLooks, type Person } from "../lib/forms";
 import type { Given } from "../lib/journal";
 import { tr } from "../lib/lang";
+import { answered, isFirst, keepRound, looked, openRound, startRound } from "../lib/round";
 import { slipOf } from "../lib/slips";
 import { newCard, review } from "../lib/srs";
-import type { Grade } from "../lib/types";
+import type { Grade, Round, State } from "../lib/types";
 import { t } from "../text";
 import { Practice } from "./Practice";
 import { announce, Button, Check, FitWord, Gaps, Hear, Report, Session, SlipText, Swap, useAnswer } from "./parts";
 import { getLive, go, note, update, useLive } from "./store";
 import { Buttons, TypeIt } from "./Words";
 
+const FORMS = new Set(FORM_ORDER);
+/** The round that was left halfway today. */
+export const openForms = (s: State, today: string) => openRound(s, "tenses", today, (id) => FORMS.has(id));
 /** Today's drill first. After that there is always another round. */
 const nextRound = () => {
-  const s = getLive().state, now = new Date(), plan = formQueue(s, FORM_ORDER, now);
-  return withLooks(plan.length ? plan : moreForms(s, FORM_ORDER, now));
+  const { state: s, today } = getLive(), now = new Date(), plan = formQueue(s, FORM_ORDER, now);
+  return startRound(withLooks(plan.length ? plan : moreForms(s, FORM_ORDER, now)), today, !plan.length);
 };
 
 export function Tenses() {
-  const [queue, setQueue] = useState(nextRound);
-  const [at, setAt] = useState(0);
-  const [right, setRight] = useState(0);
+  const [round, setRound] = useState(() => openForms(getLive().state, getLive().today) ?? nextRound());
+  const { queue, at, right } = round;
   const total = useMemo(() => new Set(queue.map((q) => q.id)).size, [queue]);
   const item = queue[at], x = t().tenses;
 
-  const again = item ? [] : nextRound();
+  const again = item ? null : nextRound();
   if (!item) return (
     <Session title={x.title} onClose={() => go("today")}>
       <section class="card topic end"><FitWord as="h2" text={queue.length ? "Geschafft" : "Alles klar"} />
         <p class="lead">{queue.length ? x.end(right, total) : x.none}</p></section>
-      <div class="foot">{again.length > 0 ? <>
+      <div class="foot">{again?.queue.length ? <>
         <Button quiet onClick={() => go("today")}>{t().today.title}</Button>
-        <Button forward onClick={() => { setQueue(again); setAt(0); setRight(0); window.scrollTo(0, 0); }}>{t().words.more}</Button>
+        <Button forward onClick={() => { setRound(again); window.scrollTo(0, 0); }}>{t().words.more}</Button>
       </> : <Button onClick={() => go("today")}>{t().backToToday}</Button>}</div>
     </Session>
   );
 
-  const first = queue.findIndex((q) => q.id === item.id && !q.look) === at;
+  const first = isFirst(round);
   const { verb, tense } = formOf(item.id), person = personOfCard(verb, tense, turnOf(getLive().state, item.id));
-  const onward = () => { setAt((n) => n + 1); window.scrollTo(0, 0); };
+  const onward = (next: Round) => { setRound(next); window.scrollTo(0, 0); };
   const done = (grade: Grade, given: Given) => {
     note({ k: "form", card: item.id, person, grade, fresh: item.isNew, first, ...given });
-    // Only the first answer of a session counts for the plan. Repeats are practice.
-    if (first) update((s) => { const now = new Date(); takeTurn(s, item.id, given.ok); s.cards[item.id] = review(s.cards[item.id] ?? newCard(now), grade, now, s.settings.examDate); });
-    // At most three tries a day. After that the form waits for tomorrow.
-    if (grade === "again" && queue.filter((q) => q.id === item.id && !q.look).length < 3) setQueue((q) => [...q, { id: item.id, isNew: false }]);
-    if (grade !== "again" && first) setRight((n) => n + 1);
-    onward();
+    const next = answered(round, grade);
+    update((s) => {
+      keepRound(s, "tenses", next);
+      if (!first) return;
+      const now = new Date();
+      takeTurn(s, item.id, given.ok);
+      s.cards[item.id] = review(s.cards[item.id] ?? newCard(now), grade, now, s.settings.examDate);
+    });
+    onward(next);
   };
-  return <Card id={at} item={item.id} look={item.look} onLooked={onward} person={person} progress={[at, queue.length]} onDone={done} />;
+  return <Card id={at} item={item.id} look={item.look} onLooked={() => onward(looked(round))} person={person} progress={[at, queue.length]} onDone={done} />;
 }
 
 /** `look`: the form is new and only shown. It is asked a little later. */
@@ -88,7 +94,7 @@ function Card({ id, item, look, person, progress, onLooked, onDone }: { id: numb
           <Gaps parts={parts} ok={look || verdict?.ok} />
         </div>
       </section>
-      <div key={`${id}${!!verdict}`} class="below appear">{look ? <>{about}<div class="foot"><Button forward autofocus onClick={onLooked}>{t().next}</Button></div></>
+      <div key={`${id}${!!verdict}`} class="below appear">{look ? <>{about}<div class="foot"><Button forward focused onClick={onLooked}>{t().next}</Button></div></>
         : verdict ? <>
           {!verdict.ok && <div class="card black tuck"><p>{remark || `${t().notYet}.`}{text.trim() && <> {t().youWrote} <q lang="de">{text}</q></>}</p>{slip && <p><SlipText slip={slip} /></p>}</div>}
           {!verdict.ok && apiKey ? <Practice card={item} verb={verb} tense={tense} person={person} form={form} onDone={() => onDone("again", given!)}>{about}</Practice>

@@ -1,3 +1,4 @@
+import type { Step } from "./forms";
 import type { Both, Lang } from "./lang";
 
 export type Topic =
@@ -20,7 +21,7 @@ export interface Correction {
 }
 export interface Version { text: string; at: number; correction: Correction | null }
 export interface TextEntry { taskId: string; draft: string; startedAt: number | null; versions: Version[]; waiting: boolean; words?: string[] }
-export interface DayLog { words: number; newWords: number; grammar: number; writing: number; exam: number; /** Exam parts read. Missing on days before this was counted. */ reading?: number }
+export interface DayLog { words: number; newWords: number; grammar: number; writing: number; exam: number; /** Exam parts read. Missing on days before this was counted. */ reading?: number; /** Listening practised outside the app. Counted with `exam` at first. */ listening?: number }
 export interface ExResult { right: number; wrong: number; last: number }
 
 /** One part of a reading set. `given`: letters by the place of the item in the part, from 0. `done`: finished, so the answers are shown. */
@@ -39,6 +40,11 @@ export interface MarkedWord {
   card?: { kind: "noun" | "verb" | "other"; extra: string; before: string; gap: string; after: string; sentenceMeaning: Both } | null;
 }
 
+/** A round of Wörter or Zeiten: what is asked, and how far the learner is. */
+export interface Round { day: string; queue: Step[]; at: number; right: number; extra?: boolean }
+/** The starting test while it is not finished: its questions by id, the next one, wrong answers per topic, and the words known. */
+export interface StartingTest { items: string[]; words: string[]; at: number; wrong: Record<string, number>; known: number }
+
 export interface State {
   v: 1;
   /** `lang` is missing in copies saved before there was a choice. It means English. `limit` is dollars a month for Claude. `mephi`: whether he moves, missing as long as the phone decides. */
@@ -51,6 +57,10 @@ export interface State {
   topicsDone: Record<string, number>;
   topicOrder: string[];
   placement: "todo" | "done" | "skipped";
+  /** Only there while the starting test is not finished. */
+  test?: StartingTest;
+  /** Rounds that were left halfway. They count only on their own day. */
+  rounds?: { words?: Round; tenses?: Round };
   texts: Record<string, TextEntry>;
   days: Record<string, DayLog>;
   /** Per story: the paragraph reached. Missing in copies saved before stories existed. */

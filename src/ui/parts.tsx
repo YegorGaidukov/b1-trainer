@@ -93,12 +93,34 @@ export function useSeconds(id: string | number) {
 /** For VoiceOver: one region that is always there (in App) and whose text changes. */
 export const announce = (text: string) => { const el = document.getElementById("announce"); if (el) el.textContent = text; };
 
-export const Button = ({ quiet, forward, children, ...p }: ComponentProps<"button"> & { quiet?: boolean; forward?: boolean }) =>
-  <button type="button" {...p} class={quiet ? "btn quiet" : forward ? "btn go" : "btn"}>{children}{forward && <Arrow />}</button>;
+/** What has just appeared under the finger ignores it for a moment. Otherwise the second half of a double tap answers the next question, or skips the explanation of this one. */
+const SETTLE = 350;
+function useSettled() {
+  const born = useRef(performance.now());
+  return () => performance.now() - born.current > SETTLE;
+}
+
+/** `focused`: Enter goes on. Only with a real keyboard, because on a phone it would do nothing but draw a frame. */
+export function Button({ quiet, forward, focused, children, onClick, ...p }: Omit<ComponentProps<"button">, "onClick"> & { quiet?: boolean; forward?: boolean; focused?: boolean; onClick?: () => void }) {
+  const settled = useSettled(), ref = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => { if (focused && matchMedia("(pointer: fine)").matches) ref.current!.focus({ preventScroll: true }); }, []);
+  return <button type="button" {...p} ref={ref} onClick={() => { if (settled()) onClick?.(); }} class={quiet ? "btn quiet" : forward ? "btn go" : "btn"}>{children}{forward && <Arrow />}</button>;
+}
+
+/** Ends a part of the exam. While something is open it asks once more, because the end shows every answer. `onStay` goes to what is open. */
+export function Finish({ open, onFinish, onStay }: { open: number; onFinish: () => void; onStay: () => void }) {
+  // How many were open when it asked. Another answer takes the question back.
+  const [asked, ask] = useState(0), x = t().reading;
+  if (!open) return <Button key="done" onClick={onFinish}>{x.finish(0)}</Button>;
+  if (asked !== open) return <Button key="ask" quiet onClick={() => ask(open)}>{x.finish(open)}</Button>;
+  return <div class="sure"><Button key="sure" quiet onClick={onFinish}>{x.finishAnyway}</Button><Button key="stay" onClick={() => { ask(0); onStay(); }}>{x.answerOpen(open)}</Button></div>;
+}
 
 /** A field the phone may not correct: every answer has to be the learner's own. */
 export function AnswerField({ value, onInput, onEnter, label, long }: { value: string; onInput: (v: string) => void; onEnter?: () => void; label: string; long?: boolean }) {
   const ref = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
+  // This still belongs to the tap that brought the question, so the iPhone opens its keyboard. While the screen slides in, Stack does it at the end.
+  useLayoutEffect(() => { if (!long && !ref.current!.closest(".over, .under")) ref.current!.focus({ preventScroll: true }); }, []);
   const add = (ch: string) => {
     const el = ref.current!, a = el.selectionStart ?? value.length, b = el.selectionEnd ?? a;
     onInput(value.slice(0, a) + ch + value.slice(b));
@@ -108,7 +130,7 @@ export function AnswerField({ value, onInput, onEnter, label, long }: { value: s
   return (
     <div class={`card answer${long ? " long" : " topic"}`}>
       {long ? <textarea {...plain} class="field" rows={14} onInput={(e) => onInput(e.currentTarget.value)} />
-        : <input {...plain} class="field" autofocus enterkeyhint="go" onInput={(e) => onInput(e.currentTarget.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); onEnter?.(); } }} />}
+        : <input {...plain} class="field" enterkeyhint="go" onInput={(e) => onInput(e.currentTarget.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); onEnter?.(); } }} />}
       <div class="keys">
         {["ä", "ö", "ü", "ß"].map((c) => <button type="button" key={c} onPointerDown={(e) => e.preventDefault()} onClick={() => add(c)}>{c}</button>)}
       </div>
@@ -134,7 +156,10 @@ export function Report({ id }: { id: string }) {
 
 /** The answers to choose from, together in one card. */
 export const Options = ({ children }: { children: ComponentChildren }) => <div class="card topic options">{children}</div>;
-export const Option = ({ text, lang, onClick }: { text: string; lang?: string; onClick: () => void }) => <button type="button" lang={lang} onClick={onClick}>{text}<Arrow size={26} /></button>;
+export function Option({ text, lang, unsure, onClick }: { text: string; lang?: string; unsure?: boolean; onClick: () => void }) {
+  const settled = useSettled();
+  return <button type="button" lang={lang} class={unsure ? "unsure" : undefined} onClick={() => { if (settled()) onClick(); }}>{text}{!unsure && <Arrow size={26} />}</button>;
+}
 
 /** What exactly was wrong, where the app can tell. */
 export const SlipText = ({ slip }: { slip: Slip }) => {
@@ -159,14 +184,14 @@ const NO_MARKS: Screen[] = ["tenses", "mine"];
 /** Screens whose colour is not that of Wörter. */
 const TOPIC: Partial<Record<Screen, string>> = { tenses: "tenses", grammar: "grammar", writing: "writing", reading: "reading", part: "reading", exam: "exam", gaps: "exam" };
 
-/** `pinned` stays under the title while the rest scrolls. `count` stands small beside a short title, so that nothing moves when it comes. `stay` turns off swiping back, for screens where leaving by accident would lose answers. */
-export function Session({ title, lang, sub, count, done, total, stay, pinned, onClose, children }: { title: string; lang?: string; sub?: string; count?: ComponentChildren; done?: number; total?: number; stay?: boolean; pinned?: ComponentChildren; onClose: () => void; children: ComponentChildren }) {
+/** `pinned` stays under the title while the rest scrolls. `count` stands small beside a short title, so that nothing moves when it comes. */
+export function Session({ title, lang, sub, count, done, total, pinned, onClose, children }: { title: string; lang?: string; sub?: string; count?: ComponentChildren; done?: number; total?: number; pinned?: ComponentChildren; onClose: () => void; children: ComponentChildren }) {
   const line = total ? t().of((done ?? 0) + 1, total) : sub;
   const screen = useContext(ScreenName) as Screen, learn = LEARNING.includes(screen), awake = useLive().awake && learn;
   // While Mephi is on, what to do stands in place of the second line, or of the title where there is none.
   const orHint = (text: string) => (learn ? <span class="swap"><span class={awake ? "off" : ""}>{text}</span><span class={awake ? "tap-hint" : "off tap-hint"} lang={getLang()}>{t().ask.tap}</span></span> : text);
   return (
-    <main class={`session${learn ? " learn" : ""}${NO_MARKS.includes(screen) ? " plain-text" : ""}`} data-topic={TOPIC[screen]} data-stay={stay || undefined}>
+    <main class={`session${learn ? " learn" : ""}${NO_MARKS.includes(screen) ? " plain-text" : ""}`} data-topic={TOPIC[screen]}>
       <header class="head bar">
         <div><h1 lang={lang}>{line ? title : orHint(title)}{count && <span class="count" lang={getLang()}>{count}</span>}</h1>{line && <p class="sub">{orHint(line)}</p>}</div>
         {learn && <MephiButton />}

@@ -22,6 +22,7 @@ const correction = z.object({
   corrections: z.array(z.object({ original: z.string(), sentence: z.string(), answer: z.string(), reason: z.string(), topic })),
   top: z.array(z.string()), corrected: z.string(),
 });
+const round = z.object({ day: z.string(), queue: z.array(z.object({ id: z.string(), isNew: z.boolean(), look: z.literal(true).optional() })), at: num, right: num, extra: z.boolean().optional() });
 const stateSchema = z.object({
   v: z.literal(1),
   settings: z.object({ lang: z.enum(LANGS).optional(), limit: num.positive().optional(), mephi: z.boolean().optional(), examDate: date, place: z.string(), registerBy: date, registered: z.boolean(), minutes: z.union([z.literal(60), z.literal(90), z.literal(120)]), startedOn: date }),
@@ -32,8 +33,10 @@ const stateSchema = z.object({
   topicsDone: z.record(z.string(), num),
   topicOrder: z.array(z.string()),
   placement: z.enum(["todo", "done", "skipped"]),
+  test: z.object({ items: z.array(z.string()), words: z.array(z.string()), at: num, wrong: z.record(z.string(), num), known: num }).optional(),
+  rounds: z.object({ words: round.optional(), tenses: round.optional() }).optional(),
   texts: z.record(z.string(), z.object({ taskId: z.string(), draft: z.string(), startedAt: num.nullable(), versions: z.array(z.object({ text: z.string(), at: num, correction: correction.nullable() })), waiting: z.boolean(), words: z.array(z.string()).optional() })),
-  days: z.record(z.string(), z.object({ words: num, newWords: num, grammar: num, writing: num, exam: num, reading: num.optional() })),
+  days: z.record(z.string(), z.object({ words: num, newWords: num, grammar: num, writing: num, exam: num, reading: num.optional(), listening: num.optional() })),
   reading: z.record(z.string(), z.object({ at: num, done: z.boolean() })).optional(),
   readingParts: z.record(z.string(), z.object({ given: z.record(z.string(), z.string()), seconds: num, done: z.boolean(), asked: num.optional(), results: z.array(z.object({ at: num, points: num, seconds: num })) })).optional(),
   marked: z.object({

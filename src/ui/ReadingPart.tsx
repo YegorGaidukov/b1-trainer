@@ -1,10 +1,10 @@
-import { useState } from "preact/hooks";
+import { useRef, useState } from "preact/hooks";
 import { SETS } from "../content/reading";
 import { tr } from "../lib/lang";
 import { goalOf, itemsOf, partKey, PARTS, type PartRef, type ReadingNo } from "../lib/reading";
 import { t } from "../text";
 import { useAttempt } from "./attempt";
-import { Button, Check, FitWord, Marked, Report, Session } from "./parts";
+import { Button, Check, Finish, FitWord, Marked, Report, Session } from "./parts";
 import { getLive, go, useLive } from "./store";
 
 /** What the exam sheet says. Always in German, because that is how the learner will meet it. */
@@ -28,7 +28,8 @@ function Part({ of: ref }: { of: PartRef<ReadingNo> }) {
   const { part } = ref, key = partKey(ref), set = SETS.find((s) => s.id === ref.set)!;
   const items = itemsOf(set, part), { first, minutes, letters } = PARTS[part];
   const { mine, min, marks, open, result, keep, pick, finish, again: restart } = useAttempt(ref, items);
-  const [at, setAt] = useState(() => { const open = items.findIndex((_, i) => !mine.given[i]); return Math.max(0, open); });
+  const firstOpen = () => Math.max(0, items.findIndex((_, i) => !mine.given[i]));
+  const [at, setAt] = useState(firstOpen), questions = useRef<HTMLDivElement>(null);
   const close = () => { keep(); go("reading"); };
   const show = (i: number) => { setAt(i); window.scrollTo(0, 0); };
   const again = () => { setAt(0); restart(); };
@@ -72,14 +73,14 @@ function Part({ of: ref }: { of: PartRef<ReadingNo> }) {
         <p class="small" lang="de">{TASK[2]}</p>
         <div><h2 lang="de">{set.article.title}</h2><p class="lead" lang="de">{set.article.sub}</p></div>
         {article}
-        <div class="card topic options questions">{items.map((q, i) => <fieldset key={i} lang="de">
+        <div class="card topic options questions" ref={questions}>{items.map((q, i) => <fieldset key={i} lang="de">
           <legend><span class="no">{first + i}</span> {q.text}</legend>
           <div class="pick">{set.article.questions[i].options.map((o, k) => <label key={o}>
             <input type="radio" name={`q${i}`} checked={mine.given[i] === letters[k]} onChange={() => pick(i, letters[k])} /><span class="letter-of">{letters[k]}</span><span>{o}</span>
           </label>)}</div>
         </fieldset>)}</div>
       </article>
-      <div class="foot"><Button onClick={finish}>{x.finish(open)}</Button></div>
+      <div class="foot"><Finish open={open} onFinish={finish} onStay={() => questions.current!.children[firstOpen()].scrollIntoView({ block: "center" })} /></div>
     </Session>
   );
 
@@ -103,7 +104,7 @@ function Part({ of: ref }: { of: PartRef<ReadingNo> }) {
       </article>
       <div class="foot steps">
         <div class="numbers">{items.map((_, i) => <button type="button" key={i} class={mine.given[i] ? "given" : ""} aria-current={i === at} aria-label={`${x.item[part]} ${first + i}${mine.given[i] ? `, ${x.answered}` : ""}`} onClick={() => show(i)}>{first + i}</button>)}</div>
-        {last ? <Button onClick={finish}>{x.finish(open)}</Button> : <Button forward onClick={() => show(at + 1)}>{x.next[part]}</Button>}
+        {last ? <Finish open={open} onFinish={finish} onStay={() => show(firstOpen())} /> : <Button forward onClick={() => show(at + 1)}>{x.next[part]}</Button>}
       </div>
     </Session>
   );
