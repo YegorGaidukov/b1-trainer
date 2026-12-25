@@ -41,6 +41,9 @@ describe("Theorie", () => {
     }
     for (const p of PAGES) for (const v of views(p, "ru")) for (const x of [v.lead, v.note, p.lead]) if (x) expect(x.ru).toMatch(/[а-яё]/i);
   });
+  it("says the rule itself and does not compare the languages", () => {
+    for (const s of PAGES.flatMap(strings)) expect(s).not.toMatch(/по-русски|по-немецки|в русском|мешает русский|\bin English|^English |^German /i);
+  });
   it("closes every highlight", () => {
     for (const s of PAGES.flatMap(strings)) expect((s.match(/\*/g) ?? []).length % 2, s).toBe(0);
     expect(pieces("mach*st*")).toEqual([{ text: "mach" }, { text: "st", as: "topic" }]);

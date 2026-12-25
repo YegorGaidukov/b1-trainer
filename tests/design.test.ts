@@ -32,7 +32,7 @@ describe("design system", () => {
     const known = (name: string) => new RegExp(`--${name}: `).test(roots);
     for (const v of values("font-size")) expect(v).toMatch(/^var\(--(small|body|lead|title|heading|big|display)\)$/);
     for (const v of values("letter-spacing")) expect(v).toMatch(/^(0|inherit|var\(--(near|snug|tight)\))$/);
-    for (const v of values("border-radius")) expect(v).toMatch(/^(inherit|999px|(var\(--r(-field|-mark)?\)|0)( (var\(--r(-turn)?\)|0))*)$/);
+    for (const v of values("border-radius")) expect(v).toMatch(/^(inherit|999px|(var\(--r(-field|-mark)?\)|0)( (var\(--r(-turn|-bend)?\)|0))*)$/);
     for (const m of rules.matchAll(/var\(--([\w-]+)\)/g)) if (m[1] !== "tap") expect(known(m[1]), m[1]).toBe(true);
   });
 

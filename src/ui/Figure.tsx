@@ -20,7 +20,7 @@ const Dot = ({ x, y, r, fill = INK }: { x: number; y: number; r: number; fill?: 
 const Box = ({ x, y, w, h = w, r, fill = INK }: { x: number; y: number; w: number; h?: number; r: number; fill?: string }) => <rect x={x} y={y} width={w} height={h} rx={r} fill={fill} />;
 
 const ICONS: Record<Icon, preact.ComponentChildren> = {
-  go: <><Dot x={8} y={16} r={6.5} /><path d="M18 16H58M50 8l8 8l-8 8" stroke={INK} /></>,
+  go: <><Dot x={8} y={16} r={6.5} /><path d="M8 16H58M50 8l8 8l-8 8" stroke={INK} /></>,
   new: <><circle cx="20" cy="16" r="9" stroke={INK} /><Dot x={50} y={16} r={9.75} /></>,
   stay: <Dot x={50} y={16} r={6.5} />,
 };
@@ -46,7 +46,7 @@ function Scheme({ s }: { s: Data }) {
     case "dots": return <ul class="card topic dots">{s.rows.map(([from, to]) => <li key={to[0]}>{[from, to].map((x) => x && <span key={x[0]}><De big>{x[0]}</De><span><Bold text={whole(tr(x[1]))} /></span></span>)}</li>)}</ul>;
     case "way": return <div class="card topic way">{[[null, ...s.left], s.right].map((words, i) => <ol key={i}>
       {words.map((x, j) => <li key={j}>{x ? <><De>{x[0]}</De><span class="small">{tr(x[1])}</span></> : i === 1 && <span class="hole" />}</li>)}
-      {i === 1 && <li class="arrow"><Drawing w={80} h={204} alt={ALT.way}><path d="M0 9H38a40 40 0 0 1 40 40V155a40 40 0 0 1-40 40H9M18 186l-9 9l9 9" stroke={INK} /></Drawing></li>}
+      {i === 1 && <li class="arrow"><Drawing w={80} h={204} alt={ALT.way}><path d="M-1 9H38a40 40 0 0 1 40 40V155a40 40 0 0 1-40 40H9M18 186l-9 9l9 9" stroke={INK} /></Drawing></li>}
     </ol>)}</div>;
     case "columns": return <div class="card topic columns">{s.columns.map((c) => <div key={c.words[0]}>
       <p lang="de">{c.words.map((w, i) => <Fragment key={w}><De>{w}</De>{i === 0 && <span class="small" lang={getLang()}>{tr(c.meaning)}</span>}</Fragment>)}</p>
@@ -63,7 +63,7 @@ function Scheme({ s }: { s: Data }) {
     </div>;
     case "where": return <div class="card topic where">{s.halves.map(({ ask, de, case: name }, i) => <div key={name}>
       <p><De>{ask[0]}</De> {tr(ask[1])}</p>
-      {i === 0 ? <Drawing w={130} h={89} alt={ALT.into}><Box x={41} y={0} w={89} r={18} /><Dot x={14} y={44.5} r={14} fill="var(--der)" /><path d="M32 44.5H41" stroke={INK} /><path d="M41 44.5H94M83 33.5l11 11l-11 11" stroke="var(--on-black)" /></Drawing>
+      {i === 0 ? <Drawing w={130} h={89} alt={ALT.into}><Box x={41} y={0} w={89} r={18} /><Dot x={14} y={44.5} r={14} fill="var(--der)" /><path d="M28.75 44.5H41" stroke={INK} /><path d="M41.75 44.5H94M83 33.5l11 11l-11 11" stroke="var(--on-black)" /></Drawing>
         : <Drawing w={89} h={89} alt={ALT.inside}><Box x={0} y={0} w={89} r={18} /><Dot x={44.5} y={44.5} r={14} fill="var(--der)" /></Drawing>}
       <De>{de[0]}</De><span>{tr(de[1])}</span><b lang="de">{name}</b>
     </div>)}</div>;
@@ -72,8 +72,7 @@ function Scheme({ s }: { s: Data }) {
       <p class="heads" lang="de"><span>Nom.</span><span>Akk.</span><span>Dativ</span></p>
       <span class="band a" /><span class="band b" /><span class="band c" /><span class="bend d" /><span class="bend e" />
       {(["der", "die", "das"] as const).map((g) => <span key={g} class={`name ${g}-row`}><span class={`hl ${g}`}>{g}</span></span>)}<span class="name plural-row">{tr(s.plural)}</span>
-      {s.ein ? <><span class="big der">-er</span><span class="big das">-es</span></> : <><span class="big der-row">-e</span><span class="big das-row">-e</span><span class="big das-row two">-e</span></>}
-      <span class="big die-row">-e</span><span class="big die-row two">-e</span><span class="all">-en</span>
+      <span class="big der">{s.ein ? "-er" : "-e"}</span><span class="big die">-e</span><span class="big das">{s.ein ? "-es" : "-e"}</span><span class="big all">-en</span>
     </div>;
     case "prepositions": return <ul class="card topic preps">{s.rows.map(([de, m, name]) => <li key={de} class="ends"><span><De>{de}</De><span><Bold text={tr(m)} /></span></span><span lang="de">{name}</span></li>)}</ul>;
   }
@@ -101,8 +100,8 @@ export function Figure({ page, alone }: { page: Page; alone?: true }) {
 const bar = (x: number, y: number, w: number, fill = GREY, h = 10) => <Box x={x} y={y} w={w} h={h} r={3} fill={fill} />;
 const SMALL: Record<string, preact.ComponentChildren> = {
   endings: <>{bar(8, 11, 30)}{bar(39, 11, 17, TOPIC)}</>,
-  tenses: <><path d="M4 16H60" stroke={INK} /><Dot x={12} y={16} r={5} fill={GREY} /><Dot x={32} y={16} r={7} fill={TOPIC} /><Dot x={52} y={16} r={5} fill={GREY} /></>,
-  perfect: <><Dot x={10} y={16} r={6} fill={GREY} /><path d="M20 16H40" stroke={INK} /><Dot x={52} y={16} r={8} fill={TOPIC} /></>,
+  tenses: <><path d="M12 16H52" stroke={INK} /><Dot x={12} y={16} r={5} fill={GREY} /><Dot x={32} y={16} r={7} fill={TOPIC} /><Dot x={52} y={16} r={5} fill={GREY} /></>,
+  perfect: <><path d="M10 16H52" stroke={INK} /><Dot x={10} y={16} r={6} fill={GREY} /><Dot x={52} y={16} r={8} fill={TOPIC} /></>,
   konjunktiv: <><Dot x={25} y={6} r={3.5} fill={TOPIC} /><Dot x={39} y={6} r={3.5} fill={TOPIC} />{bar(12, 14, 40, GREY, 12)}</>,
   position: <>{bar(2, 4, 12)}{bar(17, 4, 14, TOPIC)}{bar(34, 4, 26)}{bar(2, 19, 12)}{bar(17, 19, 26)}{bar(46, 19, 14, TOPIC)}</>,
   connectors: <>{[4, 24, 44].map((x, i) => [1, 11, 21].map((y, j) => <Fragment key={y}>{bar(x, y, 16, j === i + 1 ? TOPIC : GREY, 9)}</Fragment>))}</>,

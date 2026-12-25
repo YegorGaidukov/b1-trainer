@@ -79,7 +79,9 @@ Inter Tight, included with the app so that it works offline. 1rem is 18 px.
 
 - Text starts 24 px from the edge (`--side`). A card starts 8 px from the edge (`--gutter`) and has 16 px of padding, so text inside and outside a card lines up.
 - Corners: cards 26 px (`--r`), choices in a form 16 px (`--r-field`), highlighted words 8 px (`--r-mark`), buttons fully round. ✓ No other corners in boxes, except where a band turns, see below.
-- In a scheme nothing has a sharp corner: lines turn in a curve and have round ends, and boxes are round, also in the small drawings of the list. Where a band turns, it bends as one piece: the outer corner (`--r-turn`, 56 px) is about twice the inner one (`--r`).
+- In a scheme nothing has a sharp corner: lines turn in a curve and have round ends, and boxes are round, also in the small drawings of the list. Where a band turns, it bends as one piece: the outer corner (`--r-turn`, 56 px) is about twice the inner one (`--r`). An inner corner around a field is the corner of the field plus the gap (`--r-bend`), so that the gap stays even.
+- A drawn line touches what it connects and ends there: no gap before a box or a ball, and nothing beyond the last dot.
+- Fields of one scheme have the same height, the same gap and the same left edge for their text. An ending that is the same in two cases stands once, in one field over both.
 - Stacked cards overlap by one card corner. Cards lower on the screen lie on top.
 - Everything you can tap is at least 44 px high.
 - What you tap sits at the bottom of the screen, where the thumb is. What you read sits at the top. A field to type in is the exception: it follows the question, so the keyboard does not cover it.
@@ -135,8 +137,8 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `.usage-bar` | In Settings, what Claude cost this month. Black for emails, grey for questions and practice sentences, no strong colour |
 | `Figure` | The scheme of a rule, in Theorie with its sentence and examples, above the rules in Grammatik without them (`alone`). German stands large, what it means stands small beside or below it. The kinds are in `src/content/theory.ts`: persons, times, helpers, dots, way, columns, jobs, nouns, cases, where, spots, area and prepositions. Look whether one of them fits before drawing a new one. A drawn line is 1.5 px |
 | `.switch` | Two to four views of the same scheme, such as der, die, das and ein, kein, mein. It lies directly above the scheme, and only what differs changes |
-| `.hl` | What to look at: an ending, two dots or a word. Paper on a card, otherwise in the colour of the topic, or of der, die or das. If everything is highlighted, nothing is |
-| `.folds` | What is good to know besides the rule, closed at first, at most three. In Russian the first one is often «Где мешает русский» |
+| `.hl` | What to look at: an ending, two dots or a word. Paper on a card, otherwise in the colour of the topic, or of der, die or das. If everything is highlighted, nothing is. The field never covers the letter beside it |
+| `.folds` | What is good to know besides the rule, closed at first, at most three. The title names the case («Куда или где», «Легко ошибиться») |
 | `Small` | Every scheme in 64 by 32, for the list of all rules |
 | `Minutes` | How long something takes, as a thin number |
 | `Arrow`, `Check`, `Close` | The icons, with a 1.5 line. Draw new ones the same way in a 24 by 24 box |
@@ -145,7 +147,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 
 - Topics are named in German (Wörter, Zeiten, Grammatik, Schreiben, Lesen, Prüfung, Theorie, Geschichten). They are the same in both languages. Instructions and buttons are in simple English or in Russian, as chosen in Settings.
 - No text is written in a screen. It goes into `src/text/en.ts` and `src/text/ru.ts`, and the screen asks for it with `t()` while it draws. Russian says «ты» and sounds like a friend who explains something, not like a form or a textbook. For the learner it uses masculine forms («ты написал»), never «записан(а)».
-- In Theorie the Russian is not a translation of the English. It starts from the Russian parallel: the same (endings, genders, «который», «бы») or a trap («я болен» without a verb). The German is the same for both.
+- In Theorie the Russian is not a translation of the English. The parallel shows in the second lines of the scheme («который», «бы», an empty place in «я _ дома»). The sentence below says only the rule. It never compares the languages: no «По-русски…, по-немецки…», no «как в русском», no «Где мешает русский», and in English no "English does this, German does that". The German is the same for both.
 - Russian is often longer. Check a new screen in both languages.
 - A button says what happens: "Start 20 exercises", "Check", "Next word".
 - After a mistake: "Not yet", then what was written, the right answer and one sentence why. No "Wrong", no exclamation marks.

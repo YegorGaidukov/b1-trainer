@@ -16,7 +16,7 @@
   --small: 0.92rem; --body: 1rem; --lead: 1.15rem; --title: 1.5rem; --heading: 1.95rem; --big: min(2.7rem, 12.4vw); --display: min(3.65rem, 16.8vw);
   --near: -0.012em; --snug: -0.028em; --tight: -0.042em;
   /* Shape and space: card corner, outer corner of a band that turns, field corner, highlight corner, page edge, gap beside a card */
-  --r: 26px; --r-turn: 56px; --r-field: 16px; --r-mark: 8px; --side: 24px; --gutter: 8px;
+  --r: 26px; --r-turn: 56px; --r-bend: 30px; --r-field: 16px; --r-mark: 8px; --side: 24px; --gutter: 8px;
   --rule: color-mix(in srgb, var(--ink) 17%, transparent);
   /* The one speed for things that change where they are */
   --fade: 0.28s ease-out;
@@ -296,7 +296,8 @@ figure .card { margin: 0; padding: 12px 16px; }
 figure .big { display: block; font-size: var(--big); font-weight: 500; letter-spacing: var(--tight); line-height: 1; }
 .de { display: block; font-size: var(--title); letter-spacing: var(--snug); line-height: 1.12; }
 .topic-head { display: grid; gap: 6px; }
-.hl { padding: 0 0.14em 0.04em; border-radius: var(--r-mark); font-weight: 500; }
+/* The space before it keeps the field off the letter in front, because the letters stand close together. */
+.hl { margin: 0 0.02em 0 0.05em; padding: 0 0.14em 0.04em; border-radius: var(--r-mark); font-weight: 500; }
 .hl.paper, .card .hl { background: var(--paper); }
 .hole { display: inline-block; width: 44px; height: 26px; margin: 0 6px; vertical-align: -5px; border: 1.5px solid var(--ink); border-radius: var(--r-mark); }
 .ends { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
@@ -324,7 +325,7 @@ section.card .ends > span > span:last-child, .preps .de + span { display: block;
 .dots li + li, .jobs li, .preps li + li { border-top: 1px solid var(--rule); }
 .dots li > :first-child:not(:only-child) .big { font-weight: 400; }
 .dots .big { margin-bottom: 6px; }
-.dots .hl { display: inline-block; padding: 0 2px; margin: 0 -1px; }
+.dots .hl { display: inline-block; padding: 0 4px 0 2px; margin: 0 0.03em 0 0.07em; }
 /* Every word has the same height, so that the arrow, which is drawn once, meets the third and the last one. */
 .way { display: grid; grid-template-columns: 4fr 5fr; }
 .way ol { position: relative; }
@@ -335,6 +336,7 @@ section.card .ends > span > span:last-child, .preps .de + span { display: block;
 .way .hl, .columns .hl { margin: 0 -8px; padding: 2px 8px 4px; }
 .way .small, .columns .small { display: block; padding-top: 3px; line-height: 1.2; }
 .way .hole { display: block; width: 80px; height: 36px; margin: -3px 0 0 -8px; }
+.way .arrow svg { overflow: visible; }
 .way .arrow { position: absolute; left: 73px; top: 130px; height: auto; }
 .columns { display: grid; grid-template-columns: 1.1fr 1.1fr 1fr; gap: 0; }
 .columns .de { height: 48px; display: flex; align-items: center; }
@@ -368,25 +370,22 @@ section.card .ends > span > span:last-child, .preps .de + span { display: block;
 .spots .lead { margin-top: 3px; font-weight: 500; line-height: 1.2; }
 .spots .small { line-height: 1.2; }
 .preps li { padding: 9px 0 10px; line-height: 1.25; }
-/* Adjective endings: one band, bent twice. Where it turns, the outer corner is twice the inner one. */
-.area { position: relative; display: grid; grid-template: auto repeat(4, 74px) / 70px repeat(3, minmax(0, 1fr)); align-items: center; }
-.area .heads { grid-area: 1 / 2 / auto / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-bottom: 6px; font-size: var(--small); color: var(--soft); }
+/* Adjective endings: one band, bent twice, around a field for each gender. All rows are equally high, with the same gap everywhere. */
+.area { position: relative; display: grid; grid-template: auto repeat(4, 70px) / 66px repeat(3, minmax(0, 1fr)); gap: 4px; align-items: center; }
+.area .heads { grid-area: 1 / 2 / auto / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding-bottom: 2px; font-size: var(--small); color: var(--soft); }
 .area .heads span, .area .big { padding-left: 16px; }
-.area .big { font-weight: 300; }
+.area .big { position: relative; align-self: stretch; display: flex; align-items: center; border-radius: var(--r); }
 .band { align-self: stretch; background: var(--topic); }
 .band.a { grid-area: 2 / 3 / 3 / 5; border-radius: var(--r) var(--r-turn) 0 var(--r); }
 .band.b { grid-area: 2 / 4 / 6 / 5; border-radius: 0 var(--r-turn) var(--r-turn) 0; }
 .band.c { grid-area: 5 / 2 / 6 / 5; border-radius: var(--r) 0 var(--r-turn) var(--r); }
-/* The inner corners: a square whose ring is cut off at its edges, so that only what lies outside of the round corner has the colour of the band. */
-.bend { justify-self: end; width: var(--r); height: var(--r); box-shadow: 0 0 0 12px var(--topic); }
-.bend.d { grid-area: 3 / 3; align-self: start; border-radius: 0 var(--r) 0 0; clip-path: inset(-1px -1px 1px 1px); }
-.bend.e { grid-area: 4 / 3; align-self: end; border-radius: 0 0 var(--r) 0; clip-path: inset(1px -1px -1px 1px); }
+/* The inner corners: a square whose ring is cut off at its edges, so that only what lies outside of the round corner has the colour of the band. They reach into the gap. */
+.bend { justify-self: end; width: var(--r-bend); height: var(--r-bend); margin: -4px; box-shadow: 0 0 0 16px var(--topic); }
+.bend.d { grid-area: 3 / 3; align-self: start; border-radius: 0 var(--r-bend) 0 0; clip-path: inset(-1px -1px 1px 1px); }
+.bend.e { grid-area: 4 / 3; align-self: end; border-radius: 0 0 var(--r-bend) 0; clip-path: inset(1px -1px -1px 1px); }
 .area .name { grid-column: 1; padding-left: 16px; font-weight: 500; white-space: nowrap; }
 .area .der-row { grid-row: 2; } .area .die-row { grid-row: 3; } .area .das-row { grid-row: 4; } .area .plural-row { grid-row: 5; }
-.area .big { grid-column: 2; } .area .two { grid-column: 3; }
-.area .big:is(.der, .das) { height: 70px; margin: 2px; padding-left: 14px; display: flex; align-items: center; border-radius: var(--r); font-weight: 500; }
-.area .big.der { grid-row: 2; } .area .big.das { grid-area: 4 / 2 / 5 / 4; }
-.area .all { grid-area: 5 / 3 / 6 / 5; padding-left: 16px; font-size: var(--display); font-weight: 500; letter-spacing: var(--tight); line-height: 1; }
+.area .big.der { grid-area: 2 / 2; } .area .big.die { grid-area: 3 / 2 / 4 / 4; } .area .big.das { grid-area: 4 / 2 / 5 / 4; } .area .all { grid-area: 5 / 2 / 6 / 4; }
 
 .read.rule { padding-top: 0; gap: 16px; }
 .says { display: grid; gap: 8px; }
