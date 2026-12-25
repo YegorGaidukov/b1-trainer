@@ -123,7 +123,7 @@ export const en = {
     meaning: "Meaning", plural: "Plural:", hide: "Hide translation", translate: "Translate sentence",
   },
 
-  theory: { title: "Theory", all: "All topics" },
+  theory: { title: "Theory", all: "All rules" },
 
   /** Words the learner marked. */
   mine: {

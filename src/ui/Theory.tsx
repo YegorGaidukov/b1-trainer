@@ -1,19 +1,14 @@
-import { PAGES } from "../content/theory";
+import { GROUPS, PAGES } from "../content/theory";
 import { tr } from "../lib/lang";
 import { t } from "../text";
-import { Figure, High } from "./Figure";
+import { Figure, High, Small, whole } from "./Figure";
 import { Button, Marked, Session } from "./parts";
 import { getLive, go, openRule, useLive } from "./store";
-
-/** An ending such as -es stays in one piece. */
-const whole = (text: string) => text.replace(/\*-(?=\p{L})/gu, "*-\u2060");
 
 export function Theory() {
   return (
     <Session title={t().theory.title} onClose={() => go("today")}>
-      <article class="read">
-        <ul class="stories">{PAGES.map((p) => <li key={p.id}><button type="button" onClick={() => openRule(p.id)}><b>{tr(p.title)}</b><span class="small">{tr(p.line)}</span></button></li>)}</ul>
-      </article>
+      <div class="rule-list">{GROUPS.map((g) => <ul key={g[0].id}>{g.map((p) => <li key={p.id}><button type="button" onClick={() => openRule(p.id)}><span>{tr(p.title)}</span><Small id={p.id} /></button></li>)}</ul>)}</div>
     </Session>
   );
 }
@@ -21,15 +16,17 @@ export function Theory() {
 export function Rule() {
   useLive();
   const at = Math.max(0, PAGES.findIndex((p) => p.id === getLive().rule)), page = PAGES[at], next = PAGES[at + 1];
+  const open = (id?: string) => { if (id) openRule(id); else go("theory"); window.scrollTo(0, 0); };
   return (
-    <Session title={t().theory.title} done={at} total={PAGES.length} onClose={() => go("theory")}>
-      <article key={page.id} class="read appear">
-        <div class="card topic"><h2>{tr(page.title)}</h2><p class="lead">{tr(page.line)}</p></div>
-        {page.figures.map((f, i) => <Figure key={i} f={f} />)}
-        {page.rules.length > 0 && <ul class="rules">{page.rules.map((r) => <li key={r.en}><Marked text={whole(tr(r))} /></li>)}</ul>}
-        {page.examples.map((x) => <p class="example" key={x.de}><span lang="de"><High text={x.de} /></span><span class="small">{tr(x.meaning)}</span></p>)}
+    <Session title={tr(page.title)} done={at} total={PAGES.length} onClose={() => go("theory")}>
+      <article key={page.id} class="read rule appear">
+        <Figure page={page} />
+        <div class="folds">{tr(page.folds).map((f) => <details key={f.title}><summary>{f.title}</summary>
+          {f.pairs?.map(([de, m]) => <p class="ends" key={de}><b lang="de"><High text={de} /></b><span>{m}</span></p>)}
+          {f.text?.map((x) => <p key={x}><Marked text={whole(x)} /></p>)}
+        </details>)}</div>
       </article>
-      <div class="foot">{next ? <Button key={next.id} forward onClick={() => { openRule(next.id); window.scrollTo(0, 0); }}>{tr(next.title)}</Button> : <Button key="all" onClick={() => go("theory")}>{t().theory.all}</Button>}</div>
+      <div class="foot"><Button key={page.id} forward onClick={() => open(next?.id)}>{next ? tr(next.title) : t().theory.all}</Button></div>
     </Session>
   );
 }

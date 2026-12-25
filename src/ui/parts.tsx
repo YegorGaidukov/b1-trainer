@@ -39,8 +39,8 @@ export const Check = ({ size }: { size?: number }) => <Icon size={size} d="M4 13
 export const Close = ({ onClick }: { onClick: () => void }) => <button type="button" class="close" aria-label={t().close} onClick={onClick}><Icon size={26} d="M5 5l14 14M19 5L5 19" /></button>;
 export const Minutes = ({ n }: { n: number }) => <span class="min">{n}<small> {t().min}</small></span>;
 
-/** German stands between stars. */
-export const Marked = ({ text }: { text: string }) => <>{text.split("*").map((x, i) => (i % 2 ? <b key={i} lang="de">{x}</b> : x))}</>;
+/** German stands between stars, and in Theorie now and then a Russian word. */
+export const Marked = ({ text }: { text: string }) => <>{text.split("*").map((x, i) => (i % 2 ? <b key={i} lang={/[а-яё]/i.test(x) ? undefined : "de"}>{x}</b> : x))}</>;
 
 /** Two contents in one place. The space fits both, so nothing around them moves when one fades into the other. */
 export const Swap = ({ on, front, back }: { on: boolean; front: ComponentChildren; back: ComponentChildren }) => (

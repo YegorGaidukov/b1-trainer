@@ -1,6 +1,6 @@
 import { useMemo, useState } from "preact/hooks";
 import { TOPICS, type Exercise, type GrammarTopic } from "../content";
-import { figuresOf } from "../content/theory";
+import { pagesOf } from "../content/theory";
 import { checkAnswer, type Verdict } from "../lib/answer";
 import { grammarSession, mastery, nextTopic, shuffle } from "../lib/practice";
 import { slipOf } from "../lib/slips";
@@ -22,7 +22,7 @@ export function record(e: Exercise, given: Given, test?: true) {
 
 export function Rules({ topic }: { topic: GrammarTopic }) {
   return <>
-    {figuresOf(topic.id).map((f, i) => <Figure key={i} f={f} />)}
+    {pagesOf(topic.id).map((p) => <Figure key={p.id} page={p} alone />)}
     <ul class="rules">{topic.rules.map((r) => <li key={r.en}>{tr(r)}</li>)}</ul>
     {topic.examples.map((x) => <p class="example" key={x.de}><span lang="de">{x.de}</span><span class="small">{tr(x.meaning)}</span></p>)}
   </>;
@@ -45,7 +45,7 @@ export function Grammar() {
   if (!list) return (
     <Session title={t().grammar.title} onClose={() => go("today")}>
       <article class="read">
-        <div class="card topic"><h2>{tr(topic.title)}</h2><p class="lead">{tr(topic.purpose)}</p></div>
+        <div class="topic-head"><h2>{tr(topic.title)}</h2><p class="lead">{tr(topic.purpose)}</p></div>
         <Rules topic={topic} />
         <details><summary>{t().grammar.other}</summary>
           <ul class="list">{TOPICS.map((x) => <li key={x.id}><button type="button" aria-current={x === topic} onClick={() => { setTopic(x); window.scrollTo(0, 0); }}><span>{tr(x.title)}</span><span class="small">{t().grammar.mastery(Math.round(mastery(state, x) * x.exercises.length), x.exercises.length)}</span></button></li>)}</ul>

@@ -6,10 +6,10 @@ Main device: iPhone 16, opened from the home screen. That is 393 pt wide and abo
 
 ## Principles
 
-1. **One card per screen.** The card holds the thing you act on or came to see. Everything else is plain text on the ground, separated by space or a thin line. The only screen with several cards is Today, because there every topic is a choice. A topic that the chosen time leaves no room for today lies below as a low card without minutes. Geschichten lies at the bottom as a low card: it is for fun, has no minutes and is never the next task. Theorie lies above it in the same way: it is there to look something up. Exam practice and reading for fun stay on separate screens.
-2. **Colour has a meaning.** There are six strong colours, one for each topic. A topic keeps its colour from Today through all its screens. Three of the six also say der, die and das, but only on a noun with its article, and in the figures of Theorie on forms that belong to one of the three. Never use one as decoration, and never add a seventh.
+1. **One card per screen.** The card holds the thing you act on or came to see. Everything else is plain text on the ground, separated by space or a thin line. The only screen with several cards is Today, because there every topic is a choice. A topic that the chosen time leaves no room for today lies below as a low card without minutes. Geschichten lies at the bottom as a low card: it is for fun, has no minutes and is never the next task. Theorie lies above it in the same way: it is there to look something up. On a page of Theorie and in the rules of Grammatik the scheme is the card, so the title above it has none. Slabs that overlap, as for the cases, count as one. Exam practice and reading for fun stay on separate screens.
+2. **Colour has a meaning.** There are six strong colours, one for each topic. A topic keeps its colour from Today through all its screens. Three of the six also say der, die and das, but only on a noun with its article, and in the schemes of Theorie on what belongs to one of the three. Never use one as decoration, and never add a seventh.
 3. **One big word.** Each screen has one thing in a large size. What stands beside it is small.
-4. **Nothing decorative.** No shadows, gradients, tilts, borders around cards, emoji or illustrations. A figure in Theorie is a scheme, not an illustration: every line and highlight in it says something about the rule. The one exception is Mephi: his button beside `Close`, and his panel.
+4. **Nothing decorative.** No shadows, gradients, tilts, borders around cards, emoji or illustrations. A figure in Theorie is a scheme, not an illustration: every line, shape and highlight in it says something about the rule. The one exception is Mephi: his button beside `Close`, and his panel.
 
 ## Colour
 
@@ -78,7 +78,8 @@ Inter Tight, included with the app so that it works offline. 1rem is 18 px.
 ## Space and shape
 
 - Text starts 24 px from the edge (`--side`). A card starts 8 px from the edge (`--gutter`) and has 16 px of padding, so text inside and outside a card lines up.
-- Corners: cards 26 px (`--r`), choices in a form 16 px (`--r-field`), highlighted words 8 px (`--r-mark`), buttons fully round. ✓ No other corners.
+- Corners: cards 26 px (`--r`), choices in a form 16 px (`--r-field`), highlighted words 8 px (`--r-mark`), buttons fully round. ✓ No other corners in boxes, except where a band turns, see below.
+- In a scheme nothing has a sharp corner: lines turn in a curve and have round ends, and boxes are round, also in the small drawings of the list. Where a band turns, it bends as one piece: the outer corner (`--r-turn`, 56 px) is about twice the inner one (`--r`).
 - Stacked cards overlap by one card corner. Cards lower on the screen lie on top.
 - Everything you can tap is at least 44 px high.
 - What you tap sits at the bottom of the screen, where the thumb is. What you read sits at the top. A field to type in is the exception: it follows the question, so the keyboard does not cover it.
@@ -132,8 +133,11 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `Mascot` | Mephi himself, only in his button and his panel. Black, no strong colour; his eyes are holes and show the surface. His shape and movement are in `src/lib/mephi.ts`. He glances up, and down once there is an answer to read. The interface says Mephi («Мефи», never declined) for the helper, and Claude wherever it is about the key, the costs, the emails, the meanings of marked words or where text is sent |
 | `.link` | Small action in plain text, such as Listen or Report a mistake |
 | `.usage-bar` | In Settings, what Claude cost this month. Black for emails, grey for questions and practice sentences, no strong colour |
-| `Figure` | A rule as a scheme, in Theorie and above the rules in Grammatik. It stands on the ground, not in a card. The kinds are sentences in columns, a table, a line from top to bottom, questions with their answers, a word made of parts, the genders with their endings, groups of words, steps, and the box with the ball. Use one of these before drawing a new one. Lines are 1.5 px in the colour of the text |
-| `.hl` and `.fill` | What to look at in a figure: a few letters or a word, or a whole cell, so that equal cells beside each other are seen as one area. In the colour of the topic, or of der, die or das. If everything is highlighted, nothing is |
+| `Figure` | The scheme of a rule, in Theorie with its sentence and examples, above the rules in Grammatik without them (`alone`). German stands large, what it means stands small beside or below it. The kinds are in `src/content/theory.ts`: persons, times, helpers, dots, way, columns, jobs, nouns, cases, where, spots, area and prepositions. Look whether one of them fits before drawing a new one. A drawn line is 1.5 px |
+| `.switch` | Two to four views of the same scheme, such as der, die, das and ein, kein, mein. It lies directly above the scheme, and only what differs changes |
+| `.hl` | What to look at: an ending, two dots or a word. Paper on a card, otherwise in the colour of the topic, or of der, die or das. If everything is highlighted, nothing is |
+| `.folds` | What is good to know besides the rule, closed at first, at most three. In Russian the first one is often «Где мешает русский» |
+| `Small` | Every scheme in 64 by 32, for the list of all rules |
 | `Minutes` | How long something takes, as a thin number |
 | `Arrow`, `Check`, `Close` | The icons, with a 1.5 line. Draw new ones the same way in a 24 by 24 box |
 
@@ -141,6 +145,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 
 - Topics are named in German (Wörter, Zeiten, Grammatik, Schreiben, Lesen, Prüfung, Theorie, Geschichten). They are the same in both languages. Instructions and buttons are in simple English or in Russian, as chosen in Settings.
 - No text is written in a screen. It goes into `src/text/en.ts` and `src/text/ru.ts`, and the screen asks for it with `t()` while it draws. Russian says «ты» and sounds like a friend who explains something, not like a form or a textbook. For the learner it uses masculine forms («ты написал»), never «записан(а)».
+- In Theorie the Russian is not a translation of the English. It starts from the Russian parallel: the same (endings, genders, «который», «бы») or a trap («я болен» without a verb). The German is the same for both.
 - Russian is often longer. Check a new screen in both languages.
 - A button says what happens: "Start 20 exercises", "Check", "Next word".
 - After a mistake: "Not yet", then what was written, the right answer and one sentence why. No "Wrong", no exclamation marks.
