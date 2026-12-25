@@ -119,11 +119,12 @@ describe("writing score", () => {
     expect(writingScore({ task: "A", communication: "A", accuracy: "A" })).toBe(45);
     expect(writingScore({ task: "A", communication: "B", accuracy: "C" })).toBe(27);
   });
-  it("gives zero when the text misses the task", () => {
-    expect(writingScore({ task: "D", communication: "A", accuracy: "A" })).toBe(0);
+  it("gives zero only when the text is off the topic", () => {
+    expect(writingScore({ task: "A", communication: "A", accuracy: "A" }, true)).toBe(0);
   });
-  it("gives zero when the mistakes make the text hard to understand, but not for a weak style", () => {
-    expect(writingScore({ task: "A", communication: "A", accuracy: "D" })).toBe(0);
+  it("takes only its own points away for a D", () => {
+    expect(writingScore({ task: "A", communication: "A", accuracy: "D" })).toBe(30);
+    expect(writingScore({ task: "D", communication: "B", accuracy: "B" })).toBe(18);
     expect(writingScore({ task: "A", communication: "D", accuracy: "C" })).toBe(18);
   });
   const base = { original: "", reason: "r", topic: "cases" as const };

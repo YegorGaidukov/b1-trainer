@@ -11,6 +11,8 @@ export interface MistakeCard { id: string; before: string; answer: string; after
 export interface CorrectionItem { original: string; sentence: string; answer: string; reason: string; topic: Topic }
 export interface Correction {
   marks: { task: Mark; communication: Mark; accuracy: Mark };
+  /** The text has nothing to do with the task. Missing in corrections made before telc's rule was followed exactly. */
+  offTopic?: boolean;
   points: { covered: boolean; comment: string }[];
   corrections: CorrectionItem[];
   top: string[];

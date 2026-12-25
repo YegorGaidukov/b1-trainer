@@ -15,6 +15,7 @@ export const costOf = (model: keyof typeof PRICE, u: { input_tokens: number; out
 const Mark = z.enum(["A", "B", "C", "D"]);
 const Schema = z.object({
   marks: z.object({ task: Mark, communication: Mark, accuracy: Mark }),
+  offTopic: z.boolean(),
   points: z.array(z.object({ covered: z.boolean(), comment: z.string() })),
   corrections: z.array(z.object({
     original: z.string(), sentence: z.string(), answer: z.string(), reason: z.string(),
@@ -31,10 +32,12 @@ export const TONE: Record<Lang, string> = { en: "", ru: " Write that Russian the
 
 export const systemFor = (lang: Lang) => `You mark practice emails for the exam telc Deutsch B1. The writer is an adult learner between A2 and B1 whose explanations should be in ${LANGUAGE[lang]}.${TONE[lang]}
 
-Mark three criteria from A (best) to D:
-- task: are the four points covered? A: all four, developed. B: three points, or four but some only touched. C: two. D: the text does not fit the task, or covers one point or none.
-- communication: greeting, opening, closing, one consistent register that fits the reader, linked sentences, varied sentence openings. D: cannot be followed.
-- accuracy: grammar, spelling, punctuation. A: few mistakes for B1. B: several, but everything is understood at once. C: many, and some sentences must be read twice. D: so many that the text can hardly be understood. A D here means no points for the whole email, so give it only then.
+Mark three criteria from A (best) to D, by the rules of telc:
+- task: how many of the four points are dealt with? A: four. B: three. C: two. D: one or none, or the text is on the topic but written for another situation, for example an invitation where one should be answered. A point counts when what is said about it makes sense, can be understood and fits the task. One short sentence is enough, and so is half a sentence shared with another point.
+- communication: greeting and closing, one register that fits the reader, linked sentences, range of words. No A if the greeting or closing is missing, the register is wrong or changes, the points stand side by side without links, or most sentences begin with Ich or Wir. A: upper B1. B: B1. C: A2, only simple links such as und, aber, weil. D: below that, or the text cannot be followed.
+- accuracy: grammar, spelling, punctuation. What counts is whether the text can be understood. Wrong endings and genders weigh less than verbs that do not fit their subject. A: upper B1, only single mistakes. B: B1, mistakes that come back, but it stays clear what is meant. C: A2, basic mistakes again and again. D: the text can hardly be understood.
+The three marks are independent. A D in one says nothing about the others.
+offTopic: true only if the text has nothing or almost nothing to do with the task. The whole email then gets no points, so be sure.
 Mark as a fair B1 examiner would, not as a native speaker would edit.
 
 points: exactly four entries, in the order given. covered: true if the point is answered, even briefly; false if it is missing or off the point. comment: one short sentence in ${LANGUAGE[lang]}, saying what is missing if anything is.

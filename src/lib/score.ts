@@ -3,9 +3,9 @@ import type { Correction, CorrectionItem, Mark, MistakeCard } from "./types";
 const VALUE: Record<Mark, number> = { A: 5, B: 3, C: 1, D: 0 };
 export const WRITING_MAX = 45;
 
-/** telc gives nothing for the whole email when the task or the accuracy is a D, whatever the other marks are. */
-export const writingScore = (m: Correction["marks"]): number =>
-  m.task === "D" || m.accuracy === "D" ? 0 : (VALUE[m.task] + VALUE[m.communication] + VALUE[m.accuracy]) * 3;
+/** The rules of telc (Übungstest 1, pages 36 to 38): the whole email gets nothing only when it is off the topic. A single D costs the points of that criterion and no others. */
+export const writingScore = (m: Correction["marks"], offTopic = false): number =>
+  offTopic ? 0 : (VALUE[m.task] + VALUE[m.communication] + VALUE[m.accuracy]) * 3;
 
 const isLetter = (c: string | undefined) => !!c && /[\p{L}\p{N}]/u.test(c);
 

@@ -17,7 +17,7 @@ const num = z.number();
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable();
 const both = z.object({ en: z.string(), ru: z.string() });
 const correction = z.object({
-  marks: z.object({ task: mark, communication: mark, accuracy: mark }),
+  marks: z.object({ task: mark, communication: mark, accuracy: mark }), offTopic: z.boolean().optional(),
   points: z.array(z.object({ covered: z.boolean(), comment: z.string() })),
   corrections: z.array(z.object({ original: z.string(), sentence: z.string(), answer: z.string(), reason: z.string(), topic })),
   top: z.array(z.string()), corrected: z.string(),

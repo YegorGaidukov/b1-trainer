@@ -104,10 +104,10 @@ function Corrections({ c, hideAnswers }: { c: Correction; hideAnswers?: boolean 
 }
 
 function Marks({ c, task }: { c: Correction; task: WritingTask }) {
-  const score = writingScore(c.marks), x = t().writing;
+  const score = writingScore(c.marks, c.offTopic), x = t().writing;
   return <>
     <div class="card topic"><FitWord as="h2" text={`${score} von ${WRITING_MAX}`} />
-    <p class="lead">{c.marks.task === "D" ? x.offTask : c.marks.accuracy === "D" ? x.tooManyMistakes : score >= WRITING_MAX * 0.6 ? x.pass : x.fail}</p></div>
+    <p class="lead">{c.offTopic ? x.offTask : score >= WRITING_MAX * 0.6 ? x.pass : x.fail}</p></div>
     <dl class="marks"><dt>{x.task}</dt><dd>{x.mark[c.marks.task]}</dd><dt>{x.style}</dt><dd>{x.mark[c.marks.communication]}</dd><dt>{x.accuracy}</dt><dd>{x.mark[c.marks.accuracy]}</dd></dl>
     {c.points.some((p) => !p.covered) && <><h3>{x.missing}</h3><ul class="rules">{c.points.map((p, i) => p.covered ? null : <li key={i}><span lang="de">{task.points[i]}</span> {p.comment}</li>)}</ul></>}
     {c.top.length > 0 && <><h3>{x.first}</h3><ol class="points">{c.top.map((line) => <li key={line}>{line}</li>)}</ol></>}
@@ -127,7 +127,7 @@ function Result({ task, entry, onRewrite, onAgain }: { task: WritingTask; entry:
       <article class="read">
         {c ? <>
           <Marks c={c} task={task} />
-          {second && before && <p>{x.compare(writingScore(before.marks), before.corrections.length, writingScore(c.marks), c.corrections.length)}</p>}
+          {second && before && <p>{x.compare(writingScore(before.marks, before.offTopic), before.corrections.length, writingScore(c.marks, c.offTopic), c.corrections.length)}</p>}
           <h3>{c.corrections.length ? `${x.mistakes} (${c.corrections.length})` : x.mistakes}</h3><Corrections c={c} />
           {!second && c.corrections.length > 0 && <p class="small">{x.comeBack}</p>}
         </> : busy ? <div class="card topic"><FitWord as="h2" text="Moment" /><p class="lead">{x.readingMore}</p></div>
