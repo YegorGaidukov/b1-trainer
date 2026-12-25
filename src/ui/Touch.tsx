@@ -13,7 +13,7 @@ import { askAbout, fromHere, getLive, inStory, note, update, useLive } from "./s
 
 const HOLD = 380, STILL = 10;
 /** Where a hold does nothing: things to press, what is a card or a form already, the title, and the learner's own text. */
-const NOT_HERE = "button, input, textarea, .own, .head > div:first-child, .fit, .articles, .persons, .hint, .meaning, .forms, .article-rule, .recent, .sheet";
+const NOT_HERE = "button, input, textarea, .own, .head > div:first-child, .fit, .articles, .persons, .hint, .meaning, .forms, .article-rule, .recent, .sheet, figure";
 /** Numbers and letters of the exam sheet are not part of the text. */
 const LABELS = ".no, .letter-of, .used";
 const WORD = /[\p{L}\d]+(?:[’'-][\p{L}\d]+)*/gu;

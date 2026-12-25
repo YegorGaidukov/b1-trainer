@@ -6,10 +6,10 @@ Main device: iPhone 16, opened from the home screen. That is 393 pt wide and abo
 
 ## Principles
 
-1. **One card per screen.** The card holds the thing you act on or came to see. Everything else is plain text on the ground, separated by space or a thin line. The only screen with several cards is Today, because there every topic is a choice. A topic that the chosen time leaves no room for today lies below as a low card without minutes. Geschichten lies at the bottom as a low card: it is for fun, has no minutes and is never the next task. Exam practice and reading for fun stay on separate screens.
-2. **Colour has a meaning.** There are six strong colours, one for each topic. A topic keeps its colour from Today through all its screens. Three of the six also say der, die and das, but only on a noun with its article. Never use one as decoration, and never add a seventh.
+1. **One card per screen.** The card holds the thing you act on or came to see. Everything else is plain text on the ground, separated by space or a thin line. The only screen with several cards is Today, because there every topic is a choice. A topic that the chosen time leaves no room for today lies below as a low card without minutes. Geschichten lies at the bottom as a low card: it is for fun, has no minutes and is never the next task. Theorie lies above it in the same way: it is there to look something up. Exam practice and reading for fun stay on separate screens.
+2. **Colour has a meaning.** There are six strong colours, one for each topic. A topic keeps its colour from Today through all its screens. Three of the six also say der, die and das, but only on a noun with its article, and in the figures of Theorie on forms that belong to one of the three. Never use one as decoration, and never add a seventh.
 3. **One big word.** Each screen has one thing in a large size. What stands beside it is small.
-4. **Nothing decorative.** No shadows, gradients, tilts, borders around cards, emoji or illustrations. The one exception is Mephi: his button beside `Close`, and his panel.
+4. **Nothing decorative.** No shadows, gradients, tilts, borders around cards, emoji or illustrations. A figure in Theorie is a scheme, not an illustration: every line and highlight in it says something about the rule. The one exception is Mephi: his button beside `Close`, and his panel.
 
 ## Colour
 
@@ -21,7 +21,7 @@ The app is always light, also when the iPhone is in dark mode.
 | `--ink` | `#0f0f0f` | Text |
 | `--soft` | `#595956` | Second line, translations, hints |
 | `--edge` | `#7b7b77` | Outline of outlined buttons and choices |
-| `--paper` | `#f8f8f6` | Panels, Meine Wörter and Geschichten on Today, the emails in Schreiben, and the filled gap or a marked word on a coloured card |
+| `--paper` | `#f8f8f6` | Panels, Meine Wörter, Theorie and Geschichten on Today, the emails in Schreiben, and the filled gap or a marked word on a coloured card |
 | `--done` | `#dbdbd8` | Finished topics, with only a check mark beside the name |
 | `--black` | `#161616` | Mistakes and alerts |
 | `--btn` | `#0f0f0f` | Main button |
@@ -32,7 +32,7 @@ The six colours. All text on them is `--on-colour`, also the second line, becaus
 |---|---|---|
 | `--words` | `#fab42a` | Wörter, also Meine Wörter, Geschichten, the starting test and the setup |
 | `--tenses` | `#0c76ff` | Zeiten |
-| `--grammar` | `#ffb0d6` | Grammatik |
+| `--grammar` | `#ffb0d6` | Grammatik, also Theorie |
 | `--writing` | `#ff5900` | Schreiben |
 | `--reading` | `#acc4f9` | Lesen |
 | `--exam` | `#86986c` | Prüfung |
@@ -132,12 +132,14 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `Mascot` | Mephi himself, only in his button and his panel. Black, no strong colour; his eyes are holes and show the surface. His shape and movement are in `src/lib/mephi.ts`. He glances up, and down once there is an answer to read. The interface says Mephi («Мефи», never declined) for the helper, and Claude wherever it is about the key, the costs, the emails, the meanings of marked words or where text is sent |
 | `.link` | Small action in plain text, such as Listen or Report a mistake |
 | `.usage-bar` | In Settings, what Claude cost this month. Black for emails, grey for questions and practice sentences, no strong colour |
+| `Figure` | A rule as a scheme, in Theorie and above the rules in Grammatik. It stands on the ground, not in a card. The kinds are sentences in columns, a table, a line from top to bottom, questions with their answers, a word made of parts, the genders with their endings, groups of words, steps, and the box with the ball. Use one of these before drawing a new one. Lines are 1.5 px in the colour of the text |
+| `.hl` and `.fill` | What to look at in a figure: a few letters or a word, or a whole cell, so that equal cells beside each other are seen as one area. In the colour of the topic, or of der, die or das. If everything is highlighted, nothing is |
 | `Minutes` | How long something takes, as a thin number |
 | `Arrow`, `Check`, `Close` | The icons, with a 1.5 line. Draw new ones the same way in a 24 by 24 box |
 
 ## Words in the interface
 
-- Topics are named in German (Wörter, Zeiten, Grammatik, Schreiben, Lesen, Prüfung, Geschichten). They are the same in both languages. Instructions and buttons are in simple English or in Russian, as chosen in Settings.
+- Topics are named in German (Wörter, Zeiten, Grammatik, Schreiben, Lesen, Prüfung, Theorie, Geschichten). They are the same in both languages. Instructions and buttons are in simple English or in Russian, as chosen in Settings.
 - No text is written in a screen. It goes into `src/text/en.ts` and `src/text/ru.ts`, and the screen asks for it with `t()` while it draws. Russian says «ты» and sounds like a friend who explains something, not like a form or a textbook. For the learner it uses masculine forms («ты написал»), never «записан(а)».
 - Russian is often longer. Check a new screen in both languages.
 - A button says what happens: "Start 20 exercises", "Check", "Next word".

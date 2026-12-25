@@ -1,8 +1,10 @@
 import { useMemo, useState } from "preact/hooks";
 import { TOPICS, type Exercise, type GrammarTopic } from "../content";
+import { figuresOf } from "../content/theory";
 import { checkAnswer, type Verdict } from "../lib/answer";
 import { grammarSession, mastery, nextTopic, shuffle } from "../lib/practice";
 import { slipOf } from "../lib/slips";
+import { Figure } from "./Figure";
 import { announce, AnswerField, Button, FitWord, Gap, Option, Options, Outcome, Report, Session, SlipText, useAnswer } from "./parts";
 import { tr } from "../lib/lang";
 import { t } from "../text";
@@ -20,6 +22,7 @@ export function record(e: Exercise, given: Given, test?: true) {
 
 export function Rules({ topic }: { topic: GrammarTopic }) {
   return <>
+    {figuresOf(topic.id).map((f, i) => <Figure key={i} f={f} />)}
     <ul class="rules">{topic.rules.map((r) => <li key={r.en}>{tr(r)}</li>)}</ul>
     {topic.examples.map((x) => <p class="example" key={x.de}><span lang="de">{x.de}</span><span class="small">{tr(x.meaning)}</span></p>)}
   </>;

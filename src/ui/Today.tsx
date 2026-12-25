@@ -86,6 +86,9 @@ export function Today() {
         {mine > 0 && <li class="extra"><button type="button" onClick={() => go("mine")}>
           <span class="row"><span class="word" lang="de">Meine Wörter</span><span class="line">{t().mine.count(mine)}</span></span>
         </button></li>}
+        <li class="extra"><button type="button" onClick={() => go("theory")}>
+          <span class="row"><span class="word" lang="de">Theorie</span></span>
+        </button></li>
         <li class="extra"><button type="button" onClick={() => go("stories")}>
           <span class="row"><span class="word" lang="de">Geschichten</span></span>
         </button></li>

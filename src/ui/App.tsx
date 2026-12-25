@@ -13,14 +13,15 @@ import { Stack } from "./Stack";
 import { useLive } from "./store";
 import { Stories, StoryText } from "./Stories";
 import { Tenses } from "./Tenses";
+import { Rule, Theory } from "./Theory";
 import { Today } from "./Today";
 import { Touch } from "./Touch";
 import { Words } from "./Words";
 import { Writing } from "./Writing";
 
-const SCREENS = { setup: Setup, today: Today, words: Words, tenses: Tenses, grammar: Grammar, writing: Writing, exam: ExamPractice, gaps: GapsPart, reading: Reading, part: ReadingPart, stories: Stories, story: StoryText, mine: MyWords, settings: Settings, placement: Placement };
+const SCREENS = { setup: Setup, today: Today, words: Words, tenses: Tenses, grammar: Grammar, writing: Writing, exam: ExamPractice, gaps: GapsPart, reading: Reading, part: ReadingPart, stories: Stories, story: StoryText, mine: MyWords, theory: Theory, rule: Rule, settings: Settings, placement: Placement };
 
-const parent = (screen: string) => (screen === "part" ? "reading" : screen === "gaps" ? "exam" : screen === "story" ? "stories" : screen === "today" || screen === "setup" ? null : "today");
+const parent = (screen: string) => (screen === "part" ? "reading" : screen === "gaps" ? "exam" : screen === "story" ? "stories" : screen === "rule" ? "theory" : screen === "today" || screen === "setup" ? null : "today");
 
 export function App() {
   const l = useLive();

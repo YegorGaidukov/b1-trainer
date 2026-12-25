@@ -21,12 +21,12 @@ import { uploadAll, UploadError } from "../lib/upload";
 import { spend } from "../lib/usage";
 import { t } from "../text";
 
-export type Screen = "today" | "settings" | "words" | "tenses" | "grammar" | "writing" | "exam" | "gaps" | "reading" | "part" | "stories" | "story" | "mine" | "placement";
+export type Screen = "today" | "settings" | "words" | "tenses" | "grammar" | "writing" | "exam" | "gaps" | "reading" | "part" | "stories" | "story" | "mine" | "theory" | "rule" | "placement";
 /** The screen something is drawn in. While one moves over another, that is not always the current one. */
 export const ScreenName = createContext<string>("today");
-interface Live { ready: boolean; broken: boolean; state: State; apiKey: string; screen: Screen; story: string | null; part: PartRef | null; today: string; correcting: string | null; problem: string | null; saveFailed: boolean; asking: Selected | null; awake: boolean; explaining: boolean; mineProblem: string | null; upload: UploadSettings | null; uploading: boolean }
+interface Live { ready: boolean; broken: boolean; state: State; apiKey: string; screen: Screen; story: string | null; rule: string | null; part: PartRef | null; today: string; correcting: string | null; problem: string | null; saveFailed: boolean; asking: Selected | null; awake: boolean; explaining: boolean; mineProblem: string | null; upload: UploadSettings | null; uploading: boolean }
 
-let live: Live = { ready: false, broken: false, state: emptyState(), apiKey: "", screen: "today", story: null, part: null, today: dayKey(new Date()), correcting: null, problem: null, saveFailed: false, asking: null, awake: false, explaining: false, mineProblem: null, upload: null, uploading: false };
+let live: Live = { ready: false, broken: false, state: emptyState(), apiKey: "", screen: "today", story: null, rule: null, part: null, today: dayKey(new Date()), correcting: null, problem: null, saveFailed: false, asking: null, awake: false, explaining: false, mineProblem: null, upload: null, uploading: false };
 const listeners = new Set<() => void>();
 const set = (patch: Partial<Live>) => { live = { ...live, ...patch }; if (patch.state) setLang(patch.state.settings.lang ?? "en"); listeners.forEach((f) => f()); };
 
@@ -62,6 +62,8 @@ export const replaceState = (s: State) => { set({ state: s }); return persist();
 const LEFT = { asking: null, awake: false };
 export const go = (screen: Screen) => { set({ screen, ...LEFT, problem: null }); void explainMarked(); if (screen === "today") uploadSoon(); };
 export const openStory = (id: string) => { set({ screen: "story", story: id, ...LEFT }); void explainMarked(); };
+/** Opens a page of Theorie. */
+export const openRule = (id: string) => { set({ screen: "rule", rule: id, ...LEFT }); void explainMarked(); };
 export const openPart = (part: PartRef) => { set({ screen: typeof part.part === "number" ? "part" : "gaps", part, ...LEFT }); void explainMarked(); };
 /** The screens on which a part of the exam is done: one of Lesen, or one of Sprachbausteine. */
 const isPart = (screen: Screen) => screen === "part" || screen === "gaps";

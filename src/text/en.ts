@@ -123,6 +123,8 @@ export const en = {
     meaning: "Meaning", plural: "Plural:", hide: "Hide translation", translate: "Translate sentence",
   },
 
+  theory: { title: "Theory", all: "All topics" },
+
   /** Words the learner marked. */
   mine: {
     title: "My words", count: (n: number) => plural(n, "word"), none: "Hold a German word in any text to mark it. It is then listed here and comes up in your word training the next day.",
