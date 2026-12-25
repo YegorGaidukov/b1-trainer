@@ -45,8 +45,8 @@ function Scheme({ s }: { s: Data }) {
     </section>)}</div>;
     case "dots": return <ul class="card topic dots">{s.rows.map(([from, to]) => <li key={to[0]}>{[from, to].map((x) => x && <span key={x[0]}><De big>{x[0]}</De><span><Bold text={whole(tr(x[1]))} /></span></span>)}</li>)}</ul>;
     case "way": return <div class="card topic way">{[[null, ...s.left], s.right].map((words, i) => <ol key={i}>
-      {words.map((x, j) => <li key={j}>{x ? <><De>{x[0]}</De><span class="small">{tr(x[1])}</span></> : i === 1 && <span class="hole" />}</li>)}
-      {i === 1 && <li class="arrow"><Drawing w={80} h={204} alt={ALT.way}><path d="M-1 9H38a40 40 0 0 1 40 40V155a40 40 0 0 1-40 40H9M18 186l-9 9l9 9" stroke={INK} /></Drawing></li>}
+      {words.map((x, j) => <li key={j}>{x && <><De>{x[0]}</De><span class="small">{tr(x[1])}</span></>}</li>)}
+      {i === 1 && <li class="arrow"><Drawing w={162} h={214} alt={ALT.way}><rect x="0.75" y="0.75" width="78.5" height="34.5" rx="7.25" stroke={INK} /><path d="M79.25 17.75H118.75a40 40 0 0 1 40 40V163.75a40 40 0 0 1-40 40H90M99 194.75l-9 9l9 9" stroke={INK} /></Drawing></li>}
     </ol>)}</div>;
     case "columns": return <div class="card topic columns">{s.columns.map((c) => <div key={c.words[0]}>
       <p lang="de">{c.words.map((w, i) => <Fragment key={w}><De>{w}</De>{i === 0 && <span class="small" lang={getLang()}>{tr(c.meaning)}</span>}</Fragment>)}</p>
@@ -100,8 +100,8 @@ export function Figure({ page, alone }: { page: Page; alone?: true }) {
 const bar = (x: number, y: number, w: number, fill = GREY, h = 10) => <Box x={x} y={y} w={w} h={h} r={3} fill={fill} />;
 const SMALL: Record<string, preact.ComponentChildren> = {
   endings: <>{bar(8, 11, 30)}{bar(39, 11, 17, TOPIC)}</>,
-  tenses: <><path d="M12 16H52" stroke={INK} /><Dot x={12} y={16} r={5} fill={GREY} /><Dot x={32} y={16} r={7} fill={TOPIC} /><Dot x={52} y={16} r={5} fill={GREY} /></>,
-  perfect: <><path d="M10 16H52" stroke={INK} /><Dot x={10} y={16} r={6} fill={GREY} /><Dot x={52} y={16} r={8} fill={TOPIC} /></>,
+  tenses: <><path d="M12 16H52" stroke={GREY} /><Dot x={12} y={16} r={5} fill={GREY} /><Dot x={32} y={16} r={7} fill={TOPIC} /><Dot x={52} y={16} r={5} fill={GREY} /></>,
+  perfect: <><path d="M10 16H52" stroke={GREY} /><Dot x={10} y={16} r={6} fill={GREY} /><Dot x={52} y={16} r={8} fill={TOPIC} /></>,
   konjunktiv: <><Dot x={25} y={6} r={3.5} fill={TOPIC} /><Dot x={39} y={6} r={3.5} fill={TOPIC} />{bar(12, 14, 40, GREY, 12)}</>,
   position: <>{bar(2, 4, 12)}{bar(17, 4, 14, TOPIC)}{bar(34, 4, 26)}{bar(2, 19, 12)}{bar(17, 19, 26)}{bar(46, 19, 14, TOPIC)}</>,
   connectors: <>{[4, 24, 44].map((x, i) => [1, 11, 21].map((y, j) => <Fragment key={y}>{bar(x, y, 16, j === i + 1 ? TOPIC : GREY, 9)}</Fragment>))}</>,
@@ -110,6 +110,6 @@ const SMALL: Record<string, preact.ComponentChildren> = {
   cases: <><Box x={4} y={2} w={56} h={13} r={5} fill="var(--der)" /><Box x={4} y={9} w={56} h={13} r={5} fill="var(--die)" /><Box x={4} y={17} w={56} h={13} r={5} fill="var(--das)" /></>,
   prepositions: <><Box x={22} y={13} w={20} h={17} r={4} /><Dot x={32} y={7} r={6} fill={TOPIC} /></>,
   adjectives: <path fill={TOPIC} d="M31 2H54a6 6 0 0 1 6 6V24a6 6 0 0 1-6 6H7a3 3 0 0 1-3-3V26a3 3 0 0 1 3-3H39a3 3 0 0 0 3-3V12a3 3 0 0 0-3-3H31a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Z" />,
-  "verb-prepositions": <>{bar(6, 11, 32)}{bar(37, 11, 20, TOPIC)}</>,
+  "verb-prepositions": <>{bar(5, 11, 32)}{bar(38, 11, 20, TOPIC)}</>,
 };
 export const Small = ({ id }: { id: string }) => <Drawing w={64} h={32}>{SMALL[id]}</Drawing>;

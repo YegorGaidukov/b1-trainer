@@ -335,9 +335,8 @@ section.card .ends > span > span:last-child, .preps .de + span { display: block;
 .way li:first-child .de { font-weight: 500; }
 .way .hl, .columns .hl { margin: 0 -8px; padding: 2px 8px 4px; }
 .way .small, .columns .small { display: block; padding-top: 3px; line-height: 1.2; }
-.way .hole { display: block; width: 80px; height: 36px; margin: -3px 0 0 -8px; }
-.way .arrow svg { overflow: visible; }
-.way .arrow { position: absolute; left: 73px; top: 130px; height: auto; }
+/* The empty place and the arrow are one drawing, because a border and a drawn line do not come out equally thick. */
+.way .arrow { position: absolute; left: -8px; top: 121px; height: auto; }
 .columns { display: grid; grid-template-columns: 1.1fr 1.1fr 1fr; gap: 0; }
 .columns .de { height: 48px; display: flex; align-items: center; }
 .columns .de:first-child { height: 32px; font-weight: 500; }

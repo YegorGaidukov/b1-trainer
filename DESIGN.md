@@ -80,6 +80,7 @@ Inter Tight, included with the app so that it works offline. 1rem is 18 px.
 - Text starts 24 px from the edge (`--side`). A card starts 8 px from the edge (`--gutter`) and has 16 px of padding, so text inside and outside a card lines up.
 - Corners: cards 26 px (`--r`), choices in a form 16 px (`--r-field`), highlighted words 8 px (`--r-mark`), buttons fully round. ✓ No other corners in boxes, except where a band turns, see below.
 - In a scheme nothing has a sharp corner: lines turn in a curve and have round ends, and boxes are round, also in the small drawings of the list. Where a band turns, it bends as one piece: the outer corner (`--r-turn`, 56 px) is about twice the inner one (`--r`). An inner corner around a field is the corner of the field plus the gap (`--r-bend`), so that the gap stays even.
+- What a line is joined to is drawn in the same drawing, not as a border: the two do not come out equally thick on the phone.
 - A drawn line touches what it connects and ends there: no gap before a box or a ball, and nothing beyond the last dot.
 - Fields of one scheme have the same height, the same gap and the same left edge for their text. An ending that is the same in two cases stands once, in one field over both.
 - Stacked cards overlap by one card corner. Cards lower on the screen lie on top.
@@ -139,7 +140,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `.switch` | Two to four views of the same scheme, such as der, die, das and ein, kein, mein. It lies directly above the scheme, and only what differs changes |
 | `.hl` | What to look at: an ending, two dots or a word. Paper on a card, otherwise in the colour of the topic, or of der, die or das. If everything is highlighted, nothing is. The field never covers the letter beside it |
 | `.folds` | What is good to know besides the rule, closed at first, at most three. The title names the case («Куда или где», «Легко ошибиться») |
-| `Small` | Every scheme in 64 by 32, for the list of all rules |
+| `Small` | Every scheme in 64 by 32, for the list of all rules. A line between circles is as grey as the circles |
 | `Minutes` | How long something takes, as a thin number |
 | `Arrow`, `Check`, `Close` | The icons, with a 1.5 line. Draw new ones the same way in a 24 by 24 box |
 
