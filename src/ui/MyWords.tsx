@@ -9,7 +9,7 @@ import { explainMarked, go, note, update, useLive } from "./store";
 
 function where(from: string): string {
   const x = t().mine.where, [kind, id] = from.split(":");
-  if (kind === "part") { const [set, part] = id.split("."); return x.part(set, part); }
+  if (kind === "part") { const [set, part] = id.split("."); return part.startsWith("s") ? x.part("Sprachbausteine", set, part.slice(1)) : x.part("Lesen", set, part); }
   if (kind === "story") return STORIES.find((s) => s.id === id)?.title ?? x.other;
   return kind === "grammar" || kind === "writing" || kind === "words" ? x[kind] : x.other;
 }

@@ -108,6 +108,8 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `AnswerField` | An answer to type, with ä ö ü ß. No box inside the card: the text stands on the colour of the topic, and a long text (`long`) on paper. No field has a box or a line, also not in forms and panels, so an empty field in a form or panel always needs a hint (`placeholder`). `AnswerField` shows a still cursor instead, because the question above it already says what to write |
 | `.pick` inside `.options` | A longer list to choose from, as in Lesen: letter, text, and "for 12" where the answer is already used. The chosen one is black. It can be changed until the end, so nothing says right or wrong before |
 | `.numbers` in `.foot.steps` | All items of an exam part, to go back and forth. Grey is answered, black is the one on the screen |
+| `.slot` | A numbered gap in a text, as in Sprachbausteine: a button in the line. In the topic colour while empty, grey with a word in it, black while its words are offered. Give it `data-word`, so that the text is read with the word and not with the number |
+| `.dock` | Choices that stay at the bottom while the text scrolls, with the button of the screen below them. `.bank` inside sets many short words side by side, and a used one is crossed out |
 | `pinned` of `Session` | What must stay in sight while the rest scrolls, such as the situation above the adverts |
 | `Outcome` | Result of an answer: the colour of the topic when right, black with the right answer when not |
 | `.word-card`, with `.tuck` after it | A word, before and after the answer. Before, it has no colour. After a mistake a black card comes out from under it, and the word keeps the colour of its gender |

@@ -1,13 +1,14 @@
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useState } from "preact/hooks";
 import { SETS } from "../content/reading";
 import { tr } from "../lib/lang";
-import { emptyTry, GOAL, itemsOf, mark, PART_POINTS, partKey, PARTS, score, type PartNo, type PartRef } from "../lib/reading";
+import { goalOf, itemsOf, partKey, PARTS, type PartRef, type ReadingNo } from "../lib/reading";
 import { t } from "../text";
-import { announce, Button, Check, FitWord, Marked, Report, Session } from "./parts";
-import { explainMarked, getLive, go, log, note, update, useLive } from "./store";
+import { useAttempt } from "./attempt";
+import { Button, Check, FitWord, Marked, Report, Session } from "./parts";
+import { getLive, go, useLive } from "./store";
 
 /** What the exam sheet says. Always in German, because that is how the learner will meet it. */
-const TASK: Record<PartNo, string> = {
+const TASK: Record<ReadingNo, string> = {
   1: "Finden Sie für jeden Text die passende Überschrift. Sie können jede Überschrift nur einmal benutzen.",
   2: "Lesen Sie den Text und die Aufgaben 6 bis 10. Welche Lösung (a, b oder c) ist jeweils richtig?",
   3: "Finden Sie für jede Situation die passende Anzeige. Sie können jede Anzeige nur einmal benutzen. Wenn Sie keine Anzeige finden, markieren Sie ein x.",
@@ -18,48 +19,19 @@ export const pointsText = (n: number) => n.toLocaleString(getLive().state.settin
 
 /** The key starts the screen afresh when another part is opened while the last one is still sliding away. */
 export function ReadingPart() {
-  const ref = useLive().part!;
+  const ref = useLive().part as PartRef<ReadingNo>;
   return <Part key={partKey(ref)} of={ref} />;
 }
 
 /** One part of a reading set as in the exam. Nothing is right or wrong before the end, and every answer can be changed until then. */
-function Part({ of: ref }: { of: PartRef }) {
-  const { state } = useLive();
+function Part({ of: ref }: { of: PartRef<ReadingNo> }) {
   const { part } = ref, key = partKey(ref), set = SETS.find((s) => s.id === ref.set)!;
   const items = itemsOf(set, part), { first, minutes, letters } = PARTS[part];
-  const mine = state.readingParts?.[key] ?? emptyTry();
+  const { mine, min, marks, open, result, keep, pick, finish, again: restart } = useAttempt(ref, items);
   const [at, setAt] = useState(() => { const open = items.findIndex((_, i) => !mine.given[i]); return Math.max(0, open); });
-
-  // The clock stands still while the app is in the background, and what it shows survives closing the app.
-  const seconds = useRef(mine.seconds), [min, setMin] = useState(Math.floor(mine.seconds / 60));
-  const keep = () => update((s) => { const x = s.readingParts?.[key]; if (x && !x.done) x.seconds = seconds.current; });
-  useEffect(() => {
-    if (mine.done) return;
-    const timer = setInterval(() => { if (!document.hidden) { seconds.current++; setMin(Math.floor(seconds.current / 60)); } }, 1000);
-    const hide = () => { if (document.hidden) keep(); };
-    document.addEventListener("visibilitychange", hide);
-    return () => { clearInterval(timer); document.removeEventListener("visibilitychange", hide); };
-  }, [mine.done]);
-
   const close = () => { keep(); go("reading"); };
-  const pick = (item: number, letter: string) => update((s) => {
-    const x = ((s.readingParts ??= {})[key] ??= emptyTry());
-    x.given = mark(x.given, item, letter, part); x.seconds = seconds.current;
-  });
   const show = (i: number) => { setAt(i); window.scrollTo(0, 0); };
-  const finish = () => {
-    const { right, points } = score(items, mine.given, part), s = seconds.current;
-    note({ k: "reading", set: ref.set, part, points, of: PART_POINTS, s, items: items.map((x, i) => ({ n: first + i, said: mine.given[i] ?? "", answer: x.answer })) });
-    update((d) => {
-      const x = ((d.readingParts ??= {})[key] ??= emptyTry());
-      x.done = true; x.seconds = s; x.results.push({ at: Date.now(), points, seconds: s });
-      log(d, { reading: 1 });
-    });
-    announce(t().reading.result(right, items.length, Math.max(1, Math.round(s / 60))));
-    window.scrollTo(0, 0);
-    void explainMarked(true);
-  };
-  const again = () => { seconds.current = 0; setMin(0); setAt(0); update((s) => { const x = s.readingParts![key]; x.given = {}; x.seconds = 0; x.asked = 0; x.done = false; }); window.scrollTo(0, 0); };
+  const again = () => { setAt(0); restart(); };
 
   const x = t().reading, title = `Teil ${part}`;
   const optionText = (item: number, letter: string | undefined) => !letter ? x.nothing
@@ -69,11 +41,11 @@ function Part({ of: ref }: { of: PartRef }) {
   const article = <div class="text" lang="de">{set.article.paragraphs.map((p) => <p key={p}>{p}</p>)}</div>;
 
   if (mine.done) {
-    const { right, points } = score(items, mine.given, part);
+    const { right, points, minutes: took } = result;
     return (
       <Session title={title} lang="de" sub={x.set(ref.set)} onClose={close}>
         <article class="read">
-          <div class="card topic"><FitWord as="h2" text={x.points(pointsText(points))} /><p class="lead">{x.result(right, items.length, Math.max(1, Math.round(mine.seconds / 60)))}</p>{points < GOAL && <p>{x.goal}</p>}{!!mine.asked && <p>{x.asked(mine.asked)}</p>}</div>
+          <div class="card topic"><FitWord as="h2" text={x.points(pointsText(points))} /><p class="lead">{x.result(right, items.length, took)}</p>{points < goalOf(part) && <p>{x.goal}</p>}{!!mine.asked && <p>{x.asked(mine.asked)}</p>}</div>
           {part === 2 && <details><summary>{x.readAgain}</summary>{article}</details>}
           <div class="review">{items.map((item, i) => {
             const ok = mine.given[i] === item.answer, ad = part === 3 && item.answer !== "x" ? set.ads[letters.indexOf(item.answer)] : null;
@@ -93,8 +65,7 @@ function Part({ of: ref }: { of: PartRef }) {
     );
   }
 
-  const marks = state.marked?.places.filter((p) => p.from === `part:${key}`).length ?? 0;
-  const time = x.time(min, minutes), count = marks > 0 && x.marked(marks), open = items.filter((_, i) => !mine.given[i]).length;
+  const time = x.time(min, minutes), count = marks > 0 && x.marked(marks);
   if (part === 2) return (
     <Session title={title} lang="de" sub={time} count={count} onClose={close}>
       <article class="read part">

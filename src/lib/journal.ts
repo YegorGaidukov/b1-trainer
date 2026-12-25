@@ -1,6 +1,7 @@
 import type { AnswerNote } from "./answer";
 import type { Person } from "./forms";
 import type { Stage } from "./plan";
+import type { PartNo } from "./reading";
 import type { Grade } from "./types";
 
 /** What the learner did with one question. `s`: seconds until the answer, missing when the app was in the background meanwhile. */
@@ -16,7 +17,7 @@ export type Entry =
   | { k: "translate"; story: string; sentence: string }
   | { k: "mark"; on: boolean; word: string; sentence: string; screen: string }
   | { k: "ask"; by: "open" | "more" | "simpler" | "typed"; text: string; line: string; screen: string; question?: string }
-  | { k: "reading"; set: string; part: number; points: number; of: number; s: number; items: { n: number; said: string; answer: string }[] }
+  | { k: "reading" | "gaps"; set: string; part: PartNo; points: number; of: number; s: number; items: { n: number; said: string; answer: string }[] }
   | { k: "exam"; part: string; points: number; of: number };
 
 export const toLine = (e: Entry, now = new Date()) => JSON.stringify({ at: now.toISOString(), v: __VERSION__, ...e });

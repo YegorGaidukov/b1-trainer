@@ -144,11 +144,11 @@ export const Outcome = ({ ok, note, wrote, answer, why }: { ok: boolean; note?: 
 );
 
 /** Where there is something to learn. Mephi is there, and words can be marked. Not in the starting test, and not where only settings and dates stand. */
-const LEARNING: Screen[] = ["words", "tenses", "grammar", "writing", "exam", "reading", "part", "stories", "story", "mine"];
+const LEARNING: Screen[] = ["words", "tenses", "grammar", "writing", "exam", "gaps", "reading", "part", "stories", "story", "mine"];
 /** Here German is only forms, or the list of marked words itself. Mephi can still be asked. */
 const NO_MARKS: Screen[] = ["tenses", "mine"];
 /** Screens whose colour is not that of Wörter. */
-const TOPIC: Partial<Record<Screen, string>> = { tenses: "tenses", grammar: "grammar", writing: "writing", reading: "reading", part: "reading", exam: "exam" };
+const TOPIC: Partial<Record<Screen, string>> = { tenses: "tenses", grammar: "grammar", writing: "writing", reading: "reading", part: "reading", exam: "exam", gaps: "exam" };
 
 /** `pinned` stays under the title while the rest scrolls. `count` stands small beside a short title, so that nothing moves when it comes. `stay` turns off swiping back, for screens where leaving by accident would lose answers. */
 export function Session({ title, lang, sub, count, done, total, stay, pinned, onClose, children }: { title: string; lang?: string; sub?: string; count?: ComponentChildren; done?: number; total?: number; stay?: boolean; pinned?: ComponentChildren; onClose: () => void; children: ComponentChildren }) {

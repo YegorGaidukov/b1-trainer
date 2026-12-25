@@ -1,5 +1,6 @@
 import { CARD_ORDER, TOPICS } from "../content";
 import { FORM_ORDER } from "../content/forms";
+import { GAP_SETS } from "../content/gaps";
 import { SETS } from "../content/reading";
 import { TASKS } from "../content/writing";
 import { daysBetween, niceDate } from "../lib/dates";
@@ -8,7 +9,7 @@ import { tr } from "../lib/lang";
 import { markedWords } from "../lib/marks";
 import { wordQueue } from "../lib/plan";
 import { nextTopic, SESSION } from "../lib/practice";
-import { nextPart, PARTS } from "../lib/reading";
+import { GAP_NOS, nextPart, PARTS, READING_NOS } from "../lib/reading";
 import { stuck } from "../lib/upload";
 import { emptyDay } from "../lib/state";
 import { t } from "../text";
@@ -24,7 +25,7 @@ export function Today() {
   const forms = formQueue(s, FORM_ORDER, new Date());
   const topic = nextTopic(s, TOPICS);
   const task = currentTask(s);
-  const part = nextPart(s, SETS);
+  const part = nextPart(s, SETS, READING_NOS), gaps = nextPart(s, GAP_SETS, GAP_NOS);
   const { examDate, registerBy, registered } = s.settings;
   const left = examDate ? daysBetween(today, examDate) : null;
   const regLeft = registerBy && !registered ? daysBetween(today, registerBy) : null;
@@ -37,7 +38,7 @@ export function Today() {
     { screen: "grammar", word: "Grammatik", done: day.grammar >= SESSION, line: tr(topic.title), more: tr(topic.purpose), min: 20 },
     { screen: "writing", word: "Schreiben", done: day.writing > 0, line: TASKS.find((k) => k.id === task)!.title, more: apiKey ? undefined : x.needKey, min: 30 },
     { screen: "reading", word: "Lesen", done: (day.reading ?? 0) > 0, line: t().reading.parts[part.part], more: t().reading.where(part.set, part.part), min: PARTS[part.part].minutes },
-    { screen: "exam", word: "Prüfung", done: day.exam > 0, min: 20 },
+    { screen: "exam", word: "Prüfung", done: day.exam > 0, line: t().gaps.parts[gaps.part], more: t().gaps.where(gaps.set, gaps.part), min: PARTS[gaps.part].minutes },
   ];
   const next = steps.findIndex((step) => !step.done);
   const backupDue = s.settings.startedOn! !== today && daysBetween(s.settings.startedOn!, today) >= 7 && Date.now() - Math.max(s.lastBackup ?? 0, upload?.last ?? 0) > 7 * 86_400_000;

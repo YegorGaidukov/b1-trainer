@@ -271,6 +271,20 @@ details > :not(summary) { margin-bottom: 14px; }
 .numbers [aria-current="true"] { background: var(--btn); color: var(--btn-text); }
 .review summary > span:first-child { flex: 1; }
 .verdict { display: flex; align-items: center; gap: 6px; font-weight: 400; }
+/* Sprachbausteine. A gap is grey once it has a word and black while its words are offered below, like the numbers of Lesen. */
+.gaps p { line-height: 1.8; }
+.slot { position: relative; display: inline-block; min-width: 2.4em; padding: 0 0.4em; border-radius: var(--r-mark); background: var(--topic); color: var(--on-colour); line-height: 1.45; text-align: center; font-weight: 500; }
+/* The line is lower than a finger, so the gap can be pressed a little above and below it. */
+.slot::after { content: ""; position: absolute; inset: -8px 0; }
+.slot.given { background: var(--done); }
+.slot.fixed, .slot[aria-current="true"] { background: var(--btn); color: var(--btn-text); }
+.advert { white-space: pre-line; padding-bottom: 16px; border-bottom: 1px solid var(--rule); }
+.dock { position: sticky; bottom: 0; z-index: 1; margin-top: auto; background: var(--ground); }
+.dock .options { margin-block: 0; }
+.dock .pick label { min-height: 44px; padding-block: 9px; }
+.dock .bank { display: flex; flex-wrap: wrap; gap: 0 14px; padding-block: 8px; }
+.dock .bank label { grid-template-columns: auto auto; gap: 6px; font-size: var(--body); }
+.taken { text-decoration: line-through; }
 .set h4 { font-weight: 500; font-size: var(--body); letter-spacing: var(--near); padding: 10px 0; }
 
 .stories button { width: 100%; padding: 18px 0; display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: end; border-top: 1px solid var(--rule); }

@@ -122,7 +122,7 @@ export const en = {
     busy: "Claude is looking up your words.", offline: "Some words are still waiting for Claude.", again: "Look them up now",
     noKey: "Claude looks up your words and needs your API key. Add it in Settings.", failed: "Not every word could be looked up. Try again.",
     remove: "Remove", keep: "Keep it", sure: "Remove this word and its training?",
-    where: { part: (set: string, part: string) => `Lesen, set ${set}, Teil ${part}`, grammar: "Grammatik", writing: "Schreiben", words: "Wörter", other: "From the app" },
+    where: { part: (topic: string, set: string, part: string) => `${topic}, set ${set}, Teil ${part}`, grammar: "Grammatik", writing: "Schreiben", words: "Wörter", other: "From the app" },
   },
 
   ask: {
@@ -133,9 +133,26 @@ export const en = {
     refused: "Mephi would not answer this. Try another question.", failed: "The answer did not arrive complete. Try again.",
   },
 
+  /** Sprachbausteine, the grammar and vocabulary part of the exam. */
+  gaps: {
+    parts: { s1: "Grammar in a letter", s2: "Words for a reply" },
+    tasks: {
+      s1: "Fill ten gaps in a letter to a friend. For each gap you choose a, b or c.",
+      s2: "Fill ten gaps in a reply to an advert. There are fifteen words. Each fits only once, and five are left over.",
+    },
+    where: (set: string, part: "s1" | "s2") => `Set ${set}, part ${part === "s1" ? 1 : 2} of 2`,
+    worth: (each: string) => `15 points, ${each} for each right answer`, points: (p: string) => `${p} of 15 points`,
+    goal: "In the exam you need 60 percent of all written points. For this part that would be 9 of 15.",
+    gap: "Gap", whole: "Read the whole text", back: "Back to exam practice",
+    howExam: "Sprachbausteine in the exam",
+    rules: ["Two parts with 15 points each. Together that is a tenth of all points.", "You have 90 minutes for this and Lesen together. About 10 minutes for each part leaves enough time for the long texts.",
+      "A wrong answer costs nothing, so fill every gap.", "In part 1 look at the words beside the gap first: the preposition, the article, and where the verb stands.", "In part 2 start with the gaps you are sure of. Every word you use makes the list shorter."],
+    own: "The texts were written with AI for this app, in the format of telc Deutsch B1.",
+  },
+
   exam: {
-    title: "Exam practice", heading: "Listening and practice tests",
-    intro: "Listening is a quarter of your points. Do 20 minutes with one of these, then tick it off here. Exam tasks for reading are under Lesen.",
+    title: "Exam practice",
+    listening: "Listening", listeningHow: "Listening is a quarter of your points. The app has no exercises for it yet, so do 20 minutes with one of these and tick it off here.",
     links: {
       telc: { href: "https://www.telc.net/sprachpruefungen/deutsch/zertifikat-deutsch-telc-deutsch-b1/", name: "telc practice test", text: "The official free test with audio files. Do one part at a time, and keep the listening part for a quiet moment." },
       nico: { href: "https://learngerman.dw.com/en/learn-german/s-9528", name: "Nicos Weg", text: "Free video course by Deutsche Welle. Choose level B1. One lesson is about 15 minutes." },

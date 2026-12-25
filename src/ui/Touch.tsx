@@ -40,7 +40,8 @@ function readBlock(el: Element): Block {
     for (const n of parent.childNodes) {
       if (n instanceof Text) { block.nodes.push({ node: n, start: block.text.length }); block.text += n.data; }
       else if (n instanceof Element) {
-        if (n.matches(".blank")) block.text += BLANK;
+        // A numbered gap counts as empty even with a word in it, so that a mark in its sentence is found again.
+        if (n.matches(".blank, .slot")) block.text += BLANK;
         else if (isGap(n)) block.text += n.value || BLANK;
         else if (n.localName === "br") block.text += "\n";
         else if (!n.matches(LABELS) && isInline(n)) walk(n);
@@ -118,6 +119,7 @@ function textOf(node: Node): string {
   if (node instanceof Text) return node.data;
   if (!(node instanceof HTMLElement) || node.matches(".off, [aria-hidden=true], .foot, .tools, .link, .close, .mephi, .keys, .sheet, details:not([open])")) return "";
   if (node.matches(".blank")) return BLANK;
+  if (node.matches(".slot")) return node.dataset.word || BLANK;
   if (isGap(node)) return node.value || BLANK;
   const inside = [...node.childNodes].map(textOf).join("");
   return getComputedStyle(node).display.startsWith("inline") ? inside : `\n${inside}\n`;

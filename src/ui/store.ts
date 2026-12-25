@@ -21,7 +21,7 @@ import { uploadAll, UploadError } from "../lib/upload";
 import { spend } from "../lib/usage";
 import { t } from "../text";
 
-export type Screen = "today" | "settings" | "words" | "tenses" | "grammar" | "writing" | "exam" | "reading" | "part" | "stories" | "story" | "mine" | "placement";
+export type Screen = "today" | "settings" | "words" | "tenses" | "grammar" | "writing" | "exam" | "gaps" | "reading" | "part" | "stories" | "story" | "mine" | "placement";
 /** The screen something is drawn in. While one moves over another, that is not always the current one. */
 export const ScreenName = createContext<string>("today");
 interface Live { ready: boolean; broken: boolean; state: State; apiKey: string; screen: Screen; story: string | null; part: PartRef | null; today: string; correcting: string | null; problem: string | null; saveFailed: boolean; asking: Selected | null; awake: boolean; explaining: boolean; mineProblem: string | null; upload: UploadSettings | null; uploading: boolean }
@@ -62,14 +62,16 @@ export const replaceState = (s: State) => { set({ state: s }); return persist();
 const LEFT = { asking: null, awake: false };
 export const go = (screen: Screen) => { set({ screen, ...LEFT, problem: null }); void explainMarked(); if (screen === "today") uploadSoon(); };
 export const openStory = (id: string) => { set({ screen: "story", story: id, ...LEFT }); void explainMarked(); };
-export const openPart = (part: PartRef) => { set({ screen: "part", part, ...LEFT }); void explainMarked(); };
+export const openPart = (part: PartRef) => { set({ screen: typeof part.part === "number" ? "part" : "gaps", part, ...LEFT }); void explainMarked(); };
+/** The screens on which a part of the exam is done: one of Lesen, or one of Sprachbausteine. */
+const isPart = (screen: Screen) => screen === "part" || screen === "gaps";
 /** What an open story knows about its words: the meaning of the one in an element, and the one whose panel is open. */
 export const inStory: { gloss: ((el: Element) => Gloss | null) | null; asking: (() => Selected | null) | null } = { gloss: null, asking: null };
 /** Switches Mephi on, so that the next tap asks him, or off again. */
 export const wake = (awake: boolean) => set({ awake });
 /** Opens the panel that explains something on the screen, or closes it. While the clock of an exam part runs, the questions are counted. */
 export function askAbout(asking: Selected | null) {
-  const { screen, part, state } = live, key = asking && screen === "part" && part ? partKey(part) : null;
+  const { screen, part, state } = live, key = asking && isPart(screen) && part ? partKey(part) : null;
   if (key && !state.readingParts?.[key]?.done) update((s) => { const x = ((s.readingParts ??= {})[key] ??= emptyTry()); x.asked = (x.asked ?? 0) + 1; });
   set({ asking, awake: false });
 }
@@ -152,7 +154,7 @@ export async function sendWaiting() {
 }
 
 /** Where the learner is now, the way a mark notes it. */
-export const fromHere = () => (live.screen === "part" && live.part ? `part:${partKey(live.part)}` : live.screen === "story" ? `story:${live.story}` : live.screen);
+export const fromHere = () => (isPart(live.screen) && live.part ? `part:${partKey(live.part)}` : live.screen === "story" ? `story:${live.story}` : live.screen);
 /** Lets Claude explain the marked words that wait for it. Those on the open screen wait until it is left, unless `here` is set, because the learner may still change them. */
 export async function explainMarked(here = false): Promise<void> {
   if (live.explaining || !live.apiKey || !navigator.onLine) return;

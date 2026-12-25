@@ -1,5 +1,6 @@
 import { t } from "../text";
 import { ExamPractice } from "./ExamPractice";
+import { GapsPart } from "./GapsPart";
 import { Grammar } from "./Grammar";
 import { MyWords } from "./MyWords";
 import { Placement } from "./Placement";
@@ -17,9 +18,9 @@ import { Touch } from "./Touch";
 import { Words } from "./Words";
 import { Writing } from "./Writing";
 
-const SCREENS = { setup: Setup, today: Today, words: Words, tenses: Tenses, grammar: Grammar, writing: Writing, exam: ExamPractice, reading: Reading, part: ReadingPart, stories: Stories, story: StoryText, mine: MyWords, settings: Settings, placement: Placement };
+const SCREENS = { setup: Setup, today: Today, words: Words, tenses: Tenses, grammar: Grammar, writing: Writing, exam: ExamPractice, gaps: GapsPart, reading: Reading, part: ReadingPart, stories: Stories, story: StoryText, mine: MyWords, settings: Settings, placement: Placement };
 
-const parent = (screen: string) => (screen === "part" ? "reading" : screen === "story" ? "stories" : screen === "today" || screen === "setup" ? null : "today");
+const parent = (screen: string) => (screen === "part" ? "reading" : screen === "gaps" ? "exam" : screen === "story" ? "stories" : screen === "today" || screen === "setup" ? null : "today");
 
 export function App() {
   const l = useLive();

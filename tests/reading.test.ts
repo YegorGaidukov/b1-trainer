@@ -1,21 +1,21 @@
 import { describe, expect, it } from "vitest";
 import { SETS } from "../src/content/reading";
-import { emptyTry, itemsOf, mark, nextPart, PART_POINTS, PARTS, score, type PartNo } from "../src/lib/reading";
+import { emptyTry, itemsOf, mark, nextPart, PARTS, READING_NOS, score, type ReadingNo } from "../src/lib/reading";
 import { emptyDay, emptyState, exportBackup, parseBackup } from "../src/lib/state";
 import type { State } from "../src/lib/types";
 
 const count = (text: string) => text.split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
-const NO: PartNo[] = [1, 2, 3];
+const NO: ReadingNo[] = [1, 2, 3];
 
 describe.each(SETS)("set $id", (set) => {
   it("has the numbers of telc Deutsch B1", () => {
     expect([set.headings.length, set.texts.length]).toEqual([10, 5]);
     expect(set.article.questions).toHaveLength(5);
     expect([set.situations.length, set.ads.length]).toEqual([10, 12]);
-    for (const part of NO) expect(itemsOf(set, part).length * PARTS[part].each).toBe(PART_POINTS);
+    for (const part of NO) expect(itemsOf(set, part).length * PARTS[part].each).toBe(PARTS[part].points);
   });
   it("uses every heading and advert once at most, and x one to three times", () => {
-    const letters = (part: PartNo) => itemsOf(set, part).map((x) => x.answer);
+    const letters = (part: ReadingNo) => itemsOf(set, part).map((x) => x.answer);
     for (const part of NO) for (const l of letters(part)) expect(PARTS[part].letters).toContain(l);
     expect(new Set(letters(1)).size).toBe(5);
     const none = letters(3).filter((l) => l === "x").length;
@@ -52,7 +52,7 @@ it("moves a heading that is used again, but not the x or an answer to a question
 });
 
 it("counts points as telc does", () => {
-  const all = (part: PartNo) => Object.fromEntries(itemsOf(SETS[0], part).map((x, i) => [i, x.answer]));
+  const all = (part: ReadingNo) => Object.fromEntries(itemsOf(SETS[0], part).map((x, i) => [i, x.answer]));
   for (const part of NO) expect(score(itemsOf(SETS[0], part), all(part), part).points).toBe(25);
   const { 0: _, ...nine } = all(3);
   expect(score(itemsOf(SETS[0], 3), nine, 3)).toEqual({ right: 9, points: 22.5 });
@@ -61,13 +61,13 @@ it("counts points as telc does", () => {
 
 it("goes on with what was started, then takes new parts, then the weakest", () => {
   const s: State = emptyState();
-  expect(nextPart(s, SETS)).toEqual({ set: "1", part: 1 });
+  expect(nextPart(s, SETS, READING_NOS)).toEqual({ set: "1", part: 1 });
   s.readingParts = { "1.1": { given: { 0: "h" }, seconds: 60, done: true, results: [{ at: 1, points: 5, seconds: 60 }] } };
-  expect(nextPart(s, SETS)).toEqual({ set: "1", part: 2 });
+  expect(nextPart(s, SETS, READING_NOS)).toEqual({ set: "1", part: 2 });
   s.readingParts["2.3"] = { ...emptyTry(), given: { 0: "a" } };
-  expect(nextPart(s, SETS)).toEqual({ set: "2", part: 3 });
+  expect(nextPart(s, SETS, READING_NOS)).toEqual({ set: "2", part: 3 });
   for (const set of SETS) for (const part of NO) s.readingParts[`${set.id}.${part}`] = { given: {}, seconds: 1, done: true, results: [{ at: part, points: set.id === "3" ? 10 : 20, seconds: 1 }] };
-  expect(nextPart(s, SETS)).toEqual({ set: "3", part: 1 });
+  expect(nextPart(s, SETS, READING_NOS)).toEqual({ set: "3", part: 1 });
 });
 
 it("is kept in a saved copy, and older copies still load", () => {
