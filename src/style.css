@@ -404,6 +404,8 @@ section.card .ends > span > span:last-child, .preps .de + span { display: block;
   .columns .de, .preps .de, .persons-of .de, .times .de, .jobs .de { font-size: var(--lead); }
   .persons-of li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
   .persons-of .lead { font-size: var(--body); }
+  .cases > p { align-items: end; }
+  .cases > p b { padding-right: 8px; }
   .persons-of .hole { width: 36px; margin: 0 3px; }
   .times .ends, .nouns ul > li > span { font-size: var(--small); }
   .nouns > li { grid-template-columns: 4.2em minmax(0, 1fr); }

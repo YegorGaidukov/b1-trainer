@@ -48,7 +48,7 @@ export const ALT = {
   into: { en: "A ball goes into a box", ru: "Мяч летит в коробку" }, inside: { en: "A ball lies in a box", ru: "Мяч лежит в коробке" },
   go: { en: "From one place to another", ru: "Движение из одного места в другое" }, new: { en: "A new state", ru: "Новое состояние" }, stay: { en: "Stays where it is", ru: "Остаётся на месте" },
   area: { en: "The area of -en: the whole Dativ, the whole plural, and der in the Akkusativ. Everything else has -e", ru: "Область -en: весь Dativ, всё множественное число и der в Akkusativ. В остальных клетках -e" },
-  areaEin: { en: "The area of -en is the same. In front of it der has -er and das has -es, and die has -e", ru: "Область -en та же. Вне её у der окончание -er, у das -es, у die -e" },
+  areaEin: { en: "The area of -en is the same. Outside it der has -er and das has -es, and die has -e", ru: "Область -en та же. Вне её у der окончание -er, у das -es, у die -e" },
 } satisfies Record<string, Both>;
 
 export type Colour = "topic" | "paper" | Gender;
@@ -99,12 +99,12 @@ export const PAGES: Page[] = [
     folds: {
       en: [
         { title: "Three words for “you”", text: ["To one friend: *du machst*.", "To several friends: *ihr macht*.", "Politely, to one person or to many: *Sie machen*. The form is the same as for “they”."] },
-        { title: "When the vowel changes", text: ["Only with du and er: *ich fahre, du fährst, er fährt*.", "The same with *nehme, nimmst, nimmt* and *sehe, siehst, sieht*."] },
+        { title: "When the verb changes a little", text: ["Another vowel, only with du and er: *ich fahre, du fährst, er fährt*.", "The same with *nehme, nimmst, nimmt* and *sehe, siehst, sieht*.", "After -t or -d there is an extra e: *du arbeitest, er arbeitet*."] },
         { title: "When there is no ending", text: ["*ich kann, er kann*, *ich muss, er muss*, *ich will, er will*. But *ich möchte, er möchte*."] },
       ],
       ru: [
         { title: "Два немецких «вы»", text: ["Вежливо, даже к одному человеку: *Sie machen*. Форма та же, что у «они».", "К друзьям, когда их несколько: *ihr macht*."] },
-        { title: "Когда меняется гласная", text: ["Только с du и er: *ich fahre, du fährst, er fährt*. По-русски так меняется согласная: могу, можешь.", "Так же *nehme, nimmst, nimmt* и *sehe, siehst, sieht*."] },
+        { title: "Когда меняется сам глагол", text: ["Другая гласная, только с du и er: *ich fahre, du fährst, er fährt*. По-русски так меняется согласная: могу, можешь.", "Так же *nehme, nimmst, nimmt* и *sehe, siehst, sieht*.", "После -t и -d появляется e: *du arbeitest, er arbeitet*."] },
         { title: "Когда окончания нет", text: ["*ich kann, er kann*, *ich muss, er muss*, *ich will, er will*. Но *ich möchte, er möchte*."] },
       ],
     },
@@ -115,10 +115,10 @@ export const PAGES: Page[] = [
       ["Ich hatte gegessen", b("I had eaten", "я уже поел"), "Plusquamperfekt"], ["Ich habe gegessen", b("I ate", "я ел, я поел"), "Perfekt"], ["Ich war satt", b("I was full", "я был сыт"), "Präteritum"],
       ["Ich esse", b("I am eating", "я ем"), "Präsens"], ["Ich werde essen", b("I will eat", "я буду есть, я поем"), "Futur"],
     ] } }],
-    lead: b("Perfekt and Präteritum are the same time. Which one you take depends on the verb.", "По-немецки нет пары «ел» и «поел». Perfekt подходит для обоих."),
+    lead: b("Perfekt and Präteritum are the same time. Which one you use depends on the verb.", "По-немецки нет пары «ел» и «поел». Perfekt подходит для обоих."),
     folds: {
       en: [
-        { title: "Perfekt or Präteritum", text: ["With sein, haben and modal verbs take the Präteritum: *ich war, ich hatte, ich konnte*.", "With other verbs take the Perfekt when you talk or write to friends: *ich habe gemacht*."] },
+        { title: "Perfekt or Präteritum", text: ["With sein, haben and modal verbs use the Präteritum: *ich war, ich hatte, ich konnte*.", "With other verbs use the Perfekt when you talk or write to friends: *ich habe gemacht*."] },
         { title: "When the Präsens is enough", text: ["For plans: *Morgen fahre ich nach Jena.*", "For what started earlier and still goes on: *Ich wohne seit fünf Jahren hier.* I have lived here for five years."] },
         { title: "What was earlier", text: ["*Nachdem ich gegessen hatte, bin ich ins Bett gegangen.* After I had eaten, I went to bed.", "Earlier than something else in the past: Plusquamperfekt."] },
       ],
@@ -138,13 +138,13 @@ export const PAGES: Page[] = [
     lead: b("sein for going somewhere and for a new state, haben for almost everything else.", "По-русски одно слово, по-немецки два. sein для движения куда-то и нового состояния, haben почти для всего остального."),
     folds: {
       en: [
-        { title: "How to build gemacht", pairs: [["*ge*mach*t*", "machen"], ["*ge*schrieb*en*", "schreiben"], ["ein*ge*kauf*t*", "einkaufen"], ["besuch*t*", "besuchen"], ["studier*t*", "studieren"]], text: ["No ge: verbs with -ieren and with be-, ver-, er-, ent-, emp-, zer-, ge-."] },
+        { title: "How to build gemacht", pairs: [["*ge*mach*t*", "machen"], ["*ge*schrieb*en*", "schreiben"], ["ein*ge*kauf*t*", "einkaufen"], ["besuch*t*", "besuchen"], ["studier*t*", "studieren"]], text: ["No extra ge: verbs with -ieren and with be-, ver-, er-, ent-, emp-, zer-, ge-."] },
         { title: "Easy to get wrong", text: ["With sich it is haben: *Ich habe mich erkältet.*", "Beginning and ending too: *Der Film hat angefangen.*", "“I was” is usually not in the Perfekt: *Ich war in Berlin.*"] },
         { title: "Also with sein", text: ["*ist gewesen* was, *ist passiert* happened, *ist geworden* became."] },
       ],
       ru: [
         { title: "Где мешает русский", text: ["«-ся» не значит sein: *Ich habe mich erkältet*, я простудился.", "«Начался» тоже с haben: *Der Film hat angefangen.*", "«Я был» обычно без Perfekt: *Ich war in Berlin.*"] },
-        { title: "Как построить gemacht", pairs: [["*ge*mach*t*", "делать"], ["*ge*schrieb*en*", "писать"], ["ein*ge*kauf*t*", "делать покупки"], ["besuch*t*", "навещать"], ["studier*t*", "учиться в вузе"]], text: ["Без ge: глаголы на -ieren и с приставками be-, ver-, er-, ent-, emp-, zer-, ge-."] },
+        { title: "Как построить gemacht", pairs: [["*ge*mach*t*", "делать"], ["*ge*schrieb*en*", "писать"], ["ein*ge*kauf*t*", "делать покупки"], ["besuch*t*", "навещать"], ["studier*t*", "учиться в вузе"]], text: ["Без лишнего ge: глаголы на -ieren и с приставками be-, ver-, er-, ent-, emp-, zer-, ge-."] },
         { title: "Ещё с sein", text: ["*ist gewesen* был, *ist passiert* случилось, *ist geworden* стал."] },
       ],
     },
@@ -155,17 +155,17 @@ export const PAGES: Page[] = [
       [["war", b("was", "был")], ["w*ä*re", b("*would* be", "был *бы*")]], [["hatte", b("had", "имел")], ["h*ä*tte", b("*would* have", "имел *бы*")]], [["konnte", b("was able to", "мог")], ["k*ö*nnte", b("*could*", "мог *бы*")]],
       [null, ["w*ü*rde kommen", b("*would* come, and so with most verbs", "пришёл *бы*, и так почти все глаголы")]],
     ] } }],
-    lead: b("Take the past and add two dots. war also gets an -e.", "По-русски к прошедшему времени добавляют «бы». По-немецки две точки, а у war ещё и -e."),
+    lead: b("These verbs take the past and add two dots. war also gets an -e.", "По-русски к прошедшему времени добавляют «бы». По-немецки у этих глаголов две точки, а у war ещё и -e."),
     folds: {
       en: [
         { title: "If", text: ["*Wenn ich Zeit hätte, würde ich kommen.* If I had time, I would come.", "German uses this form in both parts."] },
         { title: "Asking politely", text: ["*Ich will einen Termin* sounds harsh.", "*Ich möchte einen Termin* or *Ich hätte gern einen Termin*: I would like an appointment.", "*Könnte ich bitte einen Termin bekommen?* Could I have an appointment, please?"] },
-        { title: "Giving advice", text: ["*Du solltest mehr schlafen.* You should sleep more. sollen gets no dots."] },
+        { title: "Giving advice", text: ["*Du solltest mehr schlafen.* You should sleep more. sollen and wollen get no dots."] },
       ],
       ru: [
         { title: "Если бы", text: ["*Wenn ich Zeit hätte, würde ich kommen.* Если бы у меня было время, я бы пришёл.", "Как и «бы», эта форма стоит в обеих частях."] },
         { title: "Просить вежливо", text: ["*Ich will einen Termin*, я хочу. Звучит резко.", "*Ich möchte einen Termin* или *Ich hätte gern einen Termin*, я хотел бы.", "*Könnte ich bitte einen Termin bekommen?* Можно записаться на приём?"] },
-        { title: "Дать совет", text: ["*Du solltest mehr schlafen.* Тебе стоило бы больше спать. У sollen точек нет."] },
+        { title: "Дать совет", text: ["*Du solltest mehr schlafen.* Тебе стоило бы больше спать. У sollen и wollen точек нет."] },
       ],
     },
   },
@@ -175,10 +175,10 @@ export const PAGES: Page[] = [
       left: [["Ich", b("I", "я")], ["*muss*", b("must", "должен")], ["heute", b("today", "сегодня")], ["arbeiten", b("work", "работать")]],
       right: [["weil", b("because", "потому что")], ["ich", b("I", "я")], null, ["heute", b("today", "сегодня")], ["arbeiten", b("work", "работать")], ["*muss*", b("must", "должен")]],
     } }],
-    lead: b("In a statement the verb stands second. After weil it goes to the very end.", "По-русски слова можно переставлять. В обычной немецкой фразе глагол второй, а после weil последний."),
+    lead: b("In a statement the verb comes second. After weil it goes to the very end.", "По-русски слова можно переставлять. В обычной немецкой фразе глагол второй, а после weil последний."),
     folds: {
       en: [
-        { title: "Not always ich first", text: ["Another word can stand first, but the verb stays second: *Am Montag arbeite ich.*", "A wenn part at the start counts as the first place: *Wenn ich Zeit habe, rufe ich dich an.*"] },
+        { title: "Not always ich first", text: ["Another part can come first, but the verb stays second: *Am Montag arbeite ich.*", "A wenn part at the start counts as the first place: *Wenn ich Zeit habe, rufe ich dich an.*"] },
         { title: "The same as after weil", text: ["*dass* that, *ob* whether, *wenn* if, when, *obwohl* although, *bevor* before, *damit* so that.", "Separable verbs join up again: *ich stehe auf*, but *wenn ich aufstehe*."] },
       ],
       ru: [
@@ -190,7 +190,7 @@ export const PAGES: Page[] = [
   {
     id: "connectors", topic: "connectors", title: b("Connecting sentences", "Слова-связки"),
     views: [{ scheme: { kind: "columns", columns: [
-      { words: ["deshalb", "*bin*", "ich", "krank"], meaning: b("that is why", "поэтому"), same: [["trotzdem", b("still, anyway", "всё равно")], ["außerdem", b("also", "кроме того")], ["dann", b("then", "потом")]] },
+      { words: ["deshalb", "*bin*", "ich", "krank"], meaning: b("that is why", "поэтому"), same: [["trotzdem", b("still, anyway", "всё равно")], ["außerdem", b("besides", "кроме того")], ["dann", b("then", "потом")]] },
       { words: ["denn", "ich", "*bin*", "krank"], meaning: b("because", "так как"), same: [["und", b("and", "и, а")], ["aber", b("but", "но, а")], ["sondern", b("but, after “not”", "а, после «не»")], ["oder", b("or", "или")]] },
       { words: ["weil", "ich", "krank", "*bin*"], meaning: b("because", "потому что"), same: [["dass", b("that", "что")], ["wenn", b("if, when", "если, когда")], ["obwohl", b("although", "хотя")], ["damit", b("so that", "чтобы (цель)")]] },
     ] } }],
@@ -217,11 +217,11 @@ export const PAGES: Page[] = [
     lead: b("The noun before it gives the gender, the verb after it gives the case. The verb goes to the end.", "Как «который»: род от слова впереди, падеж от глагола. Но глагол уходит в конец."),
     folds: {
       en: [
-        { title: "Prepositions and “whose”", text: ["The preposition goes in front: *das Haus, in dem ich wohne*, the house I live in.", "“Whose” is *deren* after die and the plural, *dessen* after der and das: *die Frau, deren Sohn hier wohnt*."] },
+        { title: "Prepositions and “whose”", text: ["The preposition goes in front and gives the case: *das Haus, in dem ich wohne*, the house I live in.", "“Whose” is *deren* after die and the plural, *dessen* after der and das: *die Frau, deren Sohn hier wohnt*."] },
         { title: "It cannot be left out", text: ["“The man I know” is always *der Mann, den ich kenne*, and there is always a comma."] },
       ],
       ru: [
-        { title: "Предлог и «чей»", text: ["Предлог впереди, как по-русски: *das Haus, in dem ich wohne*, дом, в котором я живу.", "«Сын которой» наоборот, сначала *deren*: *die Frau, deren Sohn hier wohnt*. Для der и das это *dessen*.", "Род бери у немецкого слова: ребёнок мужского рода, а *das Kind* среднего."] },
+        { title: "Предлог и «чей»", text: ["Предлог впереди, и падеж от него, как по-русски: *das Haus, in dem ich wohne*, дом, в котором я живу.", "«Сын которой» наоборот, сначала *deren*: *die Frau, deren Sohn hier wohnt*. Для der и das это *dessen*.", "Род бери у немецкого слова: ребёнок мужского рода, а *das Kind* среднего."] },
       ],
     },
   },
@@ -235,7 +235,7 @@ export const PAGES: Page[] = [
     lead: b("The end of the word often tells you the gender.", "Как в русском, род часто видно по концу слова. Но он бывает другим: девочка, а das Mädchen."),
     folds: {
       en: [
-        { title: "In a long word the end decides", text: ["*das Haus* and *die Tür* together are *die Haustür*, the front door."] },
+        { title: "The last part of a long word decides", text: ["*das Haus* and *die Tür* together are *die Haustür*, the front door."] },
         { title: "More hints", text: ["Days, months and seasons: *der Montag, der Januar, der Sommer*.", "Verbs used as nouns: *das Essen*, food.", "Words ending in -e are mostly die: *die Lampe*. Words for men are not: *der Kollege*.", "-er means der for jobs. Other words differ: *die Mutter*, *das Fenster*.", "Where nothing helps, learn the word with its article."] },
       ],
       ru: [
@@ -248,20 +248,20 @@ export const PAGES: Page[] = [
   {
     id: "cases", topic: "cases", title: b("The cases", "Падежи"),
     views: [{
-      scheme: { kind: "cases", heads: [["Nominativ", b("who?", "кто? что?")], ["Akkusativ", b("whom?", "кого? что?")], ["Dativ", b("to whom?", "кому?")]], rows: [
+      scheme: { kind: "cases", heads: [["Nominativ", b("who? what?", "кто? что?")], ["Akkusativ", b("whom? what?", "кого? что?")], ["Dativ", b("to whom?", "кому?")]], rows: [
         { of: "der", cells: ["der Mann", "*den* Mann", "*dem* Mann"] }, { of: "die", cells: ["die Frau", "die Frau", "*der* Frau"] }, { of: "das", cells: ["das Kind", "das Kind", "*dem* Kind"] }, { of: "topic", cells: ["die Leute", "die Leute", "*den* Leuten"] },
       ] },
       examples: [["*der:Der Mann* gibt *die:der Frau* *der:den Ball*.", b("*der:The man* gives *die:the woman* *der:the ball*.", "*der:Мужчина* даёт *die:женщине* *der:мяч*.")]],
-      note: b("English shows this with the order of the words, German with the article.", "Вопросы те же, что в русском. Но меняется артикль, а не само слово."),
+      note: b("English shows this with word order, German with the article.", "Вопросы те же, что в русском. Но меняется артикль, а не само слово."),
     }],
     folds: {
       en: [
         { title: "Verbs with the Dativ", text: ["*helfen, danken, gehören, gefallen, schmecken, antworten, gratulieren*: *Ich helfe dir.*"] },
-        { title: "When the noun changes too", text: ["Some nouns with der add -n or -en: *den Kollegen, dem Studenten*.", "In the Dativ plural the noun gets an -n, unless it ends in -n or -s: *mit den Kindern*, but *mit den Autos*."] },
+        { title: "When the noun changes too", text: ["Some nouns with der add -n or -en, except in the Nominativ: *den Kollegen, dem Studenten*.", "In the Dativ plural the noun gets an -n, unless its plural ends in -n or -s: *mit den Kindern*, but *mit den Autos*."] },
       ],
       ru: [
         { title: "Где падеж другой", text: ["Звоню *тебе*, но *Ich rufe dich an.*", "Благодарю *тебя*, но *Ich danke dir.*", "Поздравляю *тебя*, но *Ich gratuliere dir.*", "У меня нет *времени*, но *Ich habe keine Zeit.*"] },
-        { title: "Когда меняется и слово", text: ["Некоторые слова с der получают -n или -en: *den Kollegen, dem Studenten*.", "В Dativ множественного числа тоже -n, если слово не кончается на -n или -s: *mit den Kindern*, но *mit den Autos*."] },
+        { title: "Когда меняется и слово", text: ["Некоторые слова с der получают -n или -en везде, кроме Nominativ: *den Kollegen, dem Studenten*.", "В Dativ множественного числа тоже -n, если форма множественного числа не кончается на -n или -s: *mit den Kindern*, но *mit den Autos*."] },
       ],
     },
   },
@@ -297,11 +297,11 @@ export const PAGES: Page[] = [
     folds: {
       en: [
         { title: "No ending", text: ["After sein, werden, bleiben: *Das Fenster ist neu.*"] },
-        { title: "Without an article", text: ["The adjective takes the ending of der, die, das: *kalter Kaffee*, *kaltes Wasser*, *mit kaltem Wasser*."] },
+        { title: "Without an article", text: ["The adjective takes the ending of der, die, das: *kalter Kaffee*, *kaltes Wasser*, *neue Schuhe*, *mit kaltem Wasser*."] },
       ],
       ru: [
         { title: "Где мешает русский", text: ["По-русски окно *новое*. По-немецки после sein окончания нет: *Das Fenster ist neu.*", "Род бери у немецкого слова: дом мужского рода, а *ein neues Haus* среднего."] },
-        { title: "Без артикля", text: ["Прилагательное берёт окончание от der, die, das: *kalter Kaffee*, *kaltes Wasser*, *mit kaltem Wasser*."] },
+        { title: "Без артикля", text: ["Прилагательное берёт окончание от der, die, das: *kalter Kaffee*, *kaltes Wasser*, *neue Schuhe*, *mit kaltem Wasser*."] },
       ],
     },
   },
@@ -313,7 +313,7 @@ export const PAGES: Page[] = [
         preps(b("The same", "Тот же"), "The preposition is as in English. You can translate it word for word.", `
           sprechen *mit* | speak *with* | Dativ
           anfangen *mit* | start *with* | Dativ
-          gehören *zu* | belong *to* | Dativ
+          vergleichen *mit* | compare *with* | Dativ
           danken *für* | thank *for* | Akk.
           kämpfen *gegen* | fight *against* | Akk.`),
         preps(b("Different", "Другой"), "Not the preposition you expect. Learn it together with the verb.", `
@@ -323,11 +323,11 @@ export const PAGES: Page[] = [
           teilnehmen *an* | take part *in* | Dativ
           Angst haben *vor* | be afraid *of* | Dativ`),
         preps(b("None", "Без него"), "English has no preposition here, German needs one.", `
-          antworten *auf* | answer | Akk.
+          antworten *auf* | answer (an email) | Akk.
           sich erinnern *an* | remember | Akk.
           sich entscheiden *für* | choose | Akk.
           telefonieren *mit* | phone | Dativ
-          sich treffen *mit* | meet | Dativ`),
+          sich treffen *mit* | meet (a friend) | Dativ`),
       ],
       ru: [
         preps(b("The same", "Тот же"), "Предлог как в русском. Его можно переводить слово в слово.", `
@@ -352,7 +352,7 @@ export const PAGES: Page[] = [
     },
     folds: {
       en: [
-        { title: "About what? About whom?", text: ["A thing is one word: *Worüber sprecht ihr?* What are you talking about? *Darüber*, about that.", "A person is two: *Über wen sprecht ihr?* Who are you talking about? *Über ihn*, about him."] },
+        { title: "About what? About whom?", text: ["For a thing, one word: *Worüber sprecht ihr?* What are you talking about? *Darüber*, about that.", "For a person, two: *Über wen sprecht ihr?* Who are you talking about? *Über ihn*, about him."] },
         { title: "sich freuen: auf or über", text: ["What is still to come: *Ich freue mich auf den Urlaub*, I am looking forward to the holiday.", "What is already there: *Ich freue mich über das Geschenk*, I am happy about the present."] },
       ],
       ru: [
