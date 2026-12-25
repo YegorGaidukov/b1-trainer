@@ -1,7 +1,7 @@
 import "fake-indexeddb/auto";
 import { describe, expect, it } from "vitest";
 import { TOPICS, WORDS, wordById } from "../src/content";
-import { acceptedForms, bringForward, grammarSession, meanings, nextTopic, SESSION } from "../src/lib/practice";
+import { acceptedForms, bringForward, grammarSession, meanings, nextTopic, OLDER, SESSION } from "../src/lib/practice";
 import { emptyDay, emptyState, exportBackup } from "../src/lib/state";
 import { loadKey, loadState, saveKey, saveState } from "../src/lib/store";
 import { dayKey } from "../src/lib/dates";
@@ -24,10 +24,30 @@ describe("grammar practice", () => {
   it("asks 20 different exercises and starts with the ones not yet known", () => {
     const s = emptyState(), t = TOPICS[0];
     t.exercises.slice(0, 15).forEach((e) => (s.exercises[e.id] = { right: 1, wrong: 0, last: 1 }));
-    const list = grammarSession(s, t, TOPICS);
-    expect(list.length).toBe(SESSION);
-    expect(new Set(list.map((e) => e.id)).size).toBe(SESSION);
-    expect(new Set(list.slice(0, 5).map((e) => e.id))).toEqual(new Set(t.exercises.slice(15).map((e) => e.id)));
+    const ids = grammarSession(s, t, TOPICS).map((e) => e.id);
+    expect(ids.length).toBe(SESSION);
+    expect(new Set(ids).size).toBe(SESSION);
+    expect(ids).toEqual(expect.arrayContaining(t.exercises.slice(15).map((e) => e.id)));
+  });
+  it("brings new sentences when a topic is repeated, and also the missed ones", () => {
+    const s = emptyState(), t = TOPICS[0], first = grammarSession(s, t, TOPICS);
+    first.forEach((e, i) => (s.exercises[e.id] = { right: i < 9 ? 1 : 0, wrong: i < 9 ? 0 : 1, last: 1 }));
+    const second = grammarSession(s, t, TOPICS);
+    expect(second.filter((e) => !first.includes(e))).toHaveLength(10);
+    expect(second.filter((e) => first.indexOf(e) >= 9).length).toBeGreaterThanOrEqual(8);
+  });
+  it("mixes in topics that were practised before, but not those only seen in the starting test", () => {
+    const s = emptyState(), [a, b, c] = TOPICS;
+    for (const t of TOPICS) for (const e of t.exercises.slice(0, 2)) s.exercises[e.id] = { right: 0, wrong: 1, last: 1 };
+    expect(grammarSession(s, b, TOPICS).every((e) => e.topic === b.id)).toBe(true);
+    s.topicsDone[a.id] = 1;
+    const list = grammarSession(s, c, TOPICS), older = list.filter((e) => e.topic !== c.id);
+    expect(list).toHaveLength(SESSION);
+    expect(new Set(list).size).toBe(SESSION);
+    expect(older).toHaveLength(OLDER);
+    expect(older.every((e) => e.topic === a.id)).toBe(true);
+    expect(older).toEqual(expect.arrayContaining(a.exercises.slice(0, 2)));
+    expect(list.slice(0, 4).every((e) => e.topic === c.id)).toBe(true);
   });
   it("brings back the topic with most mistakes in a text and ignores topics without exercises", () => {
     const s = emptyState();
@@ -78,6 +98,15 @@ describe("a day's words", () => {
     ids.slice(0, 150).forEach((id) => (s.cards[id] = { ...newCard(now), due: now.getTime() - 1000, reps: 1, stability: 3, difficulty: 5, state: 2, last: now.getTime() - 5 * 86_400_000 }));
     expect(answer(s, now)).toBe(60);
     expect(wordQueue(s, ids, now)).toEqual([]);
+  });
+  it("asks for a noun with its article the day after it was recognised, however easy that was", () => {
+    const s = emptyState(), day1 = new Date("2027-01-04T21:00:00"), day2 = new Date("2027-01-05T07:00:00"), noun = "w:die Miete", verb = "w:kündigen";
+    for (const id of [noun, verb]) s.cards[id] = review(newCard(day1), "easy", day1);
+    const due = (now: Date) => wordQueue(s, [noun, verb], now).map((q) => q.id);
+    expect(due(new Date("2027-01-04T22:00:00"))).toEqual([]);
+    expect(due(day2)).toEqual([noun]);
+    s.cards[noun] = review(s.cards[noun], "easy", day2);
+    expect(due(new Date("2027-01-06T07:00:00"))).toEqual([]);
   });
   it("is due from midnight, not from the hour of the last review", () => {
     const c = review(newCard(new Date("2027-01-04T21:00:00")), "again", new Date("2027-01-04T21:00:00"));

@@ -79,7 +79,7 @@ describe("more words", () => {
   });
   it("start with the rest of the pile, and end with the shakiest words", () => {
     const s = emptyState(), day = 86_400_000;
-    const card = (due: number, stability: number) => ({ ...newCard(now), due, stability, difficulty: 5, reps: 1, state: 2, last: now.getTime() - 3 * day });
+    const card = (due: number, stability: number) => ({ ...newCard(now), due, stability, difficulty: 5, reps: 2, state: 2, last: now.getTime() - 3 * day });
     CARD_ORDER.forEach((id, i) => { s.cards[id] = card(now.getTime() + day, 1000 - i); });
     expect(moreWords(s, CARD_ORDER, now)[0].id).toBe(CARD_ORDER.at(-1));
     s.cards[CARD_ORDER[3]].due = now.getTime() - 1;

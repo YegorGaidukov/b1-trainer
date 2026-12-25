@@ -44,6 +44,8 @@ export interface State {
   /** `lang` is missing in copies saved before there was a choice. It means English. `limit` is dollars a month for Claude. `mephi`: whether he moves, missing as long as the phone decides. */
   settings: { lang?: Lang; limit?: number; mephi?: boolean; examDate: string | null; place: string; registerBy: string | null; registered: boolean; minutes: 60 | 90 | 120; startedOn: string | null };
   cards: Record<string, SrsCard>;
+  /** Per card of Zeiten: how many persons were right, which decides who is asked next. Missing in copies saved before it was kept. */
+  turns?: Record<string, number>;
   mistakes: Record<string, MistakeCard>;
   exercises: Record<string, ExResult>;
   topicsDone: Record<string, number>;

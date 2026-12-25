@@ -125,6 +125,7 @@ svg { display: block; flex: none; }
 .gap b.fixed, .word-card .gap b.fixed { background: var(--black); color: var(--on-black); }
 .blank { display: inline-block; width: 3.4em; height: 1em; margin: 0 2px; border-radius: var(--r-mark); background: var(--topic); vertical-align: -0.16em; }
 .hint { font-size: var(--lead); color: var(--soft); }
+.nudge { min-height: 1.5em; padding: 14px var(--side) 0; }
 q { font-weight: 500; }
 
 /* A word keeps its size and place from the question to the answer. Only the colour of its article comes up behind it. */

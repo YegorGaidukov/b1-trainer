@@ -2,7 +2,8 @@ import { useMemo, useState } from "preact/hooks";
 import { TOPICS, type Exercise, type GrammarTopic } from "../content";
 import { checkAnswer, type Verdict } from "../lib/answer";
 import { grammarSession, mastery, nextTopic, shuffle } from "../lib/practice";
-import { announce, AnswerField, Button, FitWord, Gap, Option, Options, Outcome, Report, Session, useAnswer } from "./parts";
+import { slipOf } from "../lib/slips";
+import { announce, AnswerField, Button, FitWord, Gap, Option, Options, Outcome, Report, Session, SlipText, useAnswer } from "./parts";
 import { tr } from "../lib/lang";
 import { t } from "../text";
 import type { Given } from "../lib/journal";
@@ -25,7 +26,7 @@ export function Rules({ topic }: { topic: GrammarTopic }) {
 }
 
 /** A session that was left halfway, so that a swipe by accident loses nothing. Kept until the app is closed or the day ends. */
-let paused: { topic: GrammarTopic; list: Exercise[]; at: number; score: number; day: string } | null = null;
+let paused: { topic: GrammarTopic; list: Exercise[]; at: number; score: number; own: number; day: string } | null = null;
 
 export function Grammar() {
   const { state, today } = useLive();
@@ -34,6 +35,8 @@ export function Grammar() {
   const [list, setList] = useState<Exercise[] | null>(null);
   const [at, setAt] = useState(0);
   const [score, setScore] = useState(0);
+  // Right answers in the topic itself. Only these decide whether it is done.
+  const [own, setOwn] = useState(0);
 
   const left = paused?.topic === topic && paused.at > 0 ? paused : null;
   if (!list) return (
@@ -45,36 +48,37 @@ export function Grammar() {
           <ul class="list">{TOPICS.map((x) => <li key={x.id}><button type="button" aria-current={x === topic} onClick={() => { setTopic(x); window.scrollTo(0, 0); }}><span>{tr(x.title)}</span><span class="small">{t().grammar.mastery(Math.round(mastery(state, x) * x.exercises.length), x.exercises.length)}</span></button></li>)}</ul>
         </details>
       </article>
-      <div class="foot"><Button forward onClick={() => { if (!left) paused = { topic, list: grammarSession(getLive().state, topic, TOPICS), at: 0, score: 0, day: today }; setList(paused!.list); setAt(paused!.at); setScore(paused!.score); window.scrollTo(0, 0); }}>{left ? t().grammar.goOn(left.at + 1) : t().grammar.start}</Button></div>
+      <div class="foot"><Button forward onClick={() => { if (!left) paused = { topic, list: grammarSession(getLive().state, topic, TOPICS), at: 0, score: 0, own: 0, day: today }; setList(paused!.list); setAt(paused!.at); setScore(paused!.score); setOwn(paused!.own); window.scrollTo(0, 0); }}>{left ? t().grammar.goOn(left.at + 1) : t().grammar.start}</Button></div>
     </Session>
   );
 
-  const e = list[at];
+  const e = list[at], passed = (n: number) => n >= list.filter((y) => y.topic === topic.id).length * 0.8;
   if (!e) return (
     <Session title={t().grammar.title} onClose={() => go("today")}>
-      <section class="card topic end"><FitWord as="h2" text={score >= list.length * 0.8 ? "Sehr gut" : "Weiter so"} />
-        <p class="lead">{t().grammar.end(score, list.length, score >= list.length * 0.8)}</p></section>
+      <section class="card topic end"><FitWord as="h2" text={passed(own) ? "Sehr gut" : "Weiter so"} />
+        <p class="lead">{t().grammar.end(score, list.length, passed(own))}</p></section>
       <div class="foot"><Button onClick={() => go("today")}>{t().backToToday}</Button></div>
     </Session>
   );
   const answered = (given: Given) => {
-    const total = score + (given.ok ? 1 : 0), last = at === list.length - 1;
+    const mine = own + (given.ok && e.topic === topic.id ? 1 : 0), last = at === list.length - 1;
     record(e, given);
-    update((s) => { log(s, { grammar: 1 }); if (last && total >= list.length * 0.8) s.topicsDone[topic.id] = Date.now(); });
-    paused = last ? null : { topic, list, at: at + 1, score: total, day: today };
+    update((s) => { log(s, { grammar: 1 }); if (last && passed(mine)) s.topicsDone[topic.id] = Date.now(); });
+    paused = last ? null : { topic, list, at: at + 1, score: score + (given.ok ? 1 : 0), own: mine, day: today };
   };
-  const next = (ok: boolean) => { setScore(score + (ok ? 1 : 0)); setAt(at + 1); window.scrollTo(0, 0); };
+  const next = (ok: boolean) => { setScore(score + (ok ? 1 : 0)); if (ok && e.topic === topic.id) setOwn(own + 1); setAt(at + 1); window.scrollTo(0, 0); };
   return (
-    <Session title={tr(topic.title)} done={at} total={list.length} onClose={() => go("today")}>
+    <Session title={e.topic === topic.id ? tr(topic.title) : t().grammar.older} done={at} total={list.length} onClose={() => go("today")}>
       <Question e={e} onAnswer={answered} onNext={next} rules={TOPICS.find((t) => t.id === e.topic)!} />
     </Session>
   );
 }
 
 export function Question({ e, onAnswer, onNext, rules }: { e: Exercise; onAnswer: (given: Given) => void; onNext: (ok: boolean) => void; rules?: GrammarTopic }) {
-  const { text, verdict, setText, settle } = useAnswer(e.id);
+  const { text, verdict, given, setText, settle } = useAnswer(e.id);
+  const slip = verdict && !verdict.ok && given ? slipOf(given.said, e.answers) : null;
   const options = useMemo(() => shuffle(e.options), [e]);
-  const answer = (v: Verdict, said?: string, skipped?: boolean) => { if (verdict) return; onAnswer(settle(v, said, skipped)); announce(`${v.ok ? t().right : t().notYet}. ${e.answers[0]}. ${tr(e.why)}`); };
+  const answer = (v: Verdict, said?: string, skipped?: boolean) => { if (verdict) return; const slip = v.ok || skipped ? null : slipOf(said ?? text, e.answers); onAnswer(settle({ ...v, slip: slip?.kind }, said, skipped)); announce(`${v.ok ? t().right : t().notYet}. ${e.answers[0]}. ${tr(e.why)}`); };
   const check = () => { if (text.trim()) answer(checkAnswer(text, e.answers)); };
   return <>
     <section key={e.id} class="ask appear">
@@ -83,7 +87,7 @@ export function Question({ e, onAnswer, onNext, rules }: { e: Exercise; onAnswer
     </section>
     <div key={`${e.id}${!!verdict}`} class="below appear">
       {verdict ? <>
-        <Outcome ok={verdict.ok} note={verdict.note ? t().grammar.note[verdict.note] : undefined} wrote={text.trim()} answer={e.answers[0]} why={tr(e.why)} />
+        <Outcome ok={verdict.ok} note={verdict.note ? t().grammar.note[verdict.note] : undefined} wrote={text.trim()} answer={e.answers[0]} why={tr(e.why)} slip={slip && <SlipText slip={slip} />} />
         <div class="aside">
           {!verdict.ok && rules && <details><summary>{t().grammar.rules}</summary><Rules topic={rules} /></details>}
           <p class="tools"><Report id={e.id} /></p>

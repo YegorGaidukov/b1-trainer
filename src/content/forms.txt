@@ -1,48 +1,49 @@
-# The verbs of the section Zeiten: infinitive | Präsens with ich, du, er, wir, ihr | Präteritum with ich | Perfekt with er | English
+# The verbs of the section Zeiten: infinitive | Präsens with ich, du, er, wir, ihr | Präteritum with ich | Perfekt with er | English | the rest of the sentence
+# The rest starts with the time word for the Perfekt and the Präteritum. It has to fit every person: "Er [ist] gestern zum Arzt [gegangen]." The Präsens leaves the time out.
 # The most useful verbs come first. "sie" always has the form of "wir", and every other form is made in src/lib/forms.ts.
 # + before a verb: it is also asked in the Plusquamperfekt and the Futur. A few verbs are enough to learn how these are made.
 # - instead of the Perfekt: people use the Präteritum. "hat / ist": both are right, the first is the one to learn.
-+ sein | bin bist ist sind seid | war | ist gewesen | to be
-+ haben | habe hast hat haben habt | hatte | hat gehabt | to have
-+ werden | werde wirst wird werden werdet | wurde | ist geworden | to become
-können | kann kannst kann können könnt | konnte | - | can, to be able to
-müssen | muss musst muss müssen müsst | musste | - | must, to have to
-+ gehen | gehe gehst geht gehen geht | ging | ist gegangen | to go
-+ kommen | komme kommst kommt kommen kommt | kam | ist gekommen | to come
-wollen | will willst will wollen wollt | wollte | - | to want
-+ machen | mache machst macht machen macht | machte | hat gemacht | to do, to make
-wissen | weiß weißt weiß wissen wisst | wusste | hat gewusst | to know a fact
-+ fahren | fahre fährst fährt fahren fahrt | fuhr | ist gefahren | to go by vehicle, to drive
-+ sehen | sehe siehst sieht sehen seht | sah | hat gesehen | to see
-geben | gebe gibst gibt geben gebt | gab | hat gegeben | to give
-+ nehmen | nehme nimmst nimmt nehmen nehmt | nahm | hat genommen | to take
-dürfen | darf darfst darf dürfen dürft | durfte | - | may, to be allowed to
-sollen | soll sollst soll sollen sollt | sollte | - | should, to be supposed to
-sprechen | spreche sprichst spricht sprechen sprecht | sprach | hat gesprochen | to speak
-finden | finde findest findet finden findet | fand | hat gefunden | to find
-+ essen | esse isst isst essen esst | aß | hat gegessen | to eat
-+ bleiben | bleibe bleibst bleibt bleiben bleibt | blieb | ist geblieben | to stay
-mögen | mag magst mag mögen mögt | mochte | - | to like
-lesen | lese liest liest lesen lest | las | hat gelesen | to read
-+ schreiben | schreibe schreibst schreibt schreiben schreibt | schrieb | hat geschrieben | to write
-arbeiten | arbeite arbeitest arbeitet arbeiten arbeitet | arbeitete | hat gearbeitet | to work
-schlafen | schlafe schläfst schläft schlafen schlaft | schlief | hat geschlafen | to sleep
-trinken | trinke trinkst trinkt trinken trinkt | trank | hat getrunken | to drink
-bringen | bringe bringst bringt bringen bringt | brachte | hat gebracht | to bring
-denken | denke denkst denkt denken denkt | dachte | hat gedacht | to think
-helfen | helfe hilfst hilft helfen helft | half | hat geholfen | to help
-treffen | treffe triffst trifft treffen trefft | traf | hat getroffen | to meet
-verstehen | verstehe verstehst versteht verstehen versteht | verstand | hat verstanden | to understand
-stehen | stehe stehst steht stehen steht | stand | hat / ist gestanden | to stand
-liegen | liege liegst liegt liegen liegt | lag | hat / ist gelegen | to lie, to be situated
-sitzen | sitze sitzt sitzt sitzen sitzt | saß | hat / ist gesessen | to sit
-laufen | laufe läufst läuft laufen lauft | lief | ist gelaufen | to run, to walk
-lassen | lasse lässt lässt lassen lasst | ließ | hat gelassen | to let, to leave
-halten | halte hältst hält halten haltet | hielt | hat gehalten | to hold, to stop
-tragen | trage trägst trägt tragen tragt | trug | hat getragen | to carry, to wear
-verlieren | verliere verlierst verliert verlieren verliert | verlor | hat verloren | to lose
-beginnen | beginne beginnst beginnt beginnen beginnt | begann | hat begonnen | to begin
-kennen | kenne kennst kennt kennen kennt | kannte | hat gekannt | to know a person or place
-rufen | rufe rufst ruft rufen ruft | rief | hat gerufen | to call, to shout
-tun | tue tust tut tun tut | tat | hat getan | to do
-heißen | heiße heißt heißt heißen heißt | hieß | hat geheißen | to be called
++ sein | bin bist ist sind seid | war | ist gewesen | to be | gestern in Berlin
++ haben | habe hast hat haben habt | hatte | hat gehabt | to have | gestern viel Zeit
++ werden | werde wirst wird werden werdet | wurde | ist geworden | to become | gestern schnell müde
+können | kann kannst kann können könnt | konnte | - | can, to be able to | früher gut schwimmen
+müssen | muss musst muss müssen müsst | musste | - | must, to have to | gestern früh aufstehen
++ gehen | gehe gehst geht gehen geht | ging | ist gegangen | to go | gestern zum Arzt
++ kommen | komme kommst kommt kommen kommt | kam | ist gekommen | to come | gestern zu spät
+wollen | will willst will wollen wollt | wollte | - | to want | gestern ins Kino gehen
++ machen | mache machst macht machen macht | machte | hat gemacht | to do, to make | gestern eine Pause
+wissen | weiß weißt weiß wissen wisst | wusste | hat gewusst | to know a fact | gestern die Antwort
++ fahren | fahre fährst fährt fahren fahrt | fuhr | ist gefahren | to go by vehicle, to drive | gestern mit dem Bus
++ sehen | sehe siehst sieht sehen seht | sah | hat gesehen | to see | gestern einen Film
+geben | gebe gibst gibt geben gebt | gab | hat gegeben | to give | gestern dem Hund Wasser
++ nehmen | nehme nimmst nimmt nehmen nehmt | nahm | hat genommen | to take | gestern den Bus
+dürfen | darf darfst darf dürfen dürft | durfte | - | may, to be allowed to | gestern länger schlafen
+sollen | soll sollst soll sollen sollt | sollte | - | should, to be supposed to | gestern zu Hause bleiben
+sprechen | spreche sprichst spricht sprechen sprecht | sprach | hat gesprochen | to speak | gestern mit dem Chef
+finden | finde findest findet finden findet | fand | hat gefunden | to find | gestern den Schlüssel
++ essen | esse isst isst essen esst | aß | hat gegessen | to eat | gestern eine Pizza
++ bleiben | bleibe bleibst bleibt bleiben bleibt | blieb | ist geblieben | to stay | gestern zu Hause
+mögen | mag magst mag mögen mögt | mochte | - | to like | früher keinen Kaffee
+lesen | lese liest liest lesen lest | las | hat gelesen | to read | gestern ein Buch
++ schreiben | schreibe schreibst schreibt schreiben schreibt | schrieb | hat geschrieben | to write | gestern eine E-Mail
+arbeiten | arbeite arbeitest arbeitet arbeiten arbeitet | arbeitete | hat gearbeitet | to work | gestern bis sechs Uhr
+schlafen | schlafe schläfst schläft schlafen schlaft | schlief | hat geschlafen | to sleep | gestern sehr gut
+trinken | trinke trinkst trinkt trinken trinkt | trank | hat getrunken | to drink | gestern viel Wasser
+bringen | bringe bringst bringt bringen bringt | brachte | hat gebracht | to bring | gestern das Kind zur Schule
+denken | denke denkst denkt denken denkt | dachte | hat gedacht | to think | gestern an die Prüfung
+helfen | helfe hilfst hilft helfen helft | half | hat geholfen | to help | gestern dem Nachbarn
+treffen | treffe triffst trifft treffen trefft | traf | hat getroffen | to meet | gestern einen Freund
+verstehen | verstehe verstehst versteht verstehen versteht | verstand | hat verstanden | to understand | gestern kein Wort
+stehen | stehe stehst steht stehen steht | stand | hat / ist gestanden | to stand | gestern im Stau
+liegen | liege liegst liegt liegen liegt | lag | hat / ist gelegen | to lie, to be situated | gestern im Bett
+sitzen | sitze sitzt sitzt sitzen sitzt | saß | hat / ist gesessen | to sit | gestern auf dem Sofa
+laufen | laufe läufst läuft laufen lauft | lief | ist gelaufen | to run, to walk | gestern durch den Park
+lassen | lasse lässt lässt lassen lasst | ließ | hat gelassen | to let, to leave | gestern das Auto zu Hause
+halten | halte hältst hält halten haltet | hielt | hat gehalten | to hold, to stop | gestern an der Ampel
+tragen | trage trägst trägt tragen tragt | trug | hat getragen | to carry, to wear | gestern eine warme Jacke
+verlieren | verliere verlierst verliert verlieren verliert | verlor | hat verloren | to lose | gestern das Spiel
+beginnen | beginne beginnst beginnt beginnen beginnt | begann | hat begonnen | to begin | gestern mit der Arbeit
+kennen | kenne kennst kennt kennen kennt | kannte | hat gekannt | to know a person or place | früher alle Nachbarn
+rufen | rufe rufst ruft rufen ruft | rief | hat gerufen | to call, to shout | gestern die Polizei
+tun | tue tust tut tun tut | tat | hat getan | to do | früher alles für die Familie
+heißen | heiße heißt heißt heißen heißt | hieß | hat geheißen | to be called | früher Müller

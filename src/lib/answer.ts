@@ -1,5 +1,5 @@
 export type AnswerNote = null | "article" | "capital" | "umlaut" | "close" | "whole";
-export interface Verdict { ok: boolean; note: AnswerNote }
+export interface Verdict { ok: boolean; note: AnswerNote; /** Only for the learning log. */ slip?: "person" | "order" }
 
 const clean = (s: string) =>
   s.normalize("NFC").replace(/[\u2018\u2019\u02BC\u0060\u00B4]/g, "'").replace(/\s+/g, " ").trim().replace(/[.!?,;]+$/, "").trim();

@@ -23,11 +23,25 @@ export function nextTopic(s: State, topics: GrammarTopic[]): GrammarTopic {
 }
 
 export const SESSION = 20;
-/** Exercises still open in this topic first, then missed ones from other topics already met, then repeats. */
+/** So many exercises of a session come from topics that were practised before. */
+export const OLDER = 6;
+/** So many missed ones at most, as long as there is something else, so that a repeated topic also brings new sentences. */
+const MISSED = 8, MISSED_OLDER = 4;
+/** Practised, and not only asked in the starting test, which has two exercises for each topic. */
+const met = (s: State, t: GrammarTopic) => !!s.topicsDone[t.id] || t.exercises.filter((e) => s.exercises[e.id]).length > 2;
+/** Missed and new exercises of this topic, and between them some from older topics: missed ones, new ones, then those not seen for longest. */
 export function grammarSession(s: State, topic: GrammarTopic, topics: GrammarTopic[], random?: () => number): Exercise[] {
-  const mine = shuffle(topic.exercises, random);
-  const missed = shuffle(topics.filter((t) => t !== topic).flatMap((t) => t.exercises).filter((e) => { const r = s.exercises[e.id]; return r && r.wrong >= r.right; }), random);
-  return [...mine.filter((e) => open(s, e)), ...missed, ...mine.filter((e) => !open(s, e))].slice(0, SESSION);
+  const pick = (list: Exercise[], most: number) => {
+    const all = shuffle(list, random), missed = all.filter((e) => s.exercises[e.id] && open(s, e));
+    const others = all.filter((e) => !missed.includes(e)).sort((a, b) => (s.exercises[a.id]?.last ?? 0) - (s.exercises[b.id]?.last ?? 0));
+    const fresh = others.filter((e) => !s.exercises[e.id]), known = others.filter((e) => s.exercises[e.id]);
+    return [...missed.slice(0, most), ...fresh, ...missed.slice(most), ...known];
+  };
+  const older = pick(topics.filter((t) => t !== topic && met(s, t)).flatMap((t) => t.exercises), MISSED_OLDER).slice(0, OLDER);
+  const list = shuffle(pick(topic.exercises, MISSED).slice(0, SESSION - older.length), random);
+  // The topic itself comes first, then every third exercise is an older one.
+  older.forEach((e, i) => list.splice(4 + i * 3, 0, e));
+  return list;
 }
 
 /** The grammar topic with most mistakes in a text comes next, even if it was done before. */

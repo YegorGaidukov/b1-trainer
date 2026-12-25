@@ -5,7 +5,7 @@ import type { PartNo } from "./reading";
 import type { Grade } from "./types";
 
 /** What the learner did with one question. `s`: seconds until the answer, missing when the app was in the background meanwhile. */
-export interface Given { said: string; ok: boolean; note: AnswerNote; skipped: boolean; s?: number }
+export interface Given { said: string; ok: boolean; note: AnswerNote; skipped: boolean; s?: number; /** What the app could tell about a mistake, see slips.ts. */ slip?: "person" | "order" }
 
 /** One line of the learning log. Read by scripts/review.mjs. Without an upload nothing is recorded. */
 export type Entry =

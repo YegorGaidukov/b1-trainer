@@ -6,6 +6,7 @@ import { say, stopSaying, type Sound } from "../lib/speech";
 import type { Word } from "../content";
 import { articleRule } from "../lib/article";
 import { getLang, tr } from "../lib/lang";
+import type { Slip } from "../lib/slips";
 import { t } from "../text";
 import { MephiButton } from "./Mephi";
 import { ScreenName, update, useLive, type Screen } from "./store";
@@ -57,12 +58,13 @@ export const ArticleRule = ({ word }: { word: Word }) => {
   return rule ? <p class="article-rule">{tr(rule).split("*").map((x, i) => (i % 2 ? <b key={i} lang="de" class={/^(der|die|das)$/.test(x) ? x : undefined}>{x}</b> : x))}</p> : null;
 };
 
-/** The sentence of an exercise. The answer fades into the gap, and the lines are already long enough for it. */
-export const Gap = ({ before, after, answer, ok }: { before: string; after: string; answer: string; ok?: boolean }) => (
+/** The sentence of an exercise. The answers fade into the gaps, and the lines are already long enough for them. `parts`: text, gap, text, and so on. */
+export const Gaps = ({ parts, ok }: { parts: string[]; ok?: boolean }) => (
   <Swap on={ok !== undefined}
-    front={<h2 class="gap" lang="de">{before}<span class="blank" role="img" aria-label={t().gap} />{after}</h2>}
-    back={<h2 class="gap" lang="de">{before}<b class={ok === false ? "fixed" : ""}>{answer}</b>{after}</h2>} />
+    front={<h2 class="gap" lang="de">{parts.map((x, i) => (i % 2 ? <span key={i} class="blank" role="img" aria-label={t().gap} /> : x))}</h2>}
+    back={<h2 class="gap" lang="de">{parts.map((x, i) => (i % 2 ? <b key={i} class={ok === false ? "fixed" : ""}>{x}</b> : x))}</h2>} />
 );
+export const Gap = ({ before, after, answer, ok }: { before: string; after: string; answer: string; ok?: boolean }) => <Gaps parts={[before, answer, after]} ok={ok} />;
 
 /** What was answered to the exercise `id`. It is empty again as soon as the id changes, so the screen itself can stay. */
 export function useAnswer(id: string | number) {
@@ -134,11 +136,18 @@ export function Report({ id }: { id: string }) {
 export const Options = ({ children }: { children: ComponentChildren }) => <div class="card topic options">{children}</div>;
 export const Option = ({ text, lang, onClick }: { text: string; lang?: string; onClick: () => void }) => <button type="button" lang={lang} onClick={onClick}>{text}<Arrow size={26} /></button>;
 
+/** What exactly was wrong, where the app can tell. */
+export const SlipText = ({ slip }: { slip: Slip }) => {
+  const x = t().slip;
+  return <Marked text={slip.kind === "order" ? x.order : slip.want ? x.person(slip.said, slip.saidFor, slip.want, slip.wantFor) : x.look(slip.said, slip.saidFor, slip.wantFor)} />;
+};
+
 /** What came of an answer: the colour of the topic when it was right, black with the right answer when it was not. */
-export const Outcome = ({ ok, note, wrote, answer, why }: { ok: boolean; note?: string; wrote: string; answer: string; why: string }) => (
+export const Outcome = ({ ok, note, wrote, answer, why, slip }: { ok: boolean; note?: string; wrote: string; answer: string; why: string; /** Stands before the reason, because it is about this answer. */ slip?: ComponentChildren }) => (
   <section class={`card why ${ok ? "topic" : "black"}`}>
     <p class="result"><span>{ok ? note ?? t().right : <>{t().notYet}.{wrote && <> {t().youWrote} <q lang="de">{wrote}</q></>}</>}</span>{ok && <Check size={28} />}</p>
     {!ok && <p class="right-answer" lang="de">{answer}</p>}
+    {slip && <p>{slip}</p>}
     <p>{why}</p>
   </section>
 );

@@ -47,8 +47,16 @@ export const en = {
     fromText: "From your text", fromTextAsk: "You got this wrong in an email. What belongs in the gap?",
   },
 
+  /** What was wrong with a verb. German stands between stars. */
+  slip: {
+    person: (said: string, saidFor: string, want: string, wantFor: string) => `The right verb, but the wrong person: *${said}* goes with *${saidFor}*, and *${want}* with *${wantFor}*.`,
+    look: (said: string, saidFor: string, wantFor: string) => `Look at the person too: *${said}* goes with *${saidFor}*. Here you need the form for *${wantFor}*.`,
+    order: "The right words, but in the wrong order.",
+  },
+
   tenses: {
-    title: "Verb forms",
+    title: "Verb forms", isNew: "New. Read it now, and you will be asked for it soon.", two: "two gaps",
+    half: "There are two gaps, so type both words.",
     end: (right: number, total: number) => `${right} of ${total} right the first time. The others come back tomorrow.`,
     none: "You have practised every form today. They come back tomorrow.",
     practice: (n: number) => `Type it ${plural(n, "time")}`, writing: "Mephi is writing sentences for you.", skip: "Skip the rest",
@@ -67,13 +75,13 @@ export const en = {
     title: "Grammar", note,
     other: "Choose another topic", mastery: (n: number, total: number) => `${n} of ${total} right`,
     goOn: (n: number) => `Continue with exercise ${n}`, start: "Start 20 exercises",
-    end: (score: number, total: number, passed: boolean) => `${score} of ${total} right. ${passed ? "Next time you get a new topic." : "This topic comes back next time, with the ones you missed first."}`,
-    rules: "See the rules again", missing: "The missing word",
+    end: (score: number, total: number, passed: boolean) => `${score} of ${total} right. ${passed ? "Next time you get a new topic." : "This topic comes back next time, with new sentences and the ones you missed."}`,
+    rules: "See the rules again", older: "Revision", missing: "The missing word",
   },
 
   placement: {
     title: "Starting test",
-    intro: "16 grammar questions and 30 words, about 15 minutes. The app then starts with the topics you need most and leaves out words you already know.",
+    intro: "16 grammar questions and 30 words, about 15 minutes. The app then starts with the topics you need most and asks words you already know less often.",
     honest: "Guessing hides what you need to learn, so say when you don’t know.",
     skip: "Skip it", start: "Start the test",
     result: (words: number, grammar: number) => `You knew ${words} of 30 words and got ${grammar} of 16 grammar questions right.`,

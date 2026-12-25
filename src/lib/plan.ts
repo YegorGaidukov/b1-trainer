@@ -1,7 +1,6 @@
 import { addDays, dayKey, daysBetween, startOf } from "./dates";
 import { markedNew, markedToday, markedWords } from "./marks";
-import { isDue } from "./srs";
-import type { State } from "./types";
+import type { SrsCard, State } from "./types";
 
 export const STOP_NEW_DAYS = 8;
 const NEW_PER_DAY = { 60: 14, 90: 20, 120: 28 } as const;
@@ -22,15 +21,23 @@ export function newWordsToday(o: { unseen: number; today: string; examDate: stri
 export interface QueueItem { id: string; isNew: boolean }
 
 const knownCards = (s: State, ids: string[]) => new Set([...ids, ...Object.keys(s.mistakes), ...markedWords(s).map((w) => w.id)]);
+/** Recognising a noun says nothing about its article. So the day after its first question it is typed, however easy that was. */
+const isNoun = (s: State, id: string) => /^w:(der|die|das) /.test(id) || s.marked?.words[id]?.card?.kind === "noun";
+function dueAt(s: State, id: string, c: SrsCard, now: Date): number {
+  const midnight = startOf(dayKey(now));
+  return c.reps === 1 && c.last !== null && c.last < midnight && isNoun(s, id) ? Math.min(c.due, midnight) : c.due;
+}
+/** The cards that are due, the longest waiting first. */
+const dueCards = (s: State, known: Set<string>, now: Date): string[] =>
+  Object.entries(s.cards).filter(([id]) => known.has(id)).map(([id, c]) => ({ id, at: dueAt(s, id, c, now) }))
+    .filter((x) => x.at <= now.getTime()).sort((a, b) => a.at - b.at).map((x) => x.id);
 /** All words in the order in which new ones are introduced: what the learner marked comes first. */
 const withMarked = (s: State, ids: string[], now: Date) => { const first = new Set(markedNew(s, now)); return [...first, ...ids.filter((id) => !first.has(id))]; };
 
 /** What the plan suggests for today. It is not a limit: `moreWords` goes on from there. */
 export function wordQueue(s: State, wordIds: string[], now: Date): QueueItem[] {
   const known = knownCards(s, wordIds);
-  const allDue = Object.entries(s.cards)
-    .filter(([id, c]) => known.has(id) && isDue(c, now))
-    .sort((a, b) => a[1].due - b[1].due);
+  const allDue = dueCards(s, known, now);
   const today = dayKey(now);
   const day = s.days[today];
   const reviewed = day ? day.words - day.newWords : 0;
@@ -41,7 +48,7 @@ export function wordQueue(s: State, wordIds: string[], now: Date): QueueItem[] {
     due: allDue.length + reviewed, learnedToday: day?.newWords ?? 0,
   }));
   return [
-    ...allDue.slice(0, Math.max(0, REVIEW_CAP[s.settings.minutes] - reviewed)).map(([id]) => ({ id, isNew: false })),
+    ...allDue.slice(0, Math.max(0, REVIEW_CAP[s.settings.minutes] - reviewed)).map((id) => ({ id, isNew: false })),
     ...unseen.slice(0, fresh).map((id) => ({ id, isNew: true })),
   ];
 }
@@ -49,7 +56,7 @@ export function wordQueue(s: State, wordIds: string[], now: Date): QueueItem[] {
 /** One more round after the plan, as often as the learner likes: what is due, then new cards, then the shakiest ones not seen today. */
 export function round(s: State, ids: string[], known: Set<string>, size: number, now: Date): QueueItem[] {
   const seen = Object.entries(s.cards).filter(([id]) => known.has(id));
-  const due = seen.filter(([, c]) => isDue(c, now)).sort((a, b) => a[1].due - b[1].due).map(([id]) => ({ id, isNew: false }));
+  const due = dueCards(s, known, now).map((id) => ({ id, isNew: false }));
   const next = [...due, ...ids.filter((id) => !s.cards[id]).map((id) => ({ id, isNew: true }))].slice(0, size);
   if (next.length) return next;
   const midnight = startOf(dayKey(now));

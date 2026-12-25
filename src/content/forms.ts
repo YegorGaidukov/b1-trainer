@@ -8,13 +8,15 @@ const fail = (what: string, de: string): never => { throw new Error(`${what}: ${
 
 export function parseVerbs(text: string, ruText: string): Verb[] {
   const russian = new Map(lines(ruText).map(([de, ru]) => [de, ru]));
-  const out = lines(text).map(([name, present, past, perfect, en]): Verb => {
+  const out = lines(text).map(([name, present, past, perfect, en, sentence]): Verb => {
     const de = name.replace(/^\+ /, ""), forms = present?.split(" ") ?? [];
+    const said = /^(gestern|früher) (.+)$/.exec(sentence ?? "");
     if (!en || forms.length !== PERSONS.length) fail("verb needs 5 cells and 5 forms", name);
     const m = /^(?:(hat|ist)(?: \/ (hat|ist))? (\p{Ll}+)|-)$/u.exec(perfect) ?? fail("Perfekt not understood", name);
+    if (!said) return fail("verb needs a sentence with gestern or früher", name);
     const meaning: Both = { en, ru: russian.get(de) || fail("no Russian for", de) };
     return {
-      de, past, meaning, all: name !== de, participle: m[3] ?? "", aux: [m[1], m[2]].filter(Boolean) as Verb["aux"],
+      de, past, meaning, when: said[1], rest: said[2], all: name !== de, participle: m[3] ?? "", aux: [m[1], m[2]].filter(Boolean) as Verb["aux"],
       present: Object.fromEntries(PERSONS.map((p, i) => [p, forms[i]])) as Forms,
     };
   });

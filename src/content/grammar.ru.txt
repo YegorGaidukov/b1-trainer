@@ -27,6 +27,16 @@ Obwohl es ___, gehen wir spazieren. (regnen) | "es regnet", а после obwohl
 Er ruft an, wenn er zu Hause ___. (ankommen) | Приставка прирастает к глаголу, и он стоит в конце.
 Ich denke, dass man hier parken ___. (dürfen) | "man darf", и оно идёт последним, потому что спрягается.
 Weil der Bus nicht gekommen ___, bin ich gelaufen. (sein) | У "kommen" перфект с "sein".
+Ich bleibe zu Hause, weil ich ___. (krank sein) | "ich bin krank", но после weil глагол "bin" уходит в конец.
+Ich weiß, dass du gut ___. (kochen können) | "du kannst kochen", но после dass "kannst" уходит в самый конец.
+Wir gehen raus, wenn der Regen ___. (aufhören) | Приставка прирастает к глаголу, и он стоит в конце.
+Sie fragt, ob wir am Samstag ___. (kommen können) | "wir können kommen", но после ob "können" уходит в самый конец.
+Ich rufe dich an, wenn ich zu Hause ___. (sein) | "ich bin", а после wenn глагол стоит в конце.
+Wenn ich nach Hause komme, ___ zuerst einen Kaffee. (ich, trinken) | Вся часть с wenn занимает первое место, поэтому глагол стоит перед "ich".
+Obwohl sie müde ist, ___ heute noch lange. (sie, arbeiten) | Вся часть с obwohl занимает первое место, поэтому глагол стоит перед "sie".
+Er kommt nicht mit, weil er heute lange ___. (arbeiten müssen) | "er muss arbeiten", но после weil "muss" уходит в самый конец.
+Ich weiß nicht, wo ich den Schlüssel ___. | Сначала причастие, а "habe" в самом конце. У "verlieren" перфект с "haben".
+Weil du mir so viel ___, lade ich dich zum Essen ein. | "du hast geholfen", но после weil "hast" уходит в конец.
 == connectors | Слова-связки | weil, denn, deshalb, obwohl, trotzdem и порядок слов после них
 - Их три группы. После weil, obwohl, damit, dass, wenn глагол уходит в конец.
 - После und, aber, oder, denn, sondern ничего не меняется, порядок слов обычный.
@@ -54,6 +64,16 @@ Er wohnt nicht in Köln, ___ in Bonn. (correction) | Не там, а тут: п�
 Das Hotel war sauber. ___ war das Personal sehr nett. (one more point) | Это «к тому же», добавляем ещё один плюс. | к тому же
 ___ ich in Deutschland lebe, lerne ich Deutsch. | Это «с тех пор как», глагол в конце.
 Ruf mich an, ___ du angekommen bist. | Это «как только», глагол в конце.
+Ich lerne Deutsch, ___ ich die Prüfung schaffen möchte. | Глагол "möchte" в конце, значит, "weil".
+Mein Handy ist kaputt, ___ brauche ich ein neues. | Это «поэтому», и глагол идёт сразу следом: "deshalb".
+___ ich wenig Zeit habe, koche ich heute selbst. | Времени мало, а я всё равно готовлю. И глагол "habe" в конце своей части, значит, "obwohl".
+Nimm einen Schirm mit, ___ du nicht nass wirst. | Это «чтобы», и глагол в конце: "damit".
+Ich habe kein Auto, ___ fahre ich mit dem Bus. (result) | Глагол идёт сразу после пропуска. | поэтому
+Sie geht zur Arbeit, ___ sie krank ist. (against expectation) | Глагол "ist" стоит в конце. | хотя
+Er ist krank, ___ geht er zur Arbeit. (against expectation) | Глагол "geht" идёт сразу после пропуска, поэтому "obwohl" не подходит. | всё равно
+Ich spare Geld, ___ ich mir ein Fahrrad kaufen kann. (purpose) | Это «чтобы», глагол в конце. | зачем
+Wir bleiben hier, ___ das Wetter schlecht ist. (reason) | Глагол "ist" в конце, поэтому "denn" не подходит. | причина
+Ich trinke morgens keinen Tee, ___ Kaffee. | Не чай, а кофе: после "kein" нужно "sondern".
 == perfect | Рассказ о прошлом | haben или sein и какое причастие
 - Чаще всего нужен haben. Sein бери, когда кто-то движется из A в B (gehen, fahren, fliegen) или что-то меняется (aufwachen, werden), и ещё с глаголами sein, bleiben и passieren.
 - Правильные глаголы: ge...t (gemacht). Неправильные: ge...en, часто с другой гласной (geschrieben).
@@ -81,6 +101,16 @@ Ich habe das Problem nicht ___. (verstehen) | verstehen, verstand, verstanden.
 Wann bist du heute ___? (aufstehen) | Приставка отделяется, и глагол неправильный: aufgestanden.
 Er hat mir sehr ___. (helfen) | helfen, half, geholfen.
 Gestern ___ wir leider keine Zeit. (haben, simple past) | "haben" обычно ставят в Präteritum. | haben, Präteritum
+Ich ___ gestern zu spät gekommen. (sein) | У "kommen" перфект с "sein": ich bin gekommen.
+Meine Schwester ___ ein neues Auto gekauft. (haben) | У "kaufen" перфект с "haben": sie hat gekauft.
+___ du heute schon etwas gegessen? (haben) | У "essen" перфект с "haben": du hast gegessen.
+Wir haben am Sonntag sehr lange ___. (schlafen) | Глагол неправильный: schlafen, schlief, geschlafen.
+Der Kurs hat um neun Uhr ___. (beginnen) | Глагол неправильный, а с be- никакого ge- нет.
+Ich habe gestern meinen Chef ___. (anrufen) | Приставка отделяется, поэтому ge в середине: an-ge-rufen.
+Sie hat mir die ganze Geschichte ___. (erzählen) | У глаголов с er- нет ge-.
+Wir ___ letztes Jahr nach Köln umgezogen. | Переезжаешь из A в B, значит, "sein".
+Er hat seine Jacke im Zug ___. | У глаголов с ver- нет ge-.
+Gestern ___ ich lange arbeiten. | Модальные глаголы обычно ставят в Präteritum.
 == cases | Предлоги и падежи | den, dem или der после предлога
 - Всегда Dativ: aus, bei, mit, nach, seit, von, zu, gegenüber.
 - Всегда Akkusativ: durch, für, gegen, ohne, um.
@@ -108,6 +138,16 @@ Die Lampe hängt über ___ Tisch. (der) | Где? Dativ, der превращае�
 Ich habe nichts gegen ___ Vorschlag. (dein) | После "gegen" всегда Akkusativ: der Vorschlag, deinen.
 Wir sitzen in ___ Küche. (die) | Где? Dativ, die превращается в der.
 Ich komme gerade von ___ Arbeit. (die) | После "von" всегда Dativ, die превращается в der.
+Ich fahre mit ___ Zug nach Berlin. (der) | После "mit" всегда Dativ, der превращается в dem.
+Stell den Stuhl bitte neben ___ Fenster. (das) | Куда? Akkusativ, das не меняется.
+Seit ___ Woche lerne ich jeden Tag. (eine) | После "seit" всегда Dativ, eine превращается в einer.
+Das ist ein Geschenk für ___ Mutter. (meine) | После "für" всегда Akkusativ, meine не меняется.
+Nach ___ Arbeit gehe ich einkaufen. (die) | После "nach" всегда Dativ, die превращается в der.
+Er geht ohne ___ Jacke aus dem Haus. (seine) | После "ohne" всегда Akkusativ, seine не меняется.
+Die Kinder spielen in ___ Garten hinter dem Haus. (der) | Где? Dativ, der превращается в dem.
+Ich war gestern bei ___ neuen Arzt. | После "bei" всегда Dativ.
+Der Hund liegt unter ___ Bett. | Где? Dativ: das Bett, dem Bett.
+Am Wochenende fahren wir in ___ Berge. | Куда? Akkusativ, множественное число: die Berge.
 == verb-prepositions | Глаголы с предлогами | warten auf, sich freuen über, denken an
 - У многих глаголов есть свой предлог, и другой не подойдёт. Учи сразу всё вместе: глагол, предлог, падеж.
 - Akkusativ: warten auf, sich freuen auf (это ещё будет), sich freuen über (это уже есть или было), denken an, sich interessieren für, sich kümmern um, sich erinnern an, sich ärgern über, bitten um, sich vorbereiten auf.
@@ -135,6 +175,16 @@ ___ erinnerst du dich gern? (thing) | Это sich erinnern an, а в вопро�
 Wann fangen wir ___ der Arbeit an? (start the work) | anfangen mit, Dativ. | взяться за работу
 Er ärgert sich ___ seinen Nachbarn. | sich ärgern über, Akkusativ.
 Das ist ein tolles Konzert! Ich freue mich schon ___. (it) | Это freuen auf, а про что, уже сказали: darauf. | про концерт
+Ich interessiere mich sehr ___ Musik. | Глагол sich interessieren всегда с für, потом Akkusativ.
+Wir warten schon eine Stunde ___ den Bus. | Глагол warten всегда с auf, потом Akkusativ.
+Sie hat sich ___ die Stelle beworben. | Глагол sich bewerben идёт с um, потом Akkusativ. Про работу говорят и auf.
+Ich habe keine Angst ___ der Prüfung. | Бояться чего-то: Angst haben vor, потом Dativ.
+Kannst du dich bitte ___ die Kinder kümmern? | Глагол sich kümmern всегда с um, потом Akkusativ.
+Ich möchte gern ___ dem Kurs teilnehmen. | Глагол teilnehmen всегда с an, потом Dativ.
+___ wartest du? (thing) | Это warten auf, а в вопросе wo + r + auf. | про вещь
+Ich freue mich schon ___ das nächste Wochenende. | Выходные ещё впереди, поэтому sich freuen auf.
+___ interessierst du dich in deiner Freizeit? | Это sich interessieren für, а про вещи спрашиваем "wofür".
+Wir haben gestern ___ dem Kurs angefangen. | Глагол anfangen идёт с mit, потом Dativ.
 == adjectives | Окончания прилагательных | ein guter Freund, mit dem guten Freund
 - После der, die, das в Nominativ ставь -e: der gute Mann, die gute Frau, das gute Kind. У die и das в Akkusativ тоже -e. Во всех остальных падежах и во множественном числе -en.
 - По ein, kein, mein не всегда видно род, и тогда его показывает прилагательное: ein guter Mann, ein gutes Kind, eine gute Frau.
@@ -162,6 +212,16 @@ Meine ___ Freunde leben in Spanien. (best-) | Множественное чис�
 Heute haben wir ___ Wetter. (schön, no article) | Это das Wetter, а артикля нет: schönes. | schön, без артикля
 Das ___ Buch habe ich schon gelesen. (dick) | Это das Buch, Akkusativ после "das": -e.
 Ich brauche einen ___ Stuhl. (bequem) | Akkusativ, мужской род: -en.
+Ich suche einen ___ Job. (neu) | Akkusativ, мужской род: -en.
+Das ist ein ___ Buch. (interessant) | Это das Buch, но по "ein" род не видно, поэтому interessantes.
+Wir haben eine ___ Wohnung gefunden. (schön) | Это die Wohnung, в Akkusativ ничего не меняется: eine schöne.
+Sie wohnt in einem ___ Zimmer. (klein) | Dativ после артикля: -en.
+Die ___ Schuhe waren zu teuer. (rot) | Множественное число после "die": -en.
+Er trinkt nur ___ Wasser. (kalt) | Это das Wasser, а артикля нет: kaltes.
+Der Tee ist noch zu ___. (heiß) | После "sein" окончания нет.
+Ich fahre mit dem ___ Zug. | Dativ после артикля: -en.
+Mein ___ Bruder wohnt in Hamburg. | Это der Bruder, но по "mein" род не видно, поэтому großer.
+Hast du die ___ Nachricht gelesen? | Это die Nachricht, Akkusativ после "die": -e.
 == relative | Как сказать «который» | der Mann, der dort steht
 - «Который» по-немецки это der, die или das. Глагол после него уходит в конец.
 - Род смотри по слову, о котором речь. А падеж зависит от того, что это слово делает после запятой.
@@ -189,6 +249,16 @@ Der Chef, für ___ ich arbeite, ist sehr fair. | После "für" всегда 
 Die Kinder, mit ___ sie spielt, wohnen nebenan. | "mit" + Dativ, множественное число: denen.
 Es gibt nichts, ___ mir hier nicht gefällt. | После "nichts" нужно "was".
 Die Nachbarin, ___ Hund immer bellt, zieht aus. | «Чья» собака? Её: deren.
+Das ist der Kurs, ___ mir am besten gefällt. | Это der Kurs, Nominativ.
+Wo ist die Tasche, ___ hier stand? | Это die Tasche, Nominativ.
+Das Hemd, ___ du trägst, gefällt mir. | Это das Hemd, в Akkusativ ничего не меняется.
+Der Arzt, ___ ich angerufen habe, war sehr nett. | Это der Arzt, и ему позвонил я. С anrufen идёт Akkusativ: den.
+Die Nachbarn, mit ___ wir gefeiert haben, sind nett. | "mit" + Dativ, множественное число: denen.
+Das Haus, in ___ ich wohne, ist sehr alt. | Это das Haus. Где? Dativ: in dem.
+Es gibt etwas, ___ ich dir sagen muss. | После "etwas" нужно "was".
+Die Kollegin, mit ___ ich arbeite, kommt aus Polen. | После "mit" всегда Dativ: die Kollegin, mit der.
+Der Mann, ___ ich geholfen habe, hat sich bedankt. | После helfen идёт Dativ: dem.
+Das ist die Frau, ___ Sohn in meine Klasse geht. | «Чей» сын? Её: deren.
 == konjunktiv | Вежливые просьбы и желания | könnte, würde, hätte, wäre
 - Konjunktiv II нужен, когда вежливо просишь, что-то советуешь, о чём-то мечтаешь или говоришь о том, чего нет.
 - Почти всегда хватает четырёх форм: ich hätte, ich wäre, ich könnte, ich würde + инфинитив в конце.
@@ -216,3 +286,13 @@ ___ ihr morgen Zeit für ein Treffen? (haben, Konjunktiv II) | Вежливый 
 Ich ___ lieber zu Hause bleiben. (werden, Konjunktiv II) | «Я бы лучше»: würde lieber.
 ___ es möglich, den Termin zu verschieben? (sein, Konjunktiv II) | «Можно было бы?»: wäre.
 Man ___ das Fenster öffnen, wenn es zu warm ist. (können, Konjunktiv II) | «Можно бы открыть», это предложение: könnte.
+Ich ___ gern ein Zimmer reservieren. (werden, Konjunktiv II) | «Я бы хотел»: ich würde gern + инфинитив.
+Wenn ich du ___, würde ich länger schlafen. (sein) | «Если бы я был тобой», а это не так: wäre.
+___ du mir kurz helfen? (können, Konjunktiv II) | Вежливый вопрос для "du": könntest.
+Wir ___ gern mehr Zeit für die Kinder. (haben, Konjunktiv II) | Так говорят о желании: wir hätten gern.
+Du ___ mal zum Arzt gehen. (sollen, advice) | Совет для "du": solltest. | sollen, совет
+Ihr ___ uns am Wochenende besuchen. (können, Konjunktiv II) | Предложение для "ihr": könntet.
+Es ___ nett, wenn Sie mich anrufen könnten. (sein, Konjunktiv II) | «Было бы мило»: wäre.
+Wenn ich mehr Geld hätte, ___ ich eine größere Wohnung mieten. | «Я бы снял»: würde + инфинитив.
+___ Sie vielleicht einen Moment Zeit? | Вежливо: "Hätten", с ä.
+An seiner Stelle ___ ich nichts sagen. | «На его месте я бы»: würde + sagen.

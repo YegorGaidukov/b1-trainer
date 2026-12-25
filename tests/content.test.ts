@@ -20,11 +20,11 @@ describe("words", () => {
 });
 
 describe("grammar", () => {
-  it("has 8 topics with 20 different exercises each", () => {
+  it("has 8 topics with 30 different exercises each", () => {
     expect(TOPICS.length).toBe(8);
     for (const t of TOPICS) {
-      expect(t.exercises.length, t.id).toBe(20);
-      expect(new Set(t.exercises.map((e) => e.id)).size).toBe(20);
+      expect(t.exercises.length, t.id).toBe(30);
+      expect(new Set(t.exercises.map((e) => e.id)).size).toBe(30);
       expect(t.rules.length).toBeGreaterThan(2);
       expect(t.examples.length).toBeGreaterThan(0);
     }

@@ -34,7 +34,7 @@ export function Today() {
 
   const steps: { screen: Screen; word: string; done: boolean; line?: string; more?: string; min: number }[] = [
     { screen: "words", word: "Wörter", done: queue.length === 0, line: x.words(queue.length), more: fresh ? x.fresh(fresh) : undefined, min: Math.max(1, Math.round(queue.length / 3)) },
-    { screen: "tenses", word: "Zeiten", done: forms.length === 0, line: x.forms(forms.length), more: x.formsMore, min: Math.max(1, Math.round(forms.length / 3)) },
+    { screen: "tenses", word: "Zeiten", done: forms.length === 0, line: x.forms(forms.length), more: x.formsMore, min: Math.max(1, Math.round((forms.length + forms.filter((q) => q.isNew).length) / 3)) },
     { screen: "grammar", word: "Grammatik", done: day.grammar >= SESSION, line: tr(topic.title), more: tr(topic.purpose), min: 20 },
     { screen: "writing", word: "Schreiben", done: day.writing > 0, line: TASKS.find((k) => k.id === task)!.title, more: apiKey ? undefined : x.needKey, min: 30 },
     { screen: "reading", word: "Lesen", done: (day.reading ?? 0) > 0, line: t().reading.parts[part.part], more: t().reading.where(part.set, part.part), min: PARTS[part.part].minutes },

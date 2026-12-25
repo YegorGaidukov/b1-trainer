@@ -60,10 +60,9 @@ export function Words() {
 }
 
 const gradeOf = (v: Verdict): Grade => (!v.ok ? "again" : v.note ? "hard" : "good");
-/** `known`: a right answer already counts as easy, so there is nothing to choose. */
-export function Buttons({ verdict, known, next = t().words.next, onDone }: { verdict: Verdict; known?: boolean; next?: string; onDone: (g: Grade) => void }) {
-  if (known && verdict.ok) return <div class="foot"><Button forward autofocus onClick={() => onDone("easy")}>{next}</Button></div>;
-  return <div class="foot">{verdict.ok && !verdict.note && <Button quiet onClick={() => onDone("easy")}>{t().words.easy}</Button>}<Button forward autofocus onClick={() => onDone(gradeOf(verdict))}>{next}</Button></div>;
+/** `plain`: without "Too easy", because the answer does not show enough for that. */
+export function Buttons({ verdict, plain, next = t().words.next, onDone }: { verdict: Verdict; plain?: boolean; next?: string; onDone: (g: Grade) => void }) {
+  return <div class="foot">{verdict.ok && !verdict.note && !plain && <Button quiet onClick={() => onDone("easy")}>{t().words.easy}</Button>}<Button forward autofocus onClick={() => onDone(gradeOf(verdict))}>{next}</Button></div>;
 }
 
 const tell = (v: Verdict, answer: string) => announce(`${v.ok ? t().right : t().notYet}. ${answer}`);
@@ -110,15 +109,17 @@ function Card({ id, item, stage, progress, onDone }: { id: number; item: string;
           <p class="small">{tr(example.meaning)}</p>
           <p class="tools"><Hear text={`${w.de}. ${example.before}${example.gap}${example.after}`} />{!item.startsWith("o:") && <Report id={item} />}</p>
         </div>
-        <Buttons verdict={verdict} known={stage === "choose" && w.kind === "noun"} onDone={(g) => onDone(g, given!)} />
+        <Buttons verdict={verdict} plain={stage === "choose" && w.kind === "noun"} onDone={(g) => onDone(g, given!)} />
       </> : stage === "choose" ? <Options>{options.map((o) => <Option key={o} text={o} onClick={() => answer({ ok: o === tr(w.meaning), note: null }, o)} />)}</Options>
         : <TypeIt text={text} setText={setText} check={check} skip={() => answer({ ok: false, note: null }, undefined, true)} />}</div>
     </Session>
   );
 }
 
-export const TypeIt = ({ text, setText, check, skip }: { text: string; setText: (t: string) => void; check: () => void; skip: () => void }) => <>
+/** `nudge`: what to change before the answer counts. */
+export const TypeIt = ({ text, setText, check, skip, nudge }: { nudge?: string | false; text: string; setText: (t: string) => void; check: () => void; skip: () => void }) => <>
   <AnswerField value={text} onInput={setText} onEnter={check} label={t().answerInGerman} />
+  <p class="nudge" role="status">{nudge}</p>
   <div class="foot"><Button quiet onClick={skip}>{t().dontKnow}</Button><Button disabled={!text.trim()} onClick={check}>{t().check}</Button></div>
 </>;
 

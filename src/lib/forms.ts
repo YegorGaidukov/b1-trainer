@@ -14,8 +14,8 @@ export const PERSONS = ["ich", "du", "er", "wir", "ihr"] as const;
 export type Person = (typeof PERSONS)[number];
 export type Forms = Record<Person, string>;
 
-/** `past` is the form with ich. `aux` has the usual one first. It is empty for verbs without a Perfekt here. `all`: also asked in the Plusquamperfekt and the Futur. */
-export interface Verb { de: string; present: Forms; past: string; aux: ("hat" | "ist")[]; participle: string; all: boolean; meaning: Both }
+/** `past` is the form with ich. `aux` has the usual one first. It is empty for verbs without a Perfekt here. `all`: also asked in the Plusquamperfekt and the Futur. `when` and `rest` complete the sentence it is asked in. */
+export interface Verb { de: string; present: Forms; past: string; aux: ("hat" | "ist")[]; participle: string; all: boolean; meaning: Both; when: string; rest: string }
 
 const each = (make: (p: Person) => string) => Object.fromEntries(PERSONS.map((p) => [p, make(p)])) as Forms;
 
@@ -55,14 +55,46 @@ export function personOfCard(v: Verb, tense: Tense, reps: number): Person {
   return asked[reps % asked.length];
 }
 
-/** Typing the person as well is fine. */
+/** The sentence a form is asked in: text, gap, text, and once more gap, text where the form has two words. */
+export function sentenceOf(v: Verb, tense: Tense, person: Person): string[] {
+  const [finite, ...second] = formsIn(v, tense)[person].split(" ");
+  const time = { present: "", perfect: v.when, past: v.when, before: "vorher", future: "morgen" }[tense];
+  const who = `${person[0].toUpperCase()}${person.slice(1)} `, middle = ` ${time && `${time} `}${v.rest}`;
+  return second.length ? [who, finite, `${middle} `, second.join(" "), "."] : [who, finite, `${middle}.`];
+}
+
+/** Only the words for the gaps. Typing the person or the whole sentence is fine. */
+export function gapsOnly(v: Verb, tense: Tense, person: Person, text: string): string {
+  const middle = sentenceOf(v, tense, person)[2].replace(/\.$/, "").trim();
+  return ` ${text} `.replace(/[\s,.…]+/g, " ").replace(` ${middle} `, " ").trim().replace(/^(ich|du|er|sie|es|wir|ihr)\s+/i, "");
+}
+/** There are two gaps and only one word. That is a misunderstanding and not yet an answer. */
+export const isHalf = (v: Verb, tense: Tense, person: Person, text: string) =>
+  formsIn(v, tense)[person].includes(" ") && !gapsOnly(v, tense, person, text).includes(" ");
+
 export function checkVerbForm(v: Verb, tense: Tense, person: Person, text: string): Verdict {
   const right = (v.aux.length ? v.aux : [undefined]).map((aux) => formsIn(v, tense, aux)[person]);
-  return checkAnswer(text.trim().replace(/^(ich|du|er|sie|es|wir|ihr)\s+/i, ""), [...new Set(right)]);
+  return checkAnswer(gapsOnly(v, tense, person, text), [...new Set(right)]);
 }
 
 export const cardId = (v: Verb, tense: Tense) => `f:${v.de}:${tense}`;
 export const isForm = (id: string) => id.startsWith("f:");
+
+/** Whose turn it is among the persons of a card. It moves on only after a right answer, so a missed person comes back the next day. Before turns were kept, it was the number of answers, and a last answer that was wrong left the card unstable. */
+export function turnOf(s: State, id: string): number {
+  const c = s.cards[id];
+  return s.turns?.[id] ?? (!c ? 0 : c.stability < 1 ? Math.max(0, c.reps - 1) : c.reps);
+}
+/** Call it before the card is reviewed. */
+export const takeTurn = (s: State, id: string, ok: boolean) => { const at = turnOf(s, id); (s.turns ??= {})[id] = ok ? at + 1 : at; };
+
+/** `look`: the form is only shown. */
+export interface Step extends QueueItem { look?: true }
+/** Every new form is shown before it is asked, with another one in between, so that it has to be remembered and not just copied. */
+export function withLooks(queue: QueueItem[]): Step[] {
+  const fresh = queue.filter((q) => q.isNew);
+  return [...queue.filter((q) => !q.isNew), ...fresh.flatMap((q, i): Step[] => [{ ...q, look: true }, ...(i ? [fresh[i - 1]] : [])]), ...fresh.slice(-1)];
+}
 
 /** How many verbs later each tense of a verb comes, so that they are not all new on the same day. */
 const LATER: Record<Tense, number> = { present: 0, perfect: 3, past: 6, before: 12, future: 15 };

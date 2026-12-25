@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CARD_ORDER, WORDS } from "../src/content";
 import { FORM_ORDER, formOf, parseVerbs, VERBS } from "../src/content/forms";
-import { cardId, checkVerbForm, FORMS_A_DAY, formQueue, formsIn, isForm, moreForms, NEW_FORMS, PERSONS, personOfCard, TENSES, tensesOf, type Tense, type Verb } from "../src/lib/forms";
+import { cardId, checkVerbForm, FORMS_A_DAY, formQueue, formsIn, isForm, isHalf, moreForms, NEW_FORMS, PERSONS, personOfCard, sentenceOf, takeTurn, TENSES, tensesOf, turnOf, withLooks, type Tense, type Verb } from "../src/lib/forms";
 import { moreWords, wordQueue } from "../src/lib/plan";
 import { formsOf } from "../src/lib/practice";
 import { newCard, review } from "../src/lib/srs";
@@ -52,7 +52,8 @@ describe("verb forms", () => {
   it("refuse a line that is not complete", () => {
     expect(() => parseVerbs("gehen | gehe gehst geht gehen | ging | ist gegangen | to go", "gehen | идти")).toThrow("5 forms");
     expect(() => parseVerbs("gehen | gehe gehst geht gehen geht | ging | gegangen | to go", "gehen | идти")).toThrow("Perfekt");
-    expect(() => parseVerbs("gehen | gehe gehst geht gehen geht | ging | ist gegangen | to go", "")).toThrow("no Russian");
+    expect(() => parseVerbs("gehen | gehe gehst geht gehen geht | ging | ist gegangen | to go | gestern zum Arzt", "")).toThrow("no Russian");
+    expect(() => parseVerbs("gehen | gehe gehst geht gehen geht | ging | ist gegangen | to go", "gehen | идти")).toThrow("sentence");
   });
 });
 
@@ -79,6 +80,27 @@ describe("what is asked", () => {
     expect(check("stehen", "perfect", "ich", "habe gestanden").ok).toBe(true);
     expect(check("stehen", "perfect", "ich", "bin gestanden").ok).toBe(true);
     expect(check("sein", "present", "ihr", "ihr seid").ok).toBe(true);
+  });
+});
+
+describe("the sentence of a form", () => {
+  const text = (de: string, tense: Tense, p: (typeof PERSONS)[number]) => sentenceOf(v(de), tense, p).join("");
+  it("has one gap for each word", () => {
+    expect(sentenceOf(v("sein"), "perfect", "er")).toEqual(["Er ", "ist", " gestern in Berlin ", "gewesen", "."]);
+    expect(sentenceOf(v("sein"), "present", "du")).toEqual(["Du ", "bist", " in Berlin."]);
+    expect(text("können", "past", "ich")).toBe("Ich konnte früher gut schwimmen.");
+    expect(text("gehen", "before", "wir")).toBe("Wir waren vorher zum Arzt gegangen.");
+    expect(text("gehen", "future", "ihr")).toBe("Ihr werdet morgen zum Arzt gehen.");
+  });
+  it("lets the learner type both words, or the whole sentence", () => {
+    for (const said of ["ist gewesen", "Er ist gewesen", "ist, gewesen", "ist ... gewesen", "Er ist gestern in Berlin gewesen."]) {
+      expect(checkVerbForm(v("sein"), "perfect", "er", said), said).toEqual({ ok: true, note: null });
+      expect(isHalf(v("sein"), "perfect", "er", said), said).toBe(false);
+    }
+  });
+  it("notices one word for two gaps", () => {
+    for (const said of ["sind", "er ist", "gewesen"]) expect(isHalf(v("sein"), "perfect", "er", said), said).toBe(true);
+    expect(isHalf(v("sein"), "present", "er", "ist")).toBe(false);
   });
 });
 
@@ -112,6 +134,24 @@ describe("the daily drill", () => {
     }
     expect(Object.keys(s.cards)).toHaveLength(FORM_ORDER.length);
   });
+  it("shows every new form before it asks, with another one in between", () => {
+    const old = { id: "old", isNew: false }, fresh = ["a", "b", "c"].map((id) => ({ id, isNew: true }));
+    expect(withLooks([old, ...fresh]).map((x) => (x.look ? "look " : "") + x.id)).toEqual(["old", "look a", "look b", "a", "look c", "b", "c"]);
+    expect(withLooks([fresh[0]]).map((x) => !!x.look)).toEqual([true, false]);
+    expect(withLooks([old])).toEqual([old]);
+  });
+  it("asks the same person again until it was right", () => {
+    const s = emptyState(), id = "f:werden:present", who = () => personOfCard(v("werden"), "present", turnOf(s, id));
+    const say = (ok: boolean) => { takeTurn(s, id, ok); answer(s, [id], now, ok ? "good" : "again"); };
+    expect(who()).toBe("du");
+    say(false); expect(who()).toBe("du");
+    say(true); expect(who()).toBe("er");
+  });
+  it("knows the turn of cards from before turns were kept", () => {
+    const s = emptyState();
+    answer(s, ["f:sein:perfect"], now, "again"); answer(s, ["f:sein:present"], now);
+    expect([turnOf(s, "f:sein:perfect"), turnOf(s, "f:sein:present"), turnOf(s, "f:gehen:past")]).toEqual([0, 1, 0]);
+  });
   it("brings nothing new in the last week before the exam", () => {
     const s = emptyState(); s.settings.examDate = "2027-01-08";
     expect(formQueue(s, FORM_ORDER, now)).toEqual([]);
@@ -124,6 +164,7 @@ describe("the daily drill", () => {
     expect(ids(moreWords(s, CARD_ORDER, now)).filter(isForm)).toEqual([]);
     expect(ids(formQueue(s, FORM_ORDER, now)).every(isForm)).toBe(true);
     expect(ids(moreForms(s, FORM_ORDER, now)).every(isForm)).toBe(true);
+    takeTurn(s, FORM_ORDER[0], true);
     expect(parseBackup(exportBackup(s))).toEqual(s);
   });
 });

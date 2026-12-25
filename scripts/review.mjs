@@ -31,7 +31,7 @@ table(["version", ...RIGHT], right(group(all, (e) => e.v)));
 title("Words by what is asked, without new ones");
 table(["stage", ...RIGHT], right(group(words.filter((e) => !e.fresh), (e) => e.stage)));
 title("Kinds of mistakes in words, verb forms and grammar");
-table(["kind", "times", "counted as right"], bySize(group(all.filter((e) => e.note || !e.ok), (e) => (e.skipped ? "don't know" : e.note ?? "wrong"))).map(([k, l]) => [k, l.length, l.filter((e) => e.ok).length]));
+table(["kind", "times", "counted as right"], bySize(group(all.filter((e) => e.note || !e.ok), (e) => (e.skipped ? "don't know" : e.slip ? `wrong ${e.slip}` : e.note ?? "wrong"))).map(([k, l]) => [k, l.length, l.filter((e) => e.ok).length]));
 title("Words missed most");
 table(["card", "missed", "given instead"], missed(group(of("word"), (e) => e.card)));
 title("Verb forms by tense, without new ones");

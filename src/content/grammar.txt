@@ -29,6 +29,16 @@ t | Obwohl es ___, gehen wir spazieren. (regnen) | regnet | "es regnet", verb at
 t | Er ruft an, wenn er zu Hause ___. (ankommen) | ankommt / angekommen ist | The separable verb is one word at the end.
 t | Ich denke, dass man hier parken ___. (dürfen) | darf | "man darf": the changing verb is last.
 t | Weil der Bus nicht gekommen ___, bin ich gelaufen. (sein) | ist / war | "kommen" forms the perfect with "sein".
+t | Ich bleibe zu Hause, weil ich ___. (krank sein) | krank bin | "ich bin krank": after weil the verb "bin" moves to the end.
+t | Ich weiß, dass du gut ___. (kochen können) | kochen kannst | "du kannst kochen": after dass the changing verb "kannst" goes last.
+t | Wir gehen raus, wenn der Regen ___. (aufhören) | aufhört / aufgehört hat | The separable verb is one word at the end.
+t | Sie fragt, ob wir am Samstag ___. (kommen können) | kommen können / kommen könnten | "wir können kommen": after ob the changing verb goes last.
+t | Ich rufe dich an, wenn ich zu Hause ___. (sein) | bin | "ich bin", verb at the end after wenn.
+t | Wenn ich nach Hause komme, ___ zuerst einen Kaffee. (ich, trinken) | trinke ich | The wenn part fills first place, so the verb comes before "ich".
+t | Obwohl sie müde ist, ___ heute noch lange. (sie, arbeiten) | arbeitet sie | The obwohl part fills first place, so the verb comes before "sie".
+t | Er kommt nicht mit, weil er heute lange ___. (arbeiten müssen) | arbeiten muss | "er muss arbeiten": after weil the changing verb "muss" goes last.
+c | Ich weiß nicht, wo ich den Schlüssel ___. | verloren habe / habe verloren / verloren bin | Participle first, then "habe" at the end. "verlieren" takes "haben".
+c | Weil du mir so viel ___, lade ich dich zum Essen ein. | geholfen hast / hast geholfen / geholfen hat | "du hast geholfen": after weil "hast" goes last.
 == connectors | Connecting sentences | weil, denn, deshalb, obwohl, trotzdem and their word order
 - Three groups. After weil, obwohl, damit, dass, wenn: verb at the end.
 - After und, aber, oder, denn, sondern: normal order, nothing moves.
@@ -56,6 +66,16 @@ t | Er wohnt nicht in Köln, ___ in Bonn. (correction) | sondern | After "nicht"
 t | Das Hotel war sauber. ___ war das Personal sehr nett. (one more point) | Außerdem / Zudem / Auch / Dazu | It adds a second good point.
 c | ___ ich in Deutschland lebe, lerne ich Deutsch. | Seitdem / Trotzdem / Deshalb | "Since" with the verb at the end.
 c | Ruf mich an, ___ du angekommen bist. | sobald / trotzdem / denn | "As soon as", verb at the end.
+c | Ich lerne Deutsch, ___ ich die Prüfung schaffen möchte. | weil / denn / deshalb | The verb "möchte" is at the end, so "weil".
+c | Mein Handy ist kaputt, ___ brauche ich ein neues. | deshalb / weil / denn | A result with the verb straight after: "deshalb".
+c | ___ ich wenig Zeit habe, koche ich heute selbst. | Obwohl / Trotzdem / Deshalb | It is against expectation, and the verb "habe" is at the end of its part: "obwohl".
+c | Nimm einen Schirm mit, ___ du nicht nass wirst. | damit / denn / deshalb | This is a purpose, and the verb is at the end: "damit".
+t | Ich habe kein Auto, ___ fahre ich mit dem Bus. (result) | deshalb / deswegen / darum / daher / also / so / somit | The verb follows directly.
+t | Sie geht zur Arbeit, ___ sie krank ist. (against expectation) | obwohl / obgleich / auch wenn | The verb "ist" is at the end.
+t | Er ist krank, ___ geht er zur Arbeit. (against expectation) | trotzdem / dennoch / doch / jedoch | The verb "geht" follows directly, so not "obwohl".
+t | Ich spare Geld, ___ ich mir ein Fahrrad kaufen kann. (purpose) | damit | "so that", verb at the end.
+t | Wir bleiben hier, ___ das Wetter schlecht ist. (reason) | weil / da | The verb "ist" is at the end, so not "denn".
+c | Ich trinke morgens keinen Tee, ___ Kaffee. | sondern / weil / denn | After "kein" a correction uses "sondern".
 == perfect | Talking about the past | haben or sein, and the right participle
 - Most verbs use haben. Use sein for moving from A to B (gehen, fahren, fliegen), for a change (aufwachen, werden), and for sein, bleiben and passieren.
 - Regular verbs: ge...t (gemacht). Irregular verbs: ge...en, often with a new vowel (geschrieben).
@@ -83,6 +103,16 @@ t | Ich habe das Problem nicht ___. (verstehen) | verstanden | verstehen, versta
 t | Wann bist du heute ___? (aufstehen) | aufgestanden | Separable and irregular: aufgestanden.
 t | Er hat mir sehr ___. (helfen) | geholfen | helfen, half, geholfen.
 t | Gestern ___ wir leider keine Zeit. (haben, simple past) | hatten | "haben" normally uses the simple past.
+t | Ich ___ gestern zu spät gekommen. (sein) | bin / war | "kommen" takes "sein": ich bin gekommen.
+t | Meine Schwester ___ ein neues Auto gekauft. (haben) | hat / hatte | "kaufen" takes "haben": sie hat gekauft.
+t | ___ du heute schon etwas gegessen? (haben) | Hast / Hattest | "essen" takes "haben": du hast gegessen.
+t | Wir haben am Sonntag sehr lange ___. (schlafen) | geschlafen | Irregular: schlafen, schlief, geschlafen.
+t | Der Kurs hat um neun Uhr ___. (beginnen) | begonnen | Irregular, and verbs with be- add no ge-.
+t | Ich habe gestern meinen Chef ___. (anrufen) | angerufen | Separable: ge goes in the middle, an-ge-rufen.
+t | Sie hat mir die ganze Geschichte ___. (erzählen) | erzählt | Verbs starting with er- have no ge-.
+c | Wir ___ letztes Jahr nach Köln umgezogen. | sind / haben / werden | Moving from A to B takes "sein".
+c | Er hat seine Jacke im Zug ___. | vergessen / gevergessen / vergesst | Verbs starting with ver- have no ge-.
+c | Gestern ___ ich lange arbeiten. | musste / muss / gemusst | Modal verbs normally use the simple past.
 == cases | Prepositions and cases | den, dem or der after a preposition
 - Always dative: aus, bei, mit, nach, seit, von, zu, gegenüber.
 - Always accusative: durch, für, gegen, ohne, um.
@@ -110,6 +140,16 @@ t | Die Lampe hängt über ___ Tisch. (der) | dem | Where? Dative: der becomes d
 t | Ich habe nichts gegen ___ Vorschlag. (dein) | deinen | "gegen" takes the accusative: der Vorschlag, deinen.
 t | Wir sitzen in ___ Küche. (die) | der | Where? Dative: die becomes der.
 t | Ich komme gerade von ___ Arbeit. (die) | der | "von" takes the dative: die becomes der.
+t | Ich fahre mit ___ Zug nach Berlin. (der) | dem | "mit" takes the dative: der becomes dem.
+t | Stell den Stuhl bitte neben ___ Fenster. (das) | das | Where to? Accusative: das stays das.
+t | Seit ___ Woche lerne ich jeden Tag. (eine) | einer | "seit" takes the dative: eine becomes einer.
+t | Das ist ein Geschenk für ___ Mutter. (meine) | meine | "für" takes the accusative: meine stays the same.
+t | Nach ___ Arbeit gehe ich einkaufen. (die) | der | "nach" takes the dative: die becomes der.
+t | Er geht ohne ___ Jacke aus dem Haus. (seine) | seine | "ohne" takes the accusative: seine stays the same.
+t | Die Kinder spielen in ___ Garten hinter dem Haus. (der) | dem | Where? Dative: der becomes dem.
+c | Ich war gestern bei ___ neuen Arzt. | einem / einen / ein | "bei" always takes the dative.
+c | Der Hund liegt unter ___ Bett. | dem / das / den | Where? Dative: das Bett, dem Bett.
+c | Am Wochenende fahren wir in ___ Berge. | die / den / der | Where to? Accusative plural: die Berge.
 == verb-prepositions | Verbs with fixed prepositions | warten auf, sich freuen über, denken an
 - Many verbs need one fixed preposition. Learn verb, preposition and case together.
 - Accusative: warten auf, sich freuen auf (future), sich freuen über (now or past), denken an, sich interessieren für, sich kümmern um, sich erinnern an, sich ärgern über, bitten um, sich vorbereiten auf.
@@ -137,6 +177,16 @@ t | ___ erinnerst du dich gern? (thing) | Woran | sich erinnern an: wo + r + an.
 t | Wann fangen wir ___ der Arbeit an? (start the work) | mit | anfangen mit, dative.
 t | Er ärgert sich ___ seinen Nachbarn. | über | sich ärgern über, accusative.
 t | Das ist ein tolles Konzert! Ich freue mich schon ___. (it) | darauf | freuen auf + a thing already named: darauf.
+t | Ich interessiere mich sehr ___ Musik. | für | sich interessieren für, accusative.
+t | Wir warten schon eine Stunde ___ den Bus. | auf | warten auf, accusative.
+t | Sie hat sich ___ die Stelle beworben. | um / auf / für | sich bewerben um, accusative. For a job people also say auf.
+t | Ich habe keine Angst ___ der Prüfung. | vor | Angst haben vor, dative.
+t | Kannst du dich bitte ___ die Kinder kümmern? | um | sich kümmern um, accusative.
+t | Ich möchte gern ___ dem Kurs teilnehmen. | an | teilnehmen an, dative.
+t | ___ wartest du? (thing) | Worauf | warten auf: wo + r + auf.
+c | Ich freue mich schon ___ das nächste Wochenende. | auf / über / für | It is still to come: sich freuen auf.
+c | ___ interessierst du dich in deiner Freizeit? | Wofür / Worauf / Woran | sich interessieren für; for a thing the question is "wofür".
+c | Wir haben gestern ___ dem Kurs angefangen. | mit / an / für | anfangen mit, dative.
 == adjectives | Adjective endings | ein guter Freund, mit dem guten Freund
 - After der, die, das: -e in the basic form (der gute Mann, die gute Frau, das gute Kind). The accusative of die and das is the same: -e. Everywhere else, and in the plural, -en.
 - After ein, kein, mein: the adjective shows what ein hides. ein guter Mann, ein gutes Kind, eine gute Frau.
@@ -164,6 +214,16 @@ t | Meine ___ Freunde leben in Spanien. (best-) | besten | Plural after "meine":
 t | Heute haben wir ___ Wetter. (schön, no article) | schönes | das Wetter, no article: schönes.
 t | Das ___ Buch habe ich schon gelesen. (dick) | dicke | das Buch, accusative after "das": -e.
 t | Ich brauche einen ___ Stuhl. (bequem) | bequemen | Accusative masculine: -en.
+t | Ich suche einen ___ Job. (neu) | neuen | Accusative masculine: -en.
+t | Das ist ein ___ Buch. (interessant) | interessantes | das Buch, and "ein" does not show it: interessantes.
+t | Wir haben eine ___ Wohnung gefunden. (schön) | schöne | die Wohnung, accusative looks the same: eine schöne.
+t | Sie wohnt in einem ___ Zimmer. (klein) | kleinen | Dative after an article: -en.
+t | Die ___ Schuhe waren zu teuer. (rot) | roten | Plural after "die": -en.
+t | Er trinkt nur ___ Wasser. (kalt) | kaltes | das Wasser, no article: kaltes.
+t | Der Tee ist noch zu ___. (heiß) | heiß | After "sein" there is no ending.
+c | Ich fahre mit dem ___ Zug. | nächsten / nächste / nächster | Dative after an article: -en.
+c | Mein ___ Bruder wohnt in Hamburg. | großer / große / großen | der Bruder, and "mein" does not show it: großer.
+c | Hast du die ___ Nachricht gelesen? | neue / neuen / neuer | die Nachricht, accusative after "die": -e.
 == relative | Relative clauses | der Mann, der dort steht
 - A relative clause describes a noun. It starts with der, die, das and the verb goes to the end.
 - The word takes its gender from the noun before it, and its case from its job inside the relative clause.
@@ -191,6 +251,16 @@ t | Der Chef, für ___ ich arbeite, ist sehr fair. | den / welchen | "für" take
 t | Die Kinder, mit ___ sie spielt, wohnen nebenan. | denen / welchen | "mit" + dative plural: denen.
 t | Es gibt nichts, ___ mir hier nicht gefällt. | was | After "nichts" use "was".
 t | Die Nachbarin, ___ Hund immer bellt, zieht aus. | deren | "Whose", for a woman: deren.
+t | Das ist der Kurs, ___ mir am besten gefällt. | der / welcher | der Kurs, basic form.
+t | Wo ist die Tasche, ___ hier stand? | die / welche | die Tasche, basic form.
+t | Das Hemd, ___ du trägst, gefällt mir. | das / welches | das Hemd, accusative looks the same.
+t | Der Arzt, ___ ich angerufen habe, war sehr nett. | den / welchen | der Arzt, and I called him: accusative "den".
+t | Die Nachbarn, mit ___ wir gefeiert haben, sind nett. | denen / welchen | "mit" + dative plural: denen.
+t | Das Haus, in ___ ich wohne, ist sehr alt. | dem / welchem | das Haus, where? Dative: in dem.
+t | Es gibt etwas, ___ ich dir sagen muss. | was / das | After "etwas" use "was".
+c | Die Kollegin, mit ___ ich arbeite, kommt aus Polen. | der / die / dem | "mit" needs the dative: die Kollegin, mit der.
+c | Der Mann, ___ ich geholfen habe, hat sich bedankt. | dem / den / der | helfen needs the dative: dem.
+c | Das ist die Frau, ___ Sohn in meine Klasse geht. | deren / dessen / die | "Whose", for a woman: deren.
 == konjunktiv | Polite requests and wishes | könnte, würde, hätte, wäre
 - Use it to be polite, to give advice, to wish, and for things that are not real.
 - Four forms do most of the work: ich hätte, ich wäre, ich könnte, ich würde + infinitive at the end.
@@ -218,3 +288,13 @@ t | ___ ihr morgen Zeit für ein Treffen? (haben, Konjunktiv II) | Hättet | The
 t | Ich ___ lieber zu Hause bleiben. (werden, Konjunktiv II) | würde | "I would rather": würde lieber.
 t | ___ es möglich, den Termin zu verschieben? (sein, Konjunktiv II) | Wäre | "Would it be possible": wäre.
 t | Man ___ das Fenster öffnen, wenn es zu warm ist. (können, Konjunktiv II) | könnte | A suggestion: könnte.
+t | Ich ___ gern ein Zimmer reservieren. (werden, Konjunktiv II) | würde | "I would like to": ich würde gern + infinitive.
+t | Wenn ich du ___, würde ich länger schlafen. (sein) | wäre | Not real: wäre.
+t | ___ du mir kurz helfen? (können, Konjunktiv II) | Könntest | The polite question to "du": könntest.
+t | Wir ___ gern mehr Zeit für die Kinder. (haben, Konjunktiv II) | hätten | A wish: wir hätten gern.
+t | Du ___ mal zum Arzt gehen. (sollen, advice) | solltest | Advice to "du": solltest.
+t | Ihr ___ uns am Wochenende besuchen. (können, Konjunktiv II) | könntet | A suggestion to "ihr": könntet.
+t | Es ___ nett, wenn Sie mich anrufen könnten. (sein, Konjunktiv II) | wäre | "It would be nice": wäre.
+c | Wenn ich mehr Geld hätte, ___ ich eine größere Wohnung mieten. | würde / wurde / werde | würde + infinitive for the result.
+c | ___ Sie vielleicht einen Moment Zeit? | Hätten / Hatten / Wären | "Hätten" with ä is the polite form.
+c | An seiner Stelle ___ ich nichts sagen. | würde / wurde / wäre | "In his place I would": würde + sagen.
