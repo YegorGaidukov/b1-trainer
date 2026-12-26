@@ -71,10 +71,11 @@ export function LineField({ text, at, label, hint, lang = "de", onPlace }: { tex
   return <div class="field line-field own" ref={box} role="textbox" aria-label={label} lang={lang} onPointerDown={(e) => onPlace(placeAt(e.currentTarget, e.clientX, e.clientY))}><span class="hidden">{text}</span>{hint && !text && at === null ? <span class="soft">{hint}</span> : <LineText text={text} at={at} />}</div>;
 }
 
-const Shift = () => <svg viewBox="0 0 24 24" width={24} height={24} fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4l8 8h-4v7H8v-7H4z" /></svg>;
-const Back = () => <svg viewBox="0 0 24 24" width={24} height={24} fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 5h13v14H8l-6-7zM11.5 9l6 6M17.5 9l-6 6" /></svg>;
-
-const Enter = () => <svg viewBox="0 0 24 24" width={24} height={24} fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 5v8H5M10 7l-6 6 6 6" /></svg>;
+/** The signs on the keys. The line looks as thick as the letters beside them, and every corner is round. */
+const Sign = ({ d }: { d: string }) => <svg viewBox="0 0 24 24" width={26} height={26} fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg>;
+const SHIFT = "M11.2 4.5a1.1 1.1 0 0 1 1.6 0l6 6.3c.6.6.2 1.6-.7 1.6h-2.5v5.4a1.5 1.5 0 0 1-1.5 1.5H9.9a1.5 1.5 0 0 1-1.5-1.5v-5.4H5.9c-.9 0-1.3-1-.7-1.6z";
+const BACK = "M9.3 5.5H18.5a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5H9.3a2.5 2.5 0 0 1-1.9-.9L3.3 12.9a1.4 1.4 0 0 1 0-1.8l4.1-4.7a2.5 2.5 0 0 1 1.9-.9zM11.7 9.4l5.2 5.2M16.9 9.4l-5.2 5.2";
+const ENTER = "M20 6v4.5a3 3 0 0 1-3 3H4.5M8.7 9.3l-4.2 4.2 4.2 4.2";
 
 /** A key counts when the finger comes down, not when it leaves, so that fast typing loses no letter. `signs`: also digits and signs. `line`: also a key for a new line. `russian`: also Russian letters, first of all when the app speaks Russian. */
 export function Keyboard({ onKey, signs, line, russian }: { onKey: (key: string) => void; signs?: boolean; line?: boolean; russian?: boolean }) {
@@ -102,10 +103,10 @@ export function Keyboard({ onKey, signs, line, russian }: { onKey: (key: string)
   const { rows, cols } = sign ? SIGN : ru ? RU : DE;
   return (
     <div class="keys all" lang={ru ? "ru" : "de"}>{rows.map((row, i) => <div key={row} style={{ "--cols": cols[i] }}>
-      {i === 3 && !sign && <button {...on("shift")} class="side" aria-label={x.shift} aria-pressed={upper}><span><Shift /></span></button>}
+      {i === 3 && !sign && <button {...on("shift")} class="side" aria-label={x.shift} aria-pressed={upper}><span><Sign d={SHIFT} /></span></button>}
       {/* There is no capital ß in use, so it stays small. */}
       {[...row].map((c) => <button key={c} {...on(c)}><span>{upper && c !== "ß" ? c.toLocaleUpperCase("de") : c}</span></button>)}
-      {i === 3 && <button {...on("back")} class="side" aria-label={x.back}><span><Back /></span></button>}
+      {i === 3 && <button {...on("back")} class="side" aria-label={x.back}><span><Sign d={BACK} /></span></button>}
     </div>)}
       <div class="last">
         {signs && <button {...on("signs")} class="side" aria-label={sign ? x.letters : x.signs}><span>{sign ? "abc" : "123"}</span></button>}
@@ -113,7 +114,7 @@ export function Keyboard({ onKey, signs, line, russian }: { onKey: (key: string)
         {signs && <button {...on(",")}><span>,</span></button>}
         <button {...on(" ")} class="space" aria-label={x.space}><span /></button>
         {signs && <button {...on(".")}><span>.</span></button>}
-        {line && <button {...on("\n")} class="side" aria-label={x.line}><span><Enter /></span></button>}
+        {line && <button {...on("\n")} class="side" aria-label={x.line}><span><Sign d={ENTER} /></span></button>}
       </div>
     </div>
   );

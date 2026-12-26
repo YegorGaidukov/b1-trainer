@@ -213,7 +213,7 @@ q { font-weight: 500; }
 .keys.all { display: grid; gap: 0; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .keys.all > div { display: flex; justify-content: center; }
 .keys.all button { flex: 0 0 calc(100% / var(--cols, 10)); min-width: 0; min-height: 0; height: var(--key-high); padding: 3px 2.5px; touch-action: none; }
-.keys.all button > span { height: 100%; display: grid; place-items: center; border-radius: var(--r-mark); background: var(--key); font-size: var(--title); font-weight: 500; line-height: 1; }
+.keys.all button > span { height: 100%; display: grid; place-items: center; border-radius: var(--r-mark); background: var(--key); font-size: var(--title); font-weight: 400; line-height: 1; }
 .keys.all .side { flex: 1 1 0; }
 .keys.all .last .side { flex: 0 0 14%; }
 .keys.all .side > span { background: var(--key-side); font-size: var(--body); }
@@ -235,6 +235,8 @@ q { font-weight: 500; }
 @media (pointer: coarse) { .answer:not(.long) ~ .foot { position: static; } }
 @media (max-height: 700px) { .keys.all { --key-high: 40px; } .board .line-field { min-height: 48px; } .word-card:has(~ .below > .typing) { min-height: 0; } }
 @media (max-height: 600px) { .keys.all { --key-high: 35px; } .board .line-field { min-height: 40px; } .word-card:has(~ .below > .typing) { padding-block: 0 8px; } .word-card:has(~ .below > .typing) > div { gap: 8px; } .below > .nudge:empty { min-height: 0; padding: 0; } .session:has(.typing) .ask { padding-block: 8px; } }
+/* Lower than any phone held upright. The keys then follow the question and scroll with it, because they would cover it at the bottom of the screen. */
+@media (max-height: 520px) { .dock.typing, .typing ~ .foot, .typing .foot { position: static; } }
 
 .why { margin-top: auto; gap: 10px; }
 .why ~ .foot { margin-top: 0; }
