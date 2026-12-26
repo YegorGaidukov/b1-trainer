@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 const one = (files: Record<string, string>) => Object.values(files)[0];
 const css = one(import.meta.glob<string>("../src/style.css", { query: "?raw", import: "default", eager: true }));
 const doc = one(import.meta.glob<string>("../DESIGN.md", { query: "?raw", import: "default", eager: true }));
+const icon = one(import.meta.glob<string>("../public/icon.svg", { query: "?raw", import: "default", eager: true }));
 const screens = import.meta.glob<string>("../src/ui/*.tsx", { query: "?raw", import: "default", eager: true });
 
 const start = css.indexOf("* { box-sizing");
@@ -44,6 +45,10 @@ describe("design system", () => {
 
   it("has one palette: the genders are three of the topic colours", () => {
     expect([light.der, light.die, light.das]).toEqual([light.tenses, light.writing, light.exam]);
+  });
+
+  it("has the first four cards of Today on the app icon", () => {
+    expect([...icon.matchAll(/fill="(#[0-9a-f]{6})"/g)].map((m) => m[1])).toEqual([light.words, light.tenses, light.grammar, light.writing]);
   });
 
   it("describes the colours that are really used", () => {

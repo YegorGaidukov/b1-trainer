@@ -150,6 +150,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `Small` | Every scheme in 60 by 32, for the list of all rules. Each one is exactly as wide as the others, so that they stand in one column that ends with the lines between the groups. A line between circles is as grey as the circles |
 | `Minutes` | How long something takes, as a thin number |
 | `Arrow`, `Check`, `Close` | The icons, with a 1.5 line. The signs on the keys of `Keyboard` have a line as thick as its letters and round corners instead. Draw new ones the same way in a 24 by 24 box |
+| `public/icon.svg` | The app icon: the first four cards of Today, in their order and colours ✓. After a change, make `icon-180.png`, `icon-192.png` and `icon-512.png` from it again |
 
 ## Words in the interface
 
