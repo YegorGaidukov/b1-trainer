@@ -2,6 +2,10 @@ import type { Both } from "../../lib/lang";
 import audio from "./audio.json";
 import { set1 } from "./1";
 import { set2 } from "./2";
+import { set3 } from "./3";
+import { set4 } from "./4";
+import { set5 } from "./5";
+import { set6 } from "./6";
 
 /**
  * Hören in the format of telc Deutsch B1. Everything is written for this app, nothing is taken from telc.
@@ -40,4 +44,4 @@ export function build(s: ListeningSource): ListeningSet {
   };
 }
 
-export const LISTENING_SETS: ListeningSet[] = [set1, set2].map(build);
+export const LISTENING_SETS: ListeningSet[] = [set1, set2, set3, set4, set5, set6].map(build);
