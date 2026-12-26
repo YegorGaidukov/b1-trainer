@@ -161,9 +161,28 @@ export const en = {
     own: "The texts were written with AI for this app, in the format of telc Deutsch B1.",
   },
 
+  heard: {
+    parts: { h1: "Five people, one question", h2: "A conversation", h3: "Five announcements" },
+    tasks: {
+      h1: "Five people answer the same question. You hear each of them once and mark one sentence as right or not.",
+      h2: "You hear one conversation twice and mark ten sentences as right or not.",
+      h3: "You hear five announcements, each twice, and mark one sentence for each as right or not.",
+    },
+    where: (set: string, part: string) => `Set ${set}, part ${part[1]} of 3`,
+    item: "Sentence", whole: "The whole conversation", place: "Listen to this part",
+    before: { h1: "First you have 30 seconds to read the sentences.", h2: "First you have one minute to read the sentences.", h3: "First you have a few seconds to read the sentences." },
+    loading: "Loading the recordings", failed: "The recordings did not load. The first time they need the internet.", retry: "Try again",
+    start: "Start listening", pause: "Pause", goOn: "Continue", seconds: "s",
+    now: { read: "Read the sentences", mark: "Mark your answers", pause: "Once more in a moment" }, over: "That was the last recording",
+    time: { 1: "First time", 2: "Second time" }, number: (n: number, time?: 1 | 2) => `Number ${n}${time ? `, ${time === 1 ? "first" : "second"} time` : ""}`,
+    howExam: "Hören in the exam",
+    rules: ["Three parts with 25 points each. Together that is a quarter of all points.", "It takes about 30 minutes, and nobody can stop the recording.", "In part 1 you hear everything once, in parts 2 and 3 twice.",
+      "Use the pauses to read the next sentences. Then you know what to listen for.", "The sentence says it in other words than the recording. The same word in both is often a trap.", "A wrong answer costs nothing, so always mark one."],
+    own: "The texts were written with AI for this app, in the format of telc Deutsch B1, and the voices are made by a computer. For real voices, also use the links below.",
+  },
   exam: {
     title: "Exam practice",
-    listening: "Listening", listeningHow: "Listening is a quarter of your points. The app has no exercises for it yet, so do 20 minutes with one of these and tick it off here.",
+    listening: "More listening", listeningHow: "Here you hear real people. Do 20 minutes with one of these and tick it off.",
     links: {
       telc: { href: "https://www.telc.net/sprachpruefungen/deutsch/zertifikat-deutsch-telc-deutsch-b1/", name: "telc practice test", text: "The official free test with audio files. Do one part at a time, and keep the listening part for a quiet moment." },
       nico: { href: "https://learngerman.dw.com/en/learn-german/s-9528", name: "Nicos Weg", text: "Free video course by Deutsche Welle. Choose level B1. One lesson is about 15 minutes." },

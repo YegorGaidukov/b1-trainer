@@ -1,6 +1,8 @@
 import { useState } from "preact/hooks";
 import { GAP_SETS } from "../content/gaps";
-import { GAP_NOS, nextPart, partKey, PARTS } from "../lib/reading";
+import { LISTENING_SETS } from "../content/listening";
+import { hearNext } from "../lib/plan";
+import { GAP_NOS, HEARD_NOS, kindOf, nextPart, partKey, PARTS, type GapNo, type HeardNo, type PartRef } from "../lib/reading";
 import { t } from "../text";
 import { emptied } from "./attempt";
 import { Arrow, Button, Session } from "./parts";
@@ -29,24 +31,39 @@ function Result() {
   </form>;
 }
 
-/** Sprachbausteine as in the exam. Listening is not in the app yet, so there are links for it. */
+/** What the screens say about a part. */
+function of(part: GapNo | HeardNo) {
+  const g = t().gaps, h = t().heard, r = t().reading, each = pointsText(PARTS[part].each);
+  return kindOf(part) === "gaps"
+    ? { where: (set: string, p: string) => g.where(set, p as GapNo), name: g.parts[part as GapNo], task: g.tasks[part as GapNo], worth: g.worth(each), points: g.points }
+    : { where: h.where, name: h.parts[part as HeardNo], task: h.tasks[part as HeardNo], worth: r.worth(each), points: r.points };
+}
+
+/** The parts of one set, each with its last result. */
+function Parts({ set, parts }: { set: string; parts: readonly (GapNo | HeardNo)[] }) {
+  const { state } = useLive(), r = t().reading;
+  return <div class="set"><h4>{r.set(set)}</h4><ul class="list">{parts.map((part) => {
+    const y = state.readingParts?.[partKey({ set, part })], last = y?.results.at(-1);
+    return <li key={part}><button type="button" onClick={() => openPart({ set, part })}><span>{of(part).name}</span>
+      <span class="small">{y && !y.done && Object.keys(y.given).length ? r.startedPart : last ? of(part).points(pointsText(last.points)) : r.open}</span></button></li>;
+  })}</ul></div>;
+}
+
+/** Hören and Sprachbausteine as in the exam. What comes next is on the card, and everything is in the lists below. */
 export function ExamPractice() {
-  const { state, today, upload } = useLive(), x = t().exam, g = t().gaps, r = t().reading;
+  const { state, today, upload } = useLive(), x = t().exam, g = t().gaps, h = t().heard, r = t().reading;
   const listened = !!state.days[today]?.listening;
-  const next = nextPart(state, GAP_SETS, GAP_NOS), begun = state.readingParts?.[partKey(next)], p = PARTS[next.part];
+  const next: PartRef<GapNo | HeardNo> = hearNext(state, today) ? nextPart(state, LISTENING_SETS, HEARD_NOS) : nextPart(state, GAP_SETS, GAP_NOS), begun = state.readingParts?.[partKey(next)], p = PARTS[next.part];
   const goesOn = !!begun && !begun.done && Object.keys(begun.given).length > 0;
   const start = () => { if (begun?.done) update((s) => emptied(s.readingParts![partKey(next)])); openPart(next); };
   return (
     <Session title={x.title} onClose={() => go("today")}>
       <article class="read">
-        <div class="card topic"><p>{g.where(next.set, next.part)}</p><h2>{g.parts[next.part]}</h2><p class="lead">{g.tasks[next.part]}</p><p>{g.worth(pointsText(p.each))}</p></div>
+        <div class="card topic"><p>{of(next.part).where(next.set, next.part)}</p><h2>{of(next.part).name}</h2><p class="lead">{of(next.part).task}</p><p>{of(next.part).worth}</p></div>
         <p class="small">{r.hold}</p>
-        <details><summary>{g.howExam}</summary><ul class="rules">{g.rules.map((y) => <li key={y}>{y}</li>)}</ul><p class="small">{g.own}</p></details>
-        <h3 class="all">{r.all}</h3>{GAP_SETS.map((set) => <div key={set.id} class="set"><h4>{r.set(set.id)}</h4><ul class="list">{GAP_NOS.map((part) => {
-          const y = state.readingParts?.[partKey({ set: set.id, part })], last = y?.results.at(-1);
-          return <li key={part}><button type="button" onClick={() => openPart({ set: set.id, part })}><span>{g.parts[part]}</span>
-            <span class="small">{y && !y.done && Object.keys(y.given).length ? r.startedPart : last ? g.points(pointsText(last.points)) : r.open}</span></button></li>;
-        })}</ul></div>)}
+        {[h, g].map((y) => <details key={y.howExam}><summary>{y.howExam}</summary><ul class="rules">{y.rules.map((z) => <li key={z}>{z}</li>)}</ul><p class="small">{y.own}</p></details>)}
+        <h3 class="all" lang="de">Hören</h3>{LISTENING_SETS.map((set) => <Parts key={set.id} set={set.id} parts={HEARD_NOS} />)}
+        <h3 class="all" lang="de">Sprachbausteine</h3>{GAP_SETS.map((set) => <Parts key={set.id} set={set.id} parts={GAP_NOS} />)}
         <h3>{x.listening}</h3><p>{x.listeningHow}</p>
         <ul class="links">{Object.values(x.links).map((l) => <li key={l.href}><a href={l.href} target="_blank" rel="noreferrer"><span>{l.name} <Arrow size={26} /></span><span>{l.text}</span></a></li>)}</ul>
         <Button quiet disabled={listened} onClick={() => { update((s) => log(s, { listening: 1 })); go("today"); }}>{listened ? t().doneToday : x.done}</Button>

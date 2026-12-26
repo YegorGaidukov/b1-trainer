@@ -290,6 +290,14 @@ details > :not(summary) { margin-bottom: 14px; }
 .dock .bank { display: flex; flex-wrap: wrap; gap: 0 14px; padding-block: 8px; }
 .dock .bank label { grid-template-columns: auto auto; gap: 6px; font-size: var(--body); }
 .taken { text-decoration: line-through; }
+/* Hören: a sentence with richtig and falsch, and what is playing. The card keeps its height, so nothing moves while the recordings run. */
+.claims { display: grid; gap: 22px; }
+.claims .choice span { min-height: 48px; }
+.claims .slot { min-width: 0; margin-right: 0.2em; }
+.scene { font-size: var(--lead); letter-spacing: var(--near); line-height: 1.32; }
+.playing + .foot .btn.quiet { white-space: normal; }
+.playing + .foot:has(.sure) > .btn { display: none; }
+.playing { min-height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .set h4 { font-weight: 500; font-size: var(--body); letter-spacing: var(--near); padding: 10px 0; }
 
 /* Theorie. A scheme is the one card of its screen, as wide as every card, also above the rules in Grammatik. Nothing in it has a sharp corner. */

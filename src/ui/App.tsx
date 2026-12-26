@@ -3,6 +3,7 @@ import { t } from "../text";
 import { ExamPractice } from "./ExamPractice";
 import { GapsPart } from "./GapsPart";
 import { Grammar } from "./Grammar";
+import { HeardPart } from "./HeardPart";
 import { MyWords } from "./MyWords";
 import { Placement } from "./Placement";
 import { Reading } from "./Reading";
@@ -20,9 +21,9 @@ import { Touch } from "./Touch";
 import { Words } from "./Words";
 import { Writing } from "./Writing";
 
-const SCREENS = { setup: Setup, today: Today, words: Words, tenses: Tenses, grammar: Grammar, writing: Writing, exam: ExamPractice, gaps: GapsPart, reading: Reading, part: ReadingPart, stories: Stories, story: StoryText, mine: MyWords, theory: Theory, rule: Rule, settings: Settings, placement: Placement };
+const SCREENS = { setup: Setup, today: Today, words: Words, tenses: Tenses, grammar: Grammar, writing: Writing, exam: ExamPractice, gaps: GapsPart, heard: HeardPart, reading: Reading, part: ReadingPart, stories: Stories, story: StoryText, mine: MyWords, theory: Theory, rule: Rule, settings: Settings, placement: Placement };
 
-const parent = (screen: string) => (screen === "part" ? "reading" : screen === "gaps" ? "exam" : screen === "story" ? "stories" : screen.startsWith("rule/") ? "theory" : screen === "today" || screen === "setup" ? null : "today");
+const parent = (screen: string) => (screen === "part" ? "reading" : screen === "gaps" || screen === "heard" ? "exam" : screen === "story" ? "stories" : screen.startsWith("rule/") ? "theory" : screen === "today" || screen === "setup" ? null : "today");
 /** The rules of Theorie lie next to each other. */
 const beside = (screen: string, by: 1 | -1) => { const at = PAGES.findIndex((p) => `rule/${p.id}` === screen), page = at < 0 ? undefined : PAGES[at + by]; return page ? `rule/${page.id}` : null; };
 const openBeside = (screen: string) => openRule(screen.slice("rule/".length));

@@ -115,6 +115,8 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `.numbers` in `.foot.steps` | All items of an exam part, to go back and forth. Grey is answered, black is the one on the screen |
 | `.slot` | A numbered gap in a text, as in Sprachbausteine: a button in the line. In the topic colour while empty, grey with a word in it, black while its words are offered. Give it `data-word`, so that the text is read with the word and not with the number |
 | `.dock` | Choices that stay at the bottom while the text scrolls, with the button of the screen below them. `.bank` inside sets many short words side by side, and a used one is crossed out |
+| `.claims` | Sentences to mark as richtig or falsch, as in Hören. The number is a `.slot`: in the topic colour while open, grey when answered, black while its recording plays |
+| `.playing` in `.dock` | What the recordings are doing now, with the seconds left in a pause. It keeps its height, so nothing moves while they run. The pauses are silent recordings, see `src/lib/listening.ts`: the iPhone lets a row of recordings play on after one tap, but not a timer that starts the next one |
 | `pinned` of `Session` | What must stay in sight while the rest scrolls, such as the situation above the adverts |
 | `Outcome` | Result of an answer: the colour of the topic when right, black with the right answer when not |
 | `.word-card`, with `.tuck` after it | A word, before and after the answer. Before, it has no colour. After a mistake a black card comes out from under it, and the word keeps the colour of its gender |

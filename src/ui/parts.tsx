@@ -178,11 +178,11 @@ export const Outcome = ({ ok, note, wrote, answer, why, slip }: { ok: boolean; n
 );
 
 /** Where there is something to learn. Mephi is there, and words can be marked. Not in the starting test, and not where only settings and dates stand. */
-const LEARNING: Screen[] = ["words", "tenses", "grammar", "writing", "exam", "gaps", "reading", "part", "stories", "story", "mine", "theory", "rule"];
+const LEARNING: Screen[] = ["words", "tenses", "grammar", "writing", "exam", "gaps", "heard", "reading", "part", "stories", "story", "mine", "theory", "rule"];
 /** Here German is only forms, or the list of marked words itself. Mephi can still be asked. */
 const NO_MARKS: Screen[] = ["tenses", "mine"];
 /** Screens whose colour is not that of Wörter. */
-const TOPIC: Partial<Record<Screen, string>> = { tenses: "tenses", grammar: "grammar", writing: "writing", reading: "reading", part: "reading", exam: "exam", gaps: "exam", theory: "grammar", rule: "grammar" };
+const TOPIC: Partial<Record<Screen, string>> = { tenses: "tenses", grammar: "grammar", writing: "writing", reading: "reading", part: "reading", exam: "exam", gaps: "exam", heard: "exam", theory: "grammar", rule: "grammar" };
 
 /** `pinned` stays under the title while the rest scrolls. `count` stands small beside a short title, so that nothing moves when it comes. */
 export function Session({ title, lang, sub, count, done, total, pinned, onClose, children }: { title: string; lang?: string; sub?: string; count?: ComponentChildren; done?: number; total?: number; pinned?: ComponentChildren; onClose: () => void; children: ComponentChildren }) {

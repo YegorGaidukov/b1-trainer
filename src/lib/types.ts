@@ -21,7 +21,7 @@ export interface Correction {
 }
 export interface Version { text: string; at: number; correction: Correction | null }
 export interface TextEntry { taskId: string; draft: string; startedAt: number | null; versions: Version[]; waiting: boolean; words?: string[] }
-export interface DayLog { words: number; newWords: number; grammar: number; writing: number; exam: number; /** Exam parts read. Missing on days before this was counted. */ reading?: number; /** Listening practised outside the app. Counted with `exam` at first. */ listening?: number }
+export interface DayLog { words: number; newWords: number; grammar: number; writing: number; exam: number; /** Exam parts read. Missing on days before this was counted. */ reading?: number; /** Listening, in the app or outside. Counted with `exam` at first. */ listening?: number }
 export interface ExResult { right: number; wrong: number; last: number }
 
 /** One part of a reading set. `given`: letters by the place of the item in the part, from 0. `done`: finished, so the answers are shown. */

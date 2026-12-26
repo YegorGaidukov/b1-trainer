@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "preact/hooks";
-import { emptyTry, mark, partKey, PARTS, score, type PartRef } from "../lib/reading";
+import { emptyTry, kindOf, mark, partKey, PARTS, score, type PartRef } from "../lib/reading";
 import type { ReadingTry } from "../lib/types";
 import { t } from "../text";
 import { announce } from "./parts";
@@ -32,12 +32,12 @@ export function useAttempt(ref: PartRef, items: { answer: string }[]) {
     }),
     finish: () => {
       const { right, points } = score(items, mine.given, part), s = seconds.current;
-      note({ k: typeof part === "number" ? "reading" : "gaps", set: ref.set, part, points, of, s, items: items.map((x, i) => ({ n: first + i, said: mine.given[i] ?? "", answer: x.answer })) });
+      note({ k: kindOf(part), set: ref.set, part, points, of, s, items: items.map((x, i) => ({ n: first + i, said: mine.given[i] ?? "", answer: x.answer })) });
       update((d) => {
         const x = ((d.readingParts ??= {})[key] ??= emptyTry());
         x.done = true; x.seconds = s; x.results.push({ at: Date.now(), points, seconds: s });
         // Looking at the answers of an empty part is not practice.
-        if (Object.keys(mine.given).length) log(d, typeof part === "number" ? { reading: 1 } : { exam: 1 });
+        if (Object.keys(mine.given).length) log(d, { [{ reading: "reading", gaps: "exam", listening: "listening" }[kindOf(part)]]: 1 });
       });
       announce(t().reading.result(right, items.length, minutes(s)));
       window.scrollTo(0, 0);

@@ -1,15 +1,16 @@
 import { CARD_ORDER, TOPICS } from "../content";
 import { FORM_ORDER } from "../content/forms";
 import { GAP_SETS } from "../content/gaps";
+import { LISTENING_SETS } from "../content/listening";
 import { SETS } from "../content/reading";
 import { TASKS } from "../content/writing";
 import { daysBetween, niceDate } from "../lib/dates";
 import { formQueue } from "../lib/forms";
 import { tr } from "../lib/lang";
 import { markedWords } from "../lib/marks";
-import { dayPlan, examParts, wordQueue } from "../lib/plan";
+import { dayPlan, examParts, hearNext, wordQueue } from "../lib/plan";
 import { nextTopic, SESSION } from "../lib/practice";
-import { GAP_NOS, nextPart, PARTS, READING_NOS } from "../lib/reading";
+import { GAP_NOS, HEARD_NOS, nextPart, PARTS, READING_NOS } from "../lib/reading";
 import { askedIn } from "../lib/round";
 import { stuck } from "../lib/upload";
 import { emptyDay } from "../lib/state";
@@ -32,7 +33,8 @@ export function Today() {
   const room = dayPlan(s, today), read = day.reading ?? 0, practised = examParts(day);
   const topic = nextTopic(s, TOPICS);
   const task = currentTask(s);
-  const part = nextPart(s, SETS, READING_NOS), gaps = nextPart(s, GAP_SETS, GAP_NOS);
+  const part = nextPart(s, SETS, READING_NOS), gaps = nextPart(s, GAP_SETS, GAP_NOS), heard = nextPart(s, LISTENING_SETS, HEARD_NOS);
+  const exam = hearNext(s, today) ? { line: t().heard.parts[heard.part], more: t().heard.where(heard.set, heard.part), part: heard.part } : { line: t().gaps.parts[gaps.part], more: t().gaps.where(gaps.set, gaps.part), part: gaps.part };
   const { examDate, registerBy, registered } = s.settings;
   const left = examDate ? daysBetween(today, examDate) : null;
   const regLeft = registerBy && !registered ? daysBetween(today, registerBy) : null;
@@ -45,7 +47,7 @@ export function Today() {
     { screen: "grammar", word: "Grammatik", done: day.grammar >= SESSION, line: tr(topic.title), more: tr(topic.purpose), min: 20 },
     { screen: "writing", word: "Schreiben", done: day.writing > 0, later: !room.writing, line: TASKS.find((k) => k.id === task)!.title, more: apiKey ? undefined : x.needKey, min: 30 },
     { screen: "reading", word: "Lesen", done: read > 0 && read >= room.parts, later: !room.parts, line: t().reading.parts[part.part], more: t().reading.where(part.set, part.part), min: PARTS[part.part].minutes * Math.max(1, room.parts - read) },
-    { screen: "exam", word: "Prüfung", done: practised > 0 && practised >= room.parts, later: !room.parts, line: t().gaps.parts[gaps.part], more: t().gaps.where(gaps.set, gaps.part), min: PARTS[gaps.part].minutes * Math.max(1, room.parts - practised) },
+    { screen: "exam", word: "Prüfung", done: practised > 0 && practised >= room.parts, later: !room.parts, line: exam.line, more: exam.more, min: PARTS[exam.part].minutes * Math.max(1, room.parts - practised) },
   ];
   const steps = all.filter((step) => step.done || !step.later), later = all.filter((step) => step.later && !step.done);
   const next = steps.findIndex((step) => !step.done);

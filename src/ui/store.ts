@@ -13,7 +13,7 @@ import { bringForward } from "../lib/practice";
 import { mistakeCards } from "../lib/score";
 import { newCard } from "../lib/srs";
 import { emptyDay, emptyState, exportBackup } from "../lib/state";
-import { emptyTry, partKey, type PartRef } from "../lib/reading";
+import { emptyTry, kindOf, partKey, type PartRef } from "../lib/reading";
 import type { Selected } from "../lib/sidekick";
 import { addToLog, deviceId, loadKey, loadLogs, loadState, loadUpload, markSent, pruneLogs, resetSent, saveKey, saveState, saveUpload, type UploadSettings } from "../lib/store";
 import type { DayLog, State } from "../lib/types";
@@ -21,7 +21,7 @@ import { uploadAll, UploadError } from "../lib/upload";
 import { spend } from "../lib/usage";
 import { t } from "../text";
 
-export type Screen = "today" | "settings" | "words" | "tenses" | "grammar" | "writing" | "exam" | "gaps" | "reading" | "part" | "stories" | "story" | "mine" | "theory" | "rule" | "placement";
+export type Screen = "today" | "settings" | "words" | "tenses" | "grammar" | "writing" | "exam" | "gaps" | "heard" | "reading" | "part" | "stories" | "story" | "mine" | "theory" | "rule" | "placement";
 /** The screen something is drawn in. While one pushes another, that is not always the current one. */
 export const ScreenName = createContext<string>("today");
 /** Which page of it, for screens with several pages next to each other. */
@@ -66,9 +66,10 @@ export const go = (screen: Screen) => { set({ screen, ...LEFT, problem: null });
 export const openStory = (id: string) => { set({ screen: "story", story: id, ...LEFT }); void explainMarked(); };
 /** Opens a page of Theorie. */
 export const openRule = (id: string) => { set({ screen: "rule", rule: id, ...LEFT }); void explainMarked(); };
-export const openPart = (part: PartRef) => { set({ screen: typeof part.part === "number" ? "part" : "gaps", part, ...LEFT }); void explainMarked(); };
-/** The screens on which a part of the exam is done: one of Lesen, or one of Sprachbausteine. */
-const isPart = (screen: Screen) => screen === "part" || screen === "gaps";
+/** The screens on which a part of the exam is done. */
+const PART_SCREEN = { reading: "part", gaps: "gaps", listening: "heard" } as const;
+export const openPart = (part: PartRef) => { set({ screen: PART_SCREEN[kindOf(part.part)], part, ...LEFT }); void explainMarked(); };
+const isPart = (screen: Screen) => (Object.values(PART_SCREEN) as Screen[]).includes(screen);
 /** What an open story knows about its words: the meaning of the one in an element, and the one whose panel is open. */
 export const inStory: { gloss: ((el: Element) => Gloss | null) | null; asking: (() => Selected | null) | null } = { gloss: null, asking: null };
 /** Switches Mephi on, so that the next tap asks him, or off again. */

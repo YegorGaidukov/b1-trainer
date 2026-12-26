@@ -28,8 +28,15 @@ export function dayPlan(s: State, today: string): { writing: boolean; parts: 0 |
   const writing = last((d) => d.writing) < last((d) => d.reading || examParts(d));
   return { writing, parts: writing ? 0 : 1 };
 }
-/** What was practised under Prüfung: Sprachbausteine in the app, listening elsewhere. */
+/** What was practised under Prüfung: Sprachbausteine, and listening in the app or elsewhere. */
 export const examParts = (d: DayLog) => d.exam + (d.listening ?? 0);
+
+/** Hören and Sprachbausteine take turns by day, and with both on one day the other one comes second. Hören comes first, because it has more points. */
+export function hearNext(s: State, today: string): boolean {
+  const last = (k: "exam" | "listening") => Object.keys(s.days).filter((d) => d < today && s.days[d][k]).sort().at(-1) ?? "", day = s.days[today];
+  const hear = last("listening") <= last("exam");
+  return day && !!day.listening !== !!day.exam ? !day.listening : hear;
+}
 
 export interface QueueItem { id: string; isNew: boolean }
 
