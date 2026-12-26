@@ -10,9 +10,9 @@ import { newCard, review } from "../lib/srs";
 import type { Grade, Round, State } from "../lib/types";
 import { t } from "../text";
 import { Practice } from "./Practice";
-import { announce, Button, Check, FitWord, Gaps, Hear, Report, Session, SlipText, Swap, useAnswer } from "./parts";
+import { announce, Button, Check, FitWord, Gaps, Hear, Report, Session, SlipText, Swap, TypeIt, useAnswer } from "./parts";
 import { getLive, go, note, update, useLive } from "./store";
-import { Buttons, TypeIt } from "./Words";
+import { Buttons } from "./Words";
 
 const FORMS = new Set(FORM_ORDER);
 /** The round that was left halfway today. */

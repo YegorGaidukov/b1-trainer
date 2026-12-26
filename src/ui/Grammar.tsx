@@ -5,7 +5,7 @@ import { checkAnswer, type Verdict } from "../lib/answer";
 import { grammarSession, mastery, nextTopic, shuffle } from "../lib/practice";
 import { slipOf } from "../lib/slips";
 import { Figure } from "./Figure";
-import { announce, AnswerField, Button, FitWord, Gap, Option, Options, Outcome, Report, Session, SlipText, useAnswer } from "./parts";
+import { announce, Button, FitWord, Gap, Option, Options, Outcome, Report, Session, SlipText, TypeIt, useAnswer } from "./parts";
 import { tr } from "../lib/lang";
 import { t } from "../text";
 import type { Given } from "../lib/journal";
@@ -97,10 +97,8 @@ export function Question({ e, onAnswer, onNext, rules }: { e: Exercise; onAnswer
         </div>
       </> : e.kind === "choose"
         ? <Options>{options.map((o) => <Option key={o} lang="de" text={o} onClick={() => answer({ ok: o === e.answers[0], note: null }, o)} />)}</Options>
-        : <AnswerField value={text} onInput={setText} onEnter={check} label={t().grammar.missing} />}
-      {(verdict || e.kind === "type") && <div class="foot">{verdict
-        ? <Button forward focused onClick={() => onNext(verdict.ok)}>{t().next}</Button>
-        : <><Button quiet onClick={() => answer({ ok: false, note: null }, undefined, true)}>{t().dontKnow}</Button><Button disabled={!text.trim()} onClick={check}>{t().check}</Button></>}</div>}
+        : <TypeIt text={text} setText={setText} check={check} skip={() => answer({ ok: false, note: null }, undefined, true)} label={t().grammar.missing} />}
+      {verdict && <div class="foot"><Button forward focused onClick={() => onNext(verdict.ok)}>{t().next}</Button></div>}
     </div>
   </>;
 }

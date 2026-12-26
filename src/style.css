@@ -205,6 +205,26 @@ q { font-weight: 500; }
 .keys { display: flex; gap: 8px; }
 .keys button { flex: 1; min-height: 52px; text-align: center; font-size: var(--title); }
 .keys button:active { opacity: 0.5; }
+/* While an email is written, the letters the phone does not show stay above the button. */
+.answer.long .keys { position: sticky; bottom: calc(80px + max(0px, env(safe-area-inset-bottom) - 12px)); background: var(--paper); }
+/* The keyboard of the app, see Keyboard.tsx. The keys touch each other, so that no tap falls between two of them. */
+.typing { display: grid; }
+.below:has(> .typing) { display: contents; }
+.typing .answer { padding-bottom: 8px; }
+.keys.all { display: grid; gap: 0; margin-inline: -12px; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.keys.all > div { display: flex; }
+.keys.all button { flex: 1 1 0; min-width: 0; min-height: 0; height: 50px; display: grid; place-items: center; border-radius: var(--r-field); font-size: var(--title); font-weight: 400; touch-action: none; }
+.keys.all .wide { flex-grow: 1.5; }
+.keys.all button:active, .keys.all [aria-pressed="true"] { opacity: 1; background: var(--btn); color: var(--btn-text); }
+.keys.all .space { margin-inline: 18%; }
+.space span { width: 100%; height: 10px; border: solid currentColor; border-width: 0 1.5px 1.5px; }
+.line-field { position: relative; display: flex; align-items: center; overflow: hidden; -webkit-user-select: none; user-select: none; }
+.letters { white-space: pre; }
+.caret { display: inline-block; width: 2px; height: 1.25em; margin: 0 -1px; background: currentColor; vertical-align: -0.28em; }
+/* On a phone the keyboard leaves so little room that a bar which stays in sight would cover the field. */
+@media (pointer: coarse) { .answer:not(.long) ~ .foot { position: static; } }
+@media (max-height: 700px) { .keys.all button { height: 44px; } .typing .answer .field { min-height: 50px; } .word-card:has(~ .below > .typing) { min-height: 0; } }
+@media (max-height: 600px) { .keys.all button { height: 38px; } .typing .answer { padding-top: 2px; } .typing .answer .field { min-height: 44px; padding: 0; } .word-card:has(~ .below > .typing) { padding-block: 0 8px; } .word-card:has(~ .below > .typing) > div { gap: 8px; } .below > .nudge:empty { min-height: 0; padding: 0; } .session:has(.typing) .ask { padding-block: 8px; } }
 
 .why { margin-top: auto; gap: 10px; }
 .why ~ .foot { margin-top: 0; }

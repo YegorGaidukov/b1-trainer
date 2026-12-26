@@ -96,7 +96,7 @@ export function Stack({ screen, screens, parent, beside, open }: { screen: strin
     const down = (e: TouchEvent) => {
       if (e.touches.length > 1) return settle(false);
       const on = e.target as HTMLElement, t = e.changedTouches[0];
-      if (move.current || !parent(last.current) || !el.querySelector(".close") || on.closest("input, textarea, select") || !getSelection()?.isCollapsed) return;
+      if (move.current || !parent(last.current) || !el.querySelector(".close") || on.closest("input, textarea, select, .keys") || !getSelection()?.isCollapsed) return;
       // On a page that is zoomed in, the finger moves the page.
       if ((visualViewport?.scale ?? 1) > 1.01) return;
       start = { x: t.clientX, y: t.clientY, id: t.identifier };

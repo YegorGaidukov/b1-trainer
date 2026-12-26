@@ -1,10 +1,11 @@
 import type { ComponentChildren } from "preact";
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { checkAnswer } from "../lib/answer";
 import { EXAMPLES, writeExamples, type Example } from "../lib/examples";
 import type { Person, Tense, Verb } from "../lib/forms";
 import { spend } from "../lib/usage";
 import { t } from "../text";
+import { isTouch, Keyboard, LineText, placeAt, useLine } from "./Keyboard";
 import { announce, Button, Check, Swap } from "./parts";
 import { getLive, note, update } from "./store";
 
@@ -21,6 +22,8 @@ export function Practice({ card, verb, tense, person, form, onDone, children }: 
   const [attempt, setAttempt] = useState(0);
   const [typed, setTyped] = useState<Record<string, Typed>>({});
   const list = useRef<HTMLOListElement>(null);
+  // On a phone: the gap that the keyboard of the app types into.
+  const [active, setActive] = useState<{ i: number; k: number } | null>(null), touch = isTouch();
 
   useEffect(() => {
     const stop = new AbortController();
@@ -48,6 +51,19 @@ export function Practice({ card, verb, tense, person, form, onDone, children }: 
     announce(ok ? t().right : x.typeAgain(want));
     return ok;
   };
+  const line = useLine(active ? at(active.i, active.k).text : "", (text) => active && change(active.i, active.k, (now) => (now.ok ? now : { ...now, text })), () => enter(), !!active);
+  const open = (gap: { i: number; k: number } | null, place = 0) => {
+    if (active && (active.i !== gap?.i || active.k !== gap.k)) check(active.i, active.k, at(active.i, active.k).text);
+    setActive(gap); line.place(place);
+  };
+  /** Checks the gap. When it is right, the next empty one is ready. */
+  const enter = () => {
+    if (!active || !check(active.i, active.k, at(active.i, active.k).text)) return line.place(0);
+    const all = examples.flatMap((e, i) => e.parts.flatMap((_, k) => (k % 2 ? [{ i, k }] : []))), here = all.findIndex((g) => g.i === active.i && g.k === active.k);
+    setActive([...all.slice(here + 1), ...all.slice(0, here)].find((g) => !at(g.i, g.k).ok) ?? null); line.place(0);
+  };
+  // The gap must not lie behind the keyboard.
+  useLayoutEffect(() => { if (active) list.current!.querySelector("[aria-current=true]")?.closest("li")!.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, [active]);
   const next = (el: HTMLInputElement) => {
     const all = [...list.current!.querySelectorAll("input")], here = all.indexOf(el);
     const to = [...all.slice(here + 1), ...all.slice(0, here)].find((g) => !g.readOnly);
@@ -60,7 +76,7 @@ export function Practice({ card, verb, tense, person, form, onDone, children }: 
   };
 
   return <>
-    <section class="practice">
+    <section class="practice" onClick={(e) => { if (active && !(e.target as Element).closest(".typed")) open(null); }}>
       <h2><span>{x.practice(total)}</span>{state !== "failed" && <span class="count">{t().of(count, total)}</span>}</h2>
       <ol ref={list}>{examples.map((e, i) => {
         const wrong = e.parts.find((_, k) => k % 2 && at(i, k).wrong);
@@ -69,7 +85,9 @@ export function Practice({ card, verb, tense, person, form, onDone, children }: 
             <div>
               <p class="line" lang="de">{e.parts.map((part, k) => {
                 if (k % 2 === 0) return part;
-                const g = at(i, k);
+                const g = at(i, k), here = active?.i === i && active.k === k;
+                if (touch) return <span key={k} class={g.wrong ? "type-in wrong" : "type-in"}><button type="button" class="typed" style={{ width: `calc(${part.length}ch + 0.8em)` }} aria-label={`${x.gapOf(i + 1)} ${g.text}`} aria-current={here} disabled={g.ok}
+                  onClick={(ev) => open({ i, k }, ev.detail ? placeAt(ev.currentTarget, ev.clientX) : g.text.length)}><LineText text={g.text} at={here ? line.at : null} /></button></span>;
                 return <span key={k} class={g.wrong ? "type-in wrong" : "type-in"}><input class="typed" style={{ width: `calc(${part.length}ch + 0.8em)` }} aria-label={x.gapOf(i + 1)}
                   value={g.text} readOnly={g.ok} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck={false} enterkeyhint="next"
                   onInput={(ev) => { const text = ev.currentTarget.value; change(i, k, (now) => (now.ok ? now : { ...now, text })); }}
@@ -87,6 +105,9 @@ export function Practice({ card, verb, tense, person, form, onDone, children }: 
     </section>
     {/* Below the sentences, so it waits until they are all there and does not get pushed down. */}
     {state !== "busy" && children}
-    <div class="foot">{!finished && <Button quiet onClick={leave}>{x.skip}</Button>}<Button forward disabled={!finished} onClick={leave}>{t().next}</Button></div>
+    <div class="dock">
+      {active && <div class="card topic"><Keyboard onKey={line.press} /></div>}
+      <div class="foot">{!finished && <Button quiet onClick={leave}>{x.skip}</Button>}{active ? <Button key="check" disabled={!at(active.i, active.k).text.trim()} onClick={enter}>{t().check}</Button> : <Button key="next" forward disabled={!finished} onClick={leave}>{t().next}</Button>}</div>
+    </div>
   </>;
 }

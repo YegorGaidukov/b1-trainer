@@ -6,9 +6,10 @@ import { moreWords, stageOf, useStageOf, wordQueue, type Stage } from "../lib/pl
 import { answered, isFirst, keepRound, openRound, startRound } from "../lib/round";
 import { checkForm, checkWord, formsOf, isIrregular, meanings, personOf, verbOf } from "../lib/practice";
 import { newCard, review } from "../lib/srs";
+import { canType } from "../lib/typing";
 import type { Given } from "../lib/journal";
 import type { Grade, MistakeCard, State } from "../lib/types";
-import { announce, AnswerField, ArticleRule, Articles, Button, Check, FitWord, Gap, Hear, Option, Options, Outcome, Report, Session, Swap, useAnswer } from "./parts";
+import { announce, ArticleRule, Articles, Button, Check, FitWord, Gap, Hear, Option, Options, Outcome, Report, Session, Swap, TypeIt, useAnswer } from "./parts";
 import { tr } from "../lib/lang";
 import { t } from "../text";
 import { getLive, go, log, note, update } from "./store";
@@ -117,13 +118,6 @@ function Card({ id, item, stage, progress, onDone }: { id: number; item: string;
   );
 }
 
-/** `nudge`: what to change before the answer counts. */
-export const TypeIt = ({ text, setText, check, skip, nudge }: { nudge?: string | false; text: string; setText: (t: string) => void; check: () => void; skip: () => void }) => <>
-  <AnswerField value={text} onInput={setText} onEnter={check} label={t().answerInGerman} />
-  <p class="nudge" role="status">{nudge}</p>
-  <div class="foot"><Button quiet onClick={skip}>{t().dontKnow}</Button><Button disabled={!text.trim()} onClick={check}>{t().check}</Button></div>
-</>;
-
 function MistakeGap({ id, card: c, progress, onDone }: { id: number; card: MistakeCard; progress: [number, number]; onDone: (g: Grade, given: Given) => void }) {
   const { text, verdict, given, setText, settle } = useAnswer(id);
   const answer = (v: Verdict, skipped?: boolean) => { settle(v, undefined, skipped); tell(v, c.answer); };
@@ -136,7 +130,7 @@ function MistakeGap({ id, card: c, progress, onDone }: { id: number; card: Mista
       </section>
       <div key={`${id}${!!verdict}`} class="below appear">{verdict
         ? <><Outcome ok={verdict.ok} note={verdict.note ? t().words.note[verdict.note] : undefined} wrote={text.trim()} answer={c.answer} why={c.reason} /><Buttons verdict={verdict} onDone={(g) => onDone(g, given!)} /></>
-        : <TypeIt text={text} setText={setText} check={check} skip={() => answer({ ok: false, note: null }, true)} />}</div>
+        : <TypeIt text={text} setText={setText} check={check} skip={() => answer({ ok: false, note: null }, true)} phone={!canType(c.answer)} />}</div>
     </Session>
   );
 }

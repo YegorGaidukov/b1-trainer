@@ -16,6 +16,7 @@ export const ru: Texts = {
   date: { day: "numeric", month: "long" },
   lemma: (s) => s.replace("(plural rare)", "(мн. ч. редко)").replace("(no plural)", "(без мн. ч.)").replace("(plural)", "(мн. ч.)").replace("(from: ", "(от: ").replace("(French)", "(франц.)"),
 
+  keys: { shift: "Большая буква", back: "Удалить", space: "Пробел" },
   right: "Верно", notYet: "Не совсем", youWrote: "Твой ответ:", dontKnow: "Не знаю", check: "Проверить", next: "Дальше",
   gap: "пропуск", answerInGerman: "Твой ответ на немецком", whatMeans: "Что это значит?",
   settings: "Настройки", close: "Закрыть", listen: "Послушать", stop: "Стоп", noSound: "Телефон не заговорил. Попробуй ещё раз или выбери другой немецкий голос, см. настройки.", min: "мин", backToToday: "К плану на сегодня", doneToday: "На сегодня готово",

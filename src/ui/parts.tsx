@@ -8,6 +8,7 @@ import { articleRule } from "../lib/article";
 import { getLang, tr } from "../lib/lang";
 import type { Slip } from "../lib/slips";
 import { t } from "../text";
+import { isTouch, Keyboard, LineField, useLine } from "./Keyboard";
 import { MephiButton } from "./Mephi";
 import { ScreenName, update, useLive, type Screen } from "./store";
 
@@ -116,7 +117,20 @@ export function Finish({ open, onFinish, onStay }: { open: number; onFinish: () 
   return <div class="sure"><Button key="sure" quiet onClick={onFinish}>{x.finishAnyway}</Button><Button key="stay" onClick={() => { ask(0); onStay(); }}>{x.answerOpen(open)}</Button></div>;
 }
 
-/** A field the phone may not correct: every answer has to be the learner's own. */
+/** An answer to type, with its two buttons. On a phone it comes with the keyboard of the app, and all of it stays at the bottom. `nudge`: what to change before the answer counts. `phone`: the answer needs characters that only the keyboard of the phone has. */
+export function TypeIt({ text, setText, check, skip, nudge, label = t().answerInGerman, phone }: { text: string; setText: (t: string) => void; check: () => void; skip: () => void; nudge?: string | false; label?: string; phone?: boolean }) {
+  const own = isTouch() && !phone;
+  const line = <p class="nudge" role="status">{nudge}</p>;
+  const foot = <div class="foot"><Button quiet onClick={skip}>{t().dontKnow}</Button><Button disabled={!text.trim()} onClick={check}>{t().check}</Button></div>;
+  return own ? <>{line}<div class="dock typing"><TypedLine value={text} onInput={setText} onEnter={check} label={label} />{foot}</div></>
+    : <><AnswerField value={text} onInput={setText} onEnter={check} label={label} />{line}{foot}</>;
+}
+function TypedLine({ value, onInput, onEnter, label }: { value: string; onInput: (v: string) => void; onEnter: () => void; label: string }) {
+  const { at, press, place } = useLine(value, onInput, onEnter);
+  return <div class="card answer topic"><LineField text={value} at={at} label={label} onPlace={place} /><Keyboard onKey={press} /></div>;
+}
+
+/** A field for the keyboard of the phone or the computer, which may not correct anything: every answer has to be the learner's own. */
 export function AnswerField({ value, onInput, onEnter, label, long }: { value: string; onInput: (v: string) => void; onEnter?: () => void; label: string; long?: boolean }) {
   const ref = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
   // This still belongs to the tap that brought the question, so the iPhone opens its keyboard. While the screen slides in, Stack does it at the end.

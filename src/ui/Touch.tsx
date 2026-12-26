@@ -23,7 +23,8 @@ interface Block { el: Element; text: string; nodes: { node: Text; start: number 
 interface Hit { block: Block; start: number; end: number }
 
 /** A gap to type into, in the sentences of Practice. */
-const isGap = (el: Element): el is HTMLInputElement => el instanceof HTMLInputElement && el.matches(".typed");
+const isGap = (el: Element) => el.matches(".typed");
+const inGap = (el: Element) => (el instanceof HTMLInputElement ? el.value : el.textContent) || BLANK;
 
 const inline = new WeakMap<Element, boolean>();
 const isInline = (el: Element) => { let x = inline.get(el); if (x === undefined) inline.set(el, (x = getComputedStyle(el).display.startsWith("inline"))); return x; };
@@ -42,7 +43,7 @@ function readBlock(el: Element): Block {
       else if (n instanceof Element) {
         // A numbered gap counts as empty even with a word in it, so that a mark in its sentence is found again.
         if (n.matches(".blank, .slot")) block.text += BLANK;
-        else if (isGap(n)) block.text += n.value || BLANK;
+        else if (isGap(n)) block.text += inGap(n);
         else if (n.localName === "br") block.text += "\n";
         else if (!n.matches(LABELS) && isInline(n)) walk(n);
       }
@@ -120,7 +121,7 @@ function textOf(node: Node): string {
   if (!(node instanceof HTMLElement) || node.matches(".off, [aria-hidden=true], .foot, .tools, .link, .close, .mephi, .keys, .sheet, details:not([open])")) return "";
   if (node.matches(".blank")) return BLANK;
   if (node.matches(".slot")) return node.dataset.word || BLANK;
-  if (isGap(node)) return node.value || BLANK;
+  if (isGap(node)) return inGap(node);
   const inside = [...node.childNodes].map(textOf).join("");
   return getComputedStyle(node).display.startsWith("inline") ? inside : `\n${inside}\n`;
 }
@@ -214,7 +215,7 @@ export function Touch() {
       if (mode === "none" && Math.hypot(dx, dy) > STILL) {
         clearTimeout(timer);
         const el = touched(e);
-        if (getLive().awake && dx > dy && !el.closest("input, textarea, .mephi, .close")) {
+        if (getLive().awake && dx > dy && !el.closest("input, textarea, .keys, .typed, .mephi, .close")) {
           first = wordAt(el, start.x, start.y);
           if (first) mode = "ask";
         }
@@ -242,7 +243,7 @@ export function Touch() {
       const stop = () => { e.preventDefault(); e.stopPropagation(); };
       if (e.detail && (mode === "done" || choosing())) { mode = "none"; return stop(); }
       const el = touched(e);
-      if (!getLive().awake || !e.detail || !screen(e) || el.closest(".mephi, .close, input, textarea")) return;
+      if (!getLive().awake || !e.detail || !screen(e) || el.closest(".mephi, .close, .keys, .typed, input, textarea")) return;
       stop();
       const hit = wordAt(el, e.clientX, e.clientY);
       if (hit) askAbout(around(hit));
