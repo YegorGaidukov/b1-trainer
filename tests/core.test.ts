@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dayKey, daysBetween } from "../src/lib/dates";
-import { checkAnswer } from "../src/lib/answer";
+import { checkAnswer, sameSpelling } from "../src/lib/answer";
 import { isDue, newCard, review } from "../src/lib/srs";
 import { newWordsToday, wordQueue, stopNewWordsOn, stageOf } from "../src/lib/plan";
 import { writingScore, mistakeCards, estimate } from "../src/lib/score";
@@ -16,6 +16,19 @@ describe("dates", () => {
   it("counts days across the clock change", () => {
     expect(daysBetween("2026-12-24", "2027-02-16")).toBe(54);
     expect(daysBetween("2027-03-27", "2027-03-29")).toBe(2);
+  });
+});
+
+describe("sameSpelling", () => {
+  it("lets no mistake through, not even in a capital, an umlaut or one letter", () => {
+    expect(sameSpelling(" die  Kenntnisse. ", "die Kenntnisse")).toBe(true);
+    for (const typed of ["die kenntnisse", "Die Kenntnisse", "die Kentnisse", "Kenntnisse", "der Kenntnisse", ""]) expect(sameSpelling(typed, "die Kenntnisse"), typed).toBe(false);
+    expect(sameSpelling("die Pruefung", "die Prüfung")).toBe(false);
+  });
+  it("takes ae for ä on a computer, where the key may be missing", () => {
+    expect(sameSpelling("die Uebung", "die Übung", true)).toBe(true);
+    expect(sameSpelling("die Strasse", "die Straße", true)).toBe(true);
+    expect(sameSpelling("die uebung", "die Übung", true)).toBe(false);
   });
 });
 

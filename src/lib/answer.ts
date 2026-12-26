@@ -37,6 +37,12 @@ function one(given: string, want: string): Verdict {
   return { ok: false, note: null };
 }
 
+/** Letter for letter, with the right capitals. For typing a form that is shown, where checkAnswer would let small mistakes through. `noUmlauts`: ae also counts for ä, for a keyboard without it. */
+export function sameSpelling(given: string, want: string, noUmlauts = false): boolean {
+  const g = clean(given), w = clean(want);
+  return g === w || (noUmlauts && g === ascii(w).replace(/Ä/g, "Ae").replace(/Ö/g, "Oe").replace(/Ü/g, "Ue"));
+}
+
 export function checkAnswer(given: string, expected: string[]): Verdict {
   const g = clean(given);
   if (!g) return { ok: false, note: null };
