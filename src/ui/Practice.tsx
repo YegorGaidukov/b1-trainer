@@ -70,11 +70,11 @@ export function Practice({ card, verb, tense, person, form, onDone, children }: 
               <p class="line" lang="de">{e.parts.map((part, k) => {
                 if (k % 2 === 0) return part;
                 const g = at(i, k);
-                return <input key={k} class={g.wrong ? "typed wrong" : "typed"} style={{ width: `calc(${part.length}ch + 0.8em)` }} aria-label={x.gapOf(i + 1)}
+                return <span key={k} class={g.wrong ? "type-in wrong" : "type-in"}><input class="typed" style={{ width: `calc(${part.length}ch + 0.8em)` }} aria-label={x.gapOf(i + 1)}
                   value={g.text} readOnly={g.ok} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck={false} enterkeyhint="next"
                   onInput={(ev) => { const text = ev.currentTarget.value; change(i, k, (now) => (now.ok ? now : { ...now, text })); }}
                   onBlur={(ev) => check(i, k, ev.currentTarget.value)}
-                  onKeyDown={(ev) => { if (ev.key === "Enter" && !ev.isComposing) { ev.preventDefault(); if (check(i, k, ev.currentTarget.value)) next(ev.currentTarget); } }} />;
+                  onKeyDown={(ev) => { if (ev.key === "Enter" && !ev.isComposing) { ev.preventDefault(); if (check(i, k, ev.currentTarget.value)) next(ev.currentTarget); } }} /></span>;
               })}</p>
               <Swap on={!!wrong} front={<p class="small">{e.meaning}</p>} back={<p class="small again">{wrong && x.typeAgain(wrong)}</p>} />
             </div>

@@ -166,16 +166,18 @@ q { font-weight: 500; }
 .practice h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; font-size: var(--title); line-height: 1.12; }
 .practice .count { flex: none; font-size: var(--body); font-weight: 400; letter-spacing: 0; color: var(--soft); }
 .practice ol { list-style: none; }
-.practice li { display: flex; justify-content: space-between; gap: 10px; padding: 10px 0 12px; border-top: 1px solid var(--rule); }
+.practice li { display: flex; justify-content: space-between; gap: 10px; padding: 13px 0 12px; border-top: 1px solid var(--rule); }
 .practice li:last-child { border-bottom: 1px solid var(--rule); }
 .practice li > div { min-width: 0; }
-.practice .line { font-size: var(--lead); letter-spacing: var(--near); line-height: 44px; text-wrap: pretty; overflow-wrap: break-word; }
+.practice .line { font-size: var(--lead); letter-spacing: var(--near); line-height: 32px; text-wrap: pretty; overflow-wrap: break-word; }
 .practice .again { color: var(--ink); }
-.practice .mark { flex: none; width: 24px; padding-top: 10px; }
+.practice .mark { flex: none; width: 24px; padding-top: 4px; }
 .practice .hint { padding-top: 10px; border-top: 1px solid var(--rule); }
 .practice ol:not(:empty) + .hint { border-top: 0; }
-.typed { max-width: 100%; height: 36px; margin: 0 1px; padding: 0 0.3em; border: 0; border-radius: var(--r-mark); background: var(--topic); color: var(--on-colour); font-weight: 500; -webkit-appearance: none; appearance: none; }
-.typed.wrong { background: var(--black); color: var(--on-black); }
+/* The field is only as high as a line, so that a sentence stays together. The input in it is 44 px high for the finger, and what stands out cannot be seen. */
+.type-in { display: inline-block; max-width: 100%; height: 28px; margin: 2px 1px 2px 0; border-radius: var(--r-mark); background: var(--topic); color: var(--on-colour); vertical-align: top; }
+.type-in.wrong { background: var(--black); color: var(--on-black); }
+.typed { display: block; max-width: 100%; height: 44px; margin: -8px 0; padding: 0 0.3em; border: 0; border-radius: 0; background: none; color: inherit; font-weight: 500; -webkit-appearance: none; appearance: none; }
 .typed:focus { outline: none; }
 .tools { display: flex; align-items: center; flex-wrap: wrap; gap: 0 26px; }
 
@@ -430,7 +432,7 @@ section.card .ends > span > span:last-child, .preps .de + span { display: block;
 @media (prefers-reduced-motion: no-preference) {
   .sheet { animation: rise 0.3s cubic-bezier(0.32, 0.72, 0, 1); }
   .appear { animation: appear var(--fade); }
-  .word-card, .sheet, .articles span, .text [data-g], .btn, .typed { transition: background-color var(--fade), color var(--fade), opacity var(--fade), box-shadow var(--fade); }
+  .word-card, .sheet, .articles span, .text [data-g], .btn, .type-in { transition: background-color var(--fade), color var(--fade), opacity var(--fade), box-shadow var(--fade); }
   .swap > *, .hint { transition: opacity var(--fade), visibility var(--fade); }
 }
 .sheet > .appear { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }

@@ -84,7 +84,7 @@ Inter Tight, included with the app so that it works offline. 1rem is 18 px.
 - A drawn line touches what it connects and ends there: no gap before a box or a ball, and nothing beyond the last dot.
 - Fields of one scheme have the same height, the same gap and the same left edge for their text. An ending that is the same in two cases stands once, in one field over both.
 - Stacked cards overlap by one card corner. Cards lower on the screen lie on top.
-- Everything you can tap is at least 44 px high.
+- Everything you can tap is at least 44 px high. Where that would push lines of text apart, as with a field inside a sentence (`.type-in`), only the tap area is 44 px and the field is as high as the line.
 - What you tap sits at the bottom of the screen, where the thumb is. What you read sits at the top. A field to type in is the exception: it follows the question, so the keyboard does not cover it.
 - Keep `env(safe-area-inset-bottom)` free below anything fixed to the bottom.
 
