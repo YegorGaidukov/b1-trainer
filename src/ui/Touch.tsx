@@ -215,7 +215,7 @@ export function Touch() {
       if (mode === "none" && Math.hypot(dx, dy) > STILL) {
         clearTimeout(timer);
         const el = touched(e);
-        if (getLive().awake && dx > dy && !el.closest("input, textarea, .keys, .typed, .mephi, .close")) {
+        if (getLive().awake && dx > dy && !el.closest("input, textarea, .field, .keys, .typed, .mephi, .close")) {
           first = wordAt(el, start.x, start.y);
           if (first) mode = "ask";
         }
@@ -243,7 +243,7 @@ export function Touch() {
       const stop = () => { e.preventDefault(); e.stopPropagation(); };
       if (e.detail && (mode === "done" || choosing())) { mode = "none"; return stop(); }
       const el = touched(e);
-      if (!getLive().awake || !e.detail || !screen(e) || el.closest(".mephi, .close, .keys, .typed, input, textarea")) return;
+      if (!getLive().awake || !e.detail || !screen(e) || el.closest(".mephi, .close, .field, .keys, .typed, .over-text, input, textarea")) return;
       stop();
       const hit = wordAt(el, e.clientX, e.clientY);
       if (hit) askAbout(around(hit));

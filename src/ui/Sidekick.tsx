@@ -3,6 +3,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { ask, firstMessage, MORE, parseAnswer, SIMPLER, type History, type Selected } from "../lib/sidekick";
 import { spend } from "../lib/usage";
 import { t } from "../text";
+import { isTouch, Keyboard, LineField, useLine } from "./Keyboard";
+import { getLang } from "../lib/lang";
 import { Mascot } from "./Mephi";
 import { Arrow, Button, Close, Marked } from "./parts";
 import { askAbout, getLive, go, note, update, useLive } from "./store";
@@ -39,7 +41,10 @@ function Panel({ about }: { about: Selected }) {
       change({ answer: "", state: "failed", problem: (e as Error).message });
     }
   };
-  const question = () => { const q = text.trim(); if (!q || busy) return; setText(""); void send(q, q); };
+  const question = () => { const q = text.trim(); if (!q || busy) return; setText(""); setTyping(false); void send(q, q); };
+  // On a phone the keyboard of the app comes with a tap on the field, in place of the two buttons.
+  const [typing, setTyping] = useState(false), touch = isTouch();
+  const line = useLine(text, setText, question, { on: touch && typing, free: true, panel: true });
 
   // Opening a dialog focuses its first button, which the iPhone then outlines. So the panel itself gets the focus.
   useLayoutEffect(() => { box.current!.showModal(); box.current!.focus(); }, []);
@@ -74,14 +79,16 @@ function Panel({ about }: { about: Selected }) {
           {turn.answer ? <Answer text={turn.answer} /> : turn.state === "busy" && <p class="hint">{x.thinking}</p>}
           {turn.state === "failed" && <><p>{turn.problem}</p><button type="button" class="link" onClick={() => void send(turn.said, turn.send, true)}>{x.again}</button></>}
         </div>)}</div>
-        <div class="ask-more">
+        {!typing && <div class="ask-more">
           <Button quiet disabled={last?.state !== "done"} onClick={() => void send(x.more, MORE)}>{x.more}</Button>
           <Button quiet disabled={last?.state !== "done"} onClick={() => void send(x.simpler, SIMPLER)}>{x.simpler}</Button>
-        </div>
+        </div>}
         <form onSubmit={(e) => { e.preventDefault(); question(); }}>
-          <input class="field" aria-label={x.question} placeholder={x.question} autocomplete="off" enterkeyhint="send" value={text} onInput={(e) => setText(e.currentTarget.value)} />
+          {touch ? <LineField text={text} at={typing ? line.at : null} label={x.question} hint={x.question} lang={getLang()} onPlace={(n) => { line.place(n); setTyping(true); }} />
+            : <input class="field" aria-label={x.question} placeholder={x.question} autocomplete="off" enterkeyhint="send" value={text} onInput={(e) => setText(e.currentTarget.value)} />}
           <button type="submit" class="btn" aria-label={x.send} disabled={last?.state !== "done" || !text.trim()}><Arrow /></button>
         </form>
+        {typing && <div class="board"><Keyboard onKey={line.press} signs russian /></div>}
       </>}
     </dialog>
   );

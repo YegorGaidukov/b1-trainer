@@ -7,7 +7,7 @@ export const en = {
   /** Remarks inside a dictionary form in the stories, such as "die Leute (plural)". */
   lemma: (s: string) => s,
 
-  keys: { shift: "Capital letter", back: "Delete", space: "Space" },
+  keys: { shift: "Capital letter", back: "Delete", space: "Space", signs: "Numbers and signs", letters: "Letters", line: "New line", german: "German letters", russian: "Russian letters", done: "Done" },
   right: "Right", notYet: "Not yet", youWrote: "You wrote:", dontKnow: "I don’t know", check: "Check", next: "Next",
   gap: "gap", answerInGerman: "Your answer in German", whatMeans: "What does it mean?",
   settings: "Settings", close: "Close", listen: "Listen", stop: "Stop", noSound: "The phone did not start speaking. Try again, or choose another German voice, see Settings.", min: "min", backToToday: "Back to today", doneToday: "Done for today",

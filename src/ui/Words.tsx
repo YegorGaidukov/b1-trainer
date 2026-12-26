@@ -130,7 +130,7 @@ function MistakeGap({ id, card: c, progress, onDone }: { id: number; card: Mista
       </section>
       <div key={`${id}${!!verdict}`} class="below appear">{verdict
         ? <><Outcome ok={verdict.ok} note={verdict.note ? t().words.note[verdict.note] : undefined} wrote={text.trim()} answer={c.answer} why={c.reason} /><Buttons verdict={verdict} onDone={(g) => onDone(g, given!)} /></>
-        : <TypeIt text={text} setText={setText} check={check} skip={() => answer({ ok: false, note: null }, true)} phone={!canType(c.answer)} />}</div>
+        : <TypeIt text={text} setText={setText} check={check} skip={() => answer({ ok: false, note: null }, true)} signs phone={!canType(c.answer)} />}</div>
     </Session>
   );
 }

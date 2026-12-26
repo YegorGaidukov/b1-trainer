@@ -8,7 +8,7 @@ import { articleRule } from "../lib/article";
 import { getLang, tr } from "../lib/lang";
 import type { Slip } from "../lib/slips";
 import { t } from "../text";
-import { isTouch, Keyboard, LineField, useLine } from "./Keyboard";
+import { isTouch, Keyboard, LineField, LineText, placeAt, useLine } from "./Keyboard";
 import { MephiButton } from "./Mephi";
 import { ScreenName, update, useLive, type Screen } from "./store";
 
@@ -117,21 +117,41 @@ export function Finish({ open, onFinish, onStay }: { open: number; onFinish: () 
   return <div class="sure"><Button key="sure" quiet onClick={onFinish}>{x.finishAnyway}</Button><Button key="stay" onClick={() => { ask(0); onStay(); }}>{x.answerOpen(open)}</Button></div>;
 }
 
-/** An answer to type, with its two buttons. On a phone it comes with the keyboard of the app, and all of it stays at the bottom. `nudge`: what to change before the answer counts. `phone`: the answer needs characters that only the keyboard of the phone has. */
-export function TypeIt({ text, setText, check, skip, nudge, label = t().answerInGerman, phone }: { text: string; setText: (t: string) => void; check: () => void; skip: () => void; nudge?: string | false; label?: string; phone?: boolean }) {
+/** An answer to type, with its two buttons. On a phone it comes with the keyboard of the app, and all of it stays at the bottom. `nudge`: what to change before the answer counts. `signs`: with digits and signs. `phone`: the answer needs characters that only the keyboard of the phone has. */
+export function TypeIt({ text, setText, check, skip, nudge, label = t().answerInGerman, signs, phone }: { text: string; setText: (t: string) => void; check: () => void; skip: () => void; nudge?: string | false; label?: string; signs?: boolean; phone?: boolean }) {
   const own = isTouch() && !phone;
   const line = <p class="nudge" role="status">{nudge}</p>;
   const foot = <div class="foot"><Button quiet onClick={skip}>{t().dontKnow}</Button><Button disabled={!text.trim()} onClick={check}>{t().check}</Button></div>;
-  return own ? <>{line}<div class="dock typing"><TypedLine value={text} onInput={setText} onEnter={check} label={label} />{foot}</div></>
+  return own ? <>{line}<div class="dock typing"><TypedLine value={text} onInput={setText} onEnter={check} label={label} signs={signs} />{foot}</div></>
     : <><AnswerField value={text} onInput={setText} onEnter={check} label={label} />{line}{foot}</>;
 }
-function TypedLine({ value, onInput, onEnter, label }: { value: string; onInput: (v: string) => void; onEnter: () => void; label: string }) {
+function TypedLine({ value, onInput, onEnter, label, signs }: { value: string; onInput: (v: string) => void; onEnter: () => void; label: string; signs?: boolean }) {
   const { at, press, place } = useLine(value, onInput, onEnter);
-  return <div class="card answer topic"><LineField text={value} at={at} label={label} onPlace={place} /><Keyboard onKey={press} /></div>;
+  return <div class="card answer board"><LineField text={value} at={at} label={label} onPlace={place} /><Keyboard onKey={press} signs={signs} /></div>;
+}
+/** A longer text on a phone. The keyboard comes with a tap on the text and lies over the button of the screen until "Done". */
+function TypedText({ value, onInput, label, rows }: { value: string; onInput: (v: string) => void; label: string; rows: number }) {
+  const [open, setOpen] = useState(false), box = useRef<HTMLDivElement>(null), panel = useRef<HTMLDivElement>(null);
+  const { at, press, place } = useLine(value, onInput, () => press("\n"), { on: open, free: true });
+  // The cursor stays between the title and the keys.
+  useLayoutEffect(() => {
+    const caret = open && box.current!.querySelector(".caret")?.getBoundingClientRect();
+    if (!caret) return;
+    const bottom = panel.current!.getBoundingClientRect().top - 40, top = box.current!.closest("main")!.querySelector(".bar")!.getBoundingClientRect().bottom + 12;
+    if (caret.bottom > bottom) scrollBy(0, caret.bottom - bottom); else if (caret.top < top) scrollBy(0, caret.top - top);
+  }, [open, at, value]);
+  return <>
+    <div class="card answer long"><div class="field text-field own" ref={box} role="textbox" aria-multiline="true" aria-label={label} lang="de" style={{ "--rows": rows }}
+      onClick={(e) => { place(placeAt(e.currentTarget, e.clientX, e.clientY)); setOpen(true); }}><span class="hidden">{value}</span><LineText text={value} at={open || !value ? at : null} /></div></div>
+    {open && <div class="over-text" ref={panel}><div class="card board"><Keyboard onKey={press} signs line /></div><div class="foot"><Button onClick={() => setOpen(false)}>{t().keys.done}</Button></div></div>}
+  </>;
 }
 
 /** A field for the keyboard of the phone or the computer, which may not correct anything: every answer has to be the learner's own. */
-export function AnswerField({ value, onInput, onEnter, label, long }: { value: string; onInput: (v: string) => void; onEnter?: () => void; label: string; long?: boolean }) {
+export function AnswerField({ rows = 14, ...p }: { value: string; onInput: (v: string) => void; onEnter?: () => void; label: string; long?: boolean; rows?: number }) {
+  return p.long && isTouch() ? <TypedText value={p.value} onInput={p.onInput} label={p.label} rows={rows} /> : <SystemField {...p} rows={rows} />;
+}
+function SystemField({ value, onInput, onEnter, label, long, rows }: { value: string; onInput: (v: string) => void; onEnter?: () => void; label: string; long?: boolean; rows: number }) {
   const ref = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
   // This still belongs to the tap that brought the question, so the iPhone opens its keyboard. While the screen slides in, Stack does it at the end.
   useLayoutEffect(() => { if (!long && !ref.current!.closest(".over, .under")) ref.current!.focus({ preventScroll: true }); }, []);
@@ -143,7 +163,7 @@ export function AnswerField({ value, onInput, onEnter, label, long }: { value: s
   const plain = { ref, lang: "de", "aria-label": label, placeholder: " ", value, autocomplete: "off", autocorrect: "off", autocapitalize: "off", spellcheck: false } as const;
   return (
     <div class={`card answer${long ? " long" : " topic"}`}>
-      {long ? <textarea {...plain} class="field" rows={14} onInput={(e) => onInput(e.currentTarget.value)} />
+      {long ? <textarea {...plain} class="field" rows={rows} onInput={(e) => onInput(e.currentTarget.value)} />
         : <input {...plain} class="field" enterkeyhint="go" onInput={(e) => onInput(e.currentTarget.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); onEnter?.(); } }} />}
       <div class="keys">
         {["ä", "ö", "ü", "ß"].map((c) => <button type="button" key={c} onPointerDown={(e) => e.preventDefault()} onClick={() => add(c)}>{c}</button>)}

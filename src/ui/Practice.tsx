@@ -51,7 +51,7 @@ export function Practice({ card, verb, tense, person, form, onDone, children }: 
     announce(ok ? t().right : x.typeAgain(want));
     return ok;
   };
-  const line = useLine(active ? at(active.i, active.k).text : "", (text) => active && change(active.i, active.k, (now) => (now.ok ? now : { ...now, text })), () => enter(), !!active);
+  const line = useLine(active ? at(active.i, active.k).text : "", (text) => active && change(active.i, active.k, (now) => (now.ok ? now : { ...now, text })), () => enter(), { on: !!active });
   const open = (gap: { i: number; k: number } | null, place = 0) => {
     if (active && (active.i !== gap?.i || active.k !== gap.k)) check(active.i, active.k, at(active.i, active.k).text);
     setActive(gap); line.place(place);
@@ -87,7 +87,7 @@ export function Practice({ card, verb, tense, person, form, onDone, children }: 
                 if (k % 2 === 0) return part;
                 const g = at(i, k), here = active?.i === i && active.k === k;
                 if (touch) return <span key={k} class={g.wrong ? "type-in wrong" : "type-in"}><button type="button" class="typed" style={{ width: `calc(${part.length}ch + 0.8em)` }} aria-label={`${x.gapOf(i + 1)} ${g.text}`} aria-current={here} disabled={g.ok}
-                  onClick={(ev) => open({ i, k }, ev.detail ? placeAt(ev.currentTarget, ev.clientX) : g.text.length)}><LineText text={g.text} at={here ? line.at : null} /></button></span>;
+                  onClick={(ev) => open({ i, k }, ev.detail ? placeAt(ev.currentTarget, ev.clientX, ev.clientY) : g.text.length)}><LineText text={g.text} at={here ? line.at : null} /></button></span>;
                 return <span key={k} class={g.wrong ? "type-in wrong" : "type-in"}><input class="typed" style={{ width: `calc(${part.length}ch + 0.8em)` }} aria-label={x.gapOf(i + 1)}
                   value={g.text} readOnly={g.ok} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck={false} enterkeyhint="next"
                   onInput={(ev) => { const text = ev.currentTarget.value; change(i, k, (now) => (now.ok ? now : { ...now, text })); }}
@@ -106,7 +106,7 @@ export function Practice({ card, verb, tense, person, form, onDone, children }: 
     {/* Below the sentences, so it waits until they are all there and does not get pushed down. */}
     {state !== "busy" && children}
     <div class="dock">
-      {active && <div class="card topic"><Keyboard onKey={line.press} /></div>}
+      {active && <div class="card board"><Keyboard onKey={line.press} /></div>}
       <div class="foot">{!finished && <Button quiet onClick={leave}>{x.skip}</Button>}{active ? <Button key="check" disabled={!at(active.i, active.k).text.trim()} onClick={enter}>{t().check}</Button> : <Button key="next" forward disabled={!finished} onClick={leave}>{t().next}</Button>}</div>
     </div>
   </>;
