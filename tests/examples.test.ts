@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { VERBS } from "../src/content/forms";
-import { examplesFor, EXAMPLES, orderFor, readExamples, writeExamples, type Example } from "../src/lib/examples";
+import { examplesFor, EXAMPLES, formToType, readExamples, verbAsk, wordAsk, wordExamplesFor, writeExamples, type Example } from "../src/lib/examples";
+import { USES, WORDS } from "../src/content";
 import { formsIn } from "../src/lib/forms";
+import { formsOf } from "../src/lib/practice";
 
 const nehmen = VERBS.find((v) => v.de === "nehmen")!;
 const line = (i: number) => `> Du *nimmst* heute Bus ${i}. | You are taking bus ${i} today.`;
@@ -23,30 +25,54 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe("sentences to practise a verb form", () => {
   it("are ordered with the form, and translated into the language of the app", () => {
-    const order = orderFor(nehmen, "perfect", "er", formsIn(nehmen, "perfect").er);
+    const order = verbAsk(nehmen, "perfect", "er", formsIn(nehmen, "perfect").er).order;
     for (const part of ["nehmen", "Perfekt", "er", "hat genommen"]) expect(order).toContain(part);
-    expect(examplesFor("ru")).toContain("simple Russian"); expect(examplesFor("en")).toContain("simple English");
+    for (const text of [examplesFor, wordExamplesFor]) { expect(text("ru")).toContain("simple Russian"); expect(text("en")).toContain("simple English"); }
   });
   it("are cut at their gaps", () => {
-    expect(readExamples("> *Nimmst* du Milch? | Do you take milk?", "du", "nimmst")).toEqual([{ parts: ["", "Nimmst", " du Milch?"], meaning: "Do you take milk?" }]);
-    expect(readExamples("> Gestern *hast* du den Bus *genommen*. | Yesterday you took the bus.", "du", "hast genommen")[0].parts).toEqual(["Gestern ", "hast", " du den Bus ", "genommen", "."]);
+    expect(readExamples("> *Nimmst* du Milch? | Do you take milk?", { person: "du", form: "nimmst" })).toEqual([{ parts: ["", "Nimmst", " du Milch?"], meaning: "Do you take milk?" }]);
+    expect(readExamples("> Gestern *hast* du den Bus *genommen*. | Yesterday you took the bus.", { person: "du", form: "hast genommen" })[0].parts).toEqual(["Gestern ", "hast", " du den Bus ", "genommen", "."]);
   });
   it("are left out when the form, the person, the gap or the translation is wrong, or when they come twice", () => {
     const bad = ["> Du *nahmst* den Bus. | x", "> Er *nimmst* den Bus. | x", "> Du nimmst den Bus. | x", "> Du *nimmst den Bus. | x", "> Du *nimmst* den Bus.", "Here are the sentences:"];
-    expect(readExamples([...bad, line(1), line(1)].join("\n"), "du", "nimmst")).toHaveLength(1);
-    expect(readExamples("> Weil du den Bus *genommen* *hast*. | x", "du", "hast genommen")).toEqual([]);
+    expect(readExamples([...bad, line(1), line(1)].join("\n"), { person: "du", form: "nimmst" })).toHaveLength(1);
+    expect(readExamples("> Weil du den Bus *genommen* *hast*. | x", { person: "du", form: "hast genommen" })).toEqual([]);
   });
-  it("can have a person or a thing for er", () => { expect(readExamples("> Meine Mutter *nimmt* den Zug. | x", "er", "nimmt")).toHaveLength(1); });
+  it("can have a person or a thing for er", () => { expect(readExamples("> Meine Mutter *nimmt* den Zug. | x", { person: "er", form: "nimmt" })).toHaveLength(1); });
   it("come one by one, only finished ones, and never more than ten", async () => {
     vi.stubGlobal("fetch", async () => stream([`${line(0)}\n> Du *nimm`, `st* heute`, ` Bus 1. | You are taking bus 1 today.\n`, `${lines(12)}`]));
     const seen: Example[][] = [];
-    const r = await writeExamples(nehmen, "present", "du", "nimmst", "key", (e) => seen.push(e), never);
+    const r = await writeExamples(verbAsk(nehmen, "present", "du", "nimmst"), "key", (e) => seen.push(e), never);
     expect(seen.map((e) => e.length).slice(0, 3)).toEqual([1, 1, 2]);
     expect(r.examples).toHaveLength(EXAMPLES);
     expect(r.cost).toBeCloseTo(600 * 2e-6 + 500 * 10e-6);
   });
   it("fail with a plain message when too few can be used or there is no key", async () => {
     vi.stubGlobal("fetch", async () => stream([lines(3)]));
-    for (const key of ["key", ""]) await expect(writeExamples(nehmen, "present", "du", "nimmst", key, () => {}, never)).rejects.toThrow(/Try again|Settings/);
+    for (const key of ["key", ""]) await expect(writeExamples(verbAsk(nehmen, "present", "du", "nimmst"), key, () => {}, never)).rejects.toThrow(/Try again|Settings/);
+  });
+});
+
+describe("sentences to practise a word", () => {
+  const word = (de: string) => WORDS.find((w) => w.de === de)!;
+  it("ask for a noun with its article, whatever was asked", () => {
+    const w = word("der Kollege");
+    expect(formToType(w, null)).toBe("der Kollege"); expect(formToType(w, w)).toBe("der Kollege");
+  });
+  it("ask for the form that was missed, or for the word itself", () => {
+    const w = word("sich bewerben um"), use = USES.get(w.id)!;
+    expect(formToType(w, null)).toBe("bewerben"); expect(formToType(w, use)).toBe(use.gap);
+    expect(formToType(word("zuständig für"), null)).toBe("zuständig für");
+    expect(formToType(word("aufschreiben"), { before: "", gap: "Schreib" })).toBe("schreib");
+  });
+  it("are ordered with the word, its meaning and a sentence, and with er or es only for a form that stood alone", () => {
+    const w = word("sich bewerben um"), gap = formsOf(w).perfect, alone = wordAsk(w, { before: "er ", gap, after: "" }, true), use = wordAsk(w, USES.get(w.id)!, false);
+    for (const part of ["sich bewerben um", "Form: hat sich beworben", "Subject: er", w.before]) expect(alone.order).toContain(part);
+    expect(use.order).not.toContain("Subject"); expect(use.order).toContain(USES.get(w.id)!.after);
+  });
+  it("can be used with any person, but only with this form in the gaps", () => {
+    const lines = ["> *Die Miete* ist hoch. | x", "> Ich zahle *die Miete*. | x", "> Ich zahle die *Miete*. | x", "> *Der Miete* | x"];
+    expect(readExamples(lines.join("\n"), { form: "die Miete" })).toHaveLength(2);
+    expect(readExamples("> Er *hat sich* gestern *beworben*. | x", { form: "hat sich beworben" })).toHaveLength(1);
   });
 });

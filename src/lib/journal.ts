@@ -11,7 +11,7 @@ export interface Given { said: string; ok: boolean; note: AnswerNote; skipped: b
 export type Entry =
   | { k: "word"; card: string; stage: Stage | "mistake"; grade: Grade; fresh: boolean; first: boolean; test?: true } & Given
   | { k: "form"; card: string; person: Person; grade: Grade; fresh: boolean; first: boolean } & Given
-  | { k: "practice"; card: string; person: Person; typed: number; of: number; slips: string[] }
+  | { k: "practice"; card: string; /** Only for verb forms. */ person?: Person; form: string; typed: number; of: number; slips: string[] }
   | { k: "grammar"; id: string; topic: string; test?: true } & Given
   | { k: "lookup"; story: string; word: string; sentence: string }
   | { k: "translate"; story: string; sentence: string }

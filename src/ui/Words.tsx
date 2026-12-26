@@ -1,6 +1,7 @@
 import { useMemo, useState } from "preact/hooks";
 import { CARD_ORDER, isUse, USES, WORDS } from "../content";
 import { checkAnswer, type Verdict } from "../lib/answer";
+import { wordAsk } from "../lib/examples";
 import { cardWord } from "../lib/marks";
 import { moreWords, stageOf, useStageOf, wordQueue, type Stage } from "../lib/plan";
 import { answered, isFirst, keepRound, openRound, startRound } from "../lib/round";
@@ -12,7 +13,8 @@ import type { Grade, MistakeCard, State } from "../lib/types";
 import { announce, ArticleRule, Articles, Button, Check, FitWord, Gap, Hear, Option, Options, Outcome, Report, Session, Swap, TypeIt, useAnswer } from "./parts";
 import { tr } from "../lib/lang";
 import { t } from "../text";
-import { getLive, go, log, note, update } from "./store";
+import { Practice } from "./Practice";
+import { getLive, go, log, note, update, useLive } from "./store";
 
 /** The round that was left halfway today. */
 export const openWords = (s: State, today: string) => openRound(s, "words", today, (id) => !!cardWord(s, id) || !!s.mistakes[id]);
@@ -71,7 +73,7 @@ const tell = (v: Verdict, answer: string) => announce(`${v.ok ? t().right : t().
 
 function Card({ id, item, stage, progress, onDone }: { id: number; item: string; stage: Stage; progress: [number, number]; onDone: (g: Grade, given: Given) => void }) {
   const w = cardWord(getLive().state, item);
-  const { text, verdict, given, setText, settle } = useAnswer(id);
+  const { text, verdict, given, setText, settle } = useAnswer(id), { apiKey } = useLive();
   const options = useMemo(() => (w && stage === "choose" ? meanings(w, WORDS) : []), [id]);
   if (!w) return <MistakeGap id={id} card={getLive().state.mistakes[item]} progress={progress} onDone={onDone} />;
 
@@ -88,6 +90,18 @@ function Card({ id, item, stage, progress, onDone }: { id: number; item: string;
     : stage === "use" ? <><b lang="de">{verbOf(w)}</b><br />{tr(example.meaning)}</>
     : asked ? <><b lang="de">{verbOf(w)}</b><br /><span lang="de">{stage === "perfect" ? "Perfekt" : "Präteritum"}</span></>
     : w.kind === "noun" ? t().words.typeNoun : t().words.type;
+  const about = (
+    <div class="about">
+      <p class="meaning">{asked && <><span lang="de">{w.de}</span><br /></>}{tr(w.meaning)}</p>
+      {w.extra && <p class="forms">{w.kind === "noun" && `${t().words.plural} `}<span lang="de">{w.extra}</span></p>}
+      <ArticleRule word={w} />
+      {!asked?.meaning && <p class="sentence" lang="de">{example.before}<b>{example.gap}</b>{example.after}</p>}
+      <p class="small">{tr(example.meaning)}</p>
+      <p class="tools"><Hear text={`${w.de}. ${example.before}${example.gap}${example.after}`} />{!item.startsWith("o:") && <Report id={item} />}</p>
+    </div>
+  );
+  // Not after choosing a meaning: that is mostly a guess about a new word, and ten sentences for each would take the whole day.
+  const practise = verdict && !verdict.ok && stage !== "choose" && apiKey;
   return (
     <Session title={t().words.title} done={progress[0]} total={progress[1]} onClose={() => go("today")}>
       <section class={`card word-card ${verdict ? w.gender ?? "plain" : ""}`}>
@@ -103,15 +117,8 @@ function Card({ id, item, stage, progress, onDone }: { id: number; item: string;
       </section>
       <div key={`${id}${!!verdict}`} class="below appear">{verdict ? <>
         {!verdict.ok && <p class="card black tuck">{verdict.note ? t().words.note[verdict.note] : `${t().notYet}.`}{stage !== "choose" && text.trim() && <> {t().youWrote} <q lang="de">{text}</q></>}</p>}
-        <div class="about">
-          <p class="meaning">{asked && <><span lang="de">{w.de}</span><br /></>}{tr(w.meaning)}</p>
-          {w.extra && <p class="forms">{w.kind === "noun" && `${t().words.plural} `}<span lang="de">{w.extra}</span></p>}
-          <ArticleRule word={w} />
-          {!asked?.meaning && <p class="sentence" lang="de">{example.before}<b>{example.gap}</b>{example.after}</p>}
-          <p class="small">{tr(example.meaning)}</p>
-          <p class="tools"><Hear text={`${w.de}. ${example.before}${example.gap}${example.after}`} />{!item.startsWith("o:") && <Report id={item} />}</p>
-        </div>
-        <Buttons verdict={verdict} plain={stage === "choose" && w.kind === "noun"} onDone={(g) => onDone(g, given!)} />
+        {practise ? <Practice card={item} ask={wordAsk(w, asked, stage === "perfect" || stage === "past")} onDone={() => onDone("again", given!)}>{about}</Practice>
+          : <>{about}<Buttons verdict={verdict} plain={stage === "choose" && w.kind === "noun"} onDone={(g) => onDone(g, given!)} /></>}
       </> : stage === "choose" ? <Options>{options.map((o) => <Option key={o} text={o} onClick={() => answer({ ok: o === tr(w.meaning), note: null }, o)} />)}</Options>
         : <TypeIt text={text} setText={setText} check={check} skip={() => answer({ ok: false, note: null }, undefined, true)} />}</div>
     </Session>

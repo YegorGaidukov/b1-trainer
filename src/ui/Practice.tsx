@@ -1,8 +1,7 @@
 import type { ComponentChildren } from "preact";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { checkAnswer } from "../lib/answer";
-import { EXAMPLES, writeExamples, type Example } from "../lib/examples";
-import type { Person, Tense, Verb } from "../lib/forms";
+import { EXAMPLES, writeExamples, type Ask, type Example } from "../lib/examples";
 import { spend } from "../lib/usage";
 import { t } from "../text";
 import { isTouch, Keyboard, LineText, placeAt, useLine } from "./Keyboard";
@@ -13,8 +12,8 @@ import { getLive, note, update } from "./store";
 interface Typed { text: string; ok: boolean; wrong: boolean; slips: string[] }
 const EMPTY: Typed = { text: "", ok: false, wrong: false, slips: [] };
 
-/** After a mistake: ten sentences of Claude in which the same form has to be typed. They count for nothing, so they can be skipped at any time. `children` stand below them. */
-export function Practice({ card, verb, tense, person, form, onDone, children }: { card: string; verb: Verb; tense: Tense; person: Person; form: string; onDone: () => void; children: ComponentChildren }) {
+/** After a mistake: ten sentences of Claude in which the same form has to be typed. For verb forms and for words. They count for nothing, so they can be skipped at any time. `children` stand below them. */
+export function Practice({ card, ask, onDone, children }: { card: string; ask: Ask; onDone: () => void; children: ComponentChildren }) {
   const x = t().tenses;
   const [examples, setExamples] = useState<Example[]>([]);
   const [state, setState] = useState<"busy" | "ready" | "failed">("busy");
@@ -28,7 +27,7 @@ export function Practice({ card, verb, tense, person, form, onDone, children }: 
   useEffect(() => {
     const stop = new AbortController();
     setState("busy"); setExamples([]); setTyped({});
-    writeExamples(verb, tense, person, form, getLive().apiKey, (e) => { if (!stop.signal.aborted) setExamples(e); }, stop.signal).then(
+    writeExamples(ask, getLive().apiKey, (e) => { if (!stop.signal.aborted) setExamples(e); }, stop.signal).then(
       ({ examples, cost }) => { update((s) => spend(s, "questions", cost)); if (!stop.signal.aborted) { setExamples(examples); setState("ready"); } },
       (e: Error) => { if (!stop.signal.aborted) { setExamples([]); setProblem(e.message); setState("failed"); } },
     );
@@ -62,8 +61,14 @@ export function Practice({ card, verb, tense, person, form, onDone, children }: 
     const all = examples.flatMap((e, i) => e.parts.flatMap((_, k) => (k % 2 ? [{ i, k }] : []))), here = all.findIndex((g) => g.i === active.i && g.k === active.k);
     setActive([...all.slice(here + 1), ...all.slice(0, here)].find((g) => !at(g.i, g.k).ok) ?? null); line.place(0);
   };
-  // The gap must not lie behind the keyboard.
-  useLayoutEffect(() => { if (active) list.current!.querySelector("[aria-current=true]")?.closest("li")!.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }, [active]);
+  // The sentence goes to the middle of what is free between the title and the keyboard. If it is higher than that, the gap does.
+  useLayoutEffect(() => {
+    const gap = list.current?.querySelector("[aria-current=true]");
+    if (!gap) return;
+    const main = gap.closest("main")!, top = main.querySelector(".bar")!.getBoundingClientRect().bottom, bottom = main.querySelector(".dock")!.getBoundingClientRect().top;
+    const line = gap.closest("li")!.getBoundingClientRect(), it = line.height > bottom - top ? gap.getBoundingClientRect() : line;
+    scrollBy({ top: (it.top + it.bottom - top - bottom) / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }, [active]);
   const next = (el: HTMLInputElement) => {
     const all = [...list.current!.querySelectorAll("input")], here = all.indexOf(el);
     const to = [...all.slice(here + 1), ...all.slice(0, here)].find((g) => !g.readOnly);
@@ -71,7 +76,7 @@ export function Practice({ card, verb, tense, person, form, onDone, children }: 
   };
   const leave = () => {
     const all = examples.flatMap(gapsOf);
-    if (all.some((g) => g.ok || g.slips.length)) note({ k: "practice", card, person, typed: count, of: total, slips: all.flatMap((g) => g.slips) });
+    if (all.some((g) => g.ok || g.slips.length)) note({ k: "practice", card, person: ask.person, form: ask.form, typed: count, of: total, slips: all.flatMap((g) => g.slips) });
     onDone();
   };
 

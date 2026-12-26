@@ -1,7 +1,9 @@
+import type { Word } from "../content";
 import { t } from "../text";
 import { LANGUAGE, PlainError } from "./claude";
 import { TENSE_NAME, type Person, type Tense, type Verb } from "./forms";
 import { getLang, type Lang } from "./lang";
+import { personOf, verbOf } from "./practice";
 import { parseAnswer, tell } from "./sidekick";
 
 /** A sentence cut at its gaps: text, gap, text, and once more gap, text where the form has two words ("Du *hast* den Bus *genommen*."). */
@@ -11,43 +13,76 @@ export interface Example { parts: string[]; meaning: string }
 export const EXAMPLES = 10;
 const ORDERED = EXAMPLES + 2, FEWEST = 5;
 
-export const examplesFor = (lang: Lang) => `You write practice sentences for an app for the exam telc Deutsch B1. The learner is an adult between A2 and B1. They got one verb form wrong and will now type exactly this form into every sentence.
+/** What Claude is asked for: sentences with exactly this form. `person`: the form belongs to it, so it has to be in the sentence too. */
+export interface Ask { system: string; order: string; form: string; person?: Person }
 
-Write ${ORDERED} German sentences:
+const TASK = `Write ${ORDERED} German sentences:
 - Each has 4 to 10 words, everyday topics and words of level A2 to B1, and sounds like something people really say.
 - Each is about a different situation. Vary the word order: statements, questions, and sentences that start with a time or a place.
-- The form is used exactly as given, once in the sentence. Only its first letter becomes a capital where the sentence starts with it.
+- The form is used exactly as given, once in the sentence. Only its first letter becomes a capital where the sentence starts with it.`;
+const writeAs = (lang: Lang, examples: string[]) => `Write each sentence on its own line like this, with a natural translation in ${LANGUAGE[lang]}, and write nothing else:
+${examples.map((e) => `> ${e} | translation`).join("\n")}`;
+const START = "You write practice sentences for an app for the exam telc Deutsch B1. The learner is an adult between A2 and B1.";
+
+export const examplesFor = (lang: Lang) => `${START} They got one verb form wrong and will now type exactly this form into every sentence.
+
+${TASK}
 - The subject is the given person. For "er" it can be er, sie, es, or one person or thing.
 - The verb has the given meaning and is the main verb of its sentence. Do not use it with a separable prefix, and do not use haben, sein or werden as the helping verb of another verb. Modal verbs have their infinitive.
 - Put stars around the form. If it has two words, put stars around each and keep their order, so write only main clauses and questions then, no clause with the verb at the end.
 
-Write each sentence on its own line like this, with a natural translation in ${LANGUAGE[lang]}, and write nothing else:
-> Du *nimmst* jeden Morgen den Bus. | translation
-> Gestern *hast* du den Bus *genommen*. | translation`;
+${writeAs(lang, ["Du *nimmst* jeden Morgen den Bus.", "Gestern *hast* du den Bus *genommen*."])}`;
 
-export const orderFor = (verb: Verb, tense: Tense, person: Person, form: string) =>
-  `Verb: ${verb.de} (${verb.meaning.en})\nTense: ${TENSE_NAME[tense]}\nPerson: ${person}\nForm: ${form}`;
+export const wordExamplesFor = (lang: Lang) => `${START} They got one word wrong and will now type exactly the given form of it into every sentence.
+
+${TASK}
+- The word has the given meaning. The model sentence shows how it is used. Do not repeat the model sentence.
+- A noun comes with its article. The article must stay exactly as given and directly before the noun. So the noun is the subject, or with die and das also the object without a preposition that needs another case. Never change der to den or dem.
+- An infinitive stands at the end after a modal verb, würde or werden, never with zu.
+- If a subject is given, it is the subject of every sentence. For "er" it can be er, sie, es, or one person or thing.
+- A verb with sich or with a preposition has them in every sentence, outside the stars unless they are part of the form.
+- Put stars around the form. If other words stand between its parts, put stars around each part and keep their order. Never put stars around anything that is not part of the form.
+
+${writeAs(lang, ["Leider ist *die Wohnung* zu klein.", "Kannst du mir am Samstag *helfen*?", "Gestern *hat* er mich *angerufen*."])}`;
+
+export const verbAsk = (verb: Verb, tense: Tense, person: Person, form: string): Ask => ({
+  system: examplesFor(getLang()), form, person,
+  order: `Verb: ${verb.de} (${verb.meaning.en})\nTense: ${TENSE_NAME[tense]}\nPerson: ${person}\nForm: ${form}`,
+});
+
+/** What is typed after a mistake with a word: a noun always with its article, because that is what gets lost. Otherwise the form that was asked, or the word itself. `asked`: the gap that was missed. */
+export function formToType(w: Word, asked: { before: string; gap: string } | null): string {
+  if (w.kind === "noun") return w.de;
+  if (!asked) return w.kind === "verb" ? verbOf(w).replace("sich ", "") : w.de;
+  // At the start of its sentence it has a capital that does not belong to it.
+  return asked.before.trim() ? asked.gap : asked.gap.charAt(0).toLocaleLowerCase("de") + asked.gap.slice(1);
+}
+/** `alone`: the form was asked with er or es and not in a sentence. */
+export function wordAsk(w: Word, asked: { before: string; gap: string; after: string } | null, alone: boolean): Ask {
+  const form = formToType(w, asked), model = asked && !alone ? asked : w;
+  return { system: wordExamplesFor(getLang()), form, order: `Word: ${w.de} (${w.meaning.en})\nForm: ${form}${alone ? `\nSubject: ${personOf(w)}` : ""}\nModel sentence: ${model.before}${model.gap}${model.after}` };
+}
 
 const lower = (s: string) => s.toLocaleLowerCase("de");
-/** The sentences that can be used: with exactly this form in the gaps, and the right person beside it. */
-export function readExamples(answer: string, person: Person, form: string): Example[] {
+/** The sentences that can be used: with exactly this form in the gaps, and beside it the right person, if it needs one. */
+export function readExamples(answer: string, { form, person }: Pick<Ask, "form" | "person">): Example[] {
   const seen = new Set<string>();
   return parseAnswer(answer).flatMap((b): Example[] => {
     if (!("de" in b) || !b.meaning || seen.has(b.de)) return [];
     const parts = b.de.split("*"), gaps = parts.filter((_, i) => i % 2), rest = parts.filter((_, i) => i % 2 === 0);
     const words = lower(rest.join(" ")).split(/[^\p{L}]+/u);
     if (parts.length % 2 === 0 || lower(gaps.join(" ")) !== lower(form)) return [];
-    if (person !== "er" && !words.includes(person)) return [];
+    if (person && person !== "er" && !words.includes(person)) return [];
     seen.add(b.de);
     return [{ parts, meaning: b.meaning }];
   }).slice(0, EXAMPLES);
 }
 
 /** Lets Claude write the sentences. `onExamples` gets those that are finished so far, so that the learner can start at once. */
-export async function writeExamples(verb: Verb, tense: Tense, person: Person, form: string, key: string, onExamples: (soFar: Example[]) => void, signal: AbortSignal): Promise<{ examples: Example[]; cost: number }> {
-  const { text, cost } = await tell(examplesFor(getLang()), [{ role: "user", content: orderFor(verb, tense, person, form) }], key,
-    (soFar) => onExamples(readExamples(soFar.slice(0, soFar.lastIndexOf("\n") + 1), person, form)), signal);
-  const examples = readExamples(text, person, form);
+export async function writeExamples(ask: Ask, key: string, onExamples: (soFar: Example[]) => void, signal: AbortSignal): Promise<{ examples: Example[]; cost: number }> {
+  const { text, cost } = await tell(ask.system, [{ role: "user", content: ask.order }], key,
+    (soFar) => onExamples(readExamples(soFar.slice(0, soFar.lastIndexOf("\n") + 1), ask)), signal);
+  const examples = readExamples(text, ask);
   if (examples.length < FEWEST) throw new PlainError(t().ask.failed);
   return { examples, cost };
 }

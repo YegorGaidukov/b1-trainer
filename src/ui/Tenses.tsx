@@ -1,6 +1,7 @@
 import { useMemo, useState } from "preact/hooks";
 import { FORM_ORDER, formOf } from "../content/forms";
 import type { Verdict } from "../lib/answer";
+import { verbAsk } from "../lib/examples";
 import { checkVerbForm, formQueue, formsIn, gapsOnly, isHalf, moreForms, personOfCard, sentenceOf, takeTurn, TENSE_NAME, turnOf, withLooks, type Person } from "../lib/forms";
 import type { Given } from "../lib/journal";
 import { tr } from "../lib/lang";
@@ -97,7 +98,7 @@ function Card({ id, item, look, person, progress, onLooked, onDone }: { id: numb
       <div key={`${id}${!!verdict}`} class="below appear">{look ? <>{about}<div class="foot"><Button forward focused onClick={onLooked}>{t().next}</Button></div></>
         : verdict ? <>
           {!verdict.ok && <div class="card black tuck"><p>{remark || `${t().notYet}.`}{text.trim() && <> {t().youWrote} <q lang="de">{text}</q></>}</p>{slip && <p><SlipText slip={slip} /></p>}</div>}
-          {!verdict.ok && apiKey ? <Practice card={item} verb={verb} tense={tense} person={person} form={form} onDone={() => onDone("again", given!)}>{about}</Practice>
+          {!verdict.ok && apiKey ? <Practice card={item} ask={verbAsk(verb, tense, person, form)} onDone={() => onDone("again", given!)}>{about}</Practice>
             : <>{about}<Buttons verdict={verdict} next={t().next} onDone={(g) => onDone(g, given!)} /></>}
         </> : <TypeIt text={text} setText={setText} check={check} nudge={half === id && x.half} skip={() => answer({ ok: false, note: null }, true)} />}</div>
     </Session>
