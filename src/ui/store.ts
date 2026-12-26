@@ -22,7 +22,7 @@ import { spend } from "../lib/usage";
 import { t } from "../text";
 
 export type Screen = "today" | "settings" | "words" | "tenses" | "grammar" | "writing" | "exam" | "gaps" | "reading" | "part" | "stories" | "story" | "mine" | "theory" | "rule" | "placement";
-/** The screen something is drawn in. While one moves over another, that is not always the current one. */
+/** The screen something is drawn in. While one pushes another, that is not always the current one. */
 export const ScreenName = createContext<string>("today");
 /** Which page of it, for screens with several pages next to each other. */
 export const PageId = createContext<string | undefined>(undefined);

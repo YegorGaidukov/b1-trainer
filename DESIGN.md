@@ -92,7 +92,7 @@ Inter Tight, included with the app so that it works offline. 1rem is 18 px.
 
 Motion shows where you are going or what has changed, and only that. It never plays on its own and never repeats. The one exception is Mephi, because he is alive: his outline is uneven, moves and turns slowly, and his eyes stay where they are. When he has nothing to do, his eyes wander a little every few seconds. While he thinks they are still.
 
-- A new screen slides in from the right over the old one. Going back slides it out to the right again. `Stack` does this for every screen in `App`, so a screen needs nothing of its own.
+- A new screen comes in from the right and pushes the old one out to the left. Going back does the opposite. The two lie side by side: neither covers, darkens or tints the other. `Stack` does this for every screen in `App`, so a screen needs nothing of its own.
 - The rules of Theorie lie next to each other. Swiping to the left pulls in the next one, swiping to the right goes to the one before, and from the first one to the list. The close button always goes to the list. For other pages like these, name the screen "name/page" in `App` and add them to `beside`.
 - Swiping to the right on every other screen does what its close button does. On a page that is zoomed in, the finger only moves the page. So leaving must not lose answers: a round of Wörter or Zeiten, the starting test and an exam part are saved with every answer and go on from there. Grammatik goes on only until the app is closed.
 - The reading panel and the panel of Mephi rise from the bottom when they open. Tapping another word fades the new one in.

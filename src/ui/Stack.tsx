@@ -7,12 +7,12 @@ import { direction, goesBack, speedOf } from "../lib/swipe";
 interface Move { under: string; over: string; kind: "in" | "out" | "drag" | "stay"; x: number; next?: boolean }
 type Screens = Record<string, FunctionComponent>;
 
-const TIME = 340, EASE = "cubic-bezier(0.32, 0.72, 0, 1)", BEHIND = -0.25, DIM = 0.14;
+const TIME = 340, EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * Shows one screen. While the screen changes, or is being swiped away, there are two: the one below and the one that moves over it.
- * A screen with pages is called "name/page". Pages next to each other move like screens: the next one comes in over this one.
+ * Shows one screen. While the screen changes, or is being swiped away, there are two side by side, and one pushes the other: `over` is the one on the right, `under` the one on the left.
+ * A screen with pages is called "name/page". Pages next to each other move like screens: the next one comes in from the right.
  * At rest a screen is a normal page and the window scrolls. In motion both are fixed and keep their place in a box of their own.
  */
 export function Stack({ screen, screens, parent, beside, open }: { screen: string; screens: Screens; parent: (screen: string) => string | null; beside: (screen: string, by: 1 | -1) => string | null; open: (screen: string) => void }) {
@@ -34,10 +34,9 @@ export function Stack({ screen, screens, parent, beside, open }: { screen: strin
   const m = move.current;
 
   const place = (x: number) => {
-    const over = layer("over"), under = layer("under"), part = x / over.clientWidth;
+    const over = layer("over"), under = layer("under");
     over.style.transform = `translateX(${x}px)`;
-    under.style.transform = `translateX(${BEHIND * 100 * (1 - part)}%)`;
-    under.querySelector<HTMLElement>(":scope > .dim")!.style.opacity = String(DIM * (1 - part));
+    under.style.transform = `translateX(${x - over.clientWidth}px)`;
   };
   const end = () => {
     const m = move.current;
@@ -67,12 +66,10 @@ export function Stack({ screen, screens, parent, beside, open }: { screen: strin
     if (m.kind === "drag") return place(m.x);
     const from = m.x, to = m.kind === "out" ? width : 0;
     place(to);
-    const part = (x: number) => 1 - x / width;
     const timing = { duration: still() ? 1 : TIME * (0.45 + 0.55 * (Math.abs(to - from) / width)), easing: EASE };
     running.current = [
       over.animate({ transform: [`translateX(${from}px)`, `translateX(${to}px)`] }, timing),
-      under.animate({ transform: [from, to].map((x) => `translateX(${BEHIND * 100 * part(x)}%)`) }, timing),
-      under.querySelector(":scope > .dim")!.animate({ opacity: [from, to].map((x) => DIM * part(x)) }, timing),
+      under.animate({ transform: [from, to].map((x) => `translateX(${x - width}px)`) }, timing),
     ];
     running.current[0].onfinish = end;
   }, [m, screen]);
@@ -124,7 +121,7 @@ export function Stack({ screen, screens, parent, beside, open }: { screen: strin
         redraw((n) => n + 1);
       }
       if (e.cancelable) e.preventDefault();
-      const d = drag()!, x = d.next ? el.clientWidth - Math.max(0, s.x - t.clientX) : Math.max(0, t.clientX - s.x);
+      const d = drag()!, by = Math.round(t.clientX - s.x), x = d.next ? el.clientWidth + Math.min(0, by) : Math.max(0, by);
       points.push({ x, t: e.timeStamp });
       d.x = x;
       if (el.querySelector(":scope > .over")) place(x);
@@ -145,6 +142,6 @@ export function Stack({ screen, screens, parent, beside, open }: { screen: strin
 
   return <div class="layers" ref={box}>{(m ? [m.under, m.over] : [screen]).map((name) => {
     const [base, page] = name.split("/"), Screen = screens[base], below = m?.under === name;
-    return <div key={name} class={`layer ${m ? (below ? "under" : "over") : ""}`} inert={below && m?.kind !== "drag"}><div class="scroll"><ScreenName.Provider value={base}><PageId.Provider value={page}><Screen /></PageId.Provider></ScreenName.Provider></div>{below && <div class="dim" />}</div>;
+    return <div key={name} class={`layer ${m ? (below ? "under" : "over") : ""}`} inert={below && m?.kind !== "drag"}><div class="scroll"><ScreenName.Provider value={base}><PageId.Provider value={page}><Screen /></PageId.Provider></ScreenName.Provider></div></div>;
   })}</div>;
 }

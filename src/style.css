@@ -28,11 +28,12 @@ html, body { background: var(--ground); color: var(--ink); }
 body { overflow-x: hidden; }
 #app { max-width: 560px; margin: 0 auto; }
 
-/* Screens. Only while one moves over another, see Stack.tsx, are they fixed boxes. */
+/* Screens. Only while one pushes another, see Stack.tsx, are they fixed boxes. */
 .layer { touch-action: pan-y pinch-zoom; }
 .under, .over { position: fixed; inset: 0; width: 100%; max-width: 560px; margin: 0 auto; overflow: hidden; background: var(--ground); pointer-events: none; will-change: transform; }
 .under > .scroll, .over > .scroll { height: 100%; overflow: hidden; }
-.dim { position: absolute; z-index: 3; inset: 0; background: var(--ink); }
+/* Between two pixels the edge of a bar that stays in place would show as a thin dark line where the two screens meet. */
+:is(.under, .over) :is(.bar, .foot) { box-shadow: 2px 0 var(--ground), -2px 0 var(--ground); }
 
 button, input, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
 button { background: none; border: 0; text-align: left; cursor: pointer; touch-action: manipulation; }
