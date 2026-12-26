@@ -96,20 +96,20 @@ export function Figure({ page, alone }: { page: Page; alone?: true }) {
   </>;
 }
 
-/** Every rule in small, for the list. */
+/** Every rule in small, for the list. Each reaches from edge to edge (0 to 60), so that they stand in one column. */
 const bar = (x: number, y: number, w: number, fill = GREY, h = 10) => <Box x={x} y={y} w={w} h={h} r={3} fill={fill} />;
 const SMALL: Record<string, preact.ComponentChildren> = {
-  endings: <>{bar(8, 11, 30)}{bar(39, 11, 17, TOPIC)}</>,
-  tenses: <><path d="M12 16H52" stroke={GREY} /><Dot x={12} y={16} r={5} fill={GREY} /><Dot x={32} y={16} r={7} fill={TOPIC} /><Dot x={52} y={16} r={5} fill={GREY} /></>,
-  perfect: <><path d="M10 16H52" stroke={GREY} /><Dot x={10} y={16} r={6} fill={GREY} /><Dot x={52} y={16} r={8} fill={TOPIC} /></>,
-  konjunktiv: <><Dot x={25} y={6} r={3.5} fill={TOPIC} /><Dot x={39} y={6} r={3.5} fill={TOPIC} />{bar(12, 14, 40, GREY, 12)}</>,
-  position: <>{bar(2, 4, 12)}{bar(17, 4, 14, TOPIC)}{bar(34, 4, 26)}{bar(2, 19, 12)}{bar(17, 19, 26)}{bar(46, 19, 14, TOPIC)}</>,
-  connectors: <>{[4, 24, 44].map((x, i) => [1, 11, 21].map((y, j) => <Fragment key={y}>{bar(x, y, 16, j === i + 1 ? TOPIC : GREY, 9)}</Fragment>))}</>,
-  relative: <>{bar(2, 4, 38)}{bar(20, 19, 10, TOPIC)}{bar(33, 19, 27)}</>,
-  articles: <><Dot x={12} y={16} r={8} fill="var(--der)" /><Dot x={32} y={16} r={8} fill="var(--die)" /><Dot x={52} y={16} r={8} fill="var(--das)" /></>,
-  cases: <><Box x={4} y={2} w={56} h={13} r={5} fill="var(--der)" /><Box x={4} y={9} w={56} h={13} r={5} fill="var(--die)" /><Box x={4} y={17} w={56} h={13} r={5} fill="var(--das)" /></>,
-  prepositions: <><Box x={22} y={13} w={20} h={17} r={4} /><Dot x={32} y={7} r={6} fill={TOPIC} /></>,
-  adjectives: <path fill={TOPIC} d="M31 2H54a6 6 0 0 1 6 6V24a6 6 0 0 1-6 6H7a3 3 0 0 1-3-3V26a3 3 0 0 1 3-3H39a3 3 0 0 0 3-3V12a3 3 0 0 0-3-3H31a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Z" />,
-  "verb-prepositions": <>{bar(5, 11, 32)}{bar(38, 11, 20, TOPIC)}</>,
+  endings: <>{bar(0, 11, 38)}{bar(40, 11, 20, TOPIC)}</>,
+  tenses: <><path d="M5 16H55" stroke={GREY} /><Dot x={5} y={16} r={5} fill={GREY} /><Dot x={30} y={16} r={7} fill={TOPIC} /><Dot x={55} y={16} r={5} fill={GREY} /></>,
+  perfect: <><path d="M6 16H52" stroke={GREY} /><Dot x={6} y={16} r={6} fill={GREY} /><Dot x={52} y={16} r={8} fill={TOPIC} /></>,
+  konjunktiv: <><Dot x={23} y={6} r={3.5} fill={TOPIC} /><Dot x={37} y={6} r={3.5} fill={TOPIC} />{bar(0, 14, 60, GREY, 12)}</>,
+  position: <>{bar(0, 4, 12)}{bar(15, 4, 14, TOPIC)}{bar(32, 4, 28)}{bar(0, 19, 12)}{bar(15, 19, 28)}{bar(46, 19, 14, TOPIC)}</>,
+  connectors: <>{[0, 22, 44].map((x, i) => [1, 11, 21].map((y, j) => <Fragment key={y}>{bar(x, y, 16, j === i + 1 ? TOPIC : GREY, 9)}</Fragment>))}</>,
+  relative: <>{bar(0, 4, 38)}{bar(20, 19, 10, TOPIC)}{bar(33, 19, 27)}</>,
+  articles: <><Dot x={8} y={16} r={8} fill="var(--der)" /><Dot x={30} y={16} r={8} fill="var(--die)" /><Dot x={52} y={16} r={8} fill="var(--das)" /></>,
+  cases: <><Box x={0} y={2} w={60} h={13} r={5} fill="var(--der)" /><Box x={0} y={9} w={60} h={13} r={5} fill="var(--die)" /><Box x={0} y={17} w={60} h={13} r={5} fill="var(--das)" /></>,
+  prepositions: <><Box x={0} y={7} w={18} r={4} /><Box x={42} y={7} w={18} r={4} /><Dot x={30} y={16} r={7} fill={TOPIC} /></>,
+  adjectives: <path fill={TOPIC} d="M31 2H54a6 6 0 0 1 6 6V24a6 6 0 0 1-6 6H3a3 3 0 0 1-3-3V26a3 3 0 0 1 3-3H39a3 3 0 0 0 3-3V12a3 3 0 0 0-3-3H31a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Z" />,
+  "verb-prepositions": <>{bar(0, 11, 31)}{bar(34, 11, 26, TOPIC)}</>,
 };
-export const Small = ({ id }: { id: string }) => <Drawing w={64} h={32}>{SMALL[id]}</Drawing>;
+export const Small = ({ id }: { id: string }) => <Drawing w={60} h={32}>{SMALL[id]}</Drawing>;

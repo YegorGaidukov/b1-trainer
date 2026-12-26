@@ -24,6 +24,8 @@ import { t } from "../text";
 export type Screen = "today" | "settings" | "words" | "tenses" | "grammar" | "writing" | "exam" | "gaps" | "reading" | "part" | "stories" | "story" | "mine" | "theory" | "rule" | "placement";
 /** The screen something is drawn in. While one moves over another, that is not always the current one. */
 export const ScreenName = createContext<string>("today");
+/** Which page of it, for screens with several pages next to each other. */
+export const PageId = createContext<string | undefined>(undefined);
 interface Live { ready: boolean; broken: boolean; state: State; apiKey: string; screen: Screen; story: string | null; rule: string | null; part: PartRef | null; today: string; correcting: string | null; problem: string | null; saveFailed: boolean; asking: Selected | null; awake: boolean; explaining: boolean; mineProblem: string | null; upload: UploadSettings | null; uploading: boolean }
 
 let live: Live = { ready: false, broken: false, state: emptyState(), apiKey: "", screen: "today", story: null, rule: null, part: null, today: dayKey(new Date()), correcting: null, problem: null, saveFailed: false, asking: null, awake: false, explaining: false, mineProblem: null, upload: null, uploading: false };

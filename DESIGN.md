@@ -93,7 +93,8 @@ Inter Tight, included with the app so that it works offline. 1rem is 18 px.
 Motion shows where you are going or what has changed, and only that. It never plays on its own and never repeats. The one exception is Mephi, because he is alive: his outline is uneven, moves and turns slowly, and his eyes stay where they are. When he has nothing to do, his eyes wander a little every few seconds. While he thinks they are still.
 
 - A new screen slides in from the right over the old one. Going back slides it out to the right again. `Stack` does this for every screen in `App`, so a screen needs nothing of its own.
-- Swiping to the right anywhere on a screen does what its close button does. So leaving must not lose answers: a round of Wörter or Zeiten, the starting test and an exam part are saved with every answer and go on from there. Grammatik goes on only until the app is closed.
+- The rules of Theorie lie next to each other. Swiping to the left pulls in the next one, swiping to the right goes to the one before, and from the first one to the list. The close button always goes to the list. For other pages like these, name the screen "name/page" in `App` and add them to `beside`.
+- Swiping to the right on every other screen does what its close button does. On a page that is zoomed in, the finger only moves the page. So leaving must not lose answers: a round of Wörter or Zeiten, the starting test and an exam part are saved with every answer and go on from there. Grammatik goes on only until the app is closed.
 - The reading panel and the panel of Mephi rise from the bottom when they open. Tapping another word fades the new one in.
 - In an exercise nothing changes its place. The question stays where it is when the answer comes, and the next question starts in the same place. Give a card the space it needs after the answer from the beginning, with `Swap` or `Gap`.
 - What changes in its place fades, with `--fade` (0.28 seconds). New content has the class `appear`, and a `key` so that it is drawn again.
@@ -140,7 +141,7 @@ Motion shows where you are going or what has changed, and only that. It never pl
 | `.switch` | Two to four views of the same scheme, such as der, die, das and ein, kein, mein. It lies directly above the scheme, and only what differs changes |
 | `.hl` | What to look at: an ending, two dots or a word. Paper on a card, otherwise in the colour of the topic, or of der, die or das. If everything is highlighted, nothing is. The field never covers the letter beside it |
 | `.folds` | What is good to know besides the rule, closed at first, at most three. The title names the case («Куда или где», «Легко ошибиться») |
-| `Small` | Every scheme in 64 by 32, for the list of all rules. A line between circles is as grey as the circles |
+| `Small` | Every scheme in 60 by 32, for the list of all rules. Each one is exactly as wide as the others, so that they stand in one column that ends with the lines between the groups. A line between circles is as grey as the circles |
 | `Minutes` | How long something takes, as a thin number |
 | `Arrow`, `Check`, `Close` | The icons, with a 1.5 line. Draw new ones the same way in a 24 by 24 box |
 

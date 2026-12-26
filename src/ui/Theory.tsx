@@ -1,9 +1,10 @@
+import { useContext } from "preact/hooks";
 import { GROUPS, PAGES } from "../content/theory";
 import { tr } from "../lib/lang";
 import { t } from "../text";
 import { Figure, High, Small, whole } from "./Figure";
 import { Button, Marked, Session } from "./parts";
-import { getLive, go, openRule, useLive } from "./store";
+import { go, openRule, PageId } from "./store";
 
 export function Theory() {
   return (
@@ -14,19 +15,17 @@ export function Theory() {
 }
 
 export function Rule() {
-  useLive();
-  const at = Math.max(0, PAGES.findIndex((p) => p.id === getLive().rule)), page = PAGES[at], next = PAGES[at + 1];
-  const open = (id?: string) => { if (id) openRule(id); else go("theory"); window.scrollTo(0, 0); };
+  const id = useContext(PageId), at = Math.max(0, PAGES.findIndex((p) => p.id === id)), page = PAGES[at], next = PAGES[at + 1];
   return (
     <Session title={tr(page.title)} done={at} total={PAGES.length} onClose={() => go("theory")}>
-      <article key={page.id} class="read rule appear">
+      <article class="read rule">
         <Figure page={page} />
         <div class="folds">{tr(page.folds).map((f) => <details key={f.title}><summary>{f.title}</summary>
           {f.pairs?.map(([de, m]) => <p class="ends" key={de}><b lang="de"><High text={de} /></b><span>{m}</span></p>)}
           {f.text?.map((x) => <p key={x}><Marked text={whole(x)} /></p>)}
         </details>)}</div>
       </article>
-      <div class="foot"><Button key={page.id} forward onClick={() => open(next?.id)}>{next ? tr(next.title) : t().theory.all}</Button></div>
+      <div class="foot"><Button forward onClick={() => (next ? openRule(next.id) : go("theory"))}>{next ? tr(next.title) : t().theory.all}</Button></div>
     </Session>
   );
 }

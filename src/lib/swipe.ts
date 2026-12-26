@@ -1,8 +1,7 @@
-/** What a finger is doing: not clear yet, going back, or something else such as scrolling. */
-export function direction(dx: number, dy: number): "wait" | "back" | "other" {
+/** What a finger is doing: not clear yet, going back, going on, or something else such as scrolling. */
+export function direction(dx: number, dy: number): "wait" | "back" | "next" | "other" {
   if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) return "other";
-  if (dx < -10) return "other";
-  return dx > 10 && dx > 1.5 * Math.abs(dy) ? "back" : "wait";
+  return Math.abs(dx) > 10 && Math.abs(dx) > 1.5 * Math.abs(dy) ? (dx > 0 ? "back" : "next") : "wait";
 }
 
 /** After letting go: a flick decides by its direction, a slow drag by whether it passed the middle. `speed` is in px per ms. */
