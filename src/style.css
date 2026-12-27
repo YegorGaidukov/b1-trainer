@@ -167,6 +167,7 @@ q { font-weight: 500; }
 .practice { padding: 22px var(--side) 0; }
 .practice h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; font-size: var(--title); line-height: 1.12; }
 .practice .count { flex: none; font-size: var(--body); font-weight: 400; letter-spacing: 0; color: var(--soft); }
+.practice .forms { margin: -8px 0 12px; color: var(--soft); }
 .practice ol { list-style: none; }
 .practice li { display: flex; justify-content: space-between; gap: 10px; padding: 13px 0 12px; border-top: 1px solid var(--rule); }
 .practice li:last-child { border-bottom: 1px solid var(--rule); }

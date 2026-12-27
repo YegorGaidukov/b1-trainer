@@ -13,8 +13,8 @@ export interface Example { parts: string[]; meaning: string }
 export const EXAMPLES = 10;
 const ORDERED = EXAMPLES + 2, FEWEST = 5;
 
-/** What Claude is asked for: sentences with exactly this form. `person`: the form belongs to it, so it has to be in the sentence too. */
-export interface Ask { system: string; order: string; form: string; person?: Person }
+/** What Claude is asked for: sentences with exactly this form. `plural`: half of them have this form instead. `person`: the form belongs to it, so it has to be in the sentence too. */
+export interface Ask { system: string; order: string; form: string; plural?: string; person?: Person }
 
 const TASK = `Write ${ORDERED} German sentences:
 - Each has 4 to 10 words, everyday topics and words of level A2 to B1, and sounds like something people really say.
@@ -38,6 +38,7 @@ export const wordExamplesFor = (lang: Lang) => `${START} They got one word wrong
 ${TASK}
 - The word has the given meaning. The model sentence shows how it is used. Do not repeat the model sentence.
 - A noun comes with its article. The article must stay exactly as given and directly before the noun. So the noun is the subject, or with die and das also the object without a preposition that needs another case. Never change der to den or dem.
+- If a plural is given, the sentences take turns: the first has the form, the second has the plural instead, and so on. The plural has its article die and stays exactly as given too, so it is the subject or the object, never after a preposition that needs den. The German sentence and its translation both make clear whether it is one or several, for example by the verb.
 - An infinitive stands at the end after a modal verb, würde or werden, never with zu.
 - If a subject is given, it is the subject of every sentence. For "er" it can be er, sie, es, or one person or thing.
 - A verb with sich or with a preposition has them in every sentence, outside the stars unless they are part of the form.
@@ -57,25 +58,28 @@ export function formToType(w: Word, asked: { before: string; gap: string } | nul
   // At the start of its sentence it has a capital that does not belong to it.
   return asked.before.trim() ? asked.gap : asked.gap.charAt(0).toLocaleLowerCase("de") + asked.gap.slice(1);
 }
+/** The plural of a noun, which is typed as well. Not for a noun without one, or one that is always plural. For a marked word it comes from Claude, so it is checked. */
+const pluralOf = (w: Word) => (w.kind === "noun" && /^die \S/.test(w.extra) && w.extra !== w.de ? w.extra : undefined);
 /** `alone`: the form was asked with er or es and not in a sentence. */
 export function wordAsk(w: Word, asked: { before: string; gap: string; after: string } | null, alone: boolean): Ask {
-  const form = formToType(w, asked), model = asked && !alone ? asked : w;
-  return { system: wordExamplesFor(getLang()), form, order: `Word: ${w.de} (${w.meaning.en})\nForm: ${form}${alone ? `\nSubject: ${personOf(w)}` : ""}\nModel sentence: ${model.before}${model.gap}${model.after}` };
+  const form = formToType(w, asked), plural = pluralOf(w), model = asked && !alone ? asked : w;
+  return { system: wordExamplesFor(getLang()), form, plural, order: `Word: ${w.de} (${w.meaning.en})\nForm: ${form}${plural ? `\nPlural: ${plural}` : ""}${alone ? `\nSubject: ${personOf(w)}` : ""}\nModel sentence: ${model.before}${model.gap}${model.after}` };
 }
 
 const lower = (s: string) => s.toLocaleLowerCase("de");
-/** The sentences that can be used: with exactly this form in the gaps, and beside it the right person, if it needs one. */
-export function readExamples(answer: string, { form, person }: Pick<Ask, "form" | "person">): Example[] {
-  const seen = new Set<string>();
+/** The sentences that can be used: with exactly this form in the gaps, and beside it the right person, if it needs one. With a plural, not more than half of them have the same form. */
+export function readExamples(answer: string, { form, plural, person }: Pick<Ask, "form" | "plural" | "person">): Example[] {
+  const seen = new Set<string>(), left = new Map((plural ? [form, plural] : [form]).map((f, _, all) => [lower(f), EXAMPLES / all.length]));
   return parseAnswer(answer).flatMap((b): Example[] => {
     if (!("de" in b) || !b.meaning || seen.has(b.de)) return [];
-    const parts = b.de.split("*"), gaps = parts.filter((_, i) => i % 2), rest = parts.filter((_, i) => i % 2 === 0);
+    const parts = b.de.split("*"), typed = lower(parts.filter((_, i) => i % 2).join(" ")), rest = parts.filter((_, i) => i % 2 === 0);
     const words = lower(rest.join(" ")).split(/[^\p{L}]+/u);
-    if (parts.length % 2 === 0 || lower(gaps.join(" ")) !== lower(form)) return [];
+    if (parts.length % 2 === 0 || !left.get(typed)) return [];
     if (person && person !== "er" && !words.includes(person)) return [];
     seen.add(b.de);
+    left.set(typed, left.get(typed)! - 1);
     return [{ parts, meaning: b.meaning }];
-  }).slice(0, EXAMPLES);
+  });
 }
 
 /** Lets Claude write the sentences. `onExamples` gets those that are finished so far, so that the learner can start at once. */

@@ -13,7 +13,7 @@ import { getLive, note, update } from "./store";
 interface Typed { text: string; ok: boolean; wrong: boolean; slips: string[] }
 const EMPTY: Typed = { text: "", ok: false, wrong: false, slips: [] };
 
-/** After a mistake: ten sentences of Claude in which the same form has to be typed. For verb forms and for words. They count for nothing, so they can be skipped at any time. `children` stand below them. */
+/** After a mistake: ten sentences of Claude in which the same form has to be typed, or a noun in the singular and the plural. For verb forms and for words. They count for nothing, so they can be skipped at any time. `children` stand below them. */
 export function Practice({ card, ask, onDone, children }: { card: string; ask: Ask; onDone: () => void; children: ComponentChildren }) {
   const x = t().tenses;
   const [examples, setExamples] = useState<Example[]>([]);
@@ -78,13 +78,15 @@ export function Practice({ card, ask, onDone, children }: { card: string; ask: A
   };
   const leave = () => {
     const all = examples.flatMap(gapsOf);
-    if (all.some((g) => g.ok || g.slips.length)) note({ k: "practice", card, person: ask.person, form: ask.form, typed: count, of: total, slips: all.flatMap((g) => g.slips) });
+    if (all.some((g) => g.ok || g.slips.length)) note({ k: "practice", card, person: ask.person, form: [ask.form, ask.plural].filter(Boolean).join(", "), typed: count, of: total, slips: all.flatMap((g) => g.slips) });
     onDone();
   };
 
   return <>
     <section class="practice" onClick={(e) => { if (active && !(e.target as Element).closest(".typed")) open(null); }}>
       <h2><span>{x.practice(total)}</span>{state !== "failed" && <span class="count">{t().of(count, total)}</span>}</h2>
+      {/* The singular stands on the card above. Nothing is asked that was not shown. */}
+      {ask.plural && <p class="forms">{t().words.plural} <span lang="de">{ask.plural}</span></p>}
       <ol ref={list}>{examples.map((e, i) => {
         const wrong = e.parts.find((_, k) => k % 2 && at(i, k).wrong);
         return (

@@ -70,6 +70,21 @@ describe("sentences to practise a word", () => {
     for (const part of ["sich bewerben um", "Form: hat sich beworben", "Subject: er", w.before]) expect(alone.order).toContain(part);
     expect(use.order).not.toContain("Subject"); expect(use.order).toContain(USES.get(w.id)!.after);
   });
+  it("have the plural of a noun too, if it has one of its own", () => {
+    const w = word("die Miete"), ask = wordAsk(w, null, false);
+    expect(ask.plural).toBe("die Mieten"); expect(ask.order).toContain("Plural: die Mieten");
+    for (const none of ["der Müll", "die Kenntnisse", "sich bewerben um", "zuständig für"]) { const a = wordAsk(word(none), null, false); expect(a.plural).toBeUndefined(); expect(a.order).not.toContain("Plural"); }
+    // Claude writes the plural of a marked word, so it can be anything.
+    for (const extra of ["Mieten", "die Miete", ""]) expect(wordAsk({ ...w, extra }, null, false).plural).toBeUndefined();
+    for (const noun of WORDS.filter((x) => x.kind === "noun" && x.extra)) expect(wordAsk(noun, null, false).plural, noun.de).toBe(noun.extra);
+  });
+  it("are half in the singular and half in the plural, whatever comes back", () => {
+    const one = (i: number) => `> *Die Miete* ist hoch, Nummer ${i}. | x`, more = (i: number) => `> *Die Mieten* sind hoch, Nummer ${i}. | x`;
+    const forms = { form: "die Miete", plural: "die Mieten" }, gaps = (text: string[]) => readExamples(text.join("\n"), forms).map((e) => e.parts[1]);
+    const got = gaps([...Array(8).keys()].map(one).concat([...Array(4).keys()].map(more)));
+    expect(got.filter((g) => g === "Die Miete")).toHaveLength(EXAMPLES / 2); expect(got.filter((g) => g === "Die Mieten")).toHaveLength(4);
+    expect(gaps(["> Ich helfe *den Mieten*. | x", "> *Mieten* sind hoch. | x"])).toEqual([]);
+  });
   it("can be used with any person, but only with this form in the gaps", () => {
     const lines = ["> *Die Miete* ist hoch. | x", "> Ich zahle *die Miete*. | x", "> Ich zahle die *Miete*. | x", "> *Der Miete* | x"];
     expect(readExamples(lines.join("\n"), { form: "die Miete" })).toHaveLength(2);
