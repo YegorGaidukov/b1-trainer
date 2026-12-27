@@ -103,6 +103,10 @@ Motion shows where you are going or what has changed, and only that. It never pl
 - What moves across the screen uses one curve, `cubic-bezier(0.32, 0.72, 0, 1)`, and at most 0.34 seconds.
 - With "Reduce motion" on the iPhone, everything changes at once and Mephi stands still. "Mephi moves" in Settings overrides that for him alone.
 
+## Sound
+
+An answer in Wörter, Zeiten and Grammatik makes one short sound, and so does every gap in `Practice`. Both sounds are an electric piano (`src/lib/chime.ts`): two warm chords going up for a right answer, the same low note twice, short and dull, for a mistake. A mistake never buzzes. "I don't know" is silent, because it is honest and not wrong. `useAnswer` plays the sound, so a new exercise that uses it needs nothing. In the exam parts nothing sounds, because nothing says right or wrong before the end. The sound never says something that the screen does not.
+
 ## Parts
 
 | Part | Use |

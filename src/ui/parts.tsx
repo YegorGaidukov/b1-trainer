@@ -2,6 +2,7 @@ import type { ComponentChildren, ComponentProps } from "preact";
 import { useContext, useLayoutEffect, useRef, useState } from "preact/hooks";
 import type { Verdict } from "../lib/answer";
 import { secondsSince, type Given } from "../lib/journal";
+import { chime } from "../lib/chime";
 import { say, stopSaying, type Sound } from "../lib/speech";
 import type { Word } from "../content";
 import { articleRule } from "../lib/article";
@@ -79,7 +80,7 @@ export function useAnswer(id: string | number) {
     setText: (text: string) => set({ ...now, text }),
     settle: (verdict: Verdict, text = now.text, skipped = false): Given => {
       const given = now.given ?? { said: text.trim(), ...verdict, skipped, s: seconds() };
-      if (!now.verdict) set({ id, text, verdict, given });
+      if (!now.verdict) { set({ id, text, verdict, given }); if (!skipped) chime(verdict.ok); }
       return given;
     },
   };

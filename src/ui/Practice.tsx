@@ -1,6 +1,7 @@
 import type { ComponentChildren } from "preact";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { sameSpelling } from "../lib/answer";
+import { chime } from "../lib/chime";
 import { EXAMPLES, writeExamples, type Ask, type Example } from "../lib/examples";
 import { spend } from "../lib/usage";
 import { t } from "../text";
@@ -48,6 +49,7 @@ export function Practice({ card, ask, onDone, children }: { card: string; ask: A
     const ok = sameSpelling(text, want, !touch);
     change(i, k, (g) => (g.ok ? g : ok ? { ...g, text: want, ok, wrong: false } : { text: "", ok, wrong: true, slips: [...g.slips, text.trim()] }));
     announce(ok ? t().right : x.typeAgain(want));
+    chime(ok);
     return ok;
   };
   const line = useLine(active ? at(active.i, active.k).text : "", (text) => active && change(active.i, active.k, (now) => (now.ok ? now : { ...now, text })), () => enter(), { on: !!active });
