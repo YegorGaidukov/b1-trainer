@@ -38,6 +38,11 @@ describe("sentences to practise a verb form", () => {
     expect(readExamples([...bad, line(1), line(1)].join("\n"), { person: "du", form: "nimmst" })).toHaveLength(1);
     expect(readExamples("> Weil du den Bus *genommen* *hast*. | x", { person: "du", form: "hast genommen" })).toEqual([]);
   });
+  it("can be used without the sign at the start of the line", () => {
+    const bare = [line(1), line(2)].join("\n").replaceAll("> ", "");
+    expect(readExamples(bare, { person: "du", form: "nimmst" })).toEqual(readExamples([line(1), line(2)].join("\n"), { person: "du", form: "nimmst" }));
+    expect(readExamples(bare, { person: "du", form: "nimmst" })).toHaveLength(2);
+  });
   it("can have a person or a thing for er", () => { expect(readExamples("> Meine Mutter *nimmt* den Zug. | x", { person: "er", form: "nimmt" })).toHaveLength(1); });
   it("come one by one, only finished ones, and never more than ten", async () => {
     vi.stubGlobal("fetch", async () => stream([`${line(0)}\n> Du *nimm`, `st* heute`, ` Bus 1. | You are taking bus 1 today.\n`, `${lines(12)}`]));
