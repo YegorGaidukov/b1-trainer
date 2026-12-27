@@ -7,10 +7,10 @@ import { moreWords, stageOf, useStageOf, wordQueue, type Stage } from "../lib/pl
 import { answered, isFirst, keepRound, openRound, startRound } from "../lib/round";
 import { checkForm, checkWord, formsOf, isIrregular, meanings, personOf, verbOf } from "../lib/practice";
 import { newCard, review } from "../lib/srs";
-import { canType } from "../lib/typing";
+import { canType, fieldsOf } from "../lib/typing";
 import type { Given } from "../lib/journal";
 import type { Grade, MistakeCard, State } from "../lib/types";
-import { announce, ArticleRule, Articles, Button, Check, FitWord, Gap, Hear, Option, Options, Outcome, Report, Session, Swap, TypeIt, useAnswer } from "./parts";
+import { announce, ArticleRule, Articles, Button, Check, FitWord, Gap, Gaps, Hear, Option, Options, Outcome, Report, Session, Swap, TypeIt, useAnswer } from "./parts";
 import { tr } from "../lib/lang";
 import { t } from "../text";
 import { Practice } from "./Practice";
@@ -81,6 +81,8 @@ function Card({ id, item, stage, progress, onDone }: { id: number; item: string;
   const own = { before: w.before, gap: w.gap, after: w.after, meaning: w.sentenceMeaning };
   const form = (gap: string) => ({ before: `${personOf(w)} `, gap, after: "", meaning: null });
   const asked = stage === "sentence" ? own : stage === "use" ? USES.get(w.id)! : stage === "perfect" ? form(formsOf(w).perfect) : stage === "past" ? form(formsOf(w).past) : null;
+  // "hat" and the rest, "beworben" or "sich beworben": a gap and a field for each.
+  const [helper, participle] = fieldsOf(formsOf(w).perfect ?? "", true);
   const example = stage === "use" ? USES.get(w.id)! : own;
 
   const answer = (v: Verdict, said?: string, skipped?: boolean) => { settle(v, said, skipped); tell(v, `${w.de}, ${tr(w.meaning)}`); };
@@ -89,7 +91,7 @@ function Card({ id, item, stage, progress, onDone }: { id: number; item: string;
   const hint = stage === "choose" ? t().whatMeans : stage === "sentence" ? tr(w.sentenceMeaning)
     : stage === "use" ? <><b lang="de">{verbOf(w)}</b><br />{tr(example.meaning)}</>
     : asked ? <><b lang="de">{verbOf(w)}</b><br /><span lang="de">{stage === "perfect" ? "Perfekt" : "Präteritum"}</span></>
-    : w.kind === "noun" ? t().words.typeNoun : t().words.type;
+    : null;
   const about = (
     <div class="about">
       <p class="meaning">{asked && <><span lang="de">{w.de}</span><br /></>}{tr(w.meaning)}</p>
@@ -111,6 +113,7 @@ function Card({ id, item, stage, progress, onDone }: { id: number; item: string;
             {w.gender && <Articles it={verdict && w.gender} />}
             {stage === "choose" ? big
               : stage === "type" ? <Swap on={!!verdict} front={<div class="prompt"><FitWord as="h2" text={tr(w.meaning)} /></div>} back={big} />
+              : stage === "perfect" ? <Gaps parts={[asked!.before, helper, " ", participle, ""]} ok={verdict?.ok} />
               : <Gap before={asked!.before} after={asked!.after} answer={asked!.gap} ok={verdict?.ok} />}
           </div>
         </div>
@@ -120,7 +123,7 @@ function Card({ id, item, stage, progress, onDone }: { id: number; item: string;
         {practise ? <Practice card={item} ask={wordAsk(w, asked, stage === "perfect" || stage === "past")} onDone={() => onDone("again", given!)}>{about}</Practice>
           : <>{about}<Buttons verdict={verdict} plain={stage === "choose" && w.kind === "noun"} onDone={(g) => onDone(g, given!)} /></>}
       </> : stage === "choose" ? <Options>{options.map((o) => <Option key={o} text={o} onClick={() => answer({ ok: o === tr(w.meaning), note: null }, o)} />)}</Options>
-        : <TypeIt text={text} setText={setText} check={check} skip={() => answer({ ok: false, note: null }, undefined, true)} />}</div>
+        : <TypeIt text={text} setText={setText} check={check} two={stage === "perfect"} skip={() => answer({ ok: false, note: null }, undefined, true)} />}</div>
     </Session>
   );
 }

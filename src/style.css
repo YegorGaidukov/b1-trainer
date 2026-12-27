@@ -134,6 +134,8 @@ q { font-weight: 500; }
 .word-card:not(.der, .die, .das, .plain) { background: transparent; }
 .word-card > div { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
 .word-card .hint { font-size: var(--body); }
+/* The line above the word keeps its space when there is nothing to say yet, so that "Right" moves nothing. */
+.word-card .appear > .swap { min-height: 30px; }
 .word-card .fit.long { font-size: var(--big); }
 .swap { display: grid; grid-template-columns: minmax(0, 1fr); }
 .swap > * { grid-area: 1 / 1; }
@@ -202,6 +204,11 @@ q { font-weight: 500; }
 .field { font-size: var(--lead); letter-spacing: var(--near); }
 .answer .field { min-height: 62px; font-size: var(--title); font-weight: 500; letter-spacing: var(--snug); }
 .answer.long .field { font-size: var(--body); font-weight: 400; letter-spacing: 0; line-height: 1.5; resize: vertical; }
+/* A field for each word of a form with two. The first is the helping verb, which is always short. */
+.fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.fields.two { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.answer.split { padding: 4px 4px 6px; background: var(--done); }
+.answer.split .field, .answer.split .field:placeholder-shown:not(:focus) { padding-inline: 12px; border-radius: var(--r-line); background: var(--topic); color: var(--on-colour); }
 .keys { display: flex; gap: 8px; }
 .keys button { flex: 1; min-height: 52px; text-align: center; font-size: var(--title); }
 .keys button:active { opacity: 0.5; }

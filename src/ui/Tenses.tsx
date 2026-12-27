@@ -77,7 +77,7 @@ function Card({ id, item, look, person, progress, onLooked, onDone }: { id: numb
   };
   const rows = [["ich", forms.ich], ["du", forms.du], ["er, sie, es", forms.er], ["wir", forms.wir], ["ihr", forms.ihr], ["sie, Sie", forms.wir]];
   const remark = verdict?.note && t().grammar.note[verdict.note], shown = look || !!verdict;
-  const hint = <p class="hint"><b lang="de">{verb.de}</b>: {tr(verb.meaning)}<br /><b lang="de">{TENSE_NAME[tense]}</b>{!look && parts.length > 3 && `, ${x.two}`}</p>;
+  const hint = <p class="hint"><b lang="de">{verb.de}</b>: {tr(verb.meaning)}<br /><b lang="de">{TENSE_NAME[tense]}</b></p>;
   const about = shown && (
     <div class="about">
       <p class="meaning"><span lang="de">{verb.de}, {TENSE_NAME[tense]}</span></p>
@@ -100,7 +100,7 @@ function Card({ id, item, look, person, progress, onLooked, onDone }: { id: numb
           {!verdict.ok && <div class="card black tuck"><p>{remark || `${t().notYet}.`}{text.trim() && <> {t().youWrote} <q lang="de">{text}</q></>}</p>{slip && <p><SlipText slip={slip} /></p>}</div>}
           {!verdict.ok && apiKey ? <Practice card={item} ask={verbAsk(verb, tense, person, form)} onDone={() => onDone("again", given!)}>{about}</Practice>
             : <>{about}<Buttons verdict={verdict} next={t().next} onDone={(g) => onDone(g, given!)} /></>}
-        </> : <TypeIt text={text} setText={setText} check={check} nudge={half === id && x.half} skip={() => answer({ ok: false, note: null }, true)} />}</div>
+        </> : <TypeIt text={text} setText={setText} check={check} nudge={half === id && x.half} two={parts.length > 3} skip={() => answer({ ok: false, note: null }, true)} />}</div>
     </Session>
   );
 }

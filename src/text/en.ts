@@ -45,7 +45,6 @@ export const en = {
     end: (right: number, total: number) => `${right} of ${total} right the first time. The others come back tomorrow.`,
     none: "You have seen every word today. They come back tomorrow.", more: "Keep going",
     easy: "Too easy", next: "Next word", plural: "Plural:",
-    typeNoun: "Type the German word with der, die or das.", type: "Type the German word.",
     fromText: "From your text", fromTextAsk: "You got this wrong in an email. What belongs in the gap?",
   },
 
@@ -57,7 +56,7 @@ export const en = {
   },
 
   tenses: {
-    title: "Verb forms", isNew: "New. Read it now, and you will be asked for it soon.", two: "two gaps",
+    title: "Verb forms", isNew: "New. Read it now, and you will be asked for it soon.",
     half: "There are two gaps, so type both words.",
     end: (right: number, total: number) => `${right} of ${total} right the first time. The others come back tomorrow.`,
     none: "You have practised every form today. They come back tomorrow.",

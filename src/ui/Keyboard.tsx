@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { getLang } from "../lib/lang";
-import { edit, SIGNS, type Line } from "../lib/typing";
+import { editIn, fieldsOf, SIGNS, type Place } from "../lib/typing";
 import { t } from "../text";
 
 /*
@@ -16,16 +16,17 @@ const SIGN = { rows: SIGNS, cols: [10, 6, 6, 7.5] };
 /** A phone or tablet. A computer has keys of its own. */
 export const isTouch = () => matchMedia("(pointer: coarse)").matches;
 
-/** Text with a cursor, typed with `Keyboard` or with a keyboard that is connected to the phone. `free`: a longer text with any character. `panel`: the field is in a panel, so an open one does not stop it. */
-export function useLine(text: string, onInput: (text: string) => void, onEnter: () => void, { on = true, free, panel }: { on?: boolean; free?: boolean; panel?: boolean } = {}) {
-  const [at, setAt] = useState([...text].length);
+/** Text with a cursor, typed with `Keyboard` or with a keyboard that is connected to the phone. `free`: a longer text with any character. `panel`: the field is in a panel, so an open one does not stop it. `two`: two fields for two words. */
+export function useLine(text: string, onInput: (text: string) => void, onEnter: () => void, { on = true, free, panel, two }: { on?: boolean; free?: boolean; panel?: boolean; two?: boolean } = {}) {
+  const size = (field: number) => [...fieldsOf(text, two)[field]].length;
+  const [{ field, at }, move] = useState(() => ({ field: 0, at: size(0) }));
   // Two fingers can be faster than the next drawing, so what counts is always here.
-  const now = useRef<Line>({ text, at });
-  now.current = { text, at: Math.min(at, [...text].length) };
+  const now = useRef<Place>({ text, field, at });
+  now.current = { text, field, at: Math.min(at, size(field)) };
   const press = (key: string) => {
-    const next = edit(now.current, key, free);
+    const next = editIn(now.current, key, two, free);
     now.current = next;
-    setAt(next.at);
+    move({ field: next.field, at: next.at });
     if (next.text !== text) onInput(next.text);
   };
   const latest = useRef({ press, onEnter });
@@ -42,7 +43,7 @@ export function useLine(text: string, onInput: (text: string) => void, onEnter: 
     addEventListener("keydown", down);
     return () => removeEventListener("keydown", down);
   }, [on]);
-  return { at: now.current.at, press, place: (n: number) => { now.current.at = n; setAt(n); } };
+  return { at: now.current.at, field, press, place: (at: number, field = 0) => { now.current = { ...now.current, field, at }; move({ field, at }); } };
 }
 
 /** The letters with the cursor between them. A tap puts the cursor beside the letter that was touched. */
