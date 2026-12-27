@@ -94,10 +94,12 @@ export function Practice({ card, ask, onDone, children }: { card: string; ask: A
             <div>
               <p class="line" lang="de">{e.parts.map((part, k) => {
                 if (k % 2 === 0) return part;
-                const g = at(i, k), here = active?.i === i && active.k === k;
-                if (touch) return <span key={k} class={g.wrong ? "type-in wrong" : "type-in"}><button type="button" class="typed" style={{ width: `calc(${part.length}ch + 0.8em)` }} aria-label={`${x.gapOf(i + 1)} ${g.text}`} aria-current={here} disabled={g.ok}
+                const g = at(i, k), here = active?.i === i && active.k === k, look = g.wrong ? "type-in wrong" : "type-in";
+                // As wide as the form, and wider when more is typed, so that it never runs over what stands behind the gap.
+                const wide = (letters: number) => `min(100%, calc(${letters}ch + 0.8em))`;
+                if (touch) return <span key={k} class={look} style={{ minWidth: wide(part.length) }}><button type="button" class="typed" aria-label={`${x.gapOf(i + 1)} ${g.text}`} aria-current={here} disabled={g.ok}
                   onClick={(ev) => open({ i, k }, ev.detail ? placeAt(ev.currentTarget, ev.clientX, ev.clientY) : g.text.length)}><LineText text={g.text} at={here ? line.at : null} /></button></span>;
-                return <span key={k} class={g.wrong ? "type-in wrong" : "type-in"}><input class="typed" style={{ width: `calc(${part.length}ch + 0.8em)` }} aria-label={x.gapOf(i + 1)}
+                return <span key={k} class={look} style={{ width: wide(Math.max(part.length, g.text.length)) }}><input class="typed" aria-label={x.gapOf(i + 1)}
                   value={g.text} readOnly={g.ok} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck={false} enterkeyhint="next"
                   onInput={(ev) => { const text = ev.currentTarget.value; change(i, k, (now) => (now.ok ? now : { ...now, text })); }}
                   onBlur={(ev) => check(i, k, ev.currentTarget.value)}

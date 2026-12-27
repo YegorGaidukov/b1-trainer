@@ -178,9 +178,9 @@ q { font-weight: 500; }
 .practice .hint { padding-top: 10px; border-top: 1px solid var(--rule); }
 .practice ol:not(:empty) + .hint { border-top: 0; }
 /* The field is only as high as a line, so that a sentence stays together. The input in it is 44 px high for the finger, and what stands out cannot be seen. */
-.type-in { display: inline-block; max-width: 100%; height: 28px; margin: 2px 1px 2px 0; border-radius: var(--r-mark); background: var(--topic); color: var(--on-colour); vertical-align: top; }
+.type-in { display: inline-block; max-width: 100%; overflow-x: clip; font-weight: 500; height: 28px; margin: 2px 1px 2px 0; border-radius: var(--r-mark); background: var(--topic); color: var(--on-colour); vertical-align: top; }
 .type-in.wrong { background: var(--black); color: var(--on-black); }
-.typed { display: block; max-width: 100%; height: 44px; margin: -8px 0; padding: 0 0.3em; border: 0; border-radius: 0; background: none; color: inherit; font-weight: 500; -webkit-appearance: none; appearance: none; }
+.typed { display: block; width: 100%; height: 44px; margin: -8px 0; padding: 0 0.3em; border: 0; border-radius: 0; background: none; color: inherit; font-weight: 500; -webkit-appearance: none; appearance: none; }
 .typed:focus { outline: none; }
 .tools { display: flex; align-items: center; flex-wrap: wrap; gap: 0 26px; }
 
