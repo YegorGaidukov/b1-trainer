@@ -2,9 +2,7 @@ import { Fragment } from "preact";
 import { useState } from "preact/hooks";
 import { ALT, pieces, type Icon, type Page, type Scheme as Data, type Spot } from "../content/theory";
 import { getLang, tr, type Both } from "../lib/lang";
-
-/** An ending such as -en, and «по-русски», stay in one piece. */
-export const whole = (text: string) => text.replace(/(^|[\s(*])-(?=\p{L})/gu, "$1-\u2060").replace(/([Пп]о)-(?=русски|немецки)/g, "$1-\u2060");
+import { whole } from "./lines";
 
 /** A text with highlights in it. "_" is an empty place. */
 export const High = ({ text }: { text: string }) => <>{pieces(text).map((x, i) => (x.as ? <span key={i} class={`hl ${x.as}`}>{x.text}</span> : x.text.split("_").map((y, j) => <Fragment key={`${i},${j}`}>{j > 0 && <span class="hole" />}{y}</Fragment>)))}</>;

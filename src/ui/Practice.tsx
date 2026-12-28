@@ -6,6 +6,7 @@ import { EXAMPLES, writeExamples, type Ask, type Example } from "../lib/examples
 import { spend } from "../lib/usage";
 import { t } from "../text";
 import { isTouch, Keyboard, LineText, placeAt, useLine } from "./Keyboard";
+import { tied, whole } from "./lines";
 import { announce, Button, Check, Swap } from "./parts";
 import { getLive, note, update } from "./store";
 
@@ -92,7 +93,7 @@ export function Practice({ card, ask, onDone, children }: { card: string; ask: A
         return (
           <li key={e.parts.join("")} class="appear">
             <div>
-              <p class="line" lang="de">{e.parts.map((part, k) => {
+              <p class="line" lang="de">{tied(e.parts.map((part, k) => {
                 if (k % 2 === 0) return part;
                 const g = at(i, k), here = active?.i === i && active.k === k, look = g.wrong ? "type-in wrong" : "type-in";
                 // As wide as the form, and wider when more is typed, so that it never runs over what stands behind the gap.
@@ -104,8 +105,8 @@ export function Practice({ card, ask, onDone, children }: { card: string; ask: A
                   onInput={(ev) => { const text = ev.currentTarget.value; change(i, k, (now) => (now.ok ? now : { ...now, text })); }}
                   onBlur={(ev) => check(i, k, ev.currentTarget.value)}
                   onKeyDown={(ev) => { if (ev.key === "Enter" && !ev.isComposing) { ev.preventDefault(); if (check(i, k, ev.currentTarget.value)) next(ev.currentTarget); } }} /></span>;
-              })}</p>
-              <Swap on={!!wrong} front={<p class="small">{e.meaning}</p>} back={<p class="small again">{wrong && x.typeAgain(wrong)}</p>} />
+              }))}</p>
+              <Swap on={!!wrong} front={<p class="small">{whole(e.meaning)}</p>} back={<p class="small again">{wrong && x.typeAgain(wrong)}</p>} />
             </div>
             <span class="mark">{filled(e, i) && <Check />}</span>
           </li>

@@ -12,6 +12,7 @@ import { openWords } from "../lib/today";
 import { canType, fieldsOf } from "../lib/typing";
 import type { Given } from "../lib/journal";
 import type { Grade, MistakeCard } from "../lib/types";
+import { whole } from "./lines";
 import { announce, ArticleRule, Articles, Button, Check, FitWord, Gap, Gaps, Hear, Option, Options, Outcome, Report, Session, Swap, TypeIt, useAnswer } from "./parts";
 import { tr } from "../lib/lang";
 import { t } from "../text";
@@ -99,8 +100,8 @@ function Card({ id, item, stage, progress, onDone }: { id: number; item: string;
       <p class="meaning">{asked && <><span lang="de">{w.de}</span><br /></>}{tr(w.meaning)}</p>
       {w.extra && <p class="forms">{w.kind === "noun" && `${t().words.plural} `}<span lang="de">{w.extra}</span></p>}
       <ArticleRule word={w} />
-      {!asked?.meaning && <p class="sentence" lang="de">{example.before}<b>{example.gap}</b>{example.after}</p>}
-      <p class="small">{tr(example.meaning)}</p>
+      {!asked?.meaning && <p class="sentence" lang="de">{whole(example.before)}<b>{example.gap}</b>{whole(example.after)}</p>}
+      <p class="small">{whole(tr(example.meaning))}</p>
       <p class="tools"><Hear text={`${w.de}. ${example.before}${example.gap}${example.after}`} />{!item.startsWith("o:") && <Report id={item} />}</p>
     </div>
   );

@@ -2,6 +2,7 @@ import { SETS } from "../content/reading";
 import { nextPart, partKey, PARTS, READING_NOS } from "../lib/reading";
 import { t } from "../text";
 import { emptied } from "./attempt";
+import { whole } from "./lines";
 import { Button, Session } from "./parts";
 import { pointsText } from "./ReadingPart";
 import { go, openPart, update, useLive } from "./store";
@@ -18,7 +19,7 @@ export function Reading() {
       <article class="read">
         <div class="card topic"><p>{x.where(next.set, next.part)}</p><h2>{x.parts[next.part]}</h2><p class="lead">{x.tasks[next.part]}</p><p>{x.worth(pointsText(p.each))}</p></div>
         <p class="small">{x.hold}</p>
-        <details><summary>{x.howExam}</summary><ul class="rules">{x.rules.map((r) => <li key={r}>{r}</li>)}</ul><p class="small">{x.own}</p></details>
+        <details><summary>{x.howExam}</summary><ul class="rules">{x.rules.map((r) => <li key={r}>{whole(r)}</li>)}</ul><p class="small">{x.own}</p></details>
         <h3 class="all">{x.all}</h3>{SETS.map((set) => <div key={set.id} class="set"><h4>{x.set(set.id)}</h4><ul class="list">{READING_NOS.map((part) => {
           const y = state.readingParts?.[partKey({ set: set.id, part })], last = y?.results.at(-1);
           return <li key={part}><button type="button" onClick={() => openPart({ set: set.id, part })}><span>{x.parts[part]}</span>

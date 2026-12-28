@@ -6,6 +6,7 @@ import { sentences } from "../lib/marks";
 import { goalOf, partKey, PARTS, type GapNo, type PartRef } from "../lib/reading";
 import { t } from "../text";
 import { useAttempt } from "./attempt";
+import { tied, whole } from "./lines";
 import { Button, Check, Finish, FitWord, Marked, Report, Session } from "./parts";
 import { pointsText } from "./ReadingPart";
 import { go, useLive } from "./store";
@@ -40,21 +41,21 @@ function Part({ of: ref }: { of: PartRef<GapNo> }) {
     const w = part === "s1" ? items[i].options[LETTERS.indexOf(letter)] : set.bank[LETTERS.indexOf(letter)];
     return part === "s2" && /^\p{Lu}/u.test(items[i].word) ? w[0].toLocaleUpperCase("de") + w.slice(1) : w;
   };
-  const written = (gap: (i: number) => ComponentChildren) => paragraphs.map((p, n) => <p key={n}>{p.map((y) => (typeof y === "number" ? gap(y) : y))}</p>);
-  const advert = part === "s2" && <p class="advert small" lang="de">{set.advert}</p>;
+  const written = (gap: (i: number) => ComponentChildren) => paragraphs.map((p, n) => <p key={n}>{tied(p.map((y) => (typeof y === "number" ? gap(y) : y)))}</p>);
+  const advert = part === "s2" && <p class="advert small" lang="de">{whole(set.advert)}</p>;
 
   if (mine.done) {
     const solved = (i: number) => <span key={i} class={`slot${mine.given[i] === items[i].answer ? " given" : " fixed"}`} data-word={items[i].word}>{items[i].word}</span>;
     return (
       <Session title={title} lang="de" sub={r.set(ref.set)} onClose={close}>
         <article class="read">
-          <div class="card topic"><FitWord as="h2" text={x.points(pointsText(result.points))} /><p class="lead">{r.result(result.right, items.length, result.minutes)}</p>{result.points < goalOf(part) && <p>{x.goal}</p>}{!!mine.asked && <p>{r.asked(mine.asked)}</p>}</div>
+          <div class="card topic"><FitWord as="h2" text={x.points(pointsText(result.points))} /><p class="lead">{r.result(result.right, items.length, result.minutes)}</p>{result.points < goalOf(part) && <p>{whole(x.goal)}</p>}{!!mine.asked && <p>{r.asked(mine.asked)}</p>}</div>
           <details><summary>{x.whole}</summary>{advert}<div class="text gaps" lang="de">{written(solved)}</div></details>
           <div class="review">{items.map((item, i) => {
             const ok = mine.given[i] === item.answer;
             return <details key={i} open={!ok}>
               <summary><span>{x.gap} {first + i}</span><span class="verdict">{ok ? <>{t().right} <Check size={20} /></> : t().notYet}</span></summary>
-              <p class="lead gaps" lang="de">{sentenceOf(paragraphs, items, i).map((y) => (typeof y === "number" ? solved(y) : y))}</p>
+              <p class="lead gaps" lang="de">{tied(sentenceOf(paragraphs, items, i).map((y) => (typeof y === "number" ? solved(y) : y)))}</p>
               {!ok && <p>{r.yours} {mine.given[i] ? <span lang="de">{wordFor(i, mine.given[i])}</span> : r.nothing}</p>}
               <p><b>{r.correct} <span lang="de">{item.word}</span></b></p>
               <p><Marked text={tr(item.why)} /></p>

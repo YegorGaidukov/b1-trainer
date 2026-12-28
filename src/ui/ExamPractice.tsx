@@ -5,6 +5,7 @@ import { hearNext } from "../lib/plan";
 import { GAP_NOS, HEARD_NOS, kindOf, nextPart, partKey, PARTS, type GapNo, type HeardNo, type PartRef } from "../lib/reading";
 import { t } from "../text";
 import { emptied } from "./attempt";
+import { whole } from "./lines";
 import { Arrow, Button, Session } from "./parts";
 import { pointsText } from "./ReadingPart";
 import { go, log, note, openPart, update, useLive } from "./store";
@@ -61,15 +62,15 @@ export function ExamPractice() {
       <article class="read">
         <div class="card topic"><p>{of(next.part).where(next.set, next.part)}</p><h2>{of(next.part).name}</h2><p class="lead">{of(next.part).task}</p><p>{of(next.part).worth}</p></div>
         <p class="small">{r.hold}</p>
-        {[h, g].map((y) => <details key={y.howExam}><summary>{y.howExam}</summary><ul class="rules">{y.rules.map((z) => <li key={z}>{z}</li>)}</ul><p class="small">{y.own}</p></details>)}
+        {[h, g].map((y) => <details key={y.howExam}><summary>{y.howExam}</summary><ul class="rules">{y.rules.map((z) => <li key={z}>{whole(z)}</li>)}</ul><p class="small">{y.own}</p></details>)}
         <h3 class="all" lang="de">Hören</h3>{LISTENING_SETS.map((set) => <Parts key={set.id} set={set.id} parts={HEARD_NOS} />)}
         <h3 class="all" lang="de">Sprachbausteine</h3>{GAP_SETS.map((set) => <Parts key={set.id} set={set.id} parts={GAP_NOS} />)}
-        <h3>{x.listening}</h3><p>{x.listeningHow}</p>
-        <ul class="links">{Object.values(x.links).map((l) => <li key={l.href}><a href={l.href} target="_blank" rel="noreferrer"><span>{l.name} <Arrow size={26} /></span><span>{l.text}</span></a></li>)}</ul>
+        <h3>{x.listening}</h3><p>{whole(x.listeningHow)}</p>
+        <ul class="links">{Object.values(x.links).map((l) => <li key={l.href}><a href={l.href} target="_blank" rel="noreferrer"><span>{l.name} <Arrow size={26} /></span><span>{whole(l.text)}</span></a></li>)}</ul>
         <Button quiet disabled={listened} onClick={() => { update((s) => log(s, { listening: 1 })); go("today"); }}>{listened ? t().doneToday : x.done}</Button>
         {upload && <Result />}
         <h3>{x.how}</h3>
-        <ul class="rules">{x.rules.map((y) => <li key={y}>{y}</li>)}</ul>
+        <ul class="rules">{x.rules.map((y) => <li key={y}>{whole(y)}</li>)}</ul>
       </article>
       <div class="foot"><Button forward onClick={start}>{goesOn ? r.goOnPart : r.startPart(p.minutes)}</Button></div>
     </Session>

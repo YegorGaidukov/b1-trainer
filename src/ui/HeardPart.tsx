@@ -5,6 +5,7 @@ import { recording, stepsOf, tidy } from "../lib/listening";
 import { goalOf, HEARD_NOS, partKey, PARTS, type HeardNo, type PartRef } from "../lib/reading";
 import { t } from "../text";
 import { useAttempt } from "./attempt";
+import { whole } from "./lines";
 import { Button, Check, Finish, FitWord, Marked, Report, Session, Swap } from "./parts";
 import { useClips, useReplay, useSteps } from "./player";
 import { pointsText } from "./ReadingPart";
@@ -47,19 +48,19 @@ function Part({ of: ref }: { of: PartRef<HeardNo> }) {
 
   const x = t().heard, r = t().reading, title = `Teil ${part[1]}`;
   const again = (id: string, label: string, clip: number, from?: number, to?: number) => <button type="button" class="link" disabled={!urls} onClick={() => (replay.on === id ? replay.stop() : replay.play(id, clip, from, to))}><Swap on={replay.on === id} front={label} back={t().stop} /></button>;
-  const said = (lines: Clip["lines"]) => <div class="text" lang="de">{lines.map((l, i) => <p key={i}>{l.name && <b>{l.name}: </b>}{l.text}</p>)}</div>;
+  const said = (lines: Clip["lines"]) => <div class="text" lang="de">{lines.map((l, i) => <p key={i}>{l.name && <b>{l.name}: </b>}{whole(l.text)}</p>)}</div>;
 
   if (mine.done) return (
     <Session title={title} lang="de" sub={r.set(ref.set)} onClose={close}>
       <article class="read">
-        <div class="card topic"><FitWord as="h2" text={r.points(pointsText(result.points))} /><p class="lead">{r.result(result.right, items.length, result.minutes)}</p>{result.points < goalOf(part) && <p>{r.goal}</p>}{!!mine.asked && <p>{r.asked(mine.asked)}</p>}</div>
+        <div class="card topic"><FitWord as="h2" text={r.points(pointsText(result.points))} /><p class="lead">{r.result(result.right, items.length, result.minutes)}</p>{result.points < goalOf(part) && <p>{whole(r.goal)}</p>}{!!mine.asked && <p>{r.asked(mine.asked)}</p>}</div>
         {failed && <div><p>{x.failed}</p><button type="button" class="link" onClick={retry}>{x.retry}</button></div>}
         {part === "h2" && <details><summary>{x.whole}</summary><p>{again("all", t().listen, 0)}</p>{said(clips[0].lines)}</details>}
         <div class="review">{items.map((item, i) => {
           const ok = mine.given[i] === item.answer, given = mine.given[i] as keyof typeof SAYS | undefined, clip = clips[item.clip], at = item.line;
           return <details key={i} open={!ok}>
             <summary><span>{x.item} {first + i}</span><span class="verdict">{ok ? <>{t().right} <Check size={20} /></> : t().notYet}</span></summary>
-            <p class="lead" lang="de">{item.says}</p>
+            <p class="lead" lang="de">{whole(item.says)}</p>
             {!ok && <p>{r.yours} {given ? <span lang="de">{SAYS[given]}</span> : r.nothing}</p>}
             <p><b>{r.correct} <span lang="de">{SAYS[item.answer]}</span></b></p>
             <p><Marked text={tr(item.why)} /></p>
@@ -83,7 +84,7 @@ function Part({ of: ref }: { of: PartRef<HeardNo> }) {
         {about && <h2 class={part === "h2" ? "scene" : ""} lang="de">{about}</h2>}
         <div class="claims" ref={claims}>{items.map((item, i) => (
           <div key={i} role="radiogroup" aria-labelledby={`says${i}`}>
-            <p id={`says${i}`} class="lead" lang="de"><span class={`slot${mine.given[i] ? " given" : ""}`} aria-current={i === now}>{first + i}</span> {item.says}</p>
+            <p id={`says${i}`} class="lead" lang="de"><span class={`slot${mine.given[i] ? " given" : ""}`} aria-current={i === now}>{first + i}</span> {whole(item.says)}</p>
             <div class="choice" lang="de">{(["+", "-"] as const).map((a) => <label key={a}><input type="radio" name={`says${i}`} checked={mine.given[i] === a} onChange={() => pick(i, a)} /><span>{SAYS[a]}</span></label>)}</div>
           </div>
         ))}</div>

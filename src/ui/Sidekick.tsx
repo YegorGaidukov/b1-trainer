@@ -5,12 +5,13 @@ import { spend } from "../lib/usage";
 import { t } from "../text";
 import { isTouch, Keyboard, LineField, useLine } from "./Keyboard";
 import { getLang } from "../lib/lang";
+import { whole } from "./lines";
 import { Mascot } from "./Mephi";
 import { Arrow, Button, Close, Marked } from "./parts";
 import { askAbout, getLive, go, note, update, useLive } from "./store";
 
 const Answer = ({ text }: { text: string }) => <>{parseAnswer(text).map((b, i) => "de" in b
-  ? <p class="example" key={i}><span lang="de">{b.de.split("*").map((x, k) => (k % 2 ? <b key={k}>{x}</b> : <Fragment key={k}>{x}</Fragment>))}</span><span class="small">{b.meaning}</span></p>
+  ? <p class="example" key={i}><span lang="de">{whole(b.de).split("*").map((x, k) => (k % 2 ? <b key={k}>{x}</b> : <Fragment key={k}>{x}</Fragment>))}</span><span class="small">{whole(b.meaning)}</span></p>
   : <p key={i}><Marked text={b.text} /></p>)}</>;
 
 interface Turn { said: string | null; send: string; answer: string; state: "busy" | "done" | "failed"; problem?: string }

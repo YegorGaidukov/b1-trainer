@@ -2,7 +2,7 @@ import { useContext } from "preact/hooks";
 import { GROUPS, PAGES } from "../content/theory";
 import { tr } from "../lib/lang";
 import { t } from "../text";
-import { Figure, High, Small, whole } from "./Figure";
+import { Figure, High, Small } from "./Figure";
 import { Button, Marked, Session } from "./parts";
 import { go, openRule, PageId } from "./store";
 
@@ -22,7 +22,7 @@ export function Rule() {
         <Figure page={page} />
         <div class="folds">{tr(page.folds).map((f) => <details key={f.title}><summary>{f.title}</summary>
           {f.pairs?.map(([de, m]) => <p class="ends" key={de}><b lang="de"><High text={de} /></b><span>{m}</span></p>)}
-          {f.text?.map((x) => <p key={x}><Marked text={whole(x)} /></p>)}
+          {f.text?.map((x) => <p key={x}><Marked text={x} /></p>)}
         </details>)}</div>
       </article>
       <div class="foot"><Button forward onClick={() => (next ? openRule(next.id) : go("theory"))}>{next ? tr(next.title) : t().theory.all}</Button></div>

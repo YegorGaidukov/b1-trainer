@@ -34,12 +34,12 @@ function blockOf(node: Node): Element {
   while (!el.matches("[lang=de]") && isInline(el) && el.parentElement) el = el.parentElement;
   return el;
 }
-/** Text of a block with the place of every text node in it. `el` may hold other blocks, which are left out. */
+/** Text of a block with the place of every text node in it. `el` may hold other blocks, which are left out. Spaces that hold a line together, see lines.tsx, count as ordinary ones, because a mark is found again by its sentence. */
 function readBlock(el: Element): Block {
   const block: Block = { el, text: "", nodes: [] };
   const walk = (parent: Node) => {
     for (const n of parent.childNodes) {
-      if (n instanceof Text) { block.nodes.push({ node: n, start: block.text.length }); block.text += n.data; }
+      if (n instanceof Text) { block.nodes.push({ node: n, start: block.text.length }); block.text += n.data.replace(/\u00a0/g, " "); }
       else if (n instanceof Element) {
         // A numbered gap counts as empty even with a word in it, so that a mark in its sentence is found again.
         if (n.matches(".blank, .slot")) block.text += BLANK;

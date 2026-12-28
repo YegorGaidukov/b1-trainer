@@ -75,6 +75,7 @@ Inter Tight, included with the app so that it works offline. 1rem is 18 px.
 - Tracking gets tighter as text gets larger: `--near`, `--snug`, `--tight`. Text at `--small` and `--body` has none.
 - ✓ Sizes and tracking always come from a token.
 - German text has `lang="de"`, so that VoiceOver reads it correctly and long words break in the right place.
+- No line starts with a comma, a dash or "…", and none ends between -en and its hyphen, between 17 and Uhr or after Dr. Browsers do not take care of this, least of all beside a gap, because a gap is a box. Put every sentence with gaps through `tied` and every longer text through `whole` (`src/ui/lines.tsx`).
 - For a big word use `<FitWord>`. It makes a word smaller only when it would not fit ("Vorstellungsgespräch").
 
 ## Space and shape

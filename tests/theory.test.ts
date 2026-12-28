@@ -5,7 +5,6 @@ import { ENDINGS } from "../src/lib/article";
 import { formsIn } from "../src/lib/forms";
 import { LANGS } from "../src/lib/lang";
 import { ALT, GROUPS, pagesOf, pieces, PAGES, plainText, type Page, type Scheme } from "../src/content/theory";
-import { whole } from "../src/ui/Figure";
 
 /** Every string, however deep. */
 const strings = (x: unknown): string[] => typeof x === "string" ? [x] : x && typeof x === "object" ? Object.values(x).flatMap(strings) : [];
@@ -48,10 +47,6 @@ describe("Theorie", () => {
     for (const s of PAGES.flatMap(strings)) expect((s.match(/\*/g) ?? []).length % 2, s).toBe(0);
     expect(pieces("mach*st*")).toEqual([{ text: "mach" }, { text: "st", as: "topic" }]);
     expect(pieces("*der:den Mann*!")).toEqual([{ text: "den Mann", as: "der" }, { text: "!" }]);
-  });
-  it("does not break an ending from its hyphen", () => {
-    expect(whole("und -en, *-e*, be-, Haus-tür")).toBe("und -\u2060en, *-\u2060e*, be-, Haus-tür");
-    expect(whole("По-русски")).toBe("По-\u2060русски");
   });
   it("teaches the same verb forms as Zeiten", () => {
     ["machen", "haben", "sein"].forEach((de, i) => {

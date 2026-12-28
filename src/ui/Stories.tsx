@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { loadStory, STORIES, type Story } from "../content/stories";
 import type { Sentence } from "../content/stories/parse";
+import { whole } from "./lines";
 import { announce, Articles, Button, FitWord, Hear, Minutes, Report, Session } from "./parts";
 import { tr } from "../lib/lang";
 import { t } from "../text";
@@ -35,7 +36,7 @@ export function StoryText() {
   const [text, setText] = useState<Sentence[][] | null>(null);
   const [failed, setFailed] = useState(false);
   const [tap, setTap] = useState<{ p: number; s: number; g: number } | null>(null);
-  const [whole, setWhole] = useState(false);
+  const [full, setFull] = useState(false);
   const body = useRef<HTMLDivElement>(null);
   const sheet = useRef<HTMLElement>(null);
   const savePlace = useRef(() => {});
@@ -67,11 +68,11 @@ export function StoryText() {
     if (!el || !sheet.current) return;
     const over = el.getBoundingClientRect().bottom + 24 - sheet.current.offsetTop;
     if (over > 0) window.scrollBy({ top: over, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  }, [tap, whole]);
+  }, [tap, full]);
 
   const onTap = (e: MouseEvent) => {
     const at = (e.target as HTMLElement).closest<HTMLElement>("[data-g]")?.dataset.g?.split(",").map(Number);
-    setWhole(false);
+    setFull(false);
     if (!at) return setTap(null);
     const [p, s, g] = at;
     if (tap && tap.p === p && tap.s === s && tap.g === g) return setTap(null);
@@ -105,7 +106,7 @@ export function StoryText() {
       <article class="read story">
         {failed ? <p>{t().stories.failed}</p>
           : text && <div class="text" lang="de" ref={body} onClick={onTap}>{text.map((p, i) => <p key={i}>{p.map((s, j) => <span key={j}>{s.parts.map((x, k) =>
-            x.g === null ? x.text : <span key={k} data-g={`${i},${j},${x.g}`} class={tap && tap.p === i && tap.s === j && tap.g === x.g ? `tapped ${gender ?? ""}` : undefined}>{x.text}</span>)} </span>)}</p>)}</div>}
+            x.g === null ? whole(x.text) : <span key={k} data-g={`${i},${j},${x.g}`} class={tap && tap.p === i && tap.s === j && tap.g === x.g ? `tapped ${gender ?? ""}` : undefined}>{x.text}</span>)} </span>)}</p>)}</div>}
         {text && <><Button onClick={() => { update((s) => { (s.reading ??= {})[story.id] = { at: 0, done: true }; }); go("stories"); }}>{t().stories.done}</Button>
           <p class="small">{t().stories.source(tr(story.author), tr(story.years), story.published)} <a href={story.source} target="_blank" rel="noreferrer">{t().stories.wikisource}</a>, {t().stories.rights}</p></>}
       </article>
@@ -114,16 +115,16 @@ export function StoryText() {
           {gender && <Articles it={gender} />}
           <div lang="de"><FitWord text={t().lemma(gender ? head!.slice(4) : head!)} /></div>
           {plural && <p class="small">{t().stories.plural} <span lang="de">{t().lemma(plural.trim())}</span></p>}
-          <p class="meaning">{tr(word.meaning)}</p>
+          <p class="meaning">{whole(tr(word.meaning))}</p>
         </div>
-        {whole && <p class="sheet-sentence">{tr(sentence!.meaning)}</p>}
+        {full && <p class="sheet-sentence">{whole(tr(sentence!.meaning))}</p>}
         <div class="tools">
-          <Hear text={whole ? sentence!.de : head!.split(/[,(]/)[0]} />
-          <button type="button" class="link" aria-expanded={whole} onClick={() => { if (!whole) note({ k: "translate", story: story.id, sentence: sentence!.de }); setWhole(!whole); }}>{whole ? t().stories.hide : t().stories.translate}</button>
+          <Hear text={full ? sentence!.de : head!.split(/[,(]/)[0]} />
+          <button type="button" class="link" aria-expanded={full} onClick={() => { if (!full) note({ k: "translate", story: story.id, sentence: sentence!.de }); setFull(!full); }}>{full ? t().stories.hide : t().stories.translate}</button>
           <button type="button" class="link" aria-pressed={marked} onClick={() => { const el = tapped(); if (el) toggleMark(el); }}>{marked ? t().mine.isMarked : t().mine.mark}</button>
           <button type="button" class="link sheet-close" onClick={() => setTap(null)}>{t().close}</button>
         </div>
-        {whole && <Report key={`${tap!.p},${tap!.s}`} id={`story:${story.id}:${sentence!.de.slice(0, 60)}`} />}
+        {full && <Report key={`${tap!.p},${tap!.s}`} id={`story:${story.id}:${sentence!.de.slice(0, 60)}`} />}
       </aside>}
     </Session>
   );

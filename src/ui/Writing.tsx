@@ -7,6 +7,7 @@ import { usesWord, wordsForTask } from "../lib/practice";
 import { writingScore, WRITING_MAX } from "../lib/score";
 import type { Correction, State, TextEntry, Version } from "../lib/types";
 import { t } from "../text";
+import { whole } from "./lines";
 import { announce, AnswerField, Button, Check, FitWord, Session } from "./parts";
 import { archive, correct, getLive, go, log, update, useLive } from "./store";
 
@@ -45,7 +46,7 @@ export function Writing() {
     <Session title={x.title} onClose={() => go("today")}>
       <article class="read">
         <h2 lang="de">{task.title}</h2>
-        <p lang="de">{task.situation}</p>
+        <p lang="de">{whole(task.situation)}</p>
         <Brief task={task} />
         <Recent ids={picked} />
         <p class="small">{x.how}</p>
@@ -59,7 +60,7 @@ export function Writing() {
 }
 
 const Brief = ({ task }: { task: WritingTask }) => <>
-  <blockquote class="card message" lang="de">{task.incoming}</blockquote>
+  <blockquote class="card message" lang="de">{whole(task.incoming)}</blockquote>
   <ol class="points" lang="de">{task.points.map((p) => <li key={p}>{p}</li>)}</ol>
 </>;
 
@@ -85,7 +86,7 @@ function Editor({ task, entry, onSend }: { task: WritingTask; entry: TextEntry; 
         {previous && <details open><summary>{x.change}</summary><Corrections c={previous} hideAnswers /></details>}
         <ol class="points tight" lang="de">{task.points.map((p) => <li key={p}>{p}</li>)}</ol>
         <Recent ids={entry.words ?? []} text={entry.draft} />
-        <details><summary>{x.message}</summary><blockquote class="message" lang="de">{task.incoming}</blockquote></details>
+        <details><summary>{x.message}</summary><blockquote class="message" lang="de">{whole(task.incoming)}</blockquote></details>
         <AnswerField long label={x.yourEmail} value={entry.draft} onInput={(v) => update((s) => { s.texts[task.id].draft = v; })} />
       </article>
       <div class="foot"><Button disabled={words < 20} onClick={onSend}>{x.send}</Button></div>
@@ -140,7 +141,7 @@ function Result({ task, entry, onRewrite, onAgain }: { task: WritingTask; entry:
           </>}
         <details><summary>{x.yourText}</summary><p class="letter own" lang="de">{v.text}</p></details>
         {second && c && <details><summary>{x.clean}</summary><p class="letter" lang="de">{c.corrected}</p></details>}
-        {second ? <details open><summary>{x.model}</summary><p class="letter" lang="de">{task.model}</p></details>
+        {second ? <details open><summary>{x.model}</summary><p class="letter" lang="de">{whole(task.model)}</p></details>
           : <p class="small">{x.modelLater}</p>}
       </article>
       <div class="foot">{second ? <><Button quiet disabled={busy} onClick={onAgain}>{x.repeat}</Button><Button onClick={() => go("today")}>{t().backToToday}</Button></>

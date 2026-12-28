@@ -11,6 +11,7 @@ import { getLang, tr } from "../lib/lang";
 import type { Slip } from "../lib/slips";
 import { t } from "../text";
 import { isTouch, Keyboard, LineField, LineText, placeAt, useLine } from "./Keyboard";
+import { tied, whole } from "./lines";
 import { MephiButton } from "./Mephi";
 import { ScreenName, update, useLive, type Screen } from "./store";
 
@@ -43,7 +44,7 @@ export const Close = ({ onClick }: { onClick: () => void }) => <button type="but
 export const Minutes = ({ n }: { n: number }) => <span class="min">{n}<small> {t().min}</small></span>;
 
 /** German stands between stars, and in Theorie now and then a Russian word. */
-export const Marked = ({ text }: { text: string }) => <>{text.split("*").map((x, i) => (i % 2 ? <b key={i} lang={/[а-яё]/i.test(x) ? undefined : "de"}>{x}</b> : x))}</>;
+export const Marked = ({ text }: { text: string }) => <>{whole(text).split("*").map((x, i) => (i % 2 ? <b key={i} lang={/[а-яё]/i.test(x) ? undefined : "de"}>{x}</b> : x))}</>;
 
 /** Two contents in one place. The space fits both, so nothing around them moves when one fades into the other. */
 export const Swap = ({ on, front, back }: { on: boolean; front: ComponentChildren; back: ComponentChildren }) => (
@@ -58,14 +59,14 @@ export const Articles = ({ it }: { it?: string | null }) => (
 /** Why the noun has its article, if there is a rule. An article on its own has its colour. */
 export const ArticleRule = ({ word }: { word: Word }) => {
   const rule = articleRule(word);
-  return rule ? <p class="article-rule">{tr(rule).split("*").map((x, i) => (i % 2 ? <b key={i} lang="de" class={/^(der|die|das)$/.test(x) ? x : undefined}>{x}</b> : x))}</p> : null;
+  return rule ? <p class="article-rule">{whole(tr(rule)).split("*").map((x, i) => (i % 2 ? <b key={i} lang="de" class={/^(der|die|das)$/.test(x) ? x : undefined}>{x}</b> : x))}</p> : null;
 };
 
 /** The sentence of an exercise. The answers fade into the gaps, and the lines are already long enough for them. `parts`: text, gap, text, and so on. */
 export const Gaps = ({ parts, ok }: { parts: string[]; ok?: boolean }) => (
   <Swap on={ok !== undefined}
-    front={<h2 class="gap" lang="de">{parts.map((x, i) => (i % 2 ? <span key={i} class="blank" role="img" aria-label={t().gap} /> : x))}</h2>}
-    back={<h2 class="gap" lang="de">{parts.map((x, i) => (i % 2 ? <b key={i} class={ok === false ? "fixed" : ""}>{x}</b> : x))}</h2>} />
+    front={<h2 class="gap" lang="de">{tied(parts.map((x, i) => (i % 2 ? <span key={i} class="blank" role="img" aria-label={t().gap} /> : x)))}</h2>}
+    back={<h2 class="gap" lang="de">{tied(parts.map((x, i) => (i % 2 ? <b key={i} class={ok === false ? "fixed" : ""}>{x}</b> : x)))}</h2>} />
 );
 export const Gap = ({ before, after, answer, ok }: { before: string; after: string; answer: string; ok?: boolean }) => <Gaps parts={[before, answer, after]} ok={ok} />;
 
@@ -229,7 +230,7 @@ export const Outcome = ({ ok, note, wrote, answer, why, slip }: { ok: boolean; n
     <p class="result"><span>{ok ? note ?? t().right : <>{t().notYet}.{wrote && <> {t().youWrote} <q lang="de">{wrote}</q></>}</>}</span>{ok && <Check size={28} />}</p>
     {!ok && <p class="right-answer" lang="de">{answer}</p>}
     {slip && <p>{slip}</p>}
-    <p>{why}</p>
+    <p>{whole(why)}</p>
   </section>
 );
 

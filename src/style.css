@@ -124,6 +124,8 @@ svg { display: block; flex: none; }
 .gap b { font-weight: 500; padding: 0 0.16em 0.04em; border-radius: var(--r-mark); background: var(--topic); color: var(--on-colour); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .word-card .gap b { background: var(--paper); }
 .gap b.fixed, .word-card .gap b.fixed { background: var(--black); color: var(--on-black); }
+/* A gap and what touches it, see lines.tsx. */
+.tied { white-space: nowrap; }
 .blank { display: inline-block; width: 3.4em; height: 1em; margin: 0 2px; border-radius: var(--r-mark); background: var(--topic); vertical-align: -0.16em; }
 .hint { font-size: var(--lead); color: var(--soft); }
 .nudge { min-height: 1.5em; padding: 14px var(--side) 0; }

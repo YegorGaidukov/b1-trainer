@@ -5,6 +5,7 @@ import { checkAnswer, type Verdict } from "../lib/answer";
 import { grammarSession, mastery, nextTopic, shuffle } from "../lib/practice";
 import { slipOf } from "../lib/slips";
 import { Figure } from "./Figure";
+import { whole } from "./lines";
 import { announce, Button, FitWord, Gap, Option, Options, Outcome, Report, Session, SlipText, TypeIt, useAnswer } from "./parts";
 import { tr } from "../lib/lang";
 import { t } from "../text";
@@ -23,8 +24,8 @@ export function record(e: Exercise, given: Given, test?: true) {
 export function Rules({ topic }: { topic: GrammarTopic }) {
   return <>
     {pagesOf(topic.id).map((p) => <Figure key={p.id} page={p} alone />)}
-    <ul class="rules">{topic.rules.map((r) => <li key={r.en}>{tr(r)}</li>)}</ul>
-    {topic.examples.map((x) => <p class="example" key={x.de}><span lang="de">{x.de}</span><span class="small">{tr(x.meaning)}</span></p>)}
+    <ul class="rules">{topic.rules.map((r) => <li key={r.en}>{whole(tr(r))}</li>)}</ul>
+    {topic.examples.map((x) => <p class="example" key={x.de}><span lang="de">{x.de}</span><span class="small">{whole(tr(x.meaning))}</span></p>)}
   </>;
 }
 
