@@ -42,7 +42,7 @@ const stateSchema = z.object({
   marked: z.object({
     words: z.record(z.string(), z.object({
       id: z.string(), at: num, text: z.string(), sentence: z.string(), start: num, from: z.string(), lemma: z.string().optional(), meaning: both.optional(), same: z.string().optional(), due: num.optional(),
-      card: z.object({ kind: z.enum(["noun", "verb", "other"]), extra: z.string(), before: z.string(), gap: z.string(), after: z.string(), sentenceMeaning: both }).nullable().optional(),
+      card: z.object({ kind: z.enum(["noun", "verb", "other"]), extra: z.string(), before: z.string(), gap: z.string(), after: z.string(), sentenceMeaning: both, also: z.object({ en: z.array(z.string()), ru: z.array(z.string()) }).optional() }).nullable().optional(),
     })),
     places: z.array(z.object({ sentence: z.string(), start: num, text: z.string(), from: z.string(), word: z.string() })),
   }).optional(),

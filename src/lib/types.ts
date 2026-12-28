@@ -37,7 +37,7 @@ export interface Place { sentence: string; start: number; text: string; from: st
 export interface MarkedWord {
   id: string; at: number; text: string; sentence: string; start: number; from: string;
   lemma?: string; meaning?: Both; same?: string; due?: number;
-  card?: { kind: "noun" | "verb" | "other"; extra: string; before: string; gap: string; after: string; sentenceMeaning: Both } | null;
+  card?: { kind: "noun" | "verb" | "other"; extra: string; before: string; gap: string; after: string; sentenceMeaning: Both; /** What also counts as right when it is translated. Missing in cards from before this was asked. */ also?: Both<string[]> } | null;
 }
 
 /** A round of Wörter or Zeiten: what is asked, and how far the learner is. */

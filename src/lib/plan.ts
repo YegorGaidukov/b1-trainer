@@ -84,7 +84,10 @@ export function round(s: State, ids: string[], known: Set<string>, size: number,
 }
 export const moreWords = (s: State, ids: string[], now: Date) => round(s, withMarked(s, ids, now), knownCards(s, ids), NEW_PER_DAY[s.settings.minutes], now);
 
-export type Stage = "choose" | "type" | "sentence" | "use" | "perfect" | "past";
-export const stageOf = (reps: number): Stage => (reps === 0 ? "choose" : reps % 2 ? "type" : "sentence");
+export type Stage = "choose" | "type" | "translate" | "sentence" | "use" | "perfect" | "past";
+/** First the meaning is chosen. Then the German word is typed, translated and filled into its sentence, in turns. */
+export const stageOf = (reps: number): Stage => (reps === 0 ? "choose" : (["sentence", "type", "translate"] as const)[reps % 3]);
+/** A repeat after a mistake, whose first answer has already been counted: a missed translation is asked again, otherwise the word is typed. */
+export const repeatOf = (reps: number): Stage => (stageOf(reps - 1) === "translate" ? "translate" : "type");
 /** The other card of a verb: in a sentence, then its Perfekt, then its Präteritum if that is irregular. */
 export const useStageOf = (reps: number, irregular: boolean): Stage => (["use", "perfect", irregular ? "past" : "use"] as const)[reps % 3];

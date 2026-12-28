@@ -34,6 +34,8 @@ title("Kinds of mistakes in words, verb forms and grammar");
 table(["kind", "times", "counted as right"], bySize(group(all.filter((e) => e.note || !e.ok), (e) => (e.skipped ? "don't know" : e.slip ? `wrong ${e.slip}` : e.note ?? "wrong"))).map(([k, l]) => [k, l.length, l.filter((e) => e.ok).length]));
 title("Words missed most");
 table(["card", "missed", "given instead"], missed(group(of("word"), (e) => e.card)));
+title("Translations the app did not know, but the learner did");
+table(["card", "answers"], group(of("word").filter((e) => e.own), (e) => e.card).map(([k, l]) => [k, [...new Set(l.map((e) => e.said))].join("; ")]));
 title("Verb forms by tense, without new ones");
 table(["tense", ...RIGHT], right(group(forms.filter((e) => !e.fresh), (e) => e.card.split(":")[2])));
 title("Verb forms missed most");

@@ -1,0 +1,436 @@
+# What also counts as right when a German word is translated: German | English | Russian. Separated by commas.
+# The meanings from words.txt and words.ru.txt count anyway, and so do small typing mistakes, see src/lib/meaning.ts. Here are other words for the same thing, and the other aspect of Russian verbs.
+# Only what is really right: an answer that is close but means something else would teach a mistake.
+die Bewerbung | job application, applying | заявление, заявление на работу, отклик, отклик на вакансию, подача заявки, заявка на вакансию
+die Stelle | post, workplace, place, spot, vacancy | место, работа, вакансия, позиция, место работы
+der Lebenslauf | resume, curriculum vitae | биография, автобиография, сиви
+das Vorstellungsgespräch | interview | интервью, собеседование на работу, интервью на работу
+die Erfahrung | experiences | опыт работы, опытность
+der Kollege | coworker, co-worker, workmate | сотрудник, сослуживец
+der Vertrag | agreement, treaty | контракт, соглашение
+das Gehalt | pay, wage, wages, income | заработная плата, оклад, зарплаты, жалованье
+die Ausbildung | training, apprenticeship, education, professional training | обучение, образование, профобразование, профессиональное образование, профессиональная подготовка, подготовка, учёба на профессию
+der Betrieb | firm, enterprise, operation, plant, factory | компания, производство, завод, бизнес
+die Schicht | work shift, layer | рабочая смена, слой
+der Feierabend | end of work, closing time, after work, end of the workday, finishing time, knocking-off time | конец работы, окончание работы, окончание рабочего дня, после работы, свободное время после работы
+die Aufgabe | exercise, job, assignment, duty | упражнение, обязанность, поручение
+die Besprechung | discussion, conference | обсуждение, встреча, собрание, митинг, планёрка, заседание
+sich bewerben um | apply, put in an application for | подать заявку на, подавать заявление на, подать заявление на, подавать резюме на, подать резюме на, претендовать на, откликаться на вакансию, откликнуться на вакансию, устраиваться на работу, подаваться на, податься на
+kündigen | quit, hand in one's notice, terminate, cancel, fire, dismiss, terminate a contract, cancel a contract | уволиться, увольнять, уволить, расторгнуть договор, расторгать, расторгнуть, подать заявление об увольнении, отказаться от договора, отказываться от договора
+einstellen | employ, recruit, take on, set, adjust | нанимать, нанять, принять на работу, взять на работу, брать на работу, настраивать, настроить
+verdienen | make money, earn money, deserve | заработать, зарабатывать деньги, заработать деньги, заслуживать, заслужить
+sich kümmern um | look after, care for, see to, deal with | позаботиться о, заняться, ухаживать за, присматривать за, заботиться
+erledigen | complete, finish, deal with, take care of, do, carry out, sort out | выполнить, сделать, делать, уладить, закончить, завершить, справиться с, разобраться с, доделать
+vereinbaren | agree, make an appointment, set up, fix, schedule | договориться о, договориться, назначать, назначить, согласовывать, согласовать, условиться
+arbeitslos | jobless, out of work, without work | без работы, нетрудоустроенный
+selbstständig | self employed, freelance, on one's own, autonomous, independently | независимый, самозанятый, самостоятельно, независимо, фрилансер, частный предприниматель
+zuverlässig | dependable, trustworthy, reliably | ответственный, верный, надёжно
+pünktlich | punctual, in time, punctually | пунктуально, точно в срок, точно, в срок
+leiten | lead, manage, head, direct, guide | возглавлять, возглавить, управлять, вести, руководить чем-то, заведовать
+unterstützen | back, assist, help | поддержать, помогать, помочь, оказывать поддержку
+übernehmen | assume, take charge of, adopt | взять на себя, перенимать, перенять, принимать на себя, принять на себя
+entlassen | fire, sack, let go, discharge, make redundant, release | уволить, выписывать, выписать, отпускать, отпустить
+sich beschäftigen mit | be busy with, occupy oneself with, be occupied with, work on, be concerned with, engage with | заняться, быть занятым, занимать себя
+organisieren | arrange | организовать, устраивать, устроить
+ablehnen | decline, refuse, deny | отклонить, отказать, отказываться, отказаться, отвергать, отвергнуть
+annehmen | suppose, take | принять, предположить, полагать, допускать, допустить
+entwickeln | design, evolve | разработать, развить, создавать, создать
+die Miete | rental, rent payment | квартплата, плата за квартиру, аренда, плата за аренду, квартирная плата, плата за жильё
+der Vermieter | owner, lessor, renter out | хозяин, владелец квартиры, владелец, наймодатель, сдающий квартиру, хозяин жилья
+der Mieter | renter, lodger, lessee | арендатор, жилец, наниматель, снимающий квартиру
+die Nebenkosten | additional costs, service charges, bills, utility bills, utility costs, extra charges, additional expenses | коммуналка, коммунальные услуги, коммунальные платежи, дополнительные расходы, коммунальные, расходы на коммуналку
+die Kaution | security deposit, bail, security | депозит, задаток, гарантийный взнос, залог за квартиру
+die Heizung | heater, radiator, central heating | батарея, обогрев, обогреватель, радиатор
+der Nachbar | neighbor | 
+der Umzug | moving, relocation, moving house, removal, house move, parade | переселение, смена жилья, шествие
+das Möbelstück | furniture, item of furniture | мебель
+der Aufzug | elevator | подъёмник
+das Erdgeschoss | first floor, ground level, street level | нижний этаж
+der Stock | level, stick | палка
+der Müll | garbage, trash, waste, litter, refuse | отходы, хлам
+der Lärm | loud noise, racket, din | гам, грохот, шумы
+umziehen | move, move house, relocate | переехать
+einziehen | move into | въехать, заселяться, заселиться, вселяться, вселиться, заезжать, заехать
+mieten | hire, lease | снять, арендовать, взять в аренду, снимать квартиру, брать напрокат, взять напрокат, нанимать
+vermieten | let, let out, hire out | сдать, сдавать квартиру, сдать в аренду, сдавать внаём, сдавать жильё
+renovieren | redecorate, refurbish, do up | ремонтировать, отремонтировать, сделать ремонт, реновировать, обновлять
+sich beschweren über | make a complaint about, moan about | пожаловаться на, жаловаться
+reparieren | fix, mend | починить, отремонтировать, исправить
+gemütlich | comfortable, snug, homely, cozy, comfy | удобный, уютно, комфортный
+möbliert | with furniture | обставленный, меблирован, с обстановкой
+ruhig | peaceful, silent, calmly, quietly, still | спокойно, тихо
+ausziehen | take off, undress | съехать, выезжать, выехать, выселяться, выселиться, раздеть, раздевать, снимать, снять, съезжать с квартиры
+anmachen | turn on, put on, light | включить, зажигать, зажечь
+ausmachen | turn off, put out, agree, arrange | выключить, гасить, погасить, потушить, договариваться, договориться
+abschließen | finish, conclude, lock up, close, graduate | запереть, закрывать на ключ, закрыть на ключ, закрывать на замок, закрыть на замок, завершить, заканчивать, закончить, заключать, заключить
+streichen | delete, cross out, decorate, spread | покрасить, окрашивать, окрасить, вычёркивать, вычеркнуть, мазать
+sich befinden | be, be situated, be found, lie | быть, располагаться, быть расположенным, расположен
+stören | annoy, interrupt, disrupt, interfere, bother someone | беспокоить, помешать, нарушать, отвлекать, раздражать, побеспокоить
+gehören | belong, be part of, be owned by | быть чьим-то, относиться к, относиться
+die Krankenversicherung | medical insurance, health insurance company, health plan | страховка, страховка на случай болезни, медстраховка, медицинское страхование, больничная страховка
+das Rezept | medical prescription, cooking recipe | рецепт врача, рецепт блюда
+die Praxis | surgery, doctor's office, practice, medical practice, doctor's surgery, doctors office | практика, врачебный кабинет, приёмная врача, врачебная практика, частный кабинет, приёмная
+die Untersuchung | medical examination, investigation, test, exam, inspection, study, checkup | исследование, медосмотр, проверка, анализ, расследование, медицинский осмотр
+die Erkältung | common cold, chill, head cold | ОРВИ
+das Medikament | medication, drug, remedy | медикамент, препарат, лекарственный препарат
+der Schmerz | ache, pains, hurt | боли, болевое ощущение
+die Verletzung | wound, violation, hurt | ранение, повреждение, рана, нарушение, увечье
+die Gesundheit | wellbeing | самочувствие
+die Ernährung | food, eating, feeding, nourishment | диета, рацион, пища, рацион питания
+sich erholen von | relax, get better, recuperate, get well, recover | отдохнуть, отдохнуть от, отдыхать от, восстановиться после, выздоравливать, выздороветь, поправляться, оправиться от, прийти в себя, приходить в себя, набираться сил
+untersuchen | investigate, check, study, inspect | осмотреть, исследовать, проверять, проверить, расследовать, изучать
+abnehmen | slim, decrease, take off, get thinner, slim down | похудеть, сбрасывать вес, сбросить вес, терять вес, уменьшаться, снимать, терять в весе, снижаться
+zunehmen | put on weight, get fatter, grow, rise, gain | поправиться, толстеть, потолстеть, набрать вес, прибавлять в весе, прибавить в весе, увеличиваться, увеличиться, возрастать, полнеть, пополнеть
+rauchen | have a smoke, smoke cigarettes | покурить, дымить, закурить
+sich fühlen | feel oneself | почувствовать себя, ощущать себя, чувствовать
+wehtun | ache, be painful, cause pain, be sore | делать больно, сделать больно, причинить боль, быть больно, болит
+gesund | well, wholesome, good for you, fit | полезный, здоров, здорово, здоровая
+müde | sleepy, weary, exhausted | усталый, устал, утомлённый
+schwanger | expecting, expecting a baby | в положении, беременна
+leiden unter | suffer | страдать, страдать из-за, мучиться от, мучиться, пострадать от
+sich verletzen | get hurt, injure oneself, get injured, be injured, hurt | травмироваться, повредить себе, получать травму, поранить себя, раниться, ушибиться
+hinfallen | fall down, fall, have a fall | падать, свалиться, грохнуться, шлёпнуться, упасть на землю
+sich ausruhen | relax, have a rest, take a rest, take a break | отдохнуть, передохнуть, расслабиться, расслабляться
+sich bewegen | exercise, be active, stir | подвигаться, шевелиться, передвигаться, двинуться, много двигаться
+verschreiben | write a prescription, give a prescription | прописать, выписывать, выписать, назначать, назначить, выписывать рецепт, выписать рецепт
+sich ernähren von | feed on, live off, have a diet of | кормиться, есть, питаться чем-то
+vermeiden | evade | избежать, избегать чего-то, уклоняться от
+sterben an | die from | умереть от, погибнуть от, погибать от
+der Antrag | request, form, proposal, claim | заявка, запрос, ходатайство, прошение, предложение
+das Formular | application form | формуляр, форма, форма для заполнения
+die Behörde | authority, government office, office, agency, authorities, government agency, public office | учреждение, орган власти, госучреждение, власти, инстанция, госорган, администрация
+die Unterschrift | autograph | роспись, автограф
+der Ausweis | identity card, identification, id, pass, identity document, proof of identity | документ, паспорт, айди, пропуск, документ удостоверяющий личность, айди карта, удостоверение
+die Frist | time limit, period, term | крайний срок, дедлайн, предельный срок
+die Gebühr | charge, fees | плата, взнос, комиссия, госпошлина, оплата
+die Bescheinigung | confirmation, proof, attestation, certification, note | свидетельство, подтверждение, удостоверение, письменное подтверждение, сертификат
+der Termin | date, meeting, deadline, time slot | встреча, приём, запись, термин, срок, дата, назначенное время, запись к врачу, время приёма
+die Auskunft | piece of information, inquiry, enquiries, information desk, info | информация, справка, сведения, справочная, сведение
+der Schalter | desk, ticket window, light switch, ticket counter, window, service desk | окно, касса, стойка, переключатель, рубильник
+das Konto | bank account | счёт, счёт в банке, аккаунт
+die Rechnung | check, calculation | счёт-фактура, расчёт, чек, инвойс
+ausfüllen | fill out, complete, fill in a form | заполнить, заполнять анкету
+unterschreiben | put your signature | подписать, поставить подпись, ставить подпись, подписываться, подписаться, расписаться, расписываться
+beantragen | apply, request, make an application, file an application for, submit an application | подавать заявление, подать заявление, подать заявление на, подавать заявку, подать заявку, подать на, подавать на, запрашивать, запросить, подавать прошение, ходатайствовать, оформлять
+sich anmelden für | sign up for, enrol, enroll, enrol for, register, log in, check in, register oneself | записаться на, зарегистрироваться, зарегистрироваться на, регистрироваться на, прописаться, подписаться на, встать на учёт
+abholen | collect, fetch, meet, go and get | забрать, встретить, заезжать за, заехать за, получить, получать, заходить за, зайти за
+verlängern | prolong, lengthen, make longer | продлить, удлинять, удлинить, пролонгировать
+sich erkundigen nach | enquire about, inquire about, find out about, make enquiries about | осведомляться о, осведомиться о, справиться о, узнать про, узнавать о, узнать о, спрашивать о, спросить о, спрашивать про, спросить про, интересоваться, наводить справки
+überweisen | make a transfer, refer, send money, wire, make a bank transfer | перевести, перечислять, перечислить, делать перевод, сделать перевод, переводить на счёт, направить к врачу
+gültig | in force, in effect | действующий, действителен, имеющий силу, годный, валидный, действует
+schriftlich | written, in written form | письменно, в письменной форме
+notwendig | essential, needed | необходимо, нужно
+zuständig für | in charge of, competent for | компетентный, отвечать за, ответственный, отвечает за, занимающийся
+bestätigen | certify, verify, acknowledge, approve | подтвердить, утверждать, заверить, удостоверить
+beantworten | reply, respond to, reply to | ответить на вопрос, отвечать на, ответить на, дать ответ, давать ответ
+informieren über | tell about, notify about, notify of | проинформировать о, сообщать о, сообщить о, уведомлять о, уведомить о, информировать, рассказать о
+erhalten | get, obtain, preserve, maintain | получить, сохранять, сохранить
+ausdrucken | print | распечатать, напечатать, печатать, выводить на печать
+anrufen | ring, ring up, give a call, call up, make a phone call, telephone | позвонить, звонить по телефону, набрать, созвониться
+fragen nach | ask for, enquire about, inquire about | спросить о, спрашивать про, спросить про, узнавать о, узнать о, спрашивать, спросить, интересоваться
+erfahren | learn, hear about, discover, get to know | узнать, выяснить, услышать, испытать, испытывать
+die Verspätung | lateness, late arrival, being late | задержка рейса, задержка поезда, запаздывание
+die Fahrkarte | train ticket, bus ticket, travel ticket | проездной, проездной билет, билет на поезд, билет на автобус
+die Verbindung | link, train connection, bond, contact, relation, route | соединение, рейс, сообщение, стыковка, пересадка
+das Gleis | rail, rails, railway track, line | платформа, колея, рельсы, перрон
+der Flughafen | air terminal | аэродром, аэровокзал
+das Gepäck | baggage, bags, suitcases | чемоданы, вещи, поклажа, ручная кладь
+die Unterkunft | place to stay, lodging, housing, lodgings, somewhere to stay | место проживания, ночлег, проживание, размещение, пристанище, квартира, место для ночлега
+die Umleitung | detour, bypass, redirection | обходной путь, объездной путь, объездная дорога, перенаправление, обход
+der Stau | congestion, tailback, traffic, jam, hold-up | затор, дорожная пробка, автомобильная пробка, пробки
+der Ausflug | excursion, day trip | поездка, выезд, поход, поездка на природу, прогулка за город, выезд на природу
+die Reise | travel, voyage, tour, travelling | тур, вояж
+das Ziel | aim, target, objective, finish | пункт назначения, мишень, финиш
+verpassen | miss out on, fail to catch, let slip | пропустить, пропускать, упускать, опаздывать на, прозевать, проворонить, опоздать, не успеть на
+umsteigen | transfer, change buses, change train, switch trains, change lines | пересаживаться, пересесть, сделать пересадку
+aussteigen | get out, get off the train, leave, alight | выйти, сходить, сойти, высаживаться, высадиться, выходить из поезда
+buchen | make a booking, reserve | забронировать, заказывать, заказать, зарезервировать, резервировать
+ankommen | get there, come in, reach | прибыть, приехать, приходить, прийти, доехать, добраться, добираться, прилететь, доходить
+sich verspäten | be delayed, arrive late, come late, be running late | опоздать, задерживаться, задержаться, запаздывать, припоздниться
+reservieren | book, make a reservation | забронировать, резервировать, зарезервировать, заказать, заказывать
+unterwegs | on the road, on one's way, out, en route, away, travelling | по дороге, по пути, на пути, не дома
+günstig | inexpensive, reasonable, favourable, affordable, low-priced, favorable, reasonably priced | дешёвый, выгодно, недорого, дёшево, доступный, благоприятный
+abfahren | leave, set off, pull out, drive off, drive away, go | отъехать, уезжать, уехать, отходить, отправиться, выезжать, выехать, отбывать
+besichtigen | visit, see, tour, go sightseeing, sightsee, have a look at | осмотреть, посещать, посетить, смотреть, посмотреть, осматривать достопримечательности
+verlassen | abandon, quit, go away from | покинуть, оставлять, оставить, бросать, бросить, уходить из, уйти из, уходить от, уйти от
+sich verlaufen | lose one's way, go the wrong way, be lost | потеряться, заплутать, сбиться с пути, теряться, пойти не туда
+anhalten | stop, pull up, halt, last | остановить, останавливаться, остановиться, продолжаться, тормозить, затормозить
+landen | touch down, end up | приземлиться, садиться, сесть, совершить посадку, совершать посадку, идти на посадку
+mitnehmen | take with, take with you, bring along, give a lift, take away, take | взять с собой, брать, взять, забирать с собой, захватить с собой, прихватить, забрать, подвезти, захватить
+zurückkommen | return, get back, be back | вернуться, приходить обратно, возвращаться назад, прийти обратно
+verbringen | pass, pass time | провести, проводить время, провести время
+ausfallen | be canceled, be called off, be dropped, fall out, fail, not happen | отмениться, быть отменённым, выпадать, не проводиться, срываться, сорваться, не проходить, выпасть
+die Prüfung | test, examination, check | тест, проверка, испытание, зачёт
+das Ergebnis | outcome, results, score, finding | итог, исход, итоги
+die Kenntnisse | proficiency, command | знание, навыки, умения, владение языком, познания
+der Fehler | error, fault, bug, slip | ошибки, погрешность, недочёт, неисправность
+das Studium | degree, university studies, study, university course, course of study, degree course, university education | учёба, обучение, высшее образование, обучение в университете, учёба в вузе, изучение, учёба в универе
+das Zeugnis | school report, report card, reference, testimony, diploma | сертификат, табель, диплом, свидетельство об образовании, табель успеваемости, характеристика
+der Unterricht | class, classes, lesson, instruction, tuition | урок, занятие, преподавание, обучение
+die Fremdsprache |  | иностранные языки
+die Bedeutung | significance, sense, relevance | смысл, важность, значимость
+der Vorteil | benefit, plus, pro, upside | выгода, польза, достоинство, преимущества
+der Nachteil | drawback, downside, con, minus | минусы, недостатки, невыгода, отрицательная сторона
+der Grund | cause, ground, base, bottom | основание, повод, дно, почва
+bestehen | insist, exist, pass a test | сдавать, выдержать, сдать экзамен, пройти, существовать, настаивать
+durchfallen | flunk, not pass | провалить, провалить экзамен, провалиться на экзамене, не сдать, завалить экзамен, проваливаться, не сдать экзамен, завалиться
+sich vorbereiten auf | get ready for, prepare | подготовиться к, приготовиться к, готовиться, подготавливаться к, подготовиться
+wiederholen | review, say again, do again, go over, retake | повторить, пересдавать
+teilnehmen an | participate in, attend, join in | принимать участие в, принять участие в, поучаствовать в, участвовать
+sich konzentrieren auf | focus on, concentrate | сконцентрироваться на, концентрироваться на, сосредоточиться на, сосредотачиваться на, концентрироваться, фокусироваться на, сосредоточиться
+erklären | declare, make clear, clarify | объяснить, пояснять, пояснить, разъяснять, разъяснить, объявлять, растолковать
+sich gewöhnen an | become accustomed to, get accustomed to, adjust to, adapt to | привыкнуть к, привыкать, адаптироваться к, приспосабливаться к, привыкнуть
+schwierig | hard, tough, tricky, complicated | тяжёлый, трудно, сложно, непростой, затруднительный
+fleißig | diligent, industrious, hardworking, hard working | трудолюбивый, старательный, прилежно, работящий, усердно
+aufmerksam | alert, observant, considerate, thoughtful, attentively | внимательно, предупредительный, заботливый, чуткий
+vergessen | leave behind, not remember | забыть, позабыть, не помнить
+nachdenken über | reflect on, reflect, think, think over, consider, ponder, contemplate | подумать о, думать о, думать над, подумать над, раздумывать о, размышлять над, задумываться о, поразмыслить о, задуматься о, обдумывать, поразмышлять о
+aufpassen auf | take care of, keep an eye on, mind, pay attention to, watch, be careful, watch over, look out for | присмотреть за, следить за, последить за, смотреть за, обращать внимание на, быть внимательным, приглядывать за, приглядеть за, быть осторожным, беречь, заботиться о
+zuhören | listen, listen carefully, listen closely | послушать, прислушиваться, выслушать, слушать кого-то, внимательно слушать, выслушивать
+anfangen mit | begin, start with, begin with, commence | начать, начинаться, начаться, начинать с, начать с, приступать к, приступить к
+aufgeben | quit, abandon, hand in, post, check in | сдаться, бросить, отказываться от, отказаться от, прекращать, прекратить, отправлять, сдавать багаж
+beschreiben | give a description of, portray, depict | описать, делать описание, изображать
+begründen | justify, substantiate, give reasons, give a reason for | обосновать, аргументировать, приводить аргументы, приводить причины, мотивировать, приводить доводы
+aufschreiben | note down, note, take down, jot down, make a note of, put down | записать, выписывать, выписать, написать, делать заметки, сделать заметку
+lösen | resolve, loosen, dissolve, work out | решить, разрешать, разрешить, решить проблему, отвязывать, растворять
+antworten auf | answer, respond to, answer to, respond | ответить на, отвечать, ответить, дать ответ на, давать ответ на
+zusammenfassen | sum up, summarize, give a summary, recap | подвести итог, подводить итоги, подвести итоги, резюмировать, обобщать, обобщить, кратко пересказать, кратко изложить, кратко излагать, суммировать
+das Angebot | special offer, deal, supply, quote, range, bid | оферта, спецпредложение, ассортимент
+der Kunde | client, shopper | заказчик, потребитель, посетитель
+die Qualität |  | качества
+der Rabatt | price reduction, reduction, rebate | дисконт, уценка, снижение цены
+die Quittung | sales slip, sales receipt | кассовый чек, расписка, чек об оплате
+die Bestellung | booking, purchase order | заявка, заказы
+die Lieferung | shipment, supply, consignment | поставка, доставка товара, привоз
+das Schaufenster | display window, shop front, store window, window display | витрина магазина, витринное окно
+die Größe | height, greatness, dimension | рост, габариты, размеры
+umtauschen | swap, change, trade in | обменять, поменять, менять, сделать обмен, заменить
+bestellen | make an order, place an order, reserve, book | заказать, делать заказ, сделать заказ, оформить заказ
+ausgeben | give out, hand out, issue | потратить, расходовать, израсходовать, истратить, выдавать, раздавать, угостить
+sparen | save up, economise, economize, put aside, put money aside | сэкономить, накопить, откладывать, откладывать деньги, откладывать на, сберегать, скопить, беречь
+sich leisten | be able to afford, treat oneself to | позволить себе, мочь себе позволить
+vergleichen | make a comparison, contrast | сравнить, сопоставлять, сопоставить, сличать
+liefern | supply, ship, provide, bring | доставить, поставлять, поставить, привозить, привезти
+reklamieren | complain, make a complaint, make a complaint about, return, claim, claim a refund, send back | пожаловаться на, жаловаться, предъявлять претензию, предъявить претензию, подавать рекламацию, подать рекламацию, заявлять о браке, возвращать товар, подать жалобу, подавать жалобу, жаловаться на товар, вернуть товар, предъявлять претензии
+kostenlos | free, for free, at no cost, for nothing, gratis, at no charge | бесплатно, даром, безвозмездный, задаром
+gebraucht | used, pre-owned, secondhand | б/у, бэушный, использованный, бывший в употреблении, поношенный, бу, с рук
+kaputt | out of order, damaged, not working, exhausted | сломан, сломано, разбитый, испорченный, неисправный, поломанный, сломался, не работает, разбит
+bezahlen | pay the bill, settle | заплатить, оплачивать, оплатить, расплачиваться, расплатиться, уплатить
+anprobieren | try | примерить, мерить, померить
+anbieten | provide, make an offer | предложить, предлагать помощь
+sich lohnen | be worthwhile, pay off, be worthwhile doing | иметь смысл, окупаться, окупиться, быть выгодным, оправдываться, быть того стоящим, стоит того, того стоить
+zurückgeben | return, hand back, bring back | вернуть, отдавать, отдать, отдать обратно, возвратить, отдавать назад, отдать назад, сдавать обратно
+leihen | loan | одолжить, давать взаймы, дать взаймы, давать в долг, дать в долг, одолжить кому-то
+steigen | climb, increase, get higher, go higher | подниматься, подняться, повыситься, вырасти, возрастать, возрасти, увеличиваться, увеличиться, взбираться, дорожать
+sinken | decrease, drop, sink, decline, get lower | опускаться, опуститься, снизиться, упасть, тонуть, утонуть, понижаться, понизиться, уменьшаться, погружаться
+verlieren | mislay, be defeated | потерять, проиграть, лишаться, лишиться, утрачивать, утратить
+die Beziehung | relation, relations, relationships, connection | связь, отношение, взаимоотношения, взаимосвязь
+der Verwandte | relation, family member, relatives | родной, родня, родич, член семьи, родственники
+die Einladung | invite | приглашения, пригласительный
+das Geschenk | gift | подарки, дар, презент
+die Hochzeit | marriage, wedding ceremony | бракосочетание, женитьба, брак
+der Streit | fight, dispute, row, conflict | конфликт, скандал, ругань, раздор, перепалка
+die Meinung | view, point of view, viewpoint | точка зрения, взгляд, суждение, мысль
+die Überraschung | astonishment | удивление, неожиданности, сюрпризы
+das Verständnis | comprehension, sympathy, appreciation | осмысление, сочувствие, чуткость
+die Entscheidung | choice, ruling, judgement | выбор, решения, вынесение решения, принятие решения
+sich freuen auf | be looking forward to, be excited about | ждать с нетерпением, с нетерпением ждать, радоваться предстоящему, с радостью ждать, ожидать с радостью, заранее радоваться
+sich ärgern über | get annoyed about, be angry about, get angry about, be cross about, be upset about, be annoyed at, be annoyed by, get upset about, be annoyed with, be irritated by | разозлиться на, злиться на, сердиться из-за, раздражаться из-за, рассердиться на, разозлиться из-за, злиться, сердиться, возмущаться, досадовать на, раздражаться, бесится из-за, беситься из-за
+sich streiten mit | quarrel with, fight with, have an argument with, have a fight with, argue, fall out with, quarrel | поссориться с, спорить с, поспорить с, ругаться с, поругаться с, ссориться, ругаться
+sich entscheiden für | choose, opt for, decide, decide in favour of, make up one's mind, decide for, pick, make a decision for | решить в пользу, выбрать, решиться на, решаться на, принимать решение в пользу, принять решение в пользу, решать, решить, сделать выбор в пользу, делать выбор в пользу, определиться с, решаться
+sich entschuldigen für | say sorry for, apologize for, excuse oneself, be sorry for | извиниться за, просить прощения за, попросить прощения за, извиняться, просить извинения за, принести извинения за
+sich verstehen mit | get along with, be on good terms with, get on well with, get along, get along well with, understand each other | поладить с, хорошо ладить с, находить общий язык с, понимать друг друга, быть в хороших отношениях с, ладить, уживаться с, найти общий язык с, дружить с
+einladen | load | пригласить, звать, позвать, загружать, грузить
+vertrauen | have trust in, have confidence in, trust in | доверить, доверяться, довериться
+vermissen | long for | тосковать по, соскучиться по, скучать, тосковать, скучать за
+enttäuscht | let down | разочарован, разочарованно, разочарованный чем-то
+stolz auf | proud | гордый за, горд
+neugierig | nosy, inquisitive | любознательный, любопытно, любопытен
+höflich | courteous, well-mannered, politely | вежливо, учтивый, обходительный, воспитанный, любезный
+ledig | not married | незамужняя, неженатый, не женат, не в браке, не состоящий в браке, незамужем
+kennenlernen | meet, get acquainted with, become acquainted with, make the acquaintance of | познакомиться с, знакомиться, познакомиться, узнать, узнавать, узнать поближе, узнавать поближе
+sich treffen mit | meet, meet with, get together with, see | встретиться с, видеться с, увидеться с, встречаться, повидаться с, встретиться
+sich verlieben in | fall for, fall in love | влюбиться в, влюбляться, полюбить, влюбиться
+sich trennen von | separate from, break up with, leave, split from, get separated from, split up, break up | расстаться с, разойтись с, расходиться с, расставаться, разлучаться с, уходить от, уйти от, разводиться с, расстаться, отделяться от
+sich wundern über | be amazed at, wonder about, be astonished at, wonder at, be surprised by, be surprised about, be surprised | удивиться, изумляться, поражаться, изумиться
+lachen über | laugh at, laugh | посмеяться над, рассмеяться, смеяться, смеяться с, смеяться из-за
+lügen | tell a lie, not tell the truth | лгать, солгать, соврать, обманывать, говорить неправду, обмануть
+helfen bei | help, assist with, assist, help out with | помочь с, помогать, помогать в, помочь в, помочь, помогать при
+gratulieren zu | congratulate | поздравить с, поздравлять, поздравить
+heiraten | wed, get wed, be married | пожениться, выйти замуж, вступать в брак, вступить в брак, сыграть свадьбу, жениться на, обвенчаться
+überraschen | amaze, take by surprise, astonish | удивить, сделать сюрприз, поразить, поражать, застать врасплох, преподнести сюрприз
+überzeugen von | convince, persuade, persuade of, win over | убедить в, убеждать, уверять в, переубеждать, переубедить, убедить
+träumen von | dream about, dream | помечтать о, видеть сон о, грезить о, видеть во сне, мечтать, сниться
+glauben an | believe, have faith in | поверить в, веровать в, верить
+hoffen auf | hope | понадеяться на, уповать на, надеяться
+sich verlassen auf | depend on, count on, trust | положиться на, рассчитывать на, доверять, надеяться на
+sich vorstellen | imagine something, introduce, present oneself, picture, visualise, visualize | представиться, представить себе, представлять, представить, вообразить, воображать, знакомиться
+erziehen | raise, educate, rear | воспитать, растить, вырастить, взращивать, воспитывать детей
+aussehen | seem, look like | смотреться, иметь вид, казаться
+die Nachricht | text, piece of news, note, text message | весть, новости, смс, известие, извещение
+die Sendung | show, broadcast, program, tv show, tv programme, shipment, consignment | телепередача, программа, шоу, телепрограмма, радиопередача, трансляция, посылка, отправление, эфир
+die Werbung | advertisement, ad, advert, commercial, ads, adverts, publicity, marketing, promotion | объявление, рекламный ролик, рекламное объявление, рекламы, продвижение
+die Zeitschrift | journal, periodical | периодическое издание, журналы
+der Artikel | item, piece, product, newspaper article | артикль, товар, артикул, изделие, заметка
+der Verein | society, organisation, organization, sports club | союз, ассоциация, организация, кружок, спортклуб, спортивный клуб, товарищество
+die Veranstaltung | function, show, happening | событие, ивент, представление
+die Ausstellung | exhibit, show, display, expo, fair | экспозиция, выдача, показ, выставки
+der Eintritt | entrance, admission fee, entry fee, entrance fee, joining, admittance | входная плата, плата за вход, вступление, вхождение, входной билет, стоимость входа
+die Mannschaft | crew, squad, side | сборная, экипаж, коллектив
+das Mitglied | club member | участник, член клуба, участница
+stattfinden | happen, be held, occur | происходить, проводиться, произойти, пройти, случиться, иметь место, быть
+sich unterhalten über | chat about, have a conversation about, converse about, discuss, speak about, talk, chat, have a chat about | беседовать о, поговорить о, говорить о, болтать о, общаться о, разговаривать, побеседовать о, беседовать, поболтать о, общаться, разговаривать про
+sich interessieren für | have an interest in, take an interest in | заинтересоваться, быть заинтересованным в, увлекаться
+sich verabreden mit | make a date with, arrange a meeting with, make plans with, make an appointment with, arrange to meet up with, agree to meet, agree to meet with, make arrangements with | договориться о встрече с, договориться встретиться с, договариваться встретиться с, договориться с, договариваться с, назначать встречу с, назначить встречу с, назначить свидание, условиться о встрече с, уславливаться о встрече с
+sich langweilen | get bored, feel bored | заскучать, быть скучно, маяться от скуки, скучно, поскучать
+veröffentlichen | release, issue, post, make public, bring out | опубликовать, издавать, издать, обнародовать, выпускать, выпустить, выкладывать, выложить
+ausleihen | lend, lend out, take out, check out | взять на время, одалживать, одолжить, взять напрокат, брать напрокат, брать взаймы, взять взаймы, давать на время, дать на время, занимать, брать почитать, позаимствовать, заимствовать
+gewinnen | gain, be the winner | выиграть, победить, одержать победу, приобретать, добывать
+spannend | thrilling, gripping, suspenseful, fascinating | увлекательно, волнующий, напряжённый, захватывающе, интригующий
+berühmt | renowned, celebrated, noted | известный, прославленный, знаменит
+bekannt | known, familiar | знакомый, известен, известно
+erzählen von | tell of, talk about, tell, tell a story about, tell a story | рассказать о, рассказывать про, рассказать про, повествовать о, рассказывать, поведать о, рассказать
+berichten über | report, report about, cover, tell about | сообщить о, рассказывать о, рассказать о, докладывать о, доложить о, отчитываться о, сообщать, освещать, делать репортаж о, репортировать о
+herunterladen | download something | скачать, загружать, загрузить, выкачать, качать, закачивать
+diskutieren über | have a discussion about, debate, talk about, argue about, discuss about | обсуждать, обсудить, дискутировать, спорить о, вести дискуссию о, подискутировать о, дебатировать, дискутировать на тему, спорить, поспорить о
+genießen | savour, relish, savor | насладиться, получать удовольствие от, получить удовольствие от, кайфовать от, смаковать, кайфовать
+ausgehen | go out for the evening, run out, end | пойти развлекаться, выходить в свет, идти гулять, пойти гулять, выходить куда-нибудь, сходить куда-нибудь, выйти, выходить, тусоваться, гулять, ходить куда-нибудь, пойти куда-нибудь, выйти в свет, выходить из дома, пойти погулять, заканчиваться
+mitmachen | take part, participate, join, be part of | участвовать, принимать участие, присоединиться, поучаствовать, принять участие, включаться
+unterbrechen | break off, cut off, pause, break, stop | прервать, перебить, приостанавливать, приостановить, делать перерыв, сделать перерыв
+behaupten | assert, maintain, state, allege | заявлять, уверять, заявить, утверждать что-то
+die Umwelt | the natural world, nature, surroundings | природа, экология, окружение
+die Verschmutzung | contamination, dirtiness | загрязнённость, засорение, загрязнения
+der Strom | power, current, stream, electric current | электроэнергия, течение, электрический ток, поток, свет
+die Energie | power, vigour | сила, энергетика, силы
+der Verkehr | road traffic, transport, transportation | движение, уличное движение, транспорт, трафик, движение транспорта
+die Gesellschaft | company, community, association, corporation | социум, компания, фирма, общественность
+die Regierung | administration, cabinet | власть, кабинет министров, правление, власти
+das Gesetz | act, statute | законы, законодательство, закон государства
+der Bürger | burgher, townsman, citizens | граждане, бюргер, горожанин
+die Wahl | vote, elections, selection, poll | голосование
+die Zukunft | the time to come, prospects | будущность, грядущее
+der Unterschied | distinction, gap | отличие, различия, отличия
+die Entwicklung | growth, evolution, progress, trend | эволюция, прогресс, тенденция
+schützen vor | protect against, protect, guard against, shield from, defend from, defend against, keep safe from | защитить от, оберегать от, предохранять от, беречь от, защищать, охранять от, уберечь от, защитить, спасать от
+verbieten | ban, prohibit, not allow | запретить, не разрешать, воспрещать, не позволять
+erlauben | permit, let, give permission | разрешить, позволять, позволить, дозволять, давать разрешение
+verbrauchen | use, spend, burn, use energy | израсходовать, потребить, тратить, потратить, использовать, истратить
+wegwerfen | throw out, discard, dispose of, bin, chuck away, throw in the bin | выбросить, выкидывать, выкинуть, выбрасывать в мусор, отбрасывать
+trennen | divide, split, part, sort, disconnect, sever | разделить, отделять, отделить, сортировать, разъединять, разлучать, рассортировать, разъединить, сортировать мусор
+verbessern | make better, enhance, correct | улучшить, исправлять, исправить, усовершенствовать, совершенствовать, поправлять
+verändern | alter, transform, modify | изменить, менять, поменять, видоизменять, преобразовывать, переделывать
+sich engagieren für | get involved in, commit oneself to, be committed to, be involved in, campaign for, volunteer, do volunteer work, be engaged in, support, stand up for, be active in | участвовать в, активно участвовать в, выступать за, заниматься общественной деятельностью, быть волонтёром, поддерживать, активно выступать за, бороться за, волонтёрить, принимать активное участие в, заниматься волонтёрством, вовлекаться в, активно поддерживать, быть активным
+umweltfreundlich | eco-friendly, green, environment-friendly, ecofriendly, ecological, eco friendly | экологически чистый, экологически безопасный, безвредный для окружающей среды, экологично, дружелюбный к окружающей среде, безопасный для окружающей среды, бережный к природе, не вредящий природе
+öffentlich | publicly, in public | публично, открытый, государственный, гласный, общедоступный
+gefährlich | risky, hazardous, unsafe | опасно, рискованный, небезопасный
+führen zu | result in, cause, lead, bring about | привести к, вести к, приводить, вызывать, повлечь за собой, влечь за собой
+sorgen für | take care of, care for, look after, ensure, provide, make sure of, cater for | обеспечить, позаботиться о, заботиться, гарантировать, следить за, ухаживать за
+entstehen | emerge, originate, develop, be created, come about, form, be formed | возникнуть, появиться, образовываться, образоваться, создаваться, зарождаться, происходить, создаться, зародиться
+verhindern | stop, avert | предотвратить, препятствовать, помешать, не допустить, не допускать, воспрепятствовать, предупредить
+verursachen | bring about, lead to, be the cause of, create | вызвать, причинять, причинить, послужить причиной, стать причиной, быть виной, являться причиной, приводить к
+zerstören | demolish, wreck, ruin, damage | разрушить, уничтожить, ломать, сломать, губить, разгромить, испортить, портить
+gelten | count, be in force, be in effect, be considered, hold, hold true | быть действительным, считаться, распространяться на, иметь силу, быть действующим, касаться, относиться
+beschließen | make a decision, conclude, agree on, resolve on, pass | решить, решать, принимать решение, постановлять, принять постановление, решиться, порешить
+wachsen | increase, get bigger, become bigger, grow up, wax | вырасти, вырастать, увеличиваться, увеличиться, подрасти, возрастать, подрастать
+fördern | support, encourage, sponsor, foster, further, advance | поддерживать, поддержать, способствовать, стимулировать, поощрять, продвигать, финансировать, посодействовать, помогать, развивать
+bestehen aus | be made of, be made up of, be composed of, comprise | заключаться в, включать в себя, складываться из, быть сделанным из, состоять
+warnen vor | warn of, warn against, warn, caution against | предупредить об, предостерегать от, предостеречь от, предупреждать о, предупредить о, предупреждать, предупредить, предостерегать
+außerdem | also, moreover, furthermore, additionally, what's more, as well, apart from that, on top of that, besides that, in addition to that | также, помимо этого, ещё, кроме этого, помимо того, вдобавок, плюс к этому, сверх того, к этому же, плюс
+trotzdem | anyway, still, in spite of this, despite this, all the same, nonetheless, even so, in spite of that, despite that, regardless | несмотря на то, тем не менее, вопреки этому, всё же, всё-таки, и всё же, но всё равно, несмотря ни на что
+deshalb | therefore, so, for this reason, thats why, because of this, for that reason, this is why, because of that, hence, thus, consequently | по этой причине, из-за этого, потому, вот почему, следовательно, оттого
+obwohl | though, even though, in spite of the fact that | несмотря на то что, хоть, хотя и
+damit | in order that, in order to, with it, with that | для того чтобы, с этим, с тем чтобы, этим, затем чтобы, тем самым, чтоб
+während | whilst, whereas | пока, в течение, тогда как, между тем как
+bevor |  | до того как, перед тем, прежде, раньше чем
+nachdem | once | после, после того
+seitdem | ever since, from then on, since that time, since when | с того времени, с того момента, с тех пор как, с того момента как, с этого времени, с того времени как
+sobald | once, the moment, the minute | сразу как, как только лишь, сразу после того как, лишь только, едва, стоит только
+falls | in the event that, in the case that | если, в случае если, на случай если, в случае, ежели, на случай
+sondern | but rather, but instead, rather, instead | но, но и, а наоборот, напротив
+wegen | due to, on account of, owing to | по причине, ради, вследствие, в связи с
+trotz | in spite of, notwithstanding, regardless of | вопреки, невзирая на, наперекор
+statt | rather than, in place of, instead | взамен, вместо того чтобы, заместо
+zuerst | at first, firstly, first of all, initially, to begin with, to start with, in the beginning | для начала, в первую очередь, во-первых, прежде всего, вначале, первым делом, в начале, раньше всего, поначалу
+schließlich | in the end, eventually, lastly, ultimately, at last | наконец, в конечном счёте, ведь, под конец, в конечном итоге, напоследок, в завершение
+inzwischen | meanwhile, now, by this time, since then, in the interim | между тем, за это время, к этому времени, уже, к настоящему времени, к этому моменту, теперь
+eigentlich | in fact, really, in actual fact, originally, strictly speaking, basically, as a matter of fact | на самом деле, вообще, собственно говоря, в общем-то, по сути, на деле, по идее, фактически, в принципе, в действительности, изначально
+wahrscheinlich | likely, most likely, presumably, probable, in all likelihood | вероятно, вероятнее всего, видимо, по всей вероятности, наверно, вероятный, по-видимому, должно быть
+leider | sadly, regrettably, i'm afraid, im afraid | увы, к несчастью, жаль, к большому сожалению, жалко
+hoffentlich | i hope, i hope so, let's hope, lets hope, with any luck, it is to be hoped | я надеюсь, хочется надеяться, хочется верить, дай бог, надо надеяться, остаётся надеяться
+übrigens | incidentally, btw, by the by | к слову, кстати говоря, к слову сказать
+mindestens | a minimum of, minimum, no less than, not less than | по меньшей мере, по крайней мере, не меньше, не менее, самое малое, хотя бы, самое меньшее
+ungefähr | approximately, around, more or less, circa, approx | около, где-то, приблизительный, порядка, плюс-минус, более-менее, более или менее
+ziemlich | fairly, pretty, reasonably, relatively | весьма, вполне, порядочно, изрядно, прилично, относительно
+unbedingt | at all costs, by all means, without fail, necessarily, really, for sure, certainly, no matter what | безусловно, во что бы то ни стало, точно, любой ценой, всенепременно, безоговорочно, в обязательном порядке
+vorschlagen | propose, recommend, make a suggestion, put forward | предложить, выдвигать предложение, внести предложение, рекомендовать, вносить предложение
+sich erinnern an | recall, recollect, remember something | вспомнить, вспоминать о, помнить о, вспомнить о, припоминать, припомнить
+teilen | divide, split, share with, share out | поделить, поделиться, разделить, разделять, поделиться с, делиться с
+denken an | think about, think, remember, keep in mind, bear in mind | подумать о, помнить о, думать, не забывать о, вспоминать о, вспомнить о, не забывать, иметь в виду, думать про
+warten auf | wait, await | подождать, ожидать, дождаться, дожидаться, ждать кого-то, ждать чего-то
+sich melden bei | contact, get back to, get in contact with, report to, be in touch with, check in with, let someone hear from you, reach out to | связаться с, дать о себе знать, отзываться, отозваться, обращаться к, обратиться к, объявиться, выходить на связь с, выйти на связь с, откликнуться, откликаться, сообщить о себе, сообщать о себе, подавать голос
+absagen | call off, decline, call off a meeting, cancel an appointment, say no | отменить, отказаться, отказываться, отказать, отказывать, отменить встречу, сказать что не придёт
+verschieben | put off, move, delay, reschedule, push back, shift, move back | перенести, отложить, откладывать, сдвигать, сдвинуть, передвигать, передвинуть, переставить, переместить, перемещать, переносить встречу, перенести встречу
+empfehlen | advise, suggest | порекомендовать, посоветовать, давать рекомендацию, дать совет, отрекомендовать
+versprechen | make a promise, give your word, vow | пообещать, дать обещание, давать обещание, дать слово, давать слово, сулить
+versuchen | attempt, make an attempt, taste, have a go | попытаться, попробовать, стараться, постараться, делать попытку
+vorhaben | have plans, have planned, mean to, be going to, be planning, have in mind | намереваться, запланировать, иметь в планах, иметь намерение, иметь планы, задумать, замышлять, хотеть сделать, намечать, быть намеренным, иметь в виду
+aufhören mit | quit, give up, end, cease, stop doing, finish, finish with, stop with | прекратить, бросить, переставать, перестать, заканчивать, закончить, завязывать с, завязать с, кончать, кончить, завязать, останавливаться
+sich beeilen | be quick, hurry up, rush, make haste, get a move on | поторопиться, поспешить, торопиться куда-то, ускориться, поторапливаться
+benutzen | utilise, utilize, make use of | воспользоваться, применять, применить, употреблять
+bemerken | realise, realize, remark, spot, become aware of, observe, comment | заметить, обратить внимание, обращать внимание, подмечать, подметить, обнаружить, обнаруживать
+bitten um | ask, request, beg for, ask somebody for, beg | попросить о, просить, попросить, запрашивать, упрашивать
+sich bedanken für | say thank you for, thank, say thanks for, express thanks for, give thanks for, say thank you | поблагодарить за, говорить спасибо за, сказать спасибо за, благодарить, поблагодарить, выражать благодарность за, выразить благодарность за
+erreichen | achieve, get to, get hold of, catch, attain, get through to, contact, arrive at | достичь, достигнуть, добиваться, добиться, дозваниваться, доставать до, достать до, связаться с, добраться до, доехать до, дозвониться до, добираться до, застать дома, успеть на
+mitbringen | bring, bring with, bring with you, bring something, bring a gift | принести с собой, приносить, принести, привозить, привезти, брать с собой, взять с собой, захватить с собой, привезти с собой, привозить с собой, приводить с собой, привести с собой, захватить
+gefallen | like, appeal to, be pleasing, be pleasing to | понравиться, быть по душе, прийтись по вкусу, быть по вкусу, прийтись по душе
+passieren | occur, take place, go on, pass | случиться, произойти, стрястись, проходить, пройти
+sich verändern | become different, alter, transform | поменяться, измениться, изменяться, становиться другим, стать другим, преображаться
+aufwachsen | be raised, be brought up | расти, вырастать, взрослеть, подрастать, быть воспитанным, проводить детство
+abhängen von | be dependent on, hinge on, depend | быть зависимым от, зависеть
+bekommen | receive, obtain, be given, be given something, gain | получить, доставать, достать, приобретать, раздобыть
+lassen | allow, have something done, permit, leave behind | оставить, позволить, пускать, пустить, разрешать, разрешить, давать, дать, велеть, поручать, заставлять, бросать, допускать, отдавать в
+behalten | hold on to, retain, hang on to, remember | оставить себе, сохранять, сохранить, не отдавать, удерживать, удержать, держать при себе, запомнить, оставлять у себя, оставить у себя, хранить, сохранить у себя
+erkennen | recognize, realise, realize, identify, see, make out, detect, perceive | узнать, распознавать, распознать, осознавать, осознать, опознать, опознавать, понимать, понять, признавать, различать, разглядеть, обнаружить
+verschwinden | vanish, go missing, go away | исчезнуть, пропадать, пропасть, скрываться, скрыться, испариться
+gelingen | manage, be successful, work out, manage to do, turn out well, manage to | удаться, получаться, получиться, выходить, выйти, быть успешным, посчастливиться
+scheinen | appear, look | показаться, светиться, сиять, посветить
+erwarten | anticipate, await, wait for, be expecting | ждать, рассчитывать на, предполагать, дожидаться, предвидеть
+sich überlegen | think about, consider something, contemplate, think, reflect on, figure out, think through | обдумать, подумать, подумать о, подумать над, поразмыслить, размышлять, продумывать, продумать, раздумывать, придумать, придумывать, поразмыслить над, взвешивать, размыслить, думать, думать над, раздумать
+achten auf | watch out for, mind, be careful about, look out for, take care of, watch, take notice of, be careful of, make sure | обратить внимание на, следить за, учитывать, быть внимательным к, соблюдать, обращать внимание, уделять внимание, проследить за, последить за
+beweisen | demonstrate, show, provide proof | доказать, подтверждать, подтвердить, показать, демонстрировать, продемонстрировать
+vermuten | assume, guess, presume, reckon, surmise | предположить, догадываться, заподозрить, полагать
+nennen | give the name of, mention, state, call someone | назвать, именовать, упоминать, упомянуть, звать, приводить, наименовать
+ziehen | drag, draw, move, tug | потянуть, тащить, вытягивать, тянуть за, вытащить, вытянуть, переезжать, дёргать, вытаскивать
+fehlen | be absent, lack, be lacking, be needed | недоставать, отсутствовать где-то, не хватить, не быть, недостаёт, не хватает, не явиться
+klappen | work, turn out well, go smoothly, come off, succeed, go right | получиться, выйти, выходить, удаваться, удаться, сложиться, срабатывать, сработать, ладиться, сладиться, пройти хорошо, выгореть
+halten von | think of, think about, make of, have a view on, have an opinion about, have an opinion on, feel about | думать о, считать, иметь мнение о, быть какого-то мнения о, относиться к, придерживаться мнения о, полагать
+sich wünschen | want, wish, desire, would like, ask for, want for a present, long for | пожелать, пожелать себе, хотеть, хотеться, мечтать о, загадать, загадать желание, загадывать желание, мечтать
+das Lebensmittel | food, foodstuff, food product, foods, provisions, grocery | продукты, еда, продукты питания, пищевой продукт, продовольствие, продукт, съестное, пищевые продукты
+die Speisekarte | food menu, bill of fare | карта меню, карта блюд, список блюд
+die Zutat | component, ingredients | составляющая, ингредиенты, компонент, составная часть, добавка
+das Trinkgeld | gratuity, tips | на чай, чай
+der Geschmack | flavour, flavor, preference, liking | вкусы, привкус
+das Gewitter | storm, electrical storm, thunder and lightning | грозы, гром и молния, гроза с молнией
+der Haushalt | housekeeping, budget, home, chores, household chores | хозяйство, быт, домохозяйство, работа по дому, бюджет, домашние дела, ведение хозяйства, домашняя работа
+der Alltag | daily life, everyday routine, daily routine, day-to-day life, routine, ordinary life, everyday | повседневность, быт, рутина, обыденность, обычная жизнь, обыденная жизнь, будний день, каждодневная жизнь, ежедневная рутина
+die Gewohnheit | custom, routine, habits | обычай, привычки, обыкновение
+das Gerät | apparatus, machine, gadget, piece of equipment, equipment, tool, instrument | аппарат, девайс, техника, гаджет, инструмент, агрегат, снаряд
+probieren | try out, sample, have a taste, attempt | попробовать, отведать, пытаться, пробовать на вкус, попробовать на вкус, дегустировать, опробовать
+schmecken | be tasty, taste nice, be delicious, taste of, like | вкусно, нравиться на вкус, иметь вкус, нравиться, понравиться, быть по вкусу, понравиться на вкус, прийтись по вкусу, чувствовать вкус
+aufräumen | clean up, tidy, clear up, put things away, clear away | убрать, прибираться, прибраться, навести порядок, убираться, убраться, прибирать, прибрать, делать уборку, сделать уборку
+putzen | wipe, polish, do the cleaning, scrub, brush, clean up | убирать, убираться, почистить, помыть, вымыть, убрать, делать уборку, протирать, чистить зубы, драить, начищать
+regnen | be raining, it rains, it's raining, its raining | идти дождь, идёт дождь, дождь идёт, лить, дождить, дождь, литься дождём, моросить
+einschlafen | fall sleep, drop off, nod off, go to sleep, doze off, get to sleep | заснуть, уснуть, задремать, отрубиться, погружаться в сон
+vegetarisch | veggie, meat-free, meatless, without meat | без мяса, по-вегетариански, безмясной
+scharf | hot, keen, pungent, in focus, peppery | остро, жгучий, наточенный, перчёный, резкий, пикантный
+bequem | comfy, convenient, cosy, comfortably | удобно, комфортный, комфортно, уютный
+praktisch | handy, useful, convenient, practically | удобный, практично, практический, практически, полезный, сподручный
+aufstehen | stand up, get out of bed, rise, get to one's feet, get up out of bed | встать, подниматься, подняться, вставать с постели, встать с постели, вставать с кровати
+aufwachen | awaken, awake, wake | проснуться, пробуждаться, пробудиться, очнуться, просыпаться утром
+einkaufen | shop, go shopping, buy, purchase, buy groceries, do shopping, shopping | делать покупки, сделать покупки, покупать, закупаться, закупиться, пойти за покупками, сходить за покупками, совершать покупки, идти в магазин, ходить в магазин, купить, закупать, закупить, сходить в магазин, идти за покупками, шопиться
+sich anziehen | dress, put on clothes, put clothes on, put on | одеться, надевать, надеть, одевать себя, наряжаться, нарядиться
+schneiden | slice, carve, trim, chop, edit | порезать, стричь, разрезать, нарезать, отрезать, отрезать кусок, подстригать, постричь, срезать, нарезать кусочками
+riechen nach | smell like, smell, have the smell of | пахнуть чем-то, иметь запах, нюхать, вонять, источать запах, чувствовать запах
+gießen | pour water, cast | полить, налить, поливать цветы, лить, вылить, отливать, полить цветы, выливать, заливать
+frieren | feel cold, get cold, be freezing | замёрзнуть, замерзать, зябнуть, быть холодно, холодно, озябнуть, продрогнуть, мерзнуть от холода
+vorbeikommen | come by, come round, stop by, call in, pop in, drop in, come over, pass by, swing by, visit, come around | зайти, зайти в гости, заглядывать, заглянуть, заезжать, заехать, проходить мимо, забегать, забежать, пройти мимо, приходить в гости, прийти в гости, заскочить, навестить

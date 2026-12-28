@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { dayKey, daysBetween } from "../src/lib/dates";
 import { checkAnswer, sameSpelling } from "../src/lib/answer";
 import { isDue, newCard, review } from "../src/lib/srs";
-import { newWordsToday, wordQueue, stopNewWordsOn, stageOf } from "../src/lib/plan";
+import { newWordsToday, wordQueue, stopNewWordsOn, repeatOf, stageOf } from "../src/lib/plan";
 import { writingScore, mistakeCards, estimate } from "../src/lib/score";
 import { emptyState, parseBackup, exportBackup } from "../src/lib/state";
 
@@ -122,8 +122,11 @@ describe("daily plan", () => {
     expect(q.length).toBe(60);
     expect(q[0]).toEqual({ id: "w199", isNew: false });
   });
-  it("moves a word from recognising to typing to a sentence", () => {
-    expect([0, 1, 2, 3, 4].map((r) => stageOf(r))).toEqual(["choose", "type", "sentence", "type", "sentence"]);
+  it("moves a word from recognising to typing, translating and a sentence, and then around again", () => {
+    expect([0, 1, 2, 3, 4, 5, 6].map((r) => stageOf(r))).toEqual(["choose", "type", "translate", "sentence", "type", "translate", "sentence"]);
+  });
+  it("asks a missed translation again in the same way, and after any other mistake the word itself", () => {
+    expect([1, 2, 3, 4].map((reps) => repeatOf(reps))).toEqual(["type", "type", "translate", "type"]);
   });
 });
 

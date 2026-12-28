@@ -9,7 +9,7 @@ export const en = {
 
   keys: { shift: "Capital letter", back: "Delete", space: "Space", signs: "Numbers and signs", letters: "Letters", line: "New line", german: "German letters", russian: "Russian letters", done: "Done" },
   right: "Right", notYet: "Not yet", youWrote: "You wrote:", dontKnow: "I don’t know", check: "Check", next: "Next",
-  gap: "gap", answerInGerman: "Your answer in German", whatMeans: "What does it mean?",
+  gap: "gap", answerInGerman: "Your answer in German", answerTranslated: "Your answer in English or Russian", whatMeans: "What does it mean?",
   settings: "Settings", close: "Close", listen: "Listen", stop: "Stop", noSound: "The phone did not start speaking. Try again, or choose another German voice, see Settings.", min: "min", backToToday: "Back to today", doneToday: "Done for today",
   of: (at: number, total: number) => `${at} of ${total}`,
   report: "Report a mistake", reported: "Noted. It is in Settings.",
@@ -45,7 +45,7 @@ export const en = {
     title: "Words", note: { ...note, capital: "Right. Nouns start with a capital letter." },
     end: (right: number, total: number) => `${right} of ${total} right the first time. The others come back tomorrow.`,
     none: "You have seen every word today. They come back tomorrow.", more: "Keep going",
-    easy: "Too easy", next: "Next word", plural: "Plural:",
+    easy: "Too easy", fits: "Mine fits too", next: "Next word", plural: "Plural:",
     fromText: "From your text", fromTextAsk: "You got this wrong in an email. What belongs in the gap?",
   },
 

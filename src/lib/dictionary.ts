@@ -12,8 +12,9 @@ import type { MarkedWord, State } from "./types";
 export const BATCH = 15;
 
 const Both = z.object({ en: z.string(), ru: z.string() });
+const Lists = z.object({ en: z.array(z.string()), ru: z.array(z.string()) });
 const Answer = z.object({ words: z.array(z.object({
-  n: z.number(), lemma: z.string(), kind: z.enum(["noun", "verb", "other"]), forms: z.string(), meaning: Both,
+  n: z.number(), lemma: z.string(), kind: z.enum(["noun", "verb", "other"]), forms: z.string(), meaning: Both, also: Lists,
   same: z.number().nullable(), trainable: z.boolean(), example: z.string(), exampleMeaning: Both,
 })) });
 type Entry = z.infer<typeof Answer>["words"][number];
@@ -26,6 +27,7 @@ Give one entry for every number:
 - kind: noun, verb or other. An expression is other.
 - forms: for a noun the plural with die, such as "die Umgebungen", or empty if there is none. For a verb the third person of Präteritum and Perfekt, exactly like this: "bewarb sich, hat sich beworben". Otherwise empty.
 - meaning: what it means in this sentence, as a dictionary would say it, in simple English (en) and simple Russian (ru). A few words, no sentence. If the English word has several meanings, make clear which one is meant: "job (position)".
+- also: the learner will translate the word into English or Russian. List what else is right besides the meaning, for each language up to 8 answers: other words for the same thing, British and American words, for Russian verbs also the other aspect. Only what is really right, nothing that is just close. Each answer without brackets and commas. An empty list if there is nothing.
 - same: if one of the listed words the app teaches is the same word with the same meaning, its number. If the word is the same but means something else here, null. If none fits, null.
 - trainable: true if someone could be asked for this word on its own from its meaning. False for articles, pronouns, names, and particles such as doch, ja or halt.
 - example: the sentence as an exercise in which the marked word will be left out. At most 14 words, natural German. If the sentence is longer, shorten it. If it already fits, keep it unchanged. The marked word must stand in it exactly once and in exactly the same form as in the text. If the sentence contains ${BLANK}, put the word there that belongs there.
@@ -58,6 +60,8 @@ function whole(sentence: string, word: string): number {
 /** "to look for, to search" as single meanings. */
 const parts = (s: string) => s.toLowerCase().replace(/\(.*?\)/g, "").split(/[,;]/).map((x) => x.trim().replace(/^(to|the|an?) /, "")).filter(Boolean);
 
+const tidy = (list: string[]) => list.map((x) => x.trim()).filter(Boolean);
+
 /** Turns one entry into what is saved. An example without the word is not used; then the sentence from the text is the exercise. */
 export function toExplained(w: MarkedWord, e: Entry, near: Word[]): Explained | null {
   const lemma = e.lemma.trim();
@@ -66,9 +70,10 @@ export function toExplained(w: MarkedWord, e: Entry, near: Word[]): Explained | 
   const at = whole(e.example, w.text), own = at < 0 && !w.sentence.includes(BLANK);
   const sentence = at >= 0 ? e.example : own ? w.sentence : null, start = at >= 0 ? at : w.start;
   const noun = /^(der|die|das) \S/.test(lemma), kind = e.kind === "noun" && !noun ? "other" : e.kind;
+  const also = { en: tidy(e.also.en), ru: tidy(e.also.ru) };
   const card = !e.trainable || !sentence || (kind === "verb" && !e.forms.includes(", ")) ? null : {
     kind, extra: kind === "other" ? "" : e.forms.trim(), before: sentence.slice(0, start), gap: w.text, after: sentence.slice(start + w.text.length),
-    sentenceMeaning: at >= 0 ? e.exampleMeaning : e.meaning,
+    sentenceMeaning: at >= 0 ? e.exampleMeaning : e.meaning, also,
   };
   return { lemma, meaning: e.meaning, same, card };
 }

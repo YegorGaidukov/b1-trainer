@@ -4,13 +4,14 @@ import wordsRu from "./words.ru.txt?raw";
 import grammarRu from "./grammar.ru.txt?raw";
 import verbsRaw from "./verbs.txt?raw";
 import verbsRu from "./verbs.ru.txt?raw";
+import answersRaw from "./answers.txt?raw";
 import groupsRaw from "./lookalikes.txt?raw";
 import { learningOrder, parseGroups, withUses } from "./order";
 import type { Both } from "../lib/lang";
 import type { Topic } from "../lib/types";
 
 export type Gender = "der" | "die" | "das";
-export interface Word { id: string; theme: string; de: string; gender: Gender | null; bare: string; kind: "noun" | "verb" | "other"; extra: string; meaning: Both; before: string; gap: string; after: string; sentenceMeaning: Both }
+export interface Word { id: string; theme: string; de: string; gender: Gender | null; bare: string; kind: "noun" | "verb" | "other"; extra: string; meaning: Both; before: string; gap: string; after: string; sentenceMeaning: Both; /** What also counts as right when it is translated. Missing in marked words from before this was asked. */ also?: Both<string[]> }
 /** A second sentence for a verb. Its gap is what learners get wrong: the preposition, the form or the case. */
 export interface Use { before: string; gap: string; after: string; meaning: Both }
 export interface Exercise { id: string; topic: string; kind: "choose" | "type"; before: string; after: string; hint: Both | null; answers: string[]; options: string[]; why: Both }
@@ -45,6 +46,21 @@ export function parseWords(raw: string, ruRaw: string): Word[] {
   }
   if (russian.size !== out.length) fail("Russian for words that are not in the list", `${russian.size}, not ${out.length}`);
   return out;
+}
+
+/** What also counts as right when a word is translated, by the German word. */
+export function parseAnswers(raw: string): Map<string, Both<string[]>> {
+  const list = (cell: string) => cell.split(",").map((x) => x.trim()).filter(Boolean);
+  return new Map(lines(raw).map((line) => {
+    const c = cells(line);
+    if (c.length !== 3) fail("answers need 3 cells", line);
+    return [c[0], { en: list(c[1]), ru: list(c[2]) }];
+  }));
+}
+function withAnswers(words: Word[], raw: string): Word[] {
+  const answers = parseAnswers(raw);
+  if (answers.size !== words.length) fail("answers for another number of words", `${answers.size}, not ${words.length}`);
+  return words.map((w) => ({ ...w, also: answers.get(w.de) ?? fail("no answers for", w.de) }));
 }
 
 /** The sentences that show how verbs are used, by the id of the verb. */
@@ -95,7 +111,7 @@ export function parseGrammar(raw: string, ruRaw: string): GrammarTopic[] {
   return out;
 }
 
-export const WORDS = parseWords(wordsRaw, wordsRu);
+export const WORDS = withAnswers(parseWords(wordsRaw, wordsRu), answersRaw);
 export const TOPICS = parseGrammar(grammarRaw, grammarRu);
 export const USES = parseUses(verbsRaw, verbsRu);
 export const wordById = new Map(WORDS.map((w) => [w.id, w]));

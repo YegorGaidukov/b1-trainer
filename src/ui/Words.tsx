@@ -3,7 +3,8 @@ import { CARD_ORDER, isUse, USES, WORDS } from "../content";
 import { checkAnswer, type Verdict } from "../lib/answer";
 import { wordAsk } from "../lib/examples";
 import { cardWord } from "../lib/marks";
-import { moreWords, stageOf, useStageOf, wordQueue, type Stage } from "../lib/plan";
+import { checkMeaning } from "../lib/meaning";
+import { moreWords, repeatOf, stageOf, useStageOf, wordQueue, type Stage } from "../lib/plan";
 import { answered, isFirst, keepRound, startRound } from "../lib/round";
 import { checkForm, checkWord, formsOf, isIrregular, meanings, personOf, verbOf } from "../lib/practice";
 import { newCard, review } from "../lib/srs";
@@ -57,15 +58,15 @@ export function Words() {
   };
   // No key: the card stays on the screen and only what is on it changes.
   const w = cardWord(getLive().state, item.id), reps = getLive().state.cards[item.id]?.reps ?? 0;
-  // A repeat asks the same form again. Its first answer has already been counted.
-  const stage = w && isUse(item.id) ? useStageOf(first ? reps : reps - 1, isIrregular(w)) : first ? stageOf(reps) : "type";
+  // A repeat asks the same form or translation again. Its first answer has already been counted.
+  const stage = w && isUse(item.id) ? useStageOf(first ? reps : reps - 1, isIrregular(w)) : first ? stageOf(reps) : repeatOf(reps);
   return <Card id={at} item={item.id} stage={stage} progress={[at, queue.length]} onDone={done} />;
 }
 
 const gradeOf = (v: Verdict): Grade => (!v.ok ? "again" : v.note ? "hard" : "good");
-/** `plain`: without "Too easy", because the answer does not show enough for that. */
-export function Buttons({ verdict, plain, next = t().words.next, onDone }: { verdict: Verdict; plain?: boolean; next?: string; onDone: (g: Grade) => void }) {
-  return <div class="foot">{verdict.ok && !verdict.note && !plain && <Button quiet onClick={() => onDone("easy")}>{t().words.easy}</Button>}<Button forward focused onClick={() => onDone(gradeOf(verdict))}>{next}</Button></div>;
+/** `plain`: without "Too easy", because the answer does not show enough for that. `fits`: the learner says that an answer is right after all. */
+export function Buttons({ verdict, plain, next = t().words.next, fits, onDone }: { verdict: Verdict; plain?: boolean; next?: string; fits?: () => void; onDone: (g: Grade) => void }) {
+  return <div class="foot">{fits && <Button quiet onClick={fits}>{t().words.fits}</Button>}{verdict.ok && !verdict.note && !plain && <Button quiet onClick={() => onDone("easy")}>{t().words.easy}</Button>}<Button forward focused onClick={() => onDone(gradeOf(verdict))}>{next}</Button></div>;
 }
 
 const tell = (v: Verdict, answer: string) => announce(`${v.ok ? t().right : t().notYet}. ${answer}`);
@@ -85,9 +86,11 @@ function Card({ id, item, stage, progress, onDone }: { id: number; item: string;
   const example = stage === "use" ? USES.get(w.id)! : own;
 
   const answer = (v: Verdict, said?: string, skipped?: boolean) => { settle(v, said, skipped); tell(v, `${w.de}, ${tr(w.meaning)}`); };
-  const check = () => { if (text.trim() && !verdict) answer(asked ? stage === "use" || stage === "sentence" ? checkAnswer(text, [asked.gap]) : checkForm(w, asked.gap, text) : checkWord(w, text)); };
+  const check = () => { if (text.trim() && !verdict) answer(stage === "translate" ? checkMeaning(w, text, WORDS) : asked ? stage === "use" || stage === "sentence" ? checkAnswer(text, [asked.gap]) : checkForm(w, asked.gap, text) : checkWord(w, text)); };
   const big = <div lang="de"><FitWord as="h2" text={w.gender ? w.bare : w.de} /></div>;
-  const hint = stage === "choose" ? t().whatMeans : stage === "sentence" ? tr(w.sentenceMeaning)
+  // Only the German word is shown, and what it means is asked.
+  const german = stage === "choose" || stage === "translate";
+  const hint = german ? t().whatMeans : stage === "sentence" ? tr(w.sentenceMeaning)
     : stage === "use" ? <><b lang="de">{verbOf(w)}</b><br />{tr(example.meaning)}</>
     : asked ? <><b lang="de">{verbOf(w)}</b><br /><span lang="de">{stage === "perfect" ? "Perfekt" : "Präteritum"}</span></>
     : null;
@@ -101,8 +104,10 @@ function Card({ id, item, stage, progress, onDone }: { id: number; item: string;
       <p class="tools"><Hear text={`${w.de}. ${example.before}${example.gap}${example.after}`} />{!item.startsWith("o:") && <Report id={item} />}</p>
     </div>
   );
-  // Not after choosing a meaning: that is mostly a guess about a new word, and ten sentences for each would take the whole day.
-  const practise = verdict && !verdict.ok && stage !== "choose" && apiKey;
+  // Only after German was typed. A chosen meaning is mostly a guess about a new word, and typing the German form does not help to understand it.
+  const practise = verdict && !verdict.ok && !german && apiKey;
+  // A good translation can be missing in the list. That must not cost the learner anything.
+  const fits = stage === "translate" && verdict && !verdict.ok && !given!.skipped ? () => onDone("good", { ...given!, ok: true, own: true }) : undefined;
   return (
     <Session title={t().words.title} done={progress[0]} total={progress[1]} onClose={() => go("today")}>
       <section class={`card word-card ${verdict ? w.gender ?? "plain" : ""}`}>
@@ -110,7 +115,7 @@ function Card({ id, item, stage, progress, onDone }: { id: number; item: string;
           <Swap on={!!verdict} front={<p class="hint">{hint}</p>} back={verdict?.ok && <p class="result">{verdict.note ? t().words.note[verdict.note] : t().right} <Check size={28} /></p>} />
           <div>
             {w.gender && <Articles it={verdict && w.gender} />}
-            {stage === "choose" ? big
+            {german ? big
               : stage === "type" ? <Swap on={!!verdict} front={<div class="prompt"><FitWord as="h2" text={tr(w.meaning)} /></div>} back={big} />
               : stage === "perfect" ? <Gaps parts={[asked!.before, helper, " ", participle, ""]} ok={verdict?.ok} />
               : <Gap before={asked!.before} after={asked!.after} answer={asked!.gap} ok={verdict?.ok} />}
@@ -118,11 +123,11 @@ function Card({ id, item, stage, progress, onDone }: { id: number; item: string;
         </div>
       </section>
       <div key={`${id}${!!verdict}`} class="below appear">{verdict ? <>
-        {!verdict.ok && <p class="card black tuck">{verdict.note ? t().words.note[verdict.note] : `${t().notYet}.`}{stage !== "choose" && text.trim() && <> {t().youWrote} <q lang="de">{text}</q></>}</p>}
+        {!verdict.ok && <p class="card black tuck">{verdict.note ? t().words.note[verdict.note] : `${t().notYet}.`}{stage !== "choose" && text.trim() && <> {t().youWrote} <q lang={german ? undefined : "de"}>{text}</q></>}</p>}
         {practise ? <Practice card={item} ask={wordAsk(w, asked, stage === "perfect" || stage === "past")} onDone={() => onDone("again", given!)}>{about}</Practice>
-          : <>{about}<Buttons verdict={verdict} plain={stage === "choose" && w.kind === "noun"} onDone={(g) => onDone(g, given!)} /></>}
+          : <>{about}<Buttons verdict={verdict} plain={german && w.kind === "noun"} fits={fits} onDone={(g) => onDone(g, given!)} /></>}
       </> : stage === "choose" ? <Options>{options.map((o) => <Option key={o} text={o} onClick={() => answer({ ok: o === tr(w.meaning), note: null }, o)} />)}</Options>
-        : <TypeIt text={text} setText={setText} check={check} two={stage === "perfect"} skip={() => answer({ ok: false, note: null }, undefined, true)} />}</div>
+        : <TypeIt text={text} setText={setText} check={check} two={stage === "perfect"} translation={stage === "translate"} skip={() => answer({ ok: false, note: null }, undefined, true)} />}</div>
     </Session>
   );
 }
