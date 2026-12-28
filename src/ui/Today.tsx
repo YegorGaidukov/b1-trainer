@@ -1,4 +1,4 @@
-import { CARD_ORDER, TOPICS } from "../content";
+import { TOPICS } from "../content";
 import { FORM_ORDER } from "../content/forms";
 import { GAP_SETS } from "../content/gaps";
 import { LISTENING_SETS } from "../content/listening";
@@ -8,27 +8,23 @@ import { daysBetween, niceDate } from "../lib/dates";
 import { formQueue } from "../lib/forms";
 import { tr } from "../lib/lang";
 import { markedWords } from "../lib/marks";
-import { dayPlan, examParts, hearNext, wordQueue } from "../lib/plan";
+import { dayPlan, examParts, hearNext } from "../lib/plan";
 import { nextTopic, SESSION } from "../lib/practice";
 import { GAP_NOS, HEARD_NOS, nextPart, PARTS, READING_NOS } from "../lib/reading";
-import { askedIn } from "../lib/round";
 import { stuck } from "../lib/upload";
 import { emptyDay } from "../lib/state";
-import type { Round } from "../lib/types";
+import { daysInARow, planned, wordsToday } from "../lib/today";
 import { t } from "../text";
 import { Arrow, Check, Minutes } from "./parts";
 import { go, update, useLive, type Screen } from "./store";
 import { openForms } from "./Tenses";
-import { openWords } from "./Words";
 import { currentTask } from "./Writing";
 
 export function Today() {
   const { state: s, today, apiKey, upload, uploading } = useLive(), x = t().today;
   const notSent = uploading ? null : stuck(upload);
   const day = s.days[today] ?? emptyDay();
-  // A round left halfway goes on, with the words that were missed. One the learner started after the plan does not make the day unfinished again.
-  const planned = <Q,>(plan: Q[], round: Round | null) => (round && (plan.length || !round.extra) ? { round, queue: askedIn(round) } : { round: null, queue: plan });
-  const { queue, round } = planned(wordQueue(s, CARD_ORDER, new Date()), openWords(s, today));
+  const { queue, round } = wordsToday(s, new Date()), row = daysInARow(s, today);
   const { queue: forms, round: formRound } = planned(formQueue(s, FORM_ORDER, new Date()), openForms(s, today));
   const room = dayPlan(s, today), read = day.reading ?? 0, practised = examParts(day);
   const topic = nextTopic(s, TOPICS);
@@ -56,7 +52,7 @@ export function Today() {
   return (
     <main class="today">
       <header class="head">
-        <div><h1>{x.title}</h1><p class="sub">{x.countdown(left)}</p></div>
+        <div><h1>{x.title}</h1><p class="sub">{x.countdown(left)}</p>{row > 1 && <p class="sub">{x.inARow(row)}</p>}</div>
         <button type="button" class="link" onClick={() => go("settings")}>{t().settings}</button>
       </header>
       {regLeft !== null && <div class="note">{regLeft >= 0

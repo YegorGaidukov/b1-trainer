@@ -3,6 +3,7 @@ import { useEffect, useState } from "preact/hooks";
 import { TOPICS } from "../content";
 import type { Gloss } from "../content/stories/parse";
 import { TASKS } from "../content/writing";
+import { showBadge } from "../lib/badge";
 import { correctText, toPlain } from "../lib/claude";
 import { BATCH, explainWords } from "../lib/dictionary";
 import { explain, markedWords, statusOf } from "../lib/marks";
@@ -30,7 +31,7 @@ interface Live { ready: boolean; broken: boolean; state: State; apiKey: string; 
 
 let live: Live = { ready: false, broken: false, state: emptyState(), apiKey: "", screen: "today", story: null, rule: null, part: null, today: dayKey(new Date()), correcting: null, problem: null, saveFailed: false, asking: null, awake: false, explaining: false, mineProblem: null, upload: null, uploading: false };
 const listeners = new Set<() => void>();
-const set = (patch: Partial<Live>) => { live = { ...live, ...patch }; if (patch.state) setLang(patch.state.settings.lang ?? "en"); listeners.forEach((f) => f()); };
+const set = (patch: Partial<Live>) => { live = { ...live, ...patch }; if (patch.state) setLang(patch.state.settings.lang ?? "en"); if (live.ready && (patch.state || patch.today)) showBadge(live.state); listeners.forEach((f) => f()); };
 
 export const getLive = () => live;
 export function useLive(): Live {
@@ -96,7 +97,7 @@ export async function start() {
   }
   const tick = () => { const today = dayKey(new Date()); if (today !== live.today) set({ today }); };
   setInterval(tick, 30_000);
-  document.addEventListener("visibilitychange", () => { tick(); if (!document.hidden) { void sendWaiting(); void explainMarked(); uploadSoon(); } });
+  document.addEventListener("visibilitychange", () => { tick(); showBadge(live.state); if (!document.hidden) { void sendWaiting(); void explainMarked(); uploadSoon(); } });
   window.addEventListener("online", () => { void sendWaiting(); void explainMarked(); uploadSoon(); });
   void sendWaiting();
   void explainMarked();

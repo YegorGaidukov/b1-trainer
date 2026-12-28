@@ -1,6 +1,7 @@
 import { useState } from "preact/hooks";
 import { exerciseById, isUse, wordOf } from "../content";
 import { formOf } from "../content/forms";
+import { allowBadge, badgeOn, canBadge } from "../lib/badge";
 import { testKey } from "../lib/claude";
 import { dayKey } from "../lib/dates";
 import { isForm, TENSE_NAME } from "../lib/forms";
@@ -78,6 +79,20 @@ function LearningData() {
   </section>;
 }
 
+/** The questions left in Wörter as a number on the app icon. In a browser there is no icon, so there is nothing to set. */
+function Badge() {
+  const { state: s } = useLive(), x = t().set;
+  const [refused, setRefused] = useState(false);
+  if (!canBadge()) return null;
+  const change = async (box: HTMLInputElement) => {
+    const wanted = box.checked, on = wanted && await allowBadge();
+    update((d) => { d.settings.badge = on; });
+    setRefused(wanted && !on);
+    box.checked = on;
+  };
+  return <section><h2>{x.badge}</h2><label class="tick"><input type="checkbox" checked={badgeOn(s)} onChange={(e) => void change(e.currentTarget)} />{x.badgeShow}</label><p class="small">{x.badgeHow}</p>{refused && <p role="status">{x.badgeRefused}</p>}</section>;
+}
+
 export function Settings() {
   const { state: s, apiKey, upload } = useLive(), x = t().set;
   const [key, setKeyText] = useState("");
@@ -131,6 +146,7 @@ export function Settings() {
         <section><h2>{x.voice}</h2><p>{x.voiceHow}</p>
           <Hear quiet label={x.sample} text="Guten Tag. Ich habe mich für die Prüfung angemeldet und freue mich auf den Kurs." /></section>
         <section><h2>{x.mephi}</h2><label class="tick"><input type="checkbox" checked={moves(s.settings.mephi)} onChange={(e) => set({ mephi: e.currentTarget.checked })} />{x.mephiMoves}</label><p class="small">{x.mephiHow}</p></section>
+        <Badge />
         <section><h2>{x.placement}</h2><Button quiet onClick={() => go("placement")}>{s.placement === "done" ? x.placementAgain : x.placementTake}</Button></section>
         {s.reports.length > 0 && <section><h2>{x.reports}</h2><ul class="rules">{s.reports.map((r) => { const e = exerciseById.get(r.id); return <li key={r.at} lang="de">{e ? `${e.before}…${e.after}` : isForm(r.id) ? `${formOf(r.id).verb?.de ?? r.id}, ${TENSE_NAME[formOf(r.id).tense]}` : wordOf(r.id)?.de ?? r.id}</li>; })}</ul>
           <Button quiet onClick={() => void navigator.clipboard.writeText(s.reports.map((r) => r.id).join("\n"))}>{x.copyList}</Button></section>}

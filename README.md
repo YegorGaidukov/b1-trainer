@@ -27,6 +27,8 @@ A learner can have their data looked at. With a repository and a token in Settin
 
 The app speaks English and Russian. Every content file has its Russian next to it (`words.ru.txt`, `verbs.ru.txt`, `forms.ru.txt`, `grammar.ru.txt`, `stories/*.ru.txt`), and the texts of the interface are in `src/text/`. If you add or change content, change the Russian too: `npm test` fails when something is missing.
 
+The learner can have the questions left in Wörter as a number on the app icon (`src/lib/badge.ts`, in Settings). iOS allows that only for an app on the home screen, and only with the permission for notifications. The app sends none. While it is closed the number stays as it was. Today shows the days in a row on which something was done, from two days on (`daysInARow` in `src/lib/today.ts`).
+
 How the app looks and why is in [DESIGN.md](DESIGN.md). Read it before changing or adding a screen.
 
 Tasks are original and written in the style of the exam. This project is not connected to telc.

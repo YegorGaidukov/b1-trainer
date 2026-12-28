@@ -4,20 +4,19 @@ import { checkAnswer, type Verdict } from "../lib/answer";
 import { wordAsk } from "../lib/examples";
 import { cardWord } from "../lib/marks";
 import { moreWords, stageOf, useStageOf, wordQueue, type Stage } from "../lib/plan";
-import { answered, isFirst, keepRound, openRound, startRound } from "../lib/round";
+import { answered, isFirst, keepRound, startRound } from "../lib/round";
 import { checkForm, checkWord, formsOf, isIrregular, meanings, personOf, verbOf } from "../lib/practice";
 import { newCard, review } from "../lib/srs";
+import { openWords } from "../lib/today";
 import { canType, fieldsOf } from "../lib/typing";
 import type { Given } from "../lib/journal";
-import type { Grade, MistakeCard, State } from "../lib/types";
+import type { Grade, MistakeCard } from "../lib/types";
 import { announce, ArticleRule, Articles, Button, Check, FitWord, Gap, Gaps, Hear, Option, Options, Outcome, Report, Session, Swap, TypeIt, useAnswer } from "./parts";
 import { tr } from "../lib/lang";
 import { t } from "../text";
 import { Practice } from "./Practice";
 import { getLive, go, log, note, update, useLive } from "./store";
 
-/** The round that was left halfway today. */
-export const openWords = (s: State, today: string) => openRound(s, "words", today, (id) => !!cardWord(s, id) || !!s.mistakes[id]);
 /** Today's plan first. After that there is always another round. */
 const nextRound = () => {
   const { state: s, today } = getLive(), now = new Date(), plan = wordQueue(s, CARD_ORDER, now);

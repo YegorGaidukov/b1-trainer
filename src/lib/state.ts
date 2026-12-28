@@ -25,7 +25,7 @@ const correction = z.object({
 const round = z.object({ day: z.string(), queue: z.array(z.object({ id: z.string(), isNew: z.boolean(), look: z.literal(true).optional() })), at: num, right: num, extra: z.boolean().optional() });
 const stateSchema = z.object({
   v: z.literal(1),
-  settings: z.object({ lang: z.enum(LANGS).optional(), limit: num.positive().optional(), mephi: z.boolean().optional(), examDate: date, place: z.string(), registerBy: date, registered: z.boolean(), minutes: z.union([z.literal(60), z.literal(90), z.literal(120)]), startedOn: date }),
+  settings: z.object({ lang: z.enum(LANGS).optional(), limit: num.positive().optional(), mephi: z.boolean().optional(), badge: z.boolean().optional(), examDate: date, place: z.string(), registerBy: date, registered: z.boolean(), minutes: z.union([z.literal(60), z.literal(90), z.literal(120)]), startedOn: date }),
   cards: z.record(z.string(), z.object({ due: num, stability: num, difficulty: num, reps: num, lapses: num, state: num, steps: num, last: num.nullable() })),
   turns: z.record(z.string(), num).optional(),
   mistakes: z.record(z.string(), z.object({ id: z.string(), before: z.string(), answer: z.string(), after: z.string(), reason: z.string(), topic })),

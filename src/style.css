@@ -557,7 +557,7 @@ fieldset { border: 0; }
 .usage dt::before { content: ""; width: 12px; height: 12px; border-radius: 999px; background: var(--ink); }
 .usage-bar span:last-child, .usage dt:last-of-type::before { background: var(--edge); }
 .tick { display: flex; align-items: center; gap: 12px; min-height: 44px; }
-.tick input { width: 26px; height: 26px; accent-color: var(--btn); }
+.tick input { flex: none; width: 26px; height: 26px; accent-color: var(--btn); }
 .settings .note { margin: 0; padding: 16px 0 0; display: grid; gap: 10px; }
 .file input { display: block; margin-top: 8px; font-weight: 400; max-width: 100%; }
 ::file-selector-button { min-height: 44px; margin-right: 12px; padding: 0 18px; font: inherit; color: inherit; background: none; border: 1px solid var(--edge); border-radius: 999px; }
