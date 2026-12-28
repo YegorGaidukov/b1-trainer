@@ -5,7 +5,7 @@ import { chime } from "../lib/chime";
 import { EXAMPLES, writeExamples, type Ask, type Example } from "../lib/examples";
 import { spend } from "../lib/usage";
 import { t } from "../text";
-import { isTouch, Keyboard, LineText, placeAt, useLine } from "./Keyboard";
+import { isTouch, Keyboard, LineField, LineText, placeAt, useLine } from "./Keyboard";
 import { tied, whole } from "./lines";
 import { announce, Button, Check, Swap } from "./parts";
 import { getLive, note, update } from "./store";
@@ -72,6 +72,12 @@ export function Practice({ card, ask, onDone, children }: { card: string; ask: A
     const line = gap.closest("li")!.getBoundingClientRect(), it = line.height > bottom - top ? gap.getBoundingClientRect() : line;
     scrollBy({ top: (it.top + it.bottom - top - bottom) / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [active]);
+  /** The line above the keys, as for every short answer: a field for each gap of the sentence, as wide as its gap. */
+  const fields = ({ i, k: now }: { i: number; k: number }) => {
+    const gaps = examples[i].parts.flatMap((part, k) => (k % 2 ? [{ part, k, g: at(i, k) }] : []));
+    return <div class="fields" style={{ gridTemplateColumns: gaps.map(({ part }) => `minmax(0, ${part.length + 3}fr)`).join(" ") }}>{gaps.map(({ k, g }, n) =>
+      <LineField key={k} text={g.text} at={k === now ? line.at : null} wrong={g.wrong} label={gaps.length > 1 ? `${x.gapOf(i + 1)}, ${t().of(n + 1, gaps.length)}` : x.gapOf(i + 1)} onPlace={(to) => { if (!g.ok) open({ i, k }, to); }} />)}</div>;
+  };
   const next = (el: HTMLInputElement) => {
     const all = [...list.current!.querySelectorAll("input")], here = all.indexOf(el);
     const to = [...all.slice(here + 1), ...all.slice(0, here)].find((g) => !g.readOnly);
@@ -118,7 +124,7 @@ export function Practice({ card, ask, onDone, children }: { card: string; ask: A
     {/* Below the sentences, so it waits until they are all there and does not get pushed down. */}
     {state !== "busy" && children}
     <div class="dock">
-      {active && <div class="card board"><Keyboard onKey={line.press} /></div>}
+      {active && <div class="card board">{fields(active)}<Keyboard onKey={line.press} /></div>}
       <div class="foot">{!finished && <Button quiet onClick={leave}>{x.skip}</Button>}{active ? <Button key="check" disabled={!at(active.i, active.k).text.trim()} onClick={enter}>{t().check}</Button> : <Button key="next" forward disabled={!finished} onClick={leave}>{t().next}</Button>}</div>
     </div>
   </>;

@@ -60,8 +60,8 @@ export function placeAt(el: Element, x: number, y: number) {
   return next ? next.i : inLine.at(-1)!.i + 1;
 }
 
-/** The line above the keys. It moves along when the text is wider than the screen. */
-export function LineField({ text, at, label, hint, lang = "de", onPlace }: { text: string; at: number | null; label: string; /** Stands there while it is empty and has no cursor. */ hint?: string; lang?: string; onPlace: (at: number) => void }) {
+/** The line above the keys. It moves along when the text is wider than the screen. `wrong`: black, like the gap it belongs to. */
+export function LineField({ text, at, label, hint, lang = "de", wrong, onPlace }: { text: string; at: number | null; label: string; /** Stands there while it is empty and has no cursor. */ hint?: string; lang?: string; wrong?: boolean; onPlace: (at: number) => void }) {
   const box = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const el = box.current!, caret = el.querySelector<HTMLElement>(".caret");
@@ -69,7 +69,7 @@ export function LineField({ text, at, label, hint, lang = "de", onPlace }: { tex
     const x = caret.offsetLeft;
     if (x < el.scrollLeft + 24) el.scrollLeft = x - 24; else if (x > el.scrollLeft + el.clientWidth - 24) el.scrollLeft = x - el.clientWidth + 24;
   }, [text, at]);
-  return <div class="field line-field own" ref={box} role="textbox" aria-label={label} lang={lang} onPointerDown={(e) => onPlace(placeAt(e.currentTarget, e.clientX, e.clientY))}><span class="hidden">{text}</span>{hint && !text && at === null ? <span class="soft">{hint}</span> : <LineText text={text} at={at} />}</div>;
+  return <div class={`field line-field own${wrong ? " wrong" : ""}`} ref={box} role="textbox" aria-label={label} lang={lang} onPointerDown={(e) => onPlace(placeAt(e.currentTarget, e.clientX, e.clientY))}><span class="hidden">{text}</span>{hint && !text && at === null ? <span class="soft">{hint}</span> : <LineText text={text} at={at} />}</div>;
 }
 
 /** The signs on the keys. The line looks as thick as the letters beside them, and every corner is round. */
