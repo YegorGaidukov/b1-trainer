@@ -1,6 +1,7 @@
 import { Fragment } from "preact";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { ask, firstMessage, MORE, parseAnswer, SIMPLER, type History, type Selected } from "../lib/sidekick";
+import { originOf } from "../lib/origin";
 import { spend } from "../lib/usage";
 import { t } from "../text";
 import { isTouch, Keyboard, LineField, useLine } from "./Keyboard";
@@ -24,6 +25,7 @@ function Panel({ about }: { about: Selected }) {
   const [text, setText] = useState("");
   const last = turns.at(-1), busy = last?.state === "busy";
 
+  /** `said` is null for the opening question, which is put together here, because the origin of the word has to be looked up first. */
   const send = async (said: string | null, message: string, again = false) => {
     follow.current = true;
     if (!again) {
@@ -34,7 +36,8 @@ function Panel({ about }: { about: Selected }) {
     const change = (patch: Partial<Turn>) => { if (!mine.signal.aborted) setTurns((all) => [...all.slice(0, -1), { ...all.at(-1)!, ...patch }]); };
     setTurns((all) => [...(again ? all.slice(0, -1) : all), { said, send: message, answer: "", state: "busy" }]);
     try {
-      const r = await ask(history.current, message, getLive().apiKey, (answer) => change({ answer }), mine.signal);
+      const question = said === null ? firstMessage(about, await originOf(about.text, mine.signal)) : message;
+      const r = await ask(history.current, question, getLive().apiKey, (answer) => change({ answer }), mine.signal);
       history.current = r.history;
       update((s) => spend(s, "questions", r.cost));
       change({ answer: r.text, state: "done" });
@@ -50,7 +53,7 @@ function Panel({ about }: { about: Selected }) {
   // Opening a dialog focuses its first button, which the iPhone then outlines. So the panel itself gets the focus.
   useLayoutEffect(() => { box.current!.showModal(); box.current!.focus(); }, []);
   useEffect(() => {
-    if (apiKey) void send(null, firstMessage(about));
+    if (apiKey) void send(null, "");
     return () => stop.current?.abort();
   }, []);
 
