@@ -114,13 +114,18 @@ describe("training marked words", () => {
 });
 
 describe("what Claude finds out", () => {
-  const entry = { n: 1, lemma: "die Umgebung", kind: "noun" as const, forms: "die Umgebungen", meaning: both("surroundings"), also: { en: ["environment", " "], ru: ["окрестности"] }, same: null, trainable: true, example: "Das Tier bleibt in seiner Umgebung.", exampleMeaning: both("The animal stays in its place.") };
+  const entry = { n: 1, lemma: "die Umgebung", kind: "noun" as const, forms: "die Umgebungen", meaning: both("surroundings"), also: { en: ["environment", " "], ru: ["окрестности"] }, same: null, trainable: true, example: "Das Tier bleibt in seiner Umgebung.", exampleMeaning: both("The animal stays in its place."), hook: "Вокруг дома одни *умники*." };
   const word = () => markedWords(marked()[0])[0];
   it("becomes a card with a gap", () => {
     expect(toExplained(word(), entry, [])!.card).toMatchObject({ before: "Das Tier bleibt in seiner ", gap: "Umgebung", after: "." });
   });
   it("keeps the other right answers for translating it", () => {
     expect(toExplained(word(), entry, [])!.card!.also).toEqual({ en: ["environment"], ru: ["окрестности"] });
+  });
+  it("keeps a hook only if it has a counterpart and does not give the word away", () => {
+    const hook = (text: string) => toExplained(word(), { ...entry, hook: text }, [])!.card!.hook;
+    expect(hook(" Вокруг дома одни *умники*. ")).toBe("Вокруг дома одни *умники*.");
+    for (const bad of ["", "Вокруг дома одни умники.", "Вокруг: *Umgebung*."]) expect(hook(bad)).toBeUndefined();
   });
   it("falls back to the sentence from the text if the example lacks the word", () => {
     expect(toExplained(word(), { ...entry, example: "Die Umgebungen sind schön." }, [])!.card).toMatchObject({ after: ".", before: expect.stringContaining("gewohnten") });

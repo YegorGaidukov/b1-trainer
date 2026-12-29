@@ -13,7 +13,7 @@ import { askAbout, fromHere, getLive, inStory, note, update, useLive } from "./s
 
 const HOLD = 380, STILL = 10;
 /** Where a hold does nothing: things to press, what is a card or a form already, the title, and the learner's own text. */
-const NOT_HERE = "button, input, textarea, .own, .head > div:first-child, .fit, .articles, .persons, .hint, .meaning, .forms, .article-rule, .recent, .sheet, figure";
+const NOT_HERE = "button, input, textarea, .own, .head > div:first-child, .fit, .articles, .persons, .hint, .meaning, .forms, .article-rule, .recent, .sheet, .hook, figure";
 /** Numbers and letters of the exam sheet are not part of the text. */
 const LABELS = ".no, .letter-of, .used";
 const WORD = /[\p{L}\d]+(?:[’'-][\p{L}\d]+)*/gu;
@@ -243,7 +243,7 @@ export function Touch() {
       const stop = () => { e.preventDefault(); e.stopPropagation(); };
       if (e.detail && (mode === "done" || choosing())) { mode = "none"; return stop(); }
       const el = touched(e);
-      if (!getLive().awake || !e.detail || !screen(e) || el.closest(".mephi, .close, .field, .keys, .typed, .over-text, input, textarea")) return;
+      if (!getLive().awake || !e.detail || !screen(e) || el.closest(".mephi, .close, .field, .keys, .hint-key, .typed, .over-text, input, textarea")) return;
       stop();
       const hit = wordAt(el, e.clientX, e.clientY);
       if (hit) askAbout(around(hit));

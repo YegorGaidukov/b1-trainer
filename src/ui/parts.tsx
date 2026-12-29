@@ -8,6 +8,7 @@ import { say, stopSaying, type Sound } from "../lib/speech";
 import type { Word } from "../content";
 import { articleRule } from "../lib/article";
 import { getLang, tr } from "../lib/lang";
+import { LINE } from "../lib/hooks";
 import type { Slip } from "../lib/slips";
 import { t } from "../text";
 import { isTouch, Keyboard, LineField, LineText, placeAt, useLine } from "./Keyboard";
@@ -120,33 +121,48 @@ export function Finish({ open, onFinish, onStay }: { open: number; onFinish: () 
   return <div class="sure"><Button key="sure" quiet onClick={onFinish}>{x.finishAnyway}</Button><Button key="stay" onClick={() => { ask(0); onStay(); }}>{x.answerOpen(open)}</Button></div>;
 }
 
-/** An answer to type, with its two buttons. On a phone it comes with the keyboard of the app, and all of it stays at the bottom. `nudge`: what to change before the answer counts. `signs`: with digits and signs. `phone`: the answer needs characters that only the keyboard of the phone has. `two`: a field for each of two words, for answers that always have two, so that it gives nothing away. `translation`: the answer is in Russian or English. */
-export function TypeIt({ text, setText, check, skip, nudge, translation, label = translation ? t().answerTranslated : t().answerInGerman, signs, phone, two }: { text: string; setText: (t: string) => void; check: () => void; skip: () => void; nudge?: string | false; label?: string; signs?: boolean; phone?: boolean; two?: boolean; translation?: boolean }) {
+/** The hint for an answer: the button beside the line, and the card that slides out from behind the typing card and back. `text`: the counterpart stands between stars. */
+export interface Hint { text: string; open: boolean; onToggle: () => void }
+const PUZZLE = "M12 2L15.6 5.6C18 -0.7 24.7 6 18.4 8.4L22 12L18.4 15.6C16 9.3 9.3 16 15.6 18.4L12 22L8.4 18.4C6 24.7 -0.7 18 5.6 15.6L2 12L5.6 8.4C8 14.7 14.7 8 8.4 5.6L12 2Z";
+/** Keeps the focus in the field, so that typing goes on after a look at the hint. */
+const HintKey = ({ hint }: { hint: Hint }) => <button type="button" class="hint-key" aria-label={t().words.hint} aria-expanded={hint.open} onPointerDown={(e) => e.preventDefault()} onClick={hint.onToggle}>
+  <svg viewBox="0 0 24 24" width={24} height={24} fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={PUZZLE} /></svg></button>;
+/** A long one of the learner is smaller, so that it covers nothing of the question when it comes out as a hint. */
+export const HookText = ({ text }: { text: string }) => <p class={text.replaceAll("*", "").length > LINE ? "hook-text long" : "hook-text"}><Marked text={text} /></p>;
+const Peek = ({ hint, down, children }: { hint?: Hint; /** The card comes out below, where there is no keyboard. */ down?: boolean; children: ComponentChildren }) => (
+  hint ? <div class={`peek${down ? " down" : ""}${hint.open ? " open" : ""}`}>{children}<div class="card hook" aria-hidden={!hint.open}><HookText text={hint.text} /></div></div> : <>{children}</>
+);
+
+/** An answer to type, with its two buttons. On a phone it comes with the keyboard of the app, and all of it stays at the bottom. `nudge`: what to change before the answer counts. `signs`: with digits and signs. `phone`: the answer needs characters that only the keyboard of the phone has. `two`: a field for each of two words, for answers that always have two, so that it gives nothing away. `translation`: the answer is in Russian or English. `hint`: only with one field. */
+export function TypeIt({ text, setText, check, skip, nudge, translation, label = translation ? t().answerTranslated : t().answerInGerman, signs, phone, two, hint }: { text: string; setText: (t: string) => void; check: () => void; skip: () => void; nudge?: string | false; label?: string; signs?: boolean; phone?: boolean; two?: boolean; translation?: boolean; hint?: Hint }) {
   const own = isTouch() && !phone;
   const line = <p class="nudge" role="status">{nudge}</p>;
   const foot = <div class="foot"><Button quiet onClick={skip}>{t().dontKnow}</Button><Button disabled={emptyField(text, two) >= 0} onClick={check}>{t().check}</Button></div>;
-  return own ? <>{line}<div class="dock typing"><TypedLine value={text} onInput={setText} onEnter={check} label={label} signs={signs} two={two} translation={translation} />{foot}</div></>
-    : <><AnswerField value={text} onInput={setText} onEnter={check} label={label} two={two} translation={translation} />{line}{foot}</>;
+  return own ? <>{line}<div class="dock typing"><Peek hint={hint}><TypedLine value={text} onInput={setText} onEnter={check} label={label} signs={signs} two={two} translation={translation} hint={hint} /></Peek>{foot}</div></>
+    : <><Peek hint={hint} down><AnswerField value={text} onInput={setText} onEnter={check} label={label} two={two} translation={translation} hint={hint} /></Peek>{line}{foot}</>;
 }
 /** The first field without a word, or -1. */
 const emptyField = (text: string, two?: boolean) => fieldsOf(text, two).findIndex((x) => !x.trim());
 const nameOf = (label: string, i: number, two?: boolean) => (two ? `${label}, ${t().of(i + 1, 2)}` : label);
-function TypedLine({ value, onInput, onEnter, label, signs, two, translation }: { value: string; onInput: (v: string) => void; onEnter: () => void; label: string; signs?: boolean; two?: boolean; translation?: boolean }) {
+const rowOf = (two?: boolean, hint?: Hint) => (two ? "fields two" : hint ? "fields hinted" : "fields");
+function TypedLine({ value, onInput, onEnter, label, signs, two, translation, hint }: { value: string; onInput: (v: string) => void; onEnter: () => void; label: string; signs?: boolean; two?: boolean; translation?: boolean; hint?: Hint }) {
   const enter = () => { const open = emptyField(value, two); if (two && open >= 0) place(0, open); else onEnter(); };
   const { at, field, press, place } = useLine(value, onInput, enter, { two });
-  return <div class="card answer board"><div class={two ? "fields two" : "fields"}>{fieldsOf(value, two).map((x, i) => <LineField key={i} text={x} at={i === field ? at : null} label={nameOf(label, i, two)} lang={translation ? getLang() : "de"} onPlace={(n) => place(n, i)} />)}</div><Keyboard onKey={press} signs={signs} russian={translation} /></div>;
+  return <div class="card answer board"><div class={rowOf(two, hint)}>{fieldsOf(value, two).map((x, i) => <LineField key={i} text={x} at={i === field ? at : null} label={nameOf(label, i, two)} lang={translation ? getLang() : "de"} onPlace={(n) => place(n, i)} />)}{hint && <HintKey hint={hint} />}</div><Keyboard onKey={press} signs={signs} russian={translation} /></div>;
+}
+/** Scrolls so that the cursor of a field is between the title and the panel with the keys. */
+export function keepInSight(field: Element, panel: Element) {
+  const caret = field.querySelector(".caret")?.getBoundingClientRect();
+  if (!caret) return;
+  const bottom = panel.getBoundingClientRect().top - 40, top = field.closest("main")!.querySelector(".bar")!.getBoundingClientRect().bottom + 12;
+  if (caret.bottom > bottom) scrollBy(0, caret.bottom - bottom); else if (caret.top < top) scrollBy(0, caret.top - top);
 }
 /** A longer text on a phone. The keyboard comes with a tap on the text and lies over the button of the screen until "Done". */
 function TypedText({ value, onInput, label, rows }: { value: string; onInput: (v: string) => void; label: string; rows: number }) {
   const [open, setOpen] = useState(false), box = useRef<HTMLDivElement>(null), panel = useRef<HTMLDivElement>(null);
   const { at, press, place } = useLine(value, onInput, () => press("\n"), { on: open, free: true });
   // The cursor stays between the title and the keys.
-  useLayoutEffect(() => {
-    const caret = open && box.current!.querySelector(".caret")?.getBoundingClientRect();
-    if (!caret) return;
-    const bottom = panel.current!.getBoundingClientRect().top - 40, top = box.current!.closest("main")!.querySelector(".bar")!.getBoundingClientRect().bottom + 12;
-    if (caret.bottom > bottom) scrollBy(0, caret.bottom - bottom); else if (caret.top < top) scrollBy(0, caret.top - top);
-  }, [open, at, value]);
+  useLayoutEffect(() => { if (open) keepInSight(box.current!, panel.current!); }, [open, at, value]);
   return <>
     <div class="card answer long"><div class="field text-field own" ref={box} role="textbox" aria-multiline="true" aria-label={label} lang="de" style={{ "--rows": rows }}
       onClick={(e) => { place(placeAt(e.currentTarget, e.clientX, e.clientY)); setOpen(true); }}><span class="hidden">{value}</span><LineText text={value} at={open || !value ? at : null} /></div></div>
@@ -155,10 +171,10 @@ function TypedText({ value, onInput, label, rows }: { value: string; onInput: (v
 }
 
 /** A field for the keyboard of the phone or the computer, which may not correct anything: every answer has to be the learner's own. */
-export function AnswerField({ rows = 14, ...p }: { value: string; onInput: (v: string) => void; onEnter?: () => void; label: string; long?: boolean; rows?: number; two?: boolean; translation?: boolean }) {
+export function AnswerField({ rows = 14, ...p }: { value: string; onInput: (v: string) => void; onEnter?: () => void; label: string; long?: boolean; rows?: number; two?: boolean; translation?: boolean; hint?: Hint }) {
   return p.long && isTouch() ? <TypedText value={p.value} onInput={p.onInput} label={p.label} rows={rows} /> : <SystemField {...p} rows={rows} />;
 }
-function SystemField({ value, onInput, onEnter, label, long, rows, two, translation }: { value: string; onInput: (v: string) => void; onEnter?: () => void; label: string; long?: boolean; rows: number; two?: boolean; translation?: boolean }) {
+function SystemField({ value, onInput, onEnter, label, long, rows, two, translation, hint }: { value: string; onInput: (v: string) => void; onEnter?: () => void; label: string; long?: boolean; rows: number; two?: boolean; translation?: boolean; hint?: Hint }) {
   // `ref` is the first field, `last` the one that was used last, where ä ö ü ß go.
   const ref = useRef<HTMLInputElement & HTMLTextAreaElement>(null), last = useRef(0), box = useRef<HTMLDivElement>(null);
   const texts = fieldsOf(value, two), fields = () => box.current!.querySelectorAll<HTMLInputElement>(".field");
@@ -187,7 +203,7 @@ function SystemField({ value, onInput, onEnter, label, long, rows, two, translat
   return (
     <div class={`card answer${long ? " long" : two ? " split" : " topic"}`} ref={box}>
       {long ? <textarea {...plain} ref={ref} aria-label={label} value={value} class="field" rows={rows} onInput={(e) => onInput(e.currentTarget.value)} />
-        : <div class={two ? "fields two" : "fields"}>{texts.map((x, i) => <input key={i} {...plain} ref={i ? undefined : ref} aria-label={nameOf(label, i, two)} value={x} class="field" enterkeyhint="go" onFocus={() => { last.current = i; }} onInput={(e) => put(i, e.currentTarget.value)} onKeyDown={(e) => onKey(e, i)} />)}</div>}
+        : <div class={rowOf(two, hint)}>{texts.map((x, i) => <input key={i} {...plain} ref={i ? undefined : ref} aria-label={nameOf(label, i, two)} value={x} class="field" enterkeyhint="go" onFocus={() => { last.current = i; }} onInput={(e) => put(i, e.currentTarget.value)} onKeyDown={(e) => onKey(e, i)} />)}{hint && <HintKey hint={hint} />}</div>}
       {!translation && <div class="keys">
         {["ä", "ö", "ü", "ß"].map((c) => <button type="button" key={c} onPointerDown={(e) => e.preventDefault()} onClick={() => add(c)}>{c}</button>)}
       </div>}

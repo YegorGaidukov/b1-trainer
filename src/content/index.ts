@@ -6,6 +6,7 @@ import verbsRaw from "./verbs.txt?raw";
 import verbsRu from "./verbs.ru.txt?raw";
 import answersRaw from "./answers.txt?raw";
 import groupsRaw from "./lookalikes.txt?raw";
+import hooksRaw from "./hooks.ru.txt?raw";
 import { learningOrder, parseGroups, withUses } from "./order";
 import type { Both } from "../lib/lang";
 import type { Topic } from "../lib/types";
@@ -63,6 +64,18 @@ function withAnswers(words: Word[], raw: string): Word[] {
   return words.map((w) => ({ ...w, also: answers.get(w.de) ?? fail("no answers for", w.de) }));
 }
 
+/** The hooks to remember words by, by the id of the word. Every word has one. */
+export function parseHooks(raw: string, words: Word[]): Map<string, { text: string; note?: string }> {
+  const ids = new Map(words.map((w) => [w.de, w.id])), out = new Map<string, { text: string; note?: string }>();
+  for (const line of lines(raw)) {
+    const [de, text, note, ...rest] = cells(line), id = ids.get(de) ?? fail("hook for a word that is not in the list", line);
+    if (!text || rest.length || out.has(id)) fail("bad hook", line);
+    out.set(id, { text, ...(note && { note }) });
+  }
+  for (const w of words) if (!out.has(w.id)) fail("no hook for", w.de);
+  return out;
+}
+
 /** The sentences that show how verbs are used, by the id of the verb. */
 export function parseUses(raw: string, ruRaw: string): Map<string, Use> {
   const russian = new Map(lines(ruRaw).map((l) => cells(l) as [string, string]));
@@ -112,6 +125,7 @@ export function parseGrammar(raw: string, ruRaw: string): GrammarTopic[] {
 }
 
 export const WORDS = withAnswers(parseWords(wordsRaw, wordsRu), answersRaw);
+export const HOOKS = parseHooks(hooksRaw, WORDS);
 export const TOPICS = parseGrammar(grammarRaw, grammarRu);
 export const USES = parseUses(verbsRaw, verbsRu);
 export const wordById = new Map(WORDS.map((w) => [w.id, w]));

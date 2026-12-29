@@ -14,8 +14,8 @@ import { getLive, note, update } from "./store";
 interface Typed { text: string; ok: boolean; wrong: boolean; slips: string[] }
 const EMPTY: Typed = { text: "", ok: false, wrong: false, slips: [] };
 
-/** After a mistake: ten sentences of Claude in which the same form has to be typed, or a noun in the singular and the plural. For verb forms and for words. They count for nothing, so they can be skipped at any time. `children` stand below them. */
-export function Practice({ card, ask, onDone, children }: { card: string; ask: Ask; onDone: () => void; children: ComponentChildren }) {
+/** After a mistake: ten sentences of Claude in which the same form has to be typed, or a noun in the singular and the plural. For verb forms and for words. They count for nothing, so they can be skipped at any time. `children` stand below them. `paused`: something else is being typed, so a connected keyboard does not write here. */
+export function Practice({ card, ask, paused, onDone, children }: { card: string; ask: Ask; paused?: boolean; onDone: () => void; children: ComponentChildren }) {
   const x = t().tenses;
   const [examples, setExamples] = useState<Example[]>([]);
   const [state, setState] = useState<"busy" | "ready" | "failed">("busy");
@@ -53,7 +53,7 @@ export function Practice({ card, ask, onDone, children }: { card: string; ask: A
     chime(ok);
     return ok;
   };
-  const line = useLine(active ? at(active.i, active.k).text : "", (text) => active && change(active.i, active.k, (now) => (now.ok ? now : { ...now, text })), () => enter(), { on: !!active });
+  const line = useLine(active ? at(active.i, active.k).text : "", (text) => active && change(active.i, active.k, (now) => (now.ok ? now : { ...now, text })), () => enter(), { on: !!active && !paused });
   const open = (gap: { i: number; k: number } | null, place = 0) => {
     if (active && (active.i !== gap?.i || active.k !== gap.k)) check(active.i, active.k, at(active.i, active.k).text);
     setActive(gap); line.place(place);

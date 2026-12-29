@@ -1,3 +1,4 @@
+import type { Grade } from "./types";
 export type AnswerNote = null | "article" | "capital" | "umlaut" | "close" | "whole";
 export interface Verdict { ok: boolean; note: AnswerNote; /** Only for the learning log. */ slip?: "person" | "order" }
 
@@ -49,3 +50,6 @@ export function checkAnswer(given: string, expected: string[]): Verdict {
   const all = expected.map((e) => one(g, clean(e)));
   return all.find((v) => v.ok && !v.note) ?? all.find((v) => v.ok) ?? all.find((v) => v.note) ?? { ok: false, note: null };
 }
+
+/** `hinted`: right with a hint is hard, so the word comes back sooner. */
+export const gradeOf = (v: Verdict, hinted = false): Grade => (!v.ok ? "again" : v.note || hinted ? "hard" : "good");

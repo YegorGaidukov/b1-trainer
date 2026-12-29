@@ -37,7 +37,7 @@ export interface Place { sentence: string; start: number; text: string; from: st
 export interface MarkedWord {
   id: string; at: number; text: string; sentence: string; start: number; from: string;
   lemma?: string; meaning?: Both; same?: string; due?: number;
-  card?: { kind: "noun" | "verb" | "other"; extra: string; before: string; gap: string; after: string; sentenceMeaning: Both; /** What also counts as right when it is translated. Missing in cards from before this was asked. */ also?: Both<string[]> } | null;
+  card?: { kind: "noun" | "verb" | "other"; extra: string; before: string; gap: string; after: string; sentenceMeaning: Both; /** What also counts as right when it is translated. Missing in cards from before this was asked. */ also?: Both<string[]>; /** A Russian hook to remember it by. Missing in cards from before there were any. */ hook?: string } | null;
 }
 
 /** A round of Wörter or Zeiten: what is asked, and how far the learner is. */
@@ -69,6 +69,8 @@ export interface State {
   readingParts?: Record<string, ReadingTry>;
   /** Missing until the first word is marked. */
   marked?: { words: Record<string, MarkedWord>; places: Place[] };
+  /** Hooks the learner wrote, by the id of the word. Missing until the first one. */
+  hooks?: Record<string, string>;
   reports: { id: string; at: number }[];
   /** All costs of Claude in dollars, and the same per month ("2026-12"). Months before the usage bar existed are missing. */
   spent: number;

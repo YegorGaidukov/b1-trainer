@@ -16,8 +16,8 @@ const SIGN = { rows: SIGNS, cols: [10, 6, 6, 7.5] };
 /** A phone or tablet. A computer has keys of its own. */
 export const isTouch = () => matchMedia("(pointer: coarse)").matches;
 
-/** Text with a cursor, typed with `Keyboard` or with a keyboard that is connected to the phone. `free`: a longer text with any character. `panel`: the field is in a panel, so an open one does not stop it. `two`: two fields for two words. */
-export function useLine(text: string, onInput: (text: string) => void, onEnter: () => void, { on = true, free, panel, two }: { on?: boolean; free?: boolean; panel?: boolean; two?: boolean } = {}) {
+/** Text with a cursor, typed with `Keyboard` or with a keyboard that is connected to the phone. `free`: a longer text with any character. `panel`: the field is in a panel, so an open one does not stop it. `two`: two fields for two words. `max`: so many letters fit. */
+export function useLine(text: string, onInput: (text: string) => void, onEnter: () => void, { on = true, free, panel, two, max = Infinity }: { on?: boolean; free?: boolean; panel?: boolean; two?: boolean; max?: number } = {}) {
   const size = (field: number) => [...fieldsOf(text, two)[field]].length;
   const [{ field, at }, move] = useState(() => ({ field: 0, at: size(0) }));
   // Two fingers can be faster than the next drawing, so what counts is always here.
@@ -25,6 +25,7 @@ export function useLine(text: string, onInput: (text: string) => void, onEnter: 
   now.current = { text, field, at: Math.min(at, size(field)) };
   const press = (key: string) => {
     const next = editIn(now.current, key, two, free);
+    if (key !== "back" && [...next.text].length > max) return;
     now.current = next;
     move({ field: next.field, at: next.at });
     if (next.text !== text) onInput(next.text);

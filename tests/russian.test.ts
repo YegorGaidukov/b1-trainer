@@ -28,7 +28,7 @@ describe("Russian", () => {
     for (const [form, g] of parseCommon(Object.values(english)[0], raw("common.ru.txt"))) expect(g.meaning.ru, form).toMatch(/[а-яё]/i);
   });
   it("mixes no Latin letters into Russian words", () => {
-    expect(Object.keys(files)).toHaveLength(11);
+    expect(Object.keys(files)).toHaveLength(12);
     for (const [name, text] of Object.entries(files)) expect(text.match(/[a-zäöüß][а-яё]|[а-яё][a-zäöüß]/gi), name).toBeNull();
   });
   it("has text for every English text of the interface", () => {

@@ -47,6 +47,7 @@ export const en = {
     none: "You have seen every word today. They come back tomorrow.", more: "Keep going",
     easy: "Too easy", fits: "Mine fits too", next: "Next word", plural: "Plural:",
     fromText: "From your text", fromTextAsk: "You got this wrong in an email. What belongs in the gap?",
+    hint: "Hint", hinted: "Right, with a hint", addHook: "Add a hint", editHook: "Change the hint", ownHook: "Your hint", cancel: "Cancel", saveHook: "Save",
   },
 
   /** What was wrong with a verb. German stands between stars. */

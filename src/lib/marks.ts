@@ -69,12 +69,12 @@ export function unmark(s: State, p: Place) {
   restore(s, w);
   delete m.words[p.word];
 }
-/** Removes a word, its highlights and its own card. A card of the app stays. */
+/** Removes a word, its highlights, its own card and its hook. A card of the app stays. */
 export function removeWord(s: State, id: string) {
   const m = all(s), w = m.words[id];
   if (!w) return;
   restore(s, w);
-  delete m.words[id]; delete s.cards[id];
+  delete m.words[id]; delete s.cards[id]; delete s.hooks?.[id];
   m.places = m.places.filter((p) => p.word !== id);
 }
 

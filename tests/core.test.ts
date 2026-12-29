@@ -122,11 +122,11 @@ describe("daily plan", () => {
     expect(q.length).toBe(60);
     expect(q[0]).toEqual({ id: "w199", isNew: false });
   });
-  it("moves a word from recognising to typing, translating and a sentence, and then around again", () => {
-    expect([0, 1, 2, 3, 4, 5, 6].map((r) => stageOf(r))).toEqual(["choose", "type", "translate", "sentence", "type", "translate", "sentence"]);
+  it("asks for the German word four times out of five, first on its own because of the article, and once for its translation", () => {
+    expect([0, 1, 2, 3, 4, 5, 6, 7].map((r) => stageOf(r))).toEqual(["choose", "type", "sentence", "type", "sentence", "translate", "type", "sentence"]);
   });
   it("asks a missed translation again in the same way, and after any other mistake the word itself", () => {
-    expect([1, 2, 3, 4].map((reps) => repeatOf(reps))).toEqual(["type", "type", "translate", "type"]);
+    expect([1, 2, 3, 4, 5, 6, 7].map((reps) => repeatOf(reps))).toEqual(["type", "type", "type", "type", "type", "translate", "type"]);
   });
 });
 
